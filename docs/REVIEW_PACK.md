@@ -1,6 +1,6 @@
-# Elecmetric independent review pack (v1.99.114)
+# Elecmetric independent review pack (v1.99.127)
 
-Purpose: give a reviewer everything needed to check each calculator without reading `engine.js`. 246 calculators in 34 divisions.
+Purpose: give a reviewer everything needed to check each calculator without reading `engine.js`. 244 calculators in 34 divisions.
 
 ## How to review one calculator
 1. Use the licensed standard edition adopted by the project. Check the exact clauses, tables, annexes and calculation assumptions.
@@ -2368,16 +2368,6 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Independent vectors in the test suite: 26
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
 
-### Standard Deviation and Variance (`standard-deviation`)
-
-- Formula: `Mean x̄ = Σx / n Population variance σ² = Σ(x − x̄)² / n Sample variance s² = Σ(x − x̄)² / (n − 1) Standard deviation = √variance Standard error = s / √n CV = s / |x̄| × 100`
-- Inputs: Reading 1; Reading 2; Reading 3; Reading 4; Reading 5; Reading 6; Reading 7; Reading 8; Reading 9; Reading 10; Reading 11; Reading 12
-- Outputs: Sample standard deviation (s, n − 1); Population standard deviation (σ, n); Sample variance (s²); Population variance (σ²); Mean; Number of readings; Standard error of the mean (s / √n); Coefficient of variation (s / |mean|, %)
-- Assumptions: Use the sample standard deviation (n − 1) when the readings are a sample of a larger set, which is the usual case for test readings; use the population value only when the readings are the whole set; The deviations are taken from the mean of the readings entered; The sample values need at least two readings; with one reading they are shown as a dash; The coefficient of variation is not defined when the mean is zero; No distribution is assumed: these are descriptive figures, not a confidence interval
-- Notes: A small standard deviation means the readings are close together, which is repeatability; it does not mean they are correct, since a consistent offset from the true value gives a small spread and a large error. For the offset use the percentage error calculator. For the mean, median and range see the mean, median and mode calculator.
-- Independent vectors in the test suite: 26
-- [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
-
 ### Quadratic Equation Solver (`quadratic-solver`)
 
 - Formula: `x = (−b ± √D) / 2a D = b² − 4ac D > 0: two real roots D = 0: one repeated root D < 0: two complex roots, −b / 2a ± j√(−D) / 2a x₁ + x₂ = −b / a x₁ × x₂ = c / a`
@@ -2486,16 +2476,6 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Assumptions: The relation is assumed to be a straight line, and the line is the one that makes the sum of the squared vertical distances from the points as small as possible; x is treated as exact and y as the measured quantity; At least two points are needed and the x values must not all be the same, because then the slope is not defined; With exactly two points the line passes through both, so r² is 1 and the standard error is not defined; a warning is shown; r² near 1 means the points lie close to the line; it does not prove that the relation is a straight line, so look at the points as well; If the y values are all equal the line is level and r is not defined, and a warning is shown; A chosen x outside the entered points is extrapolation and is less reliable
 - Notes: Use this to fit a calibration line to instrument readings, to find the slope and offset of a sensor, to find a resistance from voltage and current pairs (the slope of V against I), or to see whether test readings follow a trend. Check that the points look straight before relying on r². For just two points use the linear interpolation calculator.
 - Independent vectors in the test suite: 34
-- [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
-
-### Pythagorean Theorem (Right Triangle) Calculator (`pythagorean-theorem`)
-
-- Formula: `a² + b² = c² c = √(a² + b²) a = √(c² − b²) b = √(c² − a²) angle A = atan(a / b), angle B = atan(b / a) area = a b / 2 perimeter = a + b + c`
-- Inputs: Side a (a leg); Side b (the other leg); Side c (the hypotenuse)
-- Outputs: Side a; Side b; Hypotenuse c; Angle A, opposite side a (degrees); Angle B, opposite side b (degrees); Area; Perimeter
-- Assumptions: The triangle has one right angle (90°); c is the longest side, opposite it, and a and b are the two legs; Exactly two sides must be entered. The side left blank is found; entering all three, or only one, is rejected; When the hypotenuse is entered it must be longer than the leg entered with it, because the hypotenuse is always the longest side; The tool works on plain numbers and does not track units: enter both sides in the same unit; the area is in that unit squared; The two acute angles add up to 90°
-- Notes: Use this to find the diagonal of a rectangular panel or a trench, the length of a sloping cable run from its horizontal and vertical parts, the length of a guy wire, or the missing side of a right-angled impedance or power triangle. To work out the sides of any triangle from its three sides use the triangle calculator.
-- Independent vectors in the test suite: 38
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
 
 ### Triangle Calculator (Three Sides) (`triangle-calculator`)

@@ -75,9 +75,19 @@
       var cl = O.mul(T[0].q, T[3].q), cr = O.mul(T[1].q, T[2].q), holds = O.eq(cl, cr);
       steps.push('Multiply: A \u00d7 D = ' + T[0].text + ' \u00d7 ' + T[3].text + ' = ' + rs(cl) + ' and B \u00d7 C = ' + T[1].text + ' \u00d7 ' + T[2].text + ' = ' + rs(cr) + '.');
       var s1 = simplestOf(T[0].q, T[1].q), s2 = simplestOf(T[2].q, T[3].q);
+      /* which ratio is larger: A : B against C : D, read as A / B against C / D. With B and D above 0, A / B > C / D exactly when A x D > B x C, so no division and no rounding is involved. */
+      var cmp = null;
+      if (!Z(1) && !Z(3)) cmp = holds ? 'equal' : O.sgn(O.sub(cl, cr)) > 0 ? 'first' : 'second';
+      var cmpText = cmp === 'equal' ? 'The two ratios are equal' : cmp === 'first' ? T[0].text + ' : ' + T[1].text + ' is the larger ratio' : cmp === 'second' ? T[2].text + ' : ' + T[3].text + ' is the larger ratio' : null;
       steps.push(holds ? 'The two cross products are equal, so ' + line(T.map(function (t) { return t.text; })) + ' is a true proportion.' : 'The two cross products are different, so ' + line(T.map(function (t) { return t.text; })) + ' is not a proportion: the two ratios are not equal.');
       steps.push('Simplest forms: ' + T[0].text + ' : ' + T[1].text + ' simplifies to ' + s1.ratioText + (holds ? ', and ' : ', but ') + T[2].text + ' : ' + T[3].text + ' simplifies to ' + s2.ratioText + (holds ? '. They match.' : '. They are different.'));
       rows.push(['Result', holds ? 'A true proportion' : 'Not a proportion', holds ? 'The cross products agree' : 'The cross products differ']);
+      if (cmp) {
+        steps.push('Compare the ratios: ' + (cmp === 'equal' ? 'the cross products are equal, so A : B and C : D are the same ratio.' : 'A \u00d7 D is ' + (cmp === 'first' ? 'greater' : 'less') + ' than B \u00d7 C (' + rs(cl) + (cmp === 'first' ? ' > ' : ' < ') + rs(cr) + '), so A \u00f7 B is ' + (cmp === 'first' ? 'greater' : 'less') + ' than C \u00f7 D and ' + cmpText + '.'));
+        rows.push(['Which ratio is larger', cmp === 'equal' ? 'Equal' : cmp === 'first' ? 'A : B is larger' : 'C : D is larger', cmp === 'equal' ? 'A \u00f7 B = C \u00f7 D' : 'Compared as A \u00f7 B and C \u00f7 D by the cross products, valid because B and D are above 0']);
+      } else {
+        notes.push('Which ratio is larger is not shown when B or D is 0: a ratio with a second term of 0 has no finite size to compare.');
+      }
       rows.push(['Cross product A \u00d7 D', rs(cl), T[0].text + ' \u00d7 ' + T[3].text]);
       rows.push(['Cross product B \u00d7 C', rs(cr), T[1].text + ' \u00d7 ' + T[2].text]);
       rows.push(['Simplest form of A : B', s1.ratioText, 'Order of the terms kept']);
@@ -88,13 +98,15 @@
       chk('A \u00d7 D and B \u00d7 C are compared as exact whole-number products: ' + rs(cl) + ' and ' + rs(cr), true);
       chk('A : B and C : D simplify to the same ratio exactly when the cross products are equal', (s1.ratioText === s2.ratioText) === holds);
       chk('Neither ratio is 0 : 0', !(Z(0) && Z(1)) && !(Z(2) && Z(3)));
+      if (cmp) chk('The comparison agrees with A \u00f7 B against C \u00f7 D as exact fractions', (cmp === 'equal') === O.eq(O.div(T[0].q, T[1].q), O.div(T[2].q, T[3].q)) && (cmp !== 'first' || O.sgn(O.sub(O.div(T[0].q, T[1].q), O.div(T[2].q, T[3].q))) > 0) && (cmp !== 'second' || O.sgn(O.sub(O.div(T[0].q, T[1].q), O.div(T[2].q, T[3].q))) < 0));
       var kk = null; if (holds) { kk = !Z(0) ? O.div(T[2].q, T[0].q) : O.div(T[3].q, T[1].q); chk('Every term of C : D is ' + rs(kk) + ' times the matching term of A : B', O.eq(O.mul(kk, T[0].q), T[2].q) && O.eq(O.mul(kk, T[1].q), T[3].q)); }
       if (!allInt) warnings.push('Decimals and fractions are read exactly, so no rounding decides the answer.');
       var sentence0 = line(T.map(function (t) { return t.text; })) + (holds ? ' is a true proportion' : ' is not a proportion');
       var sm0 = ['Proportion: ' + line(T.map(function (t) { return t.text; })), holds ? 'Result: a true proportion' : 'Result: not a proportion', 'Cross products: A x D = ' + rs(cl) + ', B x C = ' + rs(cr), 'Simplest forms: ' + s1.ratioText + ' and ' + s2.ratioText];
+      if (cmpText) sm0.push('Comparison: ' + cmpText);
       if (kk) sm0.push('Scale factor: C : D is ' + rs(kk) + ' times A : B');
       return { ok: true, status: holds ? 'holds' : 'fails', unknown: null, label: null, valueExact: null, valueText: holds ? 'True proportion' : 'Not a proportion', valueSub: line(T.map(function (t) { return t.text; })), completed: T.map(function (t) { return t.text; }), completedText: line(T.map(function (t) { return t.text; })),
-        sentence: sentence0, terms: termRows, rows: rows, steps: steps, verify: verify, verifyOk: ok, notes: notes, warnings: warnings, summary: sm0.join('\n'), places: places, left: s1.ratioText, right: s2.ratioText, bars: bars([T[0].q, T[1].q, T[2].q, T[3].q]), scale: kk ? rs(kk) : null, crossLeft: rs(cl), crossRight: rs(cr), allInteger: allInt };
+        sentence: sentence0, terms: termRows, rows: rows, steps: steps, verify: verify, verifyOk: ok, notes: notes, warnings: warnings, summary: sm0.join('\n'), places: places, left: s1.ratioText, right: s2.ratioText, bars: bars([T[0].q, T[1].q, T[2].q, T[3].q]), scale: kk ? rs(kk) : null, crossLeft: rs(cl), crossRight: rs(cr), comparison: cmp, comparisonText: cmpText, allInteger: allInt };
     }
 
     /* ---------------- one term missing ---------------- */

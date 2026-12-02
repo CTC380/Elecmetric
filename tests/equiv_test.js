@@ -51,7 +51,7 @@ eq(E.tt === undefined, false, 'tt exported'); eq(E.factorLabel({ n: 1n, d: 4n })
 eq(E.parseMults('1, 2, 3').list.length, 3, 'parseMults list'); eq(E.DEFAULT_MULTS, '1, 2, 3, 4, 5, 10', 'default multipliers constant');
 // the built page and the mode strip
 const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'equivalent-ratio-calculator', 'index.html'), 'utf8');
-['<h1>Equivalent Ratio Calculator</h1>', 'id="ns-r"', 'id="ns-op"', 'id="ns-m"', 'id="ns-f"', 'id="ns-ti"', 'id="ns-tv"', 'Mode 03', 'Equivalent Ratio Generator', 'Ratio Distribution (coming)', 'href="../ratio-calculator/"', 'href="../proportion-calculator/"', 'The four ways to scale', 'Scaling down to whole numbers'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
+['<h1>Equivalent Ratio Calculator</h1>', 'id="ns-r"', 'id="ns-op"', 'id="ns-m"', 'id="ns-f"', 'id="ns-ti"', 'id="ns-tv"', 'Mode 03', 'Equivalent Ratio Generator', 'Ratio Distribution', 'href="../ratio-distribution-calculator/"', 'href="../ratio-calculator/"', 'href="../proportion-calculator/"', 'The four ways to scale', 'Scaling down to whole numbers'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
 eq(html.indexOf('Equivalent Ratio Generator (coming)') < 0, true, 'Mode 03 is a link, not "(coming)"');
 ['ratio-calculator', 'proportion-calculator'].forEach((d) => { const h = fs.readFileSync(path.join(__dirname, '..', 'calculators', d, 'index.html'), 'utf8'); eq(h.indexOf('href="../equivalent-ratio-calculator/"') >= 0 && h.indexOf('Equivalent Ratio Generator (coming)') < 0, true, 'Mode ' + (d === 'ratio-calculator' ? '01' : '02') + ' page links to Mode 03'); });
 console.log('equiv_test: ' + n + ' checks, ' + fail + ' failures'); process.exit(fail ? 1 : 0);

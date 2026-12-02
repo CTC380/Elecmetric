@@ -1,7 +1,7 @@
 /* Shared mode strip for the Elecmetric LCM Calculator (Modes 01 to 05).
    lm('multiple') returns the HTML with that mode marked current. Only built modes are links: a link to a page that does not exist would fail the deploy guard.
    Modes still to build are shown as plain text, so a visitor can see the plan without a dead link. */
-const LIST = [['multiple', 'lcm-calculator', '01', 'Multiple Number LCM', true], ['prime', 'prime-factorization-lcm', '02', 'Prime Factorisation', false], ['gcdlcm', 'gcd-lcm-calculator', '03', 'LCM & GCD', false], ['fraction', 'fraction-lcm-calculator', '04', 'Fraction LCM', false], ['engineering', 'engineering-lcm-applications', '05', 'Engineering LCM Applications', false]];
+const LIST = [['multiple', 'lcm-calculator', '01', 'Multiple Number LCM', true], ['prime', 'prime-factorization-lcm', '02', 'Prime Factorisation', true], ['gcdlcm', 'gcd-lcm-calculator', '03', 'LCM & GCD', true], ['fraction', 'fraction-lcm-calculator', '04', 'Fraction LCM', true], ['engineering', 'engineering-lcm-applications', '05', 'Engineering LCM Applications', true]];
 const amp = (t) => t.replace(/&/g, '&amp;');
 module.exports = function (cur) {
   return '<nav class="fmodes" aria-label="LCM Calculator modes"><span class="ns-l">LCM Calculator</span>' + LIST.map((m) => m[4]

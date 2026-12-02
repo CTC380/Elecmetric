@@ -91,8 +91,8 @@ eq(/complex/.test(S('-8', 3).notes.join(' ')), true, 'note about complex roots')
 // the built page
 const dir = path.join(__dirname, '..', 'calculators');
 const html = fs.readFileSync(path.join(dir, 'nth-root-calculator', 'index.html'), 'utf8');
-['<h1>nth Root Calculator</h1>', 'id="ns-r"', 'id="ns-k"', 'id="ns-pl"', 'id="ns-disp"', 'Mode 03', 'href="../square-root-calculator/"', 'href="../cube-root-calculator/"', 'Root Simplification (coming)', 'Engineering Root Calculator (coming)', 'aria-current="page"', 'nth Root Calculator | Any Index'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
-eq(/href="\.\.\/(radical|engineering)/.test(html), false, 'no link to a mode that is not built');
+['<h1>nth Root Calculator</h1>', 'id="ns-r"', 'id="ns-k"', 'id="ns-pl"', 'id="ns-disp"', 'Mode 03', 'href="../square-root-calculator/"', 'href="../cube-root-calculator/"', 'href="../radical-simplifier/"', 'href="../engineering-root-calculator/"', 'aria-current="page"', 'nth Root Calculator | Any Index'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
+eq(/\(coming\)/.test(html), false, 'every mode in the strip is built');
 eq(html.indexOf('2·⁴√3') >= 0 && html.indexOf('1.41421356') >= 0 && html.indexOf('1.122018') >= 0 && html.indexOf('1.100694') >= 0 && html.indexOf('50 Ω') >= 0, true, 'page examples computed by the engine');
 eq((html.match(/<h1/g) || []).length, 1, 'one h1');
 ['square-root-calculator', 'cube-root-calculator'].forEach((d) => { const h = fs.readFileSync(path.join(dir, d, 'index.html'), 'utf8'); eq(h.indexOf('href="../nth-root-calculator/"') >= 0 && h.indexOf('General nth Root Calculator (coming)') < 0, true, d + ' links to Mode 03'); });

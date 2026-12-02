@@ -1,3 +1,4 @@
+const LSx = (h) => require('../tools/layout_standard.js').standardise(h);
 /* Tests for tools/log_engine.js (Log Calculator, Mode 01) against tests/log_vectors.json (independent: gen_log_vectors.py, mpmath and sympy)
    plus the fixed cases from the CEO note. Decimals are compared as numbers at 1e-13 relative tolerance, and by exact text where the value is a plain 15-place decimal. */
 const L = require('../tools/log_engine.js'), V = require('./log_vectors.json'), fs = require('fs'), path = require('path');
@@ -32,5 +33,5 @@ eq(C('1000000000039', '1000000000039').exact, '1', 'same big number is exactly 1
 const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'logarithm', 'index.html'), 'utf8');
 ['<h1>Log Calculator</h1>', 'id="nu-b"', 'id="nu-x"', 'data-base="10"', 'data-base="e"', 'data-base="2"', 'Mode 01', 'href="../antilog-calculator/"', 'href="../log-rules/"'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
 eq(html.indexOf('Verification register entry'), -1, 'old registry page replaced');
-eq(require('../tools/heading_standard.js').standardise('calculators/logarithm/index.html', fs.readFileSync(path.join(__dirname, '..', 'tools', 'standalone', 'logarithm.html'), 'utf8')) === require('../tools/breadcrumbs.js').strip(html), true, 'standalone source equals built page (the breadcrumb trail is added by tools/breadcrumbs.js)');
+eq(LSx(require('../tools/heading_standard.js').standardise('calculators/logarithm/index.html', fs.readFileSync(path.join(__dirname, '..', 'tools', 'standalone', 'logarithm.html'), 'utf8'))) === LSx(require('../tools/breadcrumbs.js').strip(html)), true, 'standalone source equals built page (the breadcrumb trail is added by tools/breadcrumbs.js)');
 console.log('log_test: ' + n + ' checks, ' + fail + ' failures'); process.exit(fail ? 1 : 0);

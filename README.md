@@ -21,7 +21,7 @@ Website: [https://elecmetric.com](https://elecmetric.com)
 | `tests/` | Built-in, reference-vector, property, and route tests |
 | `.github/workflows/pages.yml` | GitHub Actions test, build, and deployment workflow |
 
-The production build generates 691 sitemap URLs: the home page, 79 pages in `pages/`, 306 in `calculators/`, 295 in `converters/`, 2 in `technical-library/` and 8 in `categories/` (the index and seven live category pages).
+The production build generates 763 sitemap URLs: the home page, 79 pages in `pages/`, 368 in `calculators/`, 303 in `converters/`, 2 in `technical-library/` and 10 in `categories/` (the index and nine live category pages).
 
 The Technical Library landing page (`technical-library/index.html`) is generated from `tools/library_catalogue.json` (the 200-article master catalogue). Articles are written by hand, one file each, in `technical-library/technical-articles/` (no further sub-folders), named `<slug>.html` as listed in `tools/library_tracker.csv`. Start each one from `tools/library_article_template.html`. After adding a file, run `node tools/build_pages.js`: its card on the landing page changes from "Coming soon" to "Published" and links to it. Hand-written article pages are not added to the sitemap automatically.
 
@@ -71,6 +71,8 @@ node tests/pe_batch_test.js             # Percent Error Calculator Mode 04, Batc
 node tests/matrix_test.js     # Matrix Calculator (also decomp_run.js, network_run.js, matfun_run.js)
 node tests/quad_test.js       # Quadratic Formula Calculator, Mode 01 (also gen_quad_vectors.py; symbolic check: node tests/quad_run.js && python3 tests/verify_quad.py)
 node tests/ratio_test.js     # Ratio Calculator, Mode 01 Ratio Simplifier (also gen_ratio_vectors.py)
+node tests/ratio_dist_test.js   # Ratio Calculator, Mode 04 Ratio Distribution (3,000 seeded cases against BigInt arithmetic)
+node tests/ratio_eng_test.js    # Ratio Calculator, Mode 05 Engineering Ratio Analysis (also gen_ratio_eng_vectors.py)
 node tests/proportion_test.js # Ratio Calculator, Mode 02 Proportion Solver (also gen_proportion_vectors.py)
 node tests/gcf_test.js # GCF Calculator, Mode 01 Multiple Number GCF (also gen_gcf_vectors.py)
 node tests/gcf_prime_test.js # GCF Calculator, Mode 02 Prime Factorisation GCF (also gen_gcf_prime_vectors.py)
@@ -82,6 +84,7 @@ node tests/sqrt_test.js        # Root Calculator, Mode 01 Square Root Calculator
 node tests/cbrt_test.js        # Root Calculator, Mode 02 Cube Root Calculator (also gen_cbrt_vectors.py)
 node tests/nthroot_test.js     # Root Calculator, Mode 03 General nth Root Calculator (also gen_nthroot_vectors.py, needs sympy and mpmath)
 node tests/antilog_test.js     # Log Calculator, Mode 02 Antilog Calculator (also gen_antilog_vectors.py)
+node tests/db_pages_test.js    # Log Calculator, Mode 05 entry pages: dBm, dBW, power gain, voltage gain, attenuation (tools/db_pages.js)
 node tests/lcm_test.js # LCM Calculator, Mode 01 Multiple Number LCM (also gen_lcm_vectors.py, needs sympy)
 node tests/log_solver_test.js  # Log Calculator, Mode 03 Missing Value Solver (also gen_log_solver_vectors.py, needs sympy and mpmath)
 node tests/log_rules_test.js  # Log Calculator, Mode 04 Logarithm Rules (also gen_log_rules_vectors.py, needs sympy and mpmath)

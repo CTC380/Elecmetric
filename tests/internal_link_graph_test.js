@@ -17,6 +17,8 @@ Object.keys(dep.calc.redirects || {}).forEach((k) => { map['/calculators/' + k +
 Object.keys(dep.conv.pages).forEach((f) => { map['/converters/' + f.replace(/^index\.html$/, '')] = dep.conv.pages[f]; });
 Object.keys(dep.cats.pages).forEach((k) => { map['/categories/' + (k === 'index' ? '' : k + '/')] = dep.cats.pages[k]; });
 Object.keys(dep.lib.pages).forEach((k) => { map['/technical-library/' + k.replace(/index\.html$/, '')] = dep.lib.pages[k]; });
+Object.keys(dep.lessons.pages).forEach((k) => { map['/lessons/' + k + '/'] = dep.lessons.pages[k]; });
+Object.keys(dep.info.pages).forEach((k) => { map['/' + k + '/'] = dep.info.pages[k]; });
 const P = G.fromMap(map, BASE), urls = Object.keys(P), idx = urls.filter((u) => !P[u].noindex);
 const inb = G.inbound(P, 'ctx'), depth = G.depths(P, 'ctx', '/');
 const sitemap = [...dep.root['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(BASE, '').replace(/index\.html$/, '') || '/');

@@ -54,6 +54,15 @@ eq(S('0', '5', '3', '').status, 'none', '0:5 = 3:x has no solution'); eq(S('0', 
 eq(/0 : 0/.test(S('3', '4', '0', '').steps.join(' ')), true, 'the 0:0 reason is given'); eq(S('5', '0', '3', '').valueText, 'D = 0', '5:0 = 3:x gives x = 0 (3:0)'); eq(S('5', '0', '3', '').left, '1 : 0', '5:0 simplifies to 1:0');
 eq(S('0', '0', '3', '').ok, false, 'A and B both 0 refused'); eq(/0 : 0/.test(S('0', '0', '3', '').error), true, 'the 0:0 message'); eq(S('1', '2', '0', '0').ok, false, 'C and D both 0 refused'); eq(S('0', '0', '1', '2').ok, false, 'all four given with 0:0 refused');
 eq(S('-3', '4', '9', '').ok, false, 'negative refused'); eq(/cannot be negative/.test(S('-3', '4', '9', '').error), true, 'negative message'); eq(S('3', '4', '9', '', 'auto').ok, true, 'automatic places accepted'); eq(S('3', '4', '9', '', '').ok, true, 'empty places means automatic');
+// which ratio is larger (all four terms entered): the CEO note cases, then 4,000 seeded cases against independent BigInt cross products
+eq(S('3', '4', '2', '3').comparison, 'first', '3:4 against 2:3: 3:4 is greater'); eq(S('3', '4', '2', '3').rows.find((r) => r[0] === 'Which ratio is larger')[1], 'A : B is larger', '3:4 against 2:3 row');
+eq(S('2', '3', '4', '6').comparison, 'equal', '2:3 and 4:6 are equivalent'); eq(S('1', '3', '2', '5').comparison, 'second', '1:3 against 2:5: 2:5 is greater'); eq(S('1.5', '2.5', '3', '5').comparison, 'equal', 'decimals: 1.5:2.5 equals 3:5');
+eq(S('1/2', '3', '1/3', '2').comparison, 'equal', 'fractions compare exactly'); eq(S('3', '0', '2', '3').comparison, null, 'no comparison when B is 0'); eq(S('3', '4', '9', '').comparison === undefined, true, 'no comparison while a term is being solved');
+eq(S('3', '4', '2', '3').steps.some((x) => /Compare the ratios/.test(x) && />/.test(x)), true, 'the comparison is shown as a step'); eq(/Comparison: 3 : 4 is the larger ratio/.test(S('3', '4', '2', '3').summary), true, 'and in the copied summary'); eq(S('3', '4', '2', '3').verifyOk, true, 'and its check passes');
+{ let seed = 20260301; const rnd = (m) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % m; };
+  for (let i = 0; i < 4000; i++) { const a = rnd(60), b = 1 + rnd(60), c = rnd(60), d = 1 + rnd(60); if (a === 0 && b === 0) continue; if (c === 0 && d === 0) continue;
+    const l = BigInt(a) * BigInt(d), r = BigInt(b) * BigInt(c), want = l === r ? 'equal' : l > r ? 'first' : 'second', got = S(String(a), String(b), String(c), String(d));
+    eq(got.comparison, want, 'compare ' + a + ':' + b + ' with ' + c + ':' + d); eq(got.verifyOk, true, 'checks pass ' + a + ':' + b + ' ' + c + ':' + d); } }
 // verification mode
 eq(S('3', '4', '9', '12').valueText, 'True proportion', '3:4 = 9:12 is true'); eq(S('3', '4', '9', '13').valueText, 'Not a proportion', '3:4 = 9:13 is not'); eq(S('2', '3', '4', '6').status, 'holds', '2:3 = 4:6'); eq(S('2', '3', '3', '2').status, 'fails', '2:3 and 3:2 differ');
 eq(S('3', '4', '9', '13').rows.find((x) => x[0] === 'To make it a proportion')[1].indexOf('D = 12'), 0, 'suggests D = 12');
@@ -62,7 +71,7 @@ eq(S('1' + '0'.repeat(40), '2' + '0'.repeat(40), '3', '').valueExact, '6', 'two 
 eq(S('3', '4', '9', '').summary.split('\n').length >= 5, true, 'the summary has several lines'); eq(S('3', '4', '9', '').warnings.length, 0, 'no warning for whole numbers'); eq(S('1.5', '2.5', '3', '').warnings.length, 1, 'a note that decimals are read exactly');
 // the built page and the mode strip
 const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'proportion-calculator', 'index.html'), 'utf8');
-['<h1>Proportion Calculator</h1>', 'id="ns-a"', 'id="ns-b"', 'id="ns-c"', 'id="ns-d"', 'id="ns-pl"', 'Mode 02', 'Proportion Solver', 'Ratio Distribution (coming)', 'href="../equivalent-ratio-calculator/"', 'href="../ratio-calculator/"'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
+['<h1>Proportion Calculator</h1>', 'id="ns-a"', 'id="ns-b"', 'id="ns-c"', 'id="ns-d"', 'id="ns-pl"', 'Mode 02', 'Proportion Solver', 'href="../ratio-distribution-calculator/"', 'href="../engineering-ratio-analysis/"', 'href="../equivalent-ratio-calculator/"', 'href="../ratio-calculator/"'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
 const m1 = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'ratio-calculator', 'index.html'), 'utf8');
 eq(m1.indexOf('href="../proportion-calculator/"') >= 0 && m1.indexOf('Proportion Solver (coming)') < 0, true, 'Mode 01 page links to Mode 02');
 console.log('proportion_test: ' + n + ' checks, ' + fail + ' failures'); process.exit(fail ? 1 : 0);

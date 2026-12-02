@@ -8,7 +8,7 @@ S3 = math.sqrt(3)
 HPW = 550 * 0.3048 * 0.45359237 * 9.80665   # mechanical horsepower, exact: 550 ft*lbf/s
 def pick(lo, hi, nd=3): return round(random.uniform(lo, hi), nd)
 V = []
-RETIRED = {"percentage-error", "fraction-calculator"}   # v1.99.78: pages replaced by percent-error-calculator and fraction-arithmetic; the draws below still run so every other vector is unchanged
+RETIRED = {"percentage-error", "fraction-calculator", "pythagorean-theorem", "standard-deviation"}   # v1.99.78: pages replaced by percent-error-calculator and fraction-arithmetic; the draws below still run so every other vector is unchanged; v1.99.145: pythagorean-theorem and standard-deviation retired for pythagorean-theorem-calculator and standard-deviation-calculator
 def add(id, inp, out, tol=1e-9):
     if id not in RETIRED: V.append({"id": id, "in": inp, "out": out, "tol": tol})
 

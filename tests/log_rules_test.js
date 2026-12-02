@@ -61,7 +61,7 @@ eq(X('2', '1/8').typed, '-log\u2082(8)', 'quotient with numerator 1');
 const root = path.join(__dirname, '..'), pg = path.join(root, 'calculators', 'log-rules', 'index.html');
 if (fs.existsSync(pg)) {
   const html = fs.readFileSync(pg, 'utf8');
-  ['<h1>Logarithm Rules Calculator', 'id="nu-t"', 'id="nu-eb"', 'id="nu-ex"', 'id="nu-rule"', 'Mode 04', 'aria-current="page"', 'Log Calculator modes', 'href="../logarithm/"', 'href="../antilog-calculator/"', 'href="../log-solver/"', 'Engineering Logarithmic (coming)', 'role="tablist"'].forEach((s) => ok(html.indexOf(s) >= 0, 'page has ' + s));
+  ['<h1>Logarithm Rules Calculator', 'id="nu-t"', 'id="nu-eb"', 'id="nu-ex"', 'id="nu-rule"', 'Mode 04', 'aria-current="page"', 'Log Calculator modes', 'href="../logarithm/"', 'href="../antilog-calculator/"', 'href="../log-solver/"', 'href="../engineering-logarithm/"', 'role="tablist"'].forEach((s) => ok(html.indexOf(s) >= 0, 'page has ' + s));
   ok(/<title>[^<]{20,70}<\/title>/.test(html), 'title length'); ok(html.indexOf('Logarithm Rules (coming)') < 0, 'page does not call itself coming');
   for (const d of ['logarithm', 'antilog-calculator', 'log-solver']) { const h = fs.readFileSync(path.join(root, 'calculators', d, 'index.html'), 'utf8'); ok(h.indexOf('href="../log-rules/"') >= 0 && h.indexOf('Logarithm Rules (coming)') < 0, d + ' links to Mode 04'); }
 }

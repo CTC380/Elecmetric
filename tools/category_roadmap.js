@@ -31,7 +31,7 @@ const C = {
   },
   'mathematics': {
     scope: 'Arithmetic, fractions, percentages, algebra, equations, geometry, trigonometry, calculus and matrices, built for engineers and students who need to see the working as well as the answer.',
-    best: ['percentage-calculator', 'quadratic-solver', 'matrix-calculator', 'scientific-calculator', 'fraction-arithmetic', 'pythagorean-theorem', 'complex-number', 'simultaneous-equations'],
+    best: ['percentage-calculator', 'quadratic-solver', 'matrix-calculator', 'scientific-calculator', 'fraction-arithmetic', 'pythagorean-theorem-calculator', 'complex-number', 'simultaneous-equations'],
     also: [['calculators/engineering-mathematics/', 'Mathematics Hub with Formulas and Worked Examples']],
     limits: 'The tools work on plain numbers and do not track units, so enter every value in one consistent unit. Results use double-precision arithmetic unless a tool says it uses exact or big-number arithmetic. Calculus tools handle the function families named on each page, not arbitrary expressions.',
     related: ['statistics-data-analysis', 'engineering-technology', 'physics-applied-science', 'education-exams'],
@@ -150,14 +150,14 @@ const C = {
   },
   'statistics-data-analysis': {
     scope: 'Descriptive statistics, regression, probability and distributions for measurement data and coursework.',
-    best: ['mean-median-mode', 'standard-deviation', 'linear-regression', 'binomial-distribution', 'probability-calculator', 'random-number-generator'],
+    best: ['mean-median-mode', 'standard-deviation-calculator', 'linear-regression', 'binomial-distribution', 'probability-calculator', 'random-number-generator'],
     also: [['calculators/engineering-mathematics/', 'Mathematics Hub'], ['calculators/percent-error-calculator/', 'Percent Error Calculator']],
     limits: 'Statistics describe the data you enter. Small samples, outliers and non-independent readings limit what a result can show, and a calculator cannot tell whether a test is the right one for your data.',
     related: ['mathematics', 'engineering-technology', 'education-exams', 'business-economics'],
     planned: [
-      ['Z-Score and Normal Distribution Calculator', 'Z-score and the probability below, above or between values.', 'z = (x − μ) / σ', 'Calculator'],
-      ['Confidence Interval Calculator', 'Interval for a mean from a sample.', 'CI = x̄ ± z × s / √n (use t when n is small)', 'Calculator'],
-      ['Sample Size Calculator', 'Sample needed for a margin of error.', 'n = z² × p(1 − p) / E²', 'Estimator'],
+      ['Normality Test Calculator', 'Whether a data set looks normally distributed.', 'W = (Σ aᵢ x₍ᵢ₎)² / Σ (xᵢ − x̄)²', 'Analyzer'],
+      ['One-Way ANOVA Calculator', 'Whether three or more group means differ.', 'F = MS between / MS within', 'Analyzer'],
+      ['Hypothesis Test P-Value Calculator', 'P-value of a z or t statistic.', 'p = 2 × P(T ≥ |t|) for a two-sided test', 'Calculator'],
       ['Poisson Distribution Calculator', 'Probability of k events in an interval.', 'P(k) = e^(−λ) × λ^k / k!', 'Calculator'],
       ['Correlation Coefficient Calculator', 'Strength of the linear relation between two variables.', 'r = Σ(x − x̄)(y − ȳ) / √(Σ(x − x̄)² × Σ(y − ȳ)²)', 'Analyzer'],
       ['Two-Sample t-Test Calculator', 'Whether two sample means differ.', 't = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)', 'Analyzer'],

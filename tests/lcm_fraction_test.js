@@ -1,0 +1,45 @@
+/* Tests for tools/lcm_fraction_engine.js (LCM Calculator, Mode 04, Fraction LCM) against tests/lcm_fraction_vectors.json (independent: gen_lcm_fraction_vectors.py with fractions.Fraction,
+   math.lcm and decimal) and the fractions example of the CEO decision note (1/2 + 1/3 + 1/4 = 13/12). */
+const F = require('../tools/lcm_fraction_engine.js'), V = require('./lcm_fraction_vectors.json'), fs = require('fs'), path = require('path');
+let fail = 0, n = 0; const bad = (m) => { fail++; if (fail < 20) console.log('FAIL ' + m); };
+const eq = (a, b, m) => { n++; if (String(a) !== String(b)) bad(m + ': got ' + a + ', expected ' + b); };
+const C = (text, op, reduce) => F.calc({ text, op, reduce });
+const clean = (r) => !/undefined|NaN|\[object|null/.test(JSON.stringify([r.steps, r.rows, r.verify, r.notes, r.sentence, r.summary, r.items]).replace(/is undefined/g, ''));
+for (const [text, op, red, lcd, ent, cn, S, res, mx, dc, ex, order] of V.ok) {
+  const t = '[' + text.replace(/\s+/g, ' ').slice(0, 40) + ' ' + op + ' ' + red + ']', r = C(text, op, red);
+  if (!r.ok) { bad(t + ' rejected: ' + r.error); continue; }
+  eq(r.lcd, lcd, 'LCD ' + t); eq(r.n, ent.length, 'count ' + t); eq(r.items.map((x) => x.n + '/' + x.d).join(' '), ent.map((e) => e.join('/')).join(' '), 'entered fractions ' + t);
+  eq(r.items.map((x) => x.cn).join(','), cn.join(','), 'converted numerators ' + t); eq(r.items.every((x) => BigInt(x.cn) * BigInt(x.d) === BigInt(x.n) * BigInt(lcd)), true, 'conversion is equal by cross-multiplication ' + t);
+  eq(r.verifyOk, true, 'checks ' + t); eq(r.verify.every((x) => x[1] === true), true, 'every check passed ' + t); eq(clean(r), true, 'no undefined text ' + t); eq(r.steps.length >= 2 && r.steps.every((s) => s.length > 8), true, 'working ' + t);
+  eq(r.rows[0][1], lcd, 'first row is the LCD ' + t);
+  if (S) { eq(r.unsimplified.n + '/' + r.unsimplified.d, S.join('/'), 'unsimplified ' + t); eq(r.result.n + '/' + r.result.d, res.join('/'), 'result ' + t); eq(r.mixed, mx, 'mixed ' + t); eq(r.decimal, dc, 'decimal ' + t); eq(r.decimalExact, ex, 'decimal exactness ' + t); eq(r.order, null, 'no order for arithmetic ' + t); }
+  else { eq(r.result, null, 'no result ' + t); if (op === 'order') eq(r.order.join(','), order.join(','), 'ascending order ' + t); }
+  eq(r.sentence.length >= 1, true, 'sentence ' + t);
+  if (red === 'yes') { eq(r.items.every((x) => BigInt(x.rn) * BigInt(x.d) === BigInt(x.n) * BigInt(x.rd) && x.wn === x.rn && x.wd === x.rd), true, 'reduced working fractions ' + t); }
+  else eq(r.items.every((x) => x.wn === x.n && x.wd === x.d), true, 'as-entered working fractions ' + t);
+}
+for (const e of V.err) { const r = C(e); eq(r.ok, false, 'must refuse [' + e.slice(0, 30) + ']'); eq(r.empty === undefined || r.empty === false, true, 'not an empty hint [' + e.slice(0, 30) + ']'); eq(typeof r.error === 'string' && r.error.length > 5, true, 'message [' + e.slice(0, 30) + ']'); eq(typeof r.termIndex === 'number' && r.termIndex >= 0, true, 'term index [' + e.slice(0, 30) + ']'); }
+for (const e of V.empty) { const r = C(e); eq(r.ok === false && r.empty === true && typeof r.hint === 'string' && r.hint.length > 5, true, 'empty flagged ' + JSON.stringify(e)); }
+// the CEO note
+const a = C('1/2, 1/3, 1/4');
+eq(a.lcd, '12', 'LCD of 2, 3, 4'); eq(a.items.map((x) => x.cn + '/' + a.lcd).join(' + '), '6/12 + 4/12 + 3/12', 'converted 6/12 + 4/12 + 3/12'); eq(a.result.n + '/' + a.result.d, '13/12', 'sum 13/12'); eq(a.mixed, '1 1/12', 'mixed 1 1/12'); eq(a.decimal, '1.083333333333', 'decimal'); eq(a.decimalExact, false, 'not exact');
+eq(a.steps.some((s) => s.indexOf('LCM(2, 3, 4) = 12') > 0), true, 'LCM(2, 3, 4) = 12 shown'); eq(a.steps.some((s) => /\(6 \+ 4 \+ 3\)\/12 = 13\/12/.test(s)), true, 'working (6 + 4 + 3)/12 = 13/12'); eq(a.steps.some((s) => /13\/12 is already in lowest terms/.test(s)), true, 'lowest terms');
+// reduce first, and the option to leave denominators as entered
+eq(C('1/2, 3/6').lcd, '2', 'LCD after reducing'); eq(C('1/2, 3/6', 'sum', 'no').lcd, '6', 'common denominator as entered'); eq(C('1/2, 3/6').rows.some((x) => x[0] === 'LCM of the denominators as entered' && x[1] === '6'), true, 'shows the larger as-entered LCM'); eq(C('1/2, 1/2').steps[0].indexOf('Every denominator is 2') === 0, true, 'equal denominators');
+eq(C('1/2, 1/2').result.n + '/' + C('1/2, 1/2').result.d, '1/1', 'sum to 1'); eq(C('1/2, 1/2').mixed, null, 'no mixed number for 1'); eq(C('1/2, -1/2').result.n, '0', 'sum to 0'); eq(C('1/2, -1/2').result.d, '1', '0 over 1'); eq(C('1/2, -1/2').decimal, '0', 'decimal 0'); eq(C('1/2, 1/3', 'difference').result.n + '/' + C('1/2, 1/3', 'difference').result.d, '1/6', 'difference');
+eq(C('1 1/2, 0.75, -2/6', 'difference').result.n + '/' + C('1 1/2, 0.75, -2/6', 'difference').result.d, '13/12', 'mixed, decimal and negative entries'); eq(C('1 1/2, 0.75').steps[0], 'Write every entry as a fraction: 1 1/2 = 3/2, 0.75 = 75/100.', 'entries written as fractions');
+eq(C('2 3').lcd, '1', 'whole numbers have denominator 1'); eq(C('2 3').result.n, '5', '2 + 3'); eq(C('1 1/2').n, 2, 'spaces only: 1 1/2 is read as two entries'); eq(C('1 1/2').notes.some((s) => /mixed number/.test(s)), true, 'note about mixed numbers'); eq(C('1 1/2,').n, 1, 'a comma makes a mixed number'); eq(C('1 1/2,').items[0].n + '/' + C('1 1/2,').items[0].d, '3/2', 'mixed value');
+eq(C('-1 1/2, 1').result.n + '/' + C('-1 1/2, 1').result.d, '-1/2', 'negative mixed number'); eq(C('1/-2, 1/2').result.n, '0', 'negative denominator'); eq(C('0.1, 0.2').result.n + '/' + C('0.1, 0.2').result.d, '3/10', '0.1 + 0.2 is exactly 3/10'); eq(C('.5, 5.').result.n + '/' + C('.5, 5.').result.d, '11/2', '.5 and 5.');
+eq(C('1/3, 1/4, 1/5', 'order').order.join(','), '2,1,0', 'order'); eq(C('1/3, 1/4, 1/5', 'order').rows.find((x) => x[0] === 'Smallest')[1], '1/5', 'smallest'); eq(C('1/2, 2/4, 1/3', 'order').order.join(','), '2,0,1', 'ties keep the entered order'); eq(C('1/2, 1/3', 'common').result, null, 'common has no result'); eq(C('1/2, 1/3', 'common').sentence, 'LCD(2, 3) = 6', 'common sentence');
+eq(C('7/12, 5/12').lcd, '12', 'already common'); eq(C('1/6').lcd, '6', 'single fraction'); eq(C('1/6').notes[0].indexOf('A single fraction') === 0, true, 'single fraction note');
+eq(C('1/2', 'x').ok, false, 'unknown op'); eq(C('1/2', 'sum', 'maybe').ok, false, 'unknown reduce'); eq(C(undefined).empty, true, 'undefined'); eq(C('1/0').termIndex, 0, 'zero denominator index'); eq(C('1/2, x').termIndex, 1, 'bad entry index'); eq(C('1/2, 1/2, 1/0').termIndex, 2, 'third entry index');
+eq(/Write 3\/4 instead of 1.5\/2/.test(C('1.5/2, 1/3').error), true, 'decimal in a fraction explained'); eq(/scientific notation/.test(C('1e3, 1/2').error), true, 'scientific notation explained'); eq(C('1/2, 1/3, 1/4').tokens.join('|'), '1/2|1/3|1/4', 'tokens'); eq(F.tokens('1/2 ; 1 / 3\n 1 1/2').join('|'), '1/2|1/3|1 1/2', 'tokeniser');
+// properties against exact BigInt arithmetic done here
+let seed = 3; const rnd = (m) => { seed = (seed * 48271) % 2147483647; return seed % m; };
+const g = (x, y) => { x = x < 0n ? -x : x; while (y) [x, y] = [y, x % y]; return x; };
+for (let i = 0; i < 300; i++) { const k = 2 + rnd(4), fs2 = Array.from({ length: k }, () => [BigInt(rnd(200) - 100), BigInt(1 + rnd(60))]), r = C(fs2.map((f) => f[0] + '/' + f[1]).join(', ')); let nn = 0n, dd = 1n; fs2.forEach(([p, q]) => { nn = nn * q + p * dd; dd *= q; }); const gg = g(nn, dd) || 1n; eq(r.result.n + '/' + r.result.d, (nn / gg) + '/' + (dd / gg), 'sum ' + fs2); eq(r.verifyOk, true, 'verified ' + fs2); const sh = C(fs2.slice().reverse().map((f) => f[0] + '/' + f[1]).join(', ')); eq(sh.result.n + '/' + sh.result.d, r.result.n + '/' + r.result.d, 'order of terms does not matter for a sum ' + fs2); eq(sh.lcd, r.lcd, 'LCD does not depend on order ' + fs2); }
+const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'fraction-lcm-calculator', 'index.html'), 'utf8');
+['<h1>Fraction LCM Calculator</h1>', 'id="ns-list"', 'id="ns-m"', 'id="ns-red"', 'id="ns-rows"', 'Mode 04', 'How to find a common denominator', 'least common denominator', 'Is anything sent to a server?', 'root.LcmFrac = api', 'elecmetric.lcm.fraction.history'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
+eq((html.match(/<h1>/g) || []).length, 1, 'one h1'); eq(/<title>[^<]{20,70}<\/title>/.test(html), true, 'title'); eq(/aria-current="page">Mode 04/.test(html), true, 'current mode'); eq(/href="\.\.\/engineering-lcm-applications\/">Mode 05/.test(html), true, 'Mode 05 is linked'); eq(['lcm-calculator', 'prime-factorization-lcm', 'gcd-lcm-calculator'].every((s) => html.indexOf('href="../' + s + '/"') > 0), true, 'earlier modes linked');
+eq(html.indexOf('bcd-converter'), -1, 'no shell leftovers'); eq(/undefined|NaN|\[object Object\]/.test(html.replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<style>[\s\S]*?<\/style>/g, '')), false, 'no undefined text');
+console.log('lcm_fraction_test: ' + n + ' checks, ' + fail + ' failures'); process.exit(fail ? 1 : 0);

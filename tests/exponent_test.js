@@ -96,7 +96,9 @@ if (fs.existsSync(page)) {
   mm.forEach((c) => { const d = JSON.parse(c.slice(9, -1).replace(/&quot;/g, '"').replace(/&amp;/g, '&')); const r = X.run({ a: d.a, n: d.n }); ok(r.ok || r.code === 'NOT_REAL' || r.code === 'ZERO_TO_ZERO', 'chip example is valid or an intended refusal: ' + c.slice(0, 60)); });
   ok((html.match(/<h3>/g) || []).length >= 12, 'twelve questions'); ['examples', 'formulas', 'signs', 'rules', 'faq', 'related'].forEach((s) => ok(new RegExp('id="' + s + '"').test(html), 'section ' + s));
   ok(/data-dl="txt"/.test(html) && /data-dl="csv"/.test(html) && /data-dl="json"/.test(html) && /data-key="\/"/.test(html), 'downloads and keypad');
-  ['sw.js', 'sitemap.xml'].forEach((f) => ok(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').indexOf('exponent-calculator') > 0, f + ' lists the page'));
+  ['sitemap.xml'].forEach((f) => ok(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').indexOf('exponent-calculator') > 0, f + ' lists the page'));
+  /* v1.99.127: the service worker no longer precaches every page; it keeps a calculator page when it is first visited. */
+  ok(/res\.ok/.test(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8')), 'sw.js caches the page when it is first visited');
 } else console.log('(page not built yet: skipping page checks)');
 
 console.log(n + ' checks, ' + fail + ' failed');

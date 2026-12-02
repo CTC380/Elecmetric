@@ -3,6 +3,7 @@
    Pages: a hub with a universal converter, category converters, and bidirectional direction pages (kW to HP, V to kV, ...).
    This module does not know about build_pages.js: build_pages.js hands it the page shell helpers (see build(H)). */
 const E = require('../engine.js');
+let CEO_GROUPS = null; /* set by build(): the 22 hub categories and the hub's quantity list */
 
 /* ---------- number formatting: 10 significant digits, grouped, scientific outside 1e-4 .. 1e12.
    Written without closures so the same function text runs on the page and in the build. ---------- */
@@ -23,28 +24,119 @@ function convNum(v) {
 function convInit(E, cfg, doc) {
   var $ = function (i) { return doc.getElementById(i); };
   var q = $('cv-q'), v = $('cv-v'), f = $('cv-f'), t = $('cv-t'), out = $('cv-out'), fac = $('cv-fac'), err = $('cv-err'), sw = $('cv-sw');
+  var fav = $('cv-fav'), favs = $('cv-favs'), rec = $('cv-recent'), hclr = $('cv-hclr'), cg = $('cv-g'), qw = $('cv-qw'), st = $('cv-st'), prec = $('cv-prec'), all = $('cv-all'), cp = $('cv-copy'), rs = $('cv-rst'), cn = $('cv-cn');
   if (!v || !f || !t) return;
   var dim = function () { return q ? q.value : cfg.dim0; };
+  /* Display precision: significant digits, at most the 10 that convNum keeps. The engine value is never rounded. */
+  var show = function (r) { var n = prec ? Number(prec.value) : 10; return convNum(n >= 1 && n < 10 ? Number(r.toPrecision(n)) : r); };
   function fill(sel, units, pick) {
     sel.innerHTML = '';
     units.forEach(function (u) { var o = doc.createElement('option'); o.value = u; o.textContent = u; sel.appendChild(o); });
     sel.value = pick;
   }
+  function clear(msg) { out.textContent = '\u2014'; fac.textContent = ''; if (st) st.textContent = ''; err.textContent = msg; if (all) all.innerHTML = ''; }
   function calc() {
     var d = dim(), s = v.value.replace(/,/g, '').trim(), x = Number(s), aff = !!(E.CONV_UNITS[d] && E.CONV_UNITS[d].affine);
-    if (s === '' || !isFinite(x)) { out.textContent = '\u2014'; fac.textContent = ''; err.textContent = s === '' ? '' : 'Enter a number, for example 2500 or 1.5e3.'; return; }
+    if (cn) cn.textContent = '';
+    if (s === '' || !isFinite(x)) { clear(s === '' ? '' : 'Enter a number, for example 2500 or 1.5e3.'); return; }
+    var main = E.convertChecked ? E.convertChecked(d, x, f.value, t.value) : { ok: true, result: E.convertUnits(d, x, f.value, t.value) };
+    if (!main.ok) { clear(main.error.message + '.'); return; }
     err.textContent = '';
-    out.textContent = convNum(E.convertUnits(d, x, f.value, t.value)) + ' ' + t.value;
+    out.textContent = show(main.result) + ' ' + t.value;
     fac.textContent = aff ? (convNum(0) + ' ' + f.value + ' = ' + convNum(E.convertUnits(d, 0, f.value, t.value)) + ' ' + t.value + ' (scales with different zero points need a formula, not one factor)')
       : '1 ' + f.value + ' = ' + convNum(E.convertUnits(d, 1, f.value, t.value)) + ' ' + t.value;
+    if (st && E.factorStatus) {
+      var say = { defined: 'is defined by a convention (exact within that definition)', computed: 'is computed exactly from other definitions', rounded: 'uses a rounded reference factor, so treat results as approximate' }, m = [];
+      [f.value, t.value].forEach(function (u, i, a) { var k = E.factorStatus(d, u); if (k && k !== 'exact' && a.indexOf(u) === i) m.push(u + ' ' + say[k]); });
+      st.textContent = m.length ? 'Factor status: ' + m.join('; ') + '.' : '';
+    }
+    if (all) {
+      var h = '';
+      E.unitsOf(d).forEach(function (u) {
+        var r = E.convertChecked ? E.convertChecked(d, x, f.value, u) : { ok: true, result: E.convertUnits(d, x, f.value, u) };
+        if (r.ok) h += '<tr><td class="n">' + show(r.result) + '</td><td>' + u + '</td></tr>';
+      });
+      all.innerHTML = h;
+    }
   }
-  if (q) q.addEventListener('change', function () {
-    var d = cfg.dims[q.value], us = E.unitsOf(q.value);
-    fill(f, us, d[0]); fill(t, us, d[1]); calc();
-  });
-  [v, f, t].forEach(function (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  function pickQuantity() { var d = cfg.dims[q.value], us = E.unitsOf(q.value); fill(f, us, d[0]); fill(t, us, d[1]); calc(); }
+  /* Category (one of the 22 groups) -> its quantity kinds. A group with one kind hides the quantity list. */
+  function pickGroup(id, keep) {
+    var g = null; (cfg.groups || []).forEach(function (x) { if (x.id === id) g = x; });
+    if (!g || !q) return;
+    q.innerHTML = '';
+    g.dims.forEach(function (dd) { var o = doc.createElement('option'); o.value = dd; o.textContent = (cfg.labels && cfg.labels[dd]) || dd; q.appendChild(o); });
+    q.value = keep && g.dims.indexOf(keep) >= 0 ? keep : g.dims[0];
+    if (qw) qw.hidden = g.dims.length < 2;
+    pickQuantity();
+  }
+  var groupOf = function (dd) { var id = ''; (cfg.groups || []).forEach(function (x) { if (x.dims.indexOf(dd) >= 0) id = x.id; }); return id; };
+  if (cg) cg.addEventListener('change', function () { pickGroup(cg.value); });
+  if (q) q.addEventListener('change', pickQuantity);
+  [v, f, t, prec].forEach(function (el) { if (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); } });
   if (sw) sw.addEventListener('click', function () { var a = f.value; f.value = t.value; t.value = a; calc(); });
-  calc();
+  if (cp) cp.addEventListener('click', function () {
+    var txt = out.textContent;
+    if (!txt || txt === '\u2014') { if (cn) cn.textContent = 'Nothing to copy yet.'; return; }
+    /* Copy the number only, without grouping, so it can be pasted into a calculation. */
+    var raw = txt.replace(/ [^ ]*$/, '').replace(/,/g, '').replace(/ \u00d7 10(.*)$/, function (m, e) { return 'e' + e.replace(/\u207b/g, '-').replace(/\u2070/g, '0').replace(/\u00b9/g, '1').replace(/\u00b2/g, '2').replace(/\u00b3/g, '3').replace(/[\u2074-\u2079]/g, function (c) { return String(c.charCodeAt(0) - 0x2070); }); });
+    var nav = doc.defaultView ? doc.defaultView.navigator : null;
+    if (nav && nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(raw).then(function () { if (cn) cn.textContent = 'Copied ' + raw; }, function () { if (cn) cn.textContent = 'Copy failed. Select the result and copy it.'; });
+    else if (cn) cn.textContent = 'Copy is not available here. Select the result and copy it.';
+  });
+
+  /* Favourite and recent conversions (hub only). Kept in this browser's storage: the quantity and the two units, never the number typed.
+     Storage can be missing or blocked, and stored text is untrusted, so every entry is checked against the engine and shown with textContent. */
+  var KR = 'elecmetric.conv.recent', KF = 'elecmetric.conv.favs';
+  var store = function () { try { var w = doc.defaultView; return w && w.localStorage ? w.localStorage : null; } catch (e) { return null; } };
+  var okItem = function (x) {
+    if (!x || typeof x.d !== 'string' || typeof x.f !== 'string' || typeof x.t !== 'string' || !Object.prototype.hasOwnProperty.call(cfg.dims, x.d) || !Object.prototype.hasOwnProperty.call(E.CONV_UNITS, x.d)) return false;
+    var us = E.unitsOf(x.d); return us.indexOf(x.f) >= 0 && us.indexOf(x.t) >= 0 && x.f !== x.t;
+  };
+  function load(k) { try { var s = store(), a = s ? JSON.parse(s.getItem(k) || '[]') : []; return Array.isArray(a) ? a.filter(okItem).map(function (x) { return { d: x.d, f: x.f, t: x.t }; }) : []; } catch (e) { return []; } }
+  function keep(k, a) { try { var s = store(); if (s) s.setItem(k, JSON.stringify(a)); } catch (e) { } }
+  var same = function (a, b) { return a.d === b.d && a.f === b.f && a.t === b.t; };
+  var now = function () { return { d: dim(), f: f.value, t: t.value }; };
+  function paint(box, list, none) {
+    if (!box) return;
+    box.innerHTML = '';
+    if (!list.length) { var n = doc.createElement('span'); n.textContent = none; box.appendChild(n); return; }
+    list.forEach(function (x) {
+      var b = doc.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.textContent = x.f + ' \u2192 ' + x.t; b.title = (cfg.labels && cfg.labels[x.d]) || x.d;
+      b.addEventListener('click', function () { applyItem(x); });
+      box.appendChild(b);
+    });
+  }
+  function refreshMem() {
+    var fl = load(KF), isF = fl.some(function (x) { return same(x, now()); });
+    paint(favs, fl, 'None saved yet.'); paint(rec, load(KR), 'None yet.');
+    if (fav) { fav.textContent = isF ? 'Remove favourite' : 'Save as favourite'; fav.setAttribute('aria-pressed', isF ? 'true' : 'false'); }
+  }
+  function remember() {
+    if (!rec || out.textContent === '\u2014' || f.value === t.value) return;
+    var c = now(), a = load(KR).filter(function (x) { return !same(x, c); }); a.unshift(c); keep(KR, a.slice(0, 8)); refreshMem();
+  }
+  function applyItem(x) {
+    if (cg) { cg.value = groupOf(x.d); pickGroup(cg.value, x.d); } else if (q) { q.value = x.d; pickQuantity(); }
+    f.value = x.f; t.value = x.t; calc(); refreshMem();
+  }
+  if (fav) fav.addEventListener('click', function () {
+    var c = now(), a = load(KF), had = a.some(function (x) { return same(x, c); });
+    if (c.f === c.t) { if (cn) cn.textContent = 'Choose two different units first.'; return; }
+    a = a.filter(function (x) { return !same(x, c); }); if (!had) a.unshift(c); keep(KF, a.slice(0, 12)); refreshMem();
+  });
+  if (hclr) hclr.addEventListener('click', function () { keep(KR, []); refreshMem(); });
+  [f, t].forEach(function (el) { if (rec) el.addEventListener('change', remember); });
+  if (rec && q) q.addEventListener('change', remember);
+  if (rec && cg) cg.addEventListener('change', remember);
+  if (rec && sw) sw.addEventListener('click', remember);
+  if (rs) rs.addEventListener('click', function () {
+    if (cg) { cg.value = groupOf(cfg.dim0); pickGroup(cg.value, cfg.dim0); } else if (q) q.value = cfg.dim0;
+    var d = cfg.dims[dim()], us = E.unitsOf(dim());
+    fill(f, us, d[0]); fill(t, us, d[1]); v.value = String(cfg.v); if (prec) prec.value = '10'; calc(); refreshMem();
+  });
+  calc(); refreshMem();
 }
 
 
@@ -270,23 +362,81 @@ function numInit(doc) {
 }
 
 /* ---------- content ---------- */
-const DIM_LABEL = { charge: 'Battery charge (capacity)', power: 'Power (real, W)', apparent: 'Apparent power (VA)', reactive: 'Reactive power (VAR)', voltage: 'Voltage', current: 'Current', resistance: 'Resistance', energy: 'Energy', frequency: 'Frequency', capacitance: 'Capacitance', inductance: 'Inductance' };
+/* Cable size lookup on the hub: AWG or SWG size to diameter, mm2, kcmil and copper resistance, and a size in mm2 or kcmil to the nearest size and the smallest standard size that is at least that large. Reads E.awgChart, E.awgFromArea and E.swgChart, so it carries no table of its own. */
+function cableInit(E, doc) {
+  var $ = function (i) { return doc.getElementById(i); };
+  var sys = $('cs-sys'), sel = $('cs-awg'), out = $('cs-out'), a = $('cs-a'), u = $('cs-u'), res = $('cs-res');
+  if (!sel || !out || !a || !u || !res) return;
+  var charts = { AWG: E.awgChart(), SWG: E.swgChart ? E.swgChart() : [] }, by = { AWG: {}, SWG: {} }, ONE = { AWG: '10', SWG: '18' };
+  Object.keys(charts).forEach(function (k) { charts[k].forEach(function (r) { by[k][r.n] = r; }); });
+  var cur = function () { return sys && sys.value === 'SWG' ? 'SWG' : 'AWG'; };
+  var nm = function (r) { return cur() + ' ' + r.label; }, g4 = function (x) { return convNum(Number(x.toPrecision(4))); };
+  var kc = function (mm2) { return E.convertChecked('area', mm2, 'mm²', 'kcmil').result; };
+  function fillSizes() {
+    var k = cur(); sel.innerHTML = '';
+    charts[k].forEach(function (r) { var o = doc.createElement('option'); o.value = String(r.n); o.textContent = r.n <= 0 ? r.label + (k === 'AWG' ? ' (' + (1 - r.n) + '/0)' : '') : r.label; sel.appendChild(o); });
+    sel.value = ONE[k];
+  }
+  function showSize() {
+    var r = by[cur()][Number(sel.value)];
+    if (!r) { out.textContent = ''; return; }
+    out.textContent = nm(r) + ': diameter ' + g4(r.dMm) + ' mm (' + g4(r.dIn) + ' in), area ' + g4(r.AMm2) + ' mm², ' + g4(kc(r.AMm2)) + ' kcmil, copper resistance ' + g4(1.7241e-8 / (r.AMm2 * 1e-6) * 1e3) + ' Ω/km at 20 °C.';
+  }
+  function lookup(k, mm2) {
+    var ch = charts[k], big = ch[0].AMm2, small = ch[ch.length - 1].AMm2;
+    if (mm2 > big * (1 + 1e-9)) return { err: g4(mm2) + ' mm² (' + g4(kc(mm2)) + ' kcmil) is larger than ' + (k === 'AWG' ? '4/0' : ch[0].label) + ' ' + k + ' (' + g4(big) + ' mm²). ' + (k === 'AWG' ? 'Sizes above 4/0 are given in kcmil, not AWG.' : 'Larger conductors are given in mm² or kcmil.') };
+    if (k === 'AWG') { var f = E.awgFromArea(mm2); return f.ok ? { near: f.nearest, up: f.nextLarger } : { err: f.error }; }
+    if (mm2 < small / 1.5) return { err: g4(mm2) + ' mm² is smaller than SWG ' + ch[ch.length - 1].label + ' (' + g4(small) + ' mm²).' };
+    var near = ch[0], up = null;
+    ch.forEach(function (r) { if (Math.abs(Math.log(r.AMm2 / mm2)) < Math.abs(Math.log(near.AMm2 / mm2))) near = r; if (r.AMm2 >= mm2 * (1 - 1e-9)) up = r; });
+    return { near: near, up: up };
+  }
+  function showArea() {
+    var s = a.value.replace(/,/g, '').trim(), x = Number(s);
+    if (s === '') { res.textContent = ''; return; }
+    if (!isFinite(x) || x <= 0) { res.textContent = 'Enter a cross-section greater than zero.'; return; }
+    var k = cur(), mm2 = u.value === 'kcmil' ? E.convertChecked('area', x, 'kcmil', 'mm²').result : x, f = lookup(k, mm2);
+    if (f.err) { res.textContent = f.err; return; }
+    res.textContent = g4(mm2) + ' mm² (' + g4(kc(mm2)) + ' kcmil). Nearest size: ' + nm(f.near) + ' at ' + g4(f.near.AMm2) + ' mm². ' +
+      (f.up ? 'Smallest standard size that is at least this large: ' + nm(f.up) + ' at ' + g4(f.up.AMm2) + ' mm².' : 'No standard ' + k + ' size is this large.');
+  }
+  fillSizes();
+  if (sys) sys.addEventListener('change', function () { fillSizes(); showSize(); showArea(); });
+  sel.addEventListener('change', showSize); a.addEventListener('input', showArea); u.addEventListener('change', showArea);
+  showSize(); showArea();
+}
+
+const DIM_LABEL = { acceleration: 'Acceleration', specvolume: 'Specific volume', conductance: 'Conductance', luminflux: 'Luminous flux', dynvisc: 'Dynamic viscosity', kinvisc: 'Kinematic viscosity', time: 'Time', velocity: 'Speed', storage: 'Digital storage', charge: 'Battery charge (capacity)', power: 'Power (real, W)', apparent: 'Apparent power (VA)', reactive: 'Reactive power (VAR)', voltage: 'Voltage', current: 'Current', resistance: 'Resistance', energy: 'Energy', frequency: 'Frequency', capacitance: 'Capacitance', inductance: 'Inductance' };
 /* Energy is stored in Wh in the engine; show joules on the page because that is the SI unit people look for. */
 const BASEVIEW = { energy: { unit: 'J', mult: 3600 } };
 const NOTE = {
+  'm/s²': 'Metre per second squared, the SI unit of acceleration.', 'cm/s²': 'Centimetre per second squared, the gal (Galileo), 0.01 m/s².', 'ft/s²': 'International foot per second squared, exactly 0.3048 m/s².', gn: 'Standard gravity, exactly 9.80665 m/s² (a fixed convention, not the local gravity).',
+  'm³/kg': 'Cubic metre per kilogram, the SI unit of specific volume (the inverse of density).', 'L/kg': 'Litre per kilogram, 0.001 m³/kg.', 'cm³/g': 'Cubic centimetre per gram, 0.001 m³/kg (equal to L/kg).', 'ft³/lb': 'Cubic foot per pound, 0.3048³ m³ per 0.45359237 kg.',
+  'µS': 'Microsiemens, one millionth of a siemens.', mS: 'Millisiemens, one thousandth of a siemens.', S: 'Siemens, the SI unit of conductance; 1 S = 1 A/V, the inverse of 1 Ω.', kS: 'Kilosiemens, 1000 siemens.',
+  mlm: 'Millilumen, one thousandth of a lumen.', lm: 'Lumen, the SI unit of luminous flux (1 cd emitted over 1 steradian).', klm: 'Kilolumen, 1000 lumens.',
+  'mPa·s': 'Millipascal second, 0.001 Pa·s (equal to the centipoise).', 'Pa·s': 'Pascal second, the SI unit of dynamic viscosity.', cP: 'Centipoise, 0.001 Pa·s (water at 20 °C is about 1 cP).', P: 'Poise, 0.1 Pa·s.', 'lb/(ft·s)': 'Pound per foot-second (mass pound), 0.45359237/0.3048 Pa·s.',
+  'mm²/s': 'Square millimetre per second, 10⁻⁶ m²/s (equal to the centistokes).', cSt: 'Centistokes, 10⁻⁶ m²/s (equal to mm²/s).', 'cm²/s': 'Square centimetre per second, 10⁻⁴ m²/s (equal to the stokes).', St: 'Stokes, 10⁻⁴ m²/s.', 'm²/s': 'Square metre per second, the SI unit of kinematic viscosity.', 'ft²/s': 'Square foot per second, 0.3048² m²/s.',
+  /* Universal Unit Converter Phase 1 units */
+  'µs': 'Microsecond, one millionth of a second.', ms: 'Millisecond, one thousandth of a second.', s: 'Second, the SI base unit of time.', min: 'Minute, 60 seconds.', h: 'Hour, 3600 seconds.', d: 'Day, exactly 86 400 seconds (24 hours). It is not the solar or calendar day.', wk: 'Week, exactly 7 days or 604 800 seconds.',
+  'm/s': 'Metre per second, the SI unit of speed.', 'km/h': 'Kilometre per hour, one 3.6th of a metre per second.', mph: 'Statute mile per hour, 1609.344 m in 3600 s (0.44704 m/s exactly).', kn: 'Knot, one nautical mile (1852 m) per hour, exactly 1852/3600 m/s.', 'ft/s': 'International foot per second, exactly 0.3048 m/s.',
+  bit: 'Bit, the unit of digital information; the base unit of this table.', B: 'Byte, 8 bits.',
+  kB: 'Decimal kilobyte, 1000 bytes (SI prefix). Not the same as KiB.', MB: 'Decimal megabyte, 1000² bytes (SI prefix). Not the same as MiB.', GB: 'Decimal gigabyte, 1000³ bytes (SI prefix). Not the same as GiB.', TB: 'Decimal terabyte, 1000⁴ bytes (SI prefix). Not the same as TiB.', PB: 'Decimal petabyte, 1000⁵ bytes (SI prefix). Not the same as PiB.',
+  KiB: 'Kibibyte, 1024 bytes (IEC binary prefix).', MiB: 'Mebibyte, 1024² bytes (IEC binary prefix).', GiB: 'Gibibyte, 1024³ bytes (IEC binary prefix).', TiB: 'Tebibyte, 1024⁴ bytes (IEC binary prefix).', PiB: 'Pebibyte, 1024⁵ bytes (IEC binary prefix).',
+  st: 'Stone, 14 avoirdupois pounds (6.35029318 kg).', lt: 'UK long ton (imperial ton), 2240 avoirdupois pounds (1016.0469088 kg). Not the US short ton (tn) or the metric tonne (t).',
+  pt: 'US liquid pint, one eighth of a US gallon (0.473176473 L).', ptUK: 'Imperial pint, one eighth of an imperial gallon (0.56826125 L).', qtUK: 'Imperial quart, one quarter of an imperial gallon (1.1365225 L).',
   mAh: 'Milliampere-hour, a thousandth of an ampere-hour. Phone, power bank and small cell ratings.', Ah: 'Ampere-hour: one ampere for one hour. Lead-acid, lithium and UPS battery ratings.', kAh: 'Kiloampere-hour, a thousand ampere-hours. Large battery banks and electrolysis.', C: 'Coulomb, the SI unit of charge: one ampere for one second. 1 Ah = 3,600 C.', mC: 'Millicoulomb, a thousandth of a coulomb.', kC: 'Kilocoulomb, a thousand coulombs. 1 kC is about 0.2778 Ah.',
   'µW': 'Microwatt, a millionth of a watt.', mW: 'Milliwatt, a thousandth of a watt.', W: 'Watt, one joule per second. The SI unit of power.', kW: 'Kilowatt. The usual rating unit for motors, heaters and generators.', MW: 'Megawatt, for power stations and large plant.', GW: 'Gigawatt, a billion watts. National and regional grid capacity.', BHP: 'Brake horsepower: power measured at the engine or motor shaft. In the imperial system it uses the same 550 ft·lbf/s as mechanical horsepower, so 1 BHP = 1 HP here. Metric brake horsepower is closer to PS.',
   HP: 'Mechanical horsepower: 550 foot-pounds-force per second. Electric motors are often rated 1 hp = 746 W, so check the nameplate in kW.', PS: 'Metric horsepower (PS, CV, cv): 75 kilogram-force metres per second.', 'BTU/h': 'British thermal units per hour (International Table BTU). A heat flow, used for heating and cooling ratings.', TR: 'Ton of refrigeration: 12,000 BTU/h. A cooling capacity, not the electrical power the machine draws.',
   VA: 'Volt-ampere, the unit of apparent power. Not the same as watts unless the power factor is 1.', kVA: 'Kilovolt-ampere. Transformers, UPS and generators are rated in kVA.', MVA: 'Megavolt-ampere, for large transformers and grid equipment.',
   VAR: 'Volt-ampere reactive, the unit of reactive power.', kVAR: 'Kilovolt-ampere reactive. Capacitor banks are rated in kVAR.', MVAR: 'Megavolt-ampere reactive.',
   'µV': 'Microvolt, a millionth of a volt.', mV: 'Millivolt, a thousandth of a volt. Sensor and signal level.', V: 'Volt, the SI unit of electric potential.', kV: 'Kilovolt. Medium and high voltage systems.', MV: 'Megavolt.', GV: 'Gigavolt, a billion volts. Lightning and particle physics.',
-  'µA': 'Microampere, a millionth of an ampere.', mA: 'Milliampere. Control circuits and leakage current.', A: 'Ampere, the SI unit of electric current.', kA: 'Kiloampere. Fault current and short-circuit ratings.', MA: 'Megaampere.',
-  'mΩ': 'Milliohm. Cable and contact resistance.', 'Ω': 'Ohm, the SI unit of resistance.', 'kΩ': 'Kiloohm, a thousand ohms.', 'MΩ': 'Megohm. Insulation resistance readings.', 'GΩ': 'Gigaohm. High-range insulation resistance.',
+  nA: 'Nanoampere. Leakage and sensor currents.', 'µA': 'Microampere, a millionth of an ampere.', mA: 'Milliampere. Control circuits and leakage current.', A: 'Ampere, the SI unit of electric current.', kA: 'Kiloampere. Fault current and short-circuit ratings.', MA: 'Megaampere.',
+  'µΩ': 'Microohm. Contact and busbar joint resistance.', 'mΩ': 'Milliohm. Cable and contact resistance.', 'Ω': 'Ohm, the SI unit of resistance.', 'kΩ': 'Kiloohm, a thousand ohms.', 'MΩ': 'Megohm. Insulation resistance readings.', 'GΩ': 'Gigaohm. High-range insulation resistance.',
   'µJ': 'Microjoule.', mJ: 'Millijoule.', J: 'Joule, the SI unit of energy: one watt-second.', kJ: 'Kilojoule.', MJ: 'Megajoule.', kcal: 'Kilocalorie (International Table), 4,186.8 J. Food and thermal energy.', cal: 'Calorie (International Table), 4.1868 J. The small calorie; a food Calorie is a kilocalorie.', GeV: 'Gigaelectron-volt, a billion electron-volts. Particle accelerator energies.', BTU: 'British thermal unit (International Table).',
   Wh: 'Watt-hour: one watt for one hour.', kWh: 'Kilowatt-hour. The billing unit for electricity: one kilowatt for one hour.', MWh: 'Megawatt-hour, for utility and plant energy.', eV: 'Electron-volt: the energy of one electron through one volt.', keV: 'Kiloelectron-volt.', MeV: 'Megaelectron-volt.',
   Hz: 'Hertz, cycles per second. Mains is 50 Hz or 60 Hz.', kHz: 'Kilohertz. Switching and carrier frequencies.', MHz: 'Megahertz. Radio and fast digital signals.', GHz: 'Gigahertz. Wi-Fi, microwave and processor clocks.', THz: 'Terahertz, a trillion hertz. Far-infrared and terahertz imaging.', 'rad/s': 'Radians per second: angular frequency, ω = 2πf. One hertz is 2π rad/s, so 50 Hz is about 314.16 rad/s.',
-  pF: 'Picofarad, a millionth of a microfarad.', nF: 'Nanofarad.', 'µF': 'Microfarad. Motor run capacitors and filters.', F: 'Farad, the SI unit of capacitance.',
-  'µH': 'Microhenry.', mH: 'Millihenry. Chokes and reactors.', H: 'Henry, the SI unit of inductance.'
+  pF: 'Picofarad, a millionth of a microfarad.', nF: 'Nanofarad.', 'µF': 'Microfarad. Motor run capacitors and filters.', mF: 'Millifarad. Large smoothing and bulk capacitors.', F: 'Farad, the SI unit of capacitance.',
+  nH: 'Nanohenry. PCB trace and lead inductance.', 'µH': 'Microhenry.', mH: 'Millihenry. Chokes and reactors.', H: 'Henry, the SI unit of inductance.'
 };
 
 const CATS = [
@@ -515,6 +665,113 @@ const L2 = require('./converter_content_l2.js');
 Object.assign(DIM_LABEL, L2.DIM_LABEL); Object.assign(NOTE, L2.NOTE);
 CATS.forEach((c) => { c.group = c.group || 'electrical'; });
 CATS.push(...L2.CATS); DIRS.push(...L2.DIRS);
+/* v1.99.119: category pages for the quantity kinds that had no page. Each page has its own notes; none repeats another page's text. */
+CATS.push(
+  { group: 'general', slug: 'time-converter', h1: 'Time Converter', dims: ['time'], dim: 'time', val: 90, def: { time: ['min', 'h'] },
+    desc: 'Convert microseconds, milliseconds, seconds, minutes, hours, days and weeks with the factor shown. Explains why months and years are not fixed units.',
+    lede: 'Convert time units with the factor behind each answer. Every unit here is an exact multiple of the second, so the factors are exact.',
+    pairs: [['min', 'h'], ['h', 'min'], ['h', 's'], ['s', 'ms'], ['d', 'h'], ['wk', 'd'], ['wk', 'h'], ['min', 's']],
+    notes: [['Exact definitions', 'A minute is 60 seconds, an hour is 3,600 seconds, a day is 24 hours (86,400 seconds) and a week is 7 days (604,800 seconds). These are clock units. They ignore leap seconds and daylight-saving changes.'],
+      ['Why there is no month or year', 'A calendar month is 28 to 31 days and a year is 365 or 366 days, so neither is a fixed number of seconds. For running-hour figures a plain 365-day year is 8,760 hours; a leap year is 8,784. State the convention you use when you quote an annual figure.'],
+      ['Hours and energy', 'Energy in kWh is power in kW multiplied by time in hours. To turn a run time in minutes into hours for that sum, divide by 60: 90 minutes is 1.5 hours.']],
+    links: [], faq: [] },
+  { group: 'general', slug: 'speed-converter', h1: 'Speed Converter', dims: ['velocity'], dim: 'velocity', val: 100, def: { velocity: ['km/h', 'mph'] },
+    desc: 'Convert metres per second, kilometres per hour, miles per hour, knots and feet per second with the factor shown and notes on exact definitions.',
+    lede: 'Convert speed units with the factor behind each answer. This page covers linear speed; rotational speed in rpm and rad/s has its own converter.',
+    pairs: [['km/h', 'mph'], ['mph', 'km/h'], ['m/s', 'km/h'], ['km/h', 'm/s'], ['kn', 'km/h'], ['km/h', 'kn'], ['ft/s', 'm/s'], ['m/s', 'ft/s']],
+    notes: [['Exact definitions', 'One mile per hour is exactly 0.44704 m/s because the mile is 1,609.344 m. One knot is exactly 1,852 m per hour, one nautical mile per hour, so 1 kn is 1.852 km/h. A foot per second is exactly 0.3048 m/s.'],
+      ['Metres per second and kilometres per hour', 'To go from m/s to km/h multiply by 3.6, and divide by 3.6 to come back. 10 m/s is 36 km/h.'],
+      ['Not rotational speed', 'Revolutions per minute and radians per second measure how fast something turns, not how fast it travels. Use the rotational speed converter for those; the two kinds are not interchangeable without a radius.']],
+    links: [], faq: [] },
+  { group: 'general', slug: 'digital-storage-converter', h1: 'Digital Storage Converter', dims: ['storage'], dim: 'storage', val: 1, def: { storage: ['GiB', 'GB'] },
+    desc: 'Convert bits, bytes, decimal kB, MB, GB, TB, PB and binary KiB, MiB, GiB, TiB, PiB. Decimal and binary units are kept separate, with the factor shown.',
+    lede: 'Convert digital storage units with the factor behind each answer. Decimal units (kB, MB, GB) use powers of 1,000 and binary units (KiB, MiB, GiB) use powers of 1,024, and they are never mixed.',
+    pairs: [['GB', 'GiB'], ['GiB', 'GB'], ['MB', 'MiB'], ['TB', 'TiB'], ['TiB', 'TB'], ['kB', 'KiB'], ['B', 'bit'], ['GB', 'MB']],
+    notes: [['Decimal and binary prefixes', 'A kilobyte (kB) is 1,000 bytes and a kibibyte (KiB) is 1,024 bytes. The same split applies to MB and MiB, GB and GiB, and onward. 1 GB is 1,000,000,000 bytes; 1 GiB is 1,073,741,824 bytes.'],
+      ['Why a drive looks smaller than its label', 'Makers quote capacity in decimal units, and some operating systems report it in binary units. A 1 TB drive holds 10¹² bytes, which is about 0.909 TiB.'],
+      ['Bits and bytes', 'A byte is 8 bits. Storage is quoted in bytes (capital B) and links in bits (small b), but a rate such as Mbit/s is a different quantity from a size and is not converted here.']],
+    links: [], faq: [] },
+  { group: 'general', slug: 'acceleration-converter', h1: 'Acceleration Converter', dims: ['acceleration'], dim: 'acceleration', val: 1, def: { acceleration: ['gn', 'm/s²'] },
+    desc: 'Convert metres per second squared, centimetres per second squared (gal), feet per second squared and standard gravity with the factor shown.',
+    lede: 'Convert acceleration units with the factor behind each answer. Standard gravity is a fixed convention, not a measurement of gravity where you are.',
+    pairs: [['gn', 'm/s²'], ['m/s²', 'gn'], ['gn', 'ft/s²'], ['ft/s²', 'm/s²'], ['m/s²', 'ft/s²'], ['cm/s²', 'm/s²']],
+    notes: [['Standard gravity', 'Standard gravity gn is defined as exactly 9.80665 m/s², which is about 32.174 ft/s². Real gravity varies with latitude and height, from roughly 9.78 m/s² at the equator to 9.83 m/s² at the poles.'],
+      ['G-force', 'An acceleration quoted in g is a multiple of gn. A shock of 50 g is 50 × 9.80665 = 490.33 m/s². Vibration and shock ratings on equipment are often given this way.'],
+      ['The gal', 'The centimetre per second squared is called the gal and is used in geodesy and gravimetry. 1 gal is 0.01 m/s².']],
+    links: [], faq: [] },
+  { group: 'general', slug: 'specific-volume-converter', h1: 'Specific Volume Converter', dims: ['specvolume'], dim: 'specvolume', val: 1, def: { specvolume: ['ft³/lb', 'm³/kg'] },
+    desc: 'Convert cubic metres per kilogram, litres per kilogram, cubic centimetres per gram and cubic feet per pound with the factor shown.',
+    lede: 'Convert specific volume units with the factor behind each answer. Specific volume is volume per unit mass, the inverse of density.',
+    pairs: [['ft³/lb', 'm³/kg'], ['m³/kg', 'ft³/lb'], ['m³/kg', 'L/kg'], ['L/kg', 'm³/kg'], ['cm³/g', 'm³/kg'], ['m³/kg', 'cm³/g']],
+    notes: [['Inverse of density', 'Specific volume is 1 divided by density. Water near 1,000 kg/m³ has a specific volume of 0.001 m³/kg, which is 1 L/kg. Convert the density to kg/m³ first, then take the reciprocal. The density converter does the unit step.'],
+      ['Same value, different names', 'L/kg and cm³/g are the same unit size: both equal 0.001 m³/kg. Steam tables and refrigerant data usually give m³/kg; US data often gives ft³/lb.'],
+      ['Not density', 'A conversion from specific volume to density needs a reciprocal, not a factor, so this page does not do it. A gas value also depends on the pressure and temperature it was measured at.']],
+    links: [], faq: [] },
+  { group: 'general', slug: 'viscosity-converter', h1: 'Viscosity Converter', dims: ['dynvisc', 'kinvisc'], dim: 'dynvisc', val: 1, def: { dynvisc: ['cP', 'Pa·s'], kinvisc: ['cSt', 'm²/s'] },
+    desc: 'Convert dynamic viscosity (Pa·s, cP, poise) and kinematic viscosity (m²/s, cSt, stokes) with the factor shown. Explains why the two do not convert directly.',
+    lede: 'Convert viscosity units with the factor behind each answer. Dynamic and kinematic viscosity are different quantities, so each converts only within itself.',
+    pairs: [['cP', 'Pa·s'], ['Pa·s', 'cP'], ['P', 'Pa·s'], ['mPa·s', 'cP'], ['cSt', 'm²/s'], ['m²/s', 'cSt'], ['St', 'cSt'], ['ft²/s', 'm²/s']],
+    notes: [['Dynamic and kinematic', 'Dynamic viscosity μ is measured in Pa·s, mPa·s, cP or poise. Kinematic viscosity ν is μ divided by the fluid density and is measured in m²/s, cSt or stokes. To move from one to the other you need the density of that fluid at that temperature, so there is no fixed factor.'],
+      ['Equal units', 'The centipoise equals the millipascal second (1 cP = 1 mPa·s), and the centistokes equals the square millimetre per second (1 cSt = 1 mm²/s). Water at about 20 °C is close to 1 mPa·s.'],
+      ['Temperature', 'Viscosity falls quickly as a liquid warms, so a value is only meaningful with its temperature. This page converts units; it does not correct for temperature.']],
+    links: [], faq: [] },
+  { group: 'electrical', slug: 'conductance-converter', h1: 'Conductance Converter', dims: ['conductance'], dim: 'conductance', val: 5, def: { conductance: ['mS', 'S'] },
+    desc: 'Convert microsiemens, millisiemens, siemens and kilosiemens with the factor shown. Explains the link to resistance and why conductivity is a different quantity.',
+    lede: 'Convert conductance units with the factor behind each answer. The siemens is the inverse of the ohm, and 1 S = 1 A per volt.',
+    pairs: [['mS', 'S'], ['S', 'mS'], ['µS', 'mS'], ['mS', 'µS'], ['kS', 'S'], ['S', 'µS']],
+    notes: [['Siemens and the old mho', 'The siemens (S) is the SI unit of conductance. The old name mho (℧) is the same size: 1 mho = 1 S.'],
+      ['Conductance and resistance', 'Conductance G is 1 divided by resistance R, so 0.01 S is 100 Ω. The unit factors here scale siemens only. For a resistance value, take the reciprocal; it is not a unit conversion.'],
+      ['Conductance is not conductivity', 'Conductance is for one part, in S. Conductivity is a property of a material, in S/m, so the µS you read on a water meter is usually µS/cm and does not belong on this page.']],
+    links: [], faq: [] },
+  { group: 'general', slug: 'luminous-flux-converter', h1: 'Luminous Flux Converter', dims: ['luminflux'], dim: 'luminflux', val: 5, def: { luminflux: ['klm', 'lm'] },
+    desc: 'Convert millilumens, lumens and kilolumens with the factor shown. Explains why lumens cannot be converted to lux or candela with a unit factor.',
+    lede: 'Convert luminous flux units with the factor behind each answer. The lumen measures the total visible light a source emits.',
+    pairs: [['klm', 'lm'], ['lm', 'klm'], ['mlm', 'lm'], ['lm', 'mlm']],
+    notes: [['Four different quantities', 'Luminous flux (lumen), luminous intensity (candela), illuminance (lux) and luminance (cd/m²) measure different things. A lumen is a candela over one steradian, and a lux is one lumen on one square metre, so each step needs a solid angle or an area.'],
+      ['From lumens to lux', 'The illuminance on a surface depends on the area the light falls on and how the luminaire spreads it. 1,000 lm spread evenly over 10 m² gives 100 lx. A point-by-point or lumen-method calculation is the way to do this, not a unit factor.'],
+      ['Lumens and efficacy', 'Luminous efficacy is lumens per watt of electrical power. A lamp that gives 5,000 lm from 50 W has an efficacy of 100 lm/W.']],
+    links: [], faq: [] }
+);
+/* v1.99.119: direction pages for the new categories. Each pair is written in both directions and linked as opposites. */
+{
+  const pair = (dim, cat, a, b, links, faqA, faqB) => {
+    const mk = (x, y, fq) => ({ slug: x.slug, from: x.u, to: y.u, dim, val: x.val, vals: x.vals, rev: y.slug, cat, links: links || [], faq: fq });
+    DIRS.push(mk(a, b, faqA), mk(b, a, faqB));
+  };
+  const S = (slug, u, val, vals) => ({ slug, u, val, vals });
+  const dec = 'Decimal units (kB, MB, GB, TB) are powers of 1,000 and binary units (KiB, MiB, GiB, TiB) are powers of 1,024. They are close but not equal, so the unit symbol matters.';
+  pair('storage', 'digital-storage-converter', S('mb-to-gb', 'MB', 2500, [100, 500, 1000, 2500, 5000, 10000]), S('gb-to-mb', 'GB', 2.5, [0.5, 1, 2.5, 5, 10, 100]),
+    [], [['Is this the same as MiB to GiB?', 'No. This page uses decimal units: 1 GB is 1,000 MB. The binary units MiB and GiB use 1,024.']], [['Is this the same as GiB to MiB?', 'No. This page uses decimal units: 1 GB is 1,000 MB. In binary units 1 GiB is 1,024 MiB.']]);
+  pair('storage', 'digital-storage-converter', S('gb-to-tb', 'GB', 2000, [100, 500, 1000, 2000, 4000, 10000]), S('tb-to-gb', 'TB', 2, [0.5, 1, 2, 4, 8, 16]),
+    [], [['Why does a 1 TB drive show less than 1,000 GB?', 'Capacity is labelled in decimal units, and some operating systems report it in binary units. ' + dec]], [['Why does a 1 TB drive show less than 1,000 GB?', 'Capacity is labelled in decimal units, and some operating systems report it in binary units. ' + dec]]);
+  pair('storage', 'digital-storage-converter', S('gb-to-gib', 'GB', 500, [1, 8, 16, 128, 256, 500, 1000]), S('gib-to-gb', 'GiB', 512, [1, 8, 16, 128, 256, 512, 1024]),
+    [], [['Why are GB and GiB different?', dec + ' 1 GB is 1,000,000,000 bytes and 1 GiB is 1,073,741,824 bytes.']], [['Why are GiB and GB different?', dec + ' 1 GiB is 1,073,741,824 bytes and 1 GB is 1,000,000,000 bytes.']]);
+  pair('storage', 'digital-storage-converter', S('tb-to-tib', 'TB', 1, [0.5, 1, 2, 4, 8, 16]), S('tib-to-tb', 'TiB', 1, [0.5, 1, 2, 4, 8, 16]),
+    [], [['Why does a 1 TB drive hold about 0.909 TiB?', '1 TB is 10¹² bytes and 1 TiB is 2⁴⁰ bytes (1,099,511,627,776). ' + dec]], [['How many TB is a TiB?', '1 TiB is 2⁴⁰ bytes, about 1.0995 TB. ' + dec]]);
+  pair('time', 'time-converter', S('hours-to-minutes', 'h', 1.5, [0.25, 0.5, 1, 1.5, 2, 8, 24]), S('minutes-to-hours', 'min', 90, [15, 30, 45, 60, 90, 120, 480]), [],
+    [['Is a day always 24 hours?', 'On the clock, yes: 24 hours or 1,440 minutes. A calendar day can be 23 or 25 hours where daylight saving changes, but unit conversion uses the fixed 24 hours.']], []);
+  pair('time', 'time-converter', S('minutes-to-seconds', 'min', 5, [1, 2, 5, 10, 15, 30, 60]), S('seconds-to-minutes', 's', 300, [30, 60, 90, 120, 300, 600, 3600]), [], [], []);
+  pair('time', 'time-converter', S('days-to-hours', 'd', 7, [1, 2, 3, 7, 14, 30, 365]), S('hours-to-days', 'h', 72, [12, 24, 48, 72, 168, 720, 8760]),
+    [], [['How many hours are in a year?', 'A 365-day year has 8,760 hours and a 366-day year has 8,784. There is no single answer, so state which year you mean.']], [['How many days is 8,760 hours?', '365 days. A leap year has 8,784 hours, which is 366 days.']]);
+  pair('time', 'time-converter', S('weeks-to-days', 'wk', 2, [1, 2, 4, 8, 12, 26, 52]), S('days-to-weeks', 'd', 28, [7, 14, 28, 30, 90, 180, 365]), [], [], []);
+  pair('velocity', 'speed-converter', S('kmh-to-mph', 'km/h', 100, [10, 30, 50, 60, 80, 100, 120]), S('mph-to-kmh', 'mph', 60, [10, 20, 30, 40, 60, 70, 100]), [], [], []);
+  pair('velocity', 'speed-converter', S('ms-to-kmh', 'm/s', 10, [1, 5, 10, 15, 20, 25, 30]), S('kmh-to-ms', 'km/h', 36, [3.6, 18, 36, 54, 72, 90, 108]),
+    [], [['What is the shortcut from m/s to km/h?', 'Multiply by 3.6. A speed of 10 m/s is 36 km/h.']], [['What is the shortcut from km/h to m/s?', 'Divide by 3.6. A speed of 36 km/h is 10 m/s.']]);
+  pair('velocity', 'speed-converter', S('knots-to-kmh', 'kn', 20, [1, 5, 10, 15, 20, 30, 50]), S('kmh-to-knots', 'km/h', 37.04, [10, 18.52, 37.04, 50, 100, 150, 200]),
+    [], [['Why is a knot exactly 1.852 km/h?', 'A knot is one nautical mile per hour, and the international nautical mile is exactly 1,852 metres.']], [['How many knots is a km/h?', 'One km/h is 1/1.852 knots, about 0.54 knots, because a knot is exactly 1.852 km/h.']]);
+  pair('acceleration', 'acceleration-converter', S('g-to-ms2', 'gn', 5, [0.5, 1, 2, 5, 10, 50, 100]), S('ms2-to-g', 'm/s²', 9.80665, [1, 2, 5, 9.80665, 10, 50, 100]),
+    [], [['Is this the gravity where I am?', 'No. gn is standard gravity, a fixed convention of exactly 9.80665 m/s². Real gravity differs a little with latitude and height.']], [['Is this the gravity where I am?', 'No. gn is standard gravity, a fixed convention of exactly 9.80665 m/s². Real gravity differs a little with latitude and height.']]);
+  pair('dynvisc', 'viscosity-converter', S('cp-to-pas', 'cP', 100, [1, 10, 50, 100, 500, 1000, 5000]), S('pas-to-cp', 'Pa·s', 0.5, [0.001, 0.01, 0.1, 0.5, 1, 5, 10]),
+    [], [['Can I convert cP to cSt?', 'Not with a factor. Centipoise is dynamic viscosity and centistokes is kinematic viscosity. You also need the fluid density: cSt = cP ÷ density in g/cm³.']], [['Is a Pa·s the same as a mPa·s?', 'No. 1 Pa·s is 1,000 mPa·s. A centipoise equals one mPa·s.']]);
+  pair('conductance', 'conductance-converter', S('ms-to-siemens', 'mS', 5, [0.1, 1, 5, 10, 100, 500, 1000]), S('siemens-to-ms', 'S', 0.2, [0.001, 0.01, 0.1, 0.2, 0.5, 1, 5]),
+    [], [['Is a siemens the same as 1 ÷ ohm?', 'Yes. Conductance is the reciprocal of resistance, so 1 S is 1 Ω⁻¹. A 10 Ω resistor has a conductance of 0.1 S. This page only changes the unit prefix; it does not invert.']], [['How do I get ohms from siemens?', 'Take the reciprocal: 0.2 S is 1 ÷ 0.2 = 5 Ω. That is not a unit conversion, so use the resistance value, not this page.']]);
+  pair('luminflux', 'luminous-flux-converter', S('klm-to-lm', 'klm', 2.5, [0.1, 0.5, 1, 2.5, 5, 10, 50]), S('lm-to-klm', 'lm', 2500, [100, 450, 800, 1600, 2500, 5000, 10000]),
+    [], [['Can I convert lumens to lux or candela with this?', 'No. Lumens measure total light output. Lux (lumens per m²) and candela (lumens per steradian) need an area or a beam angle too, so they are separate quantities.']], [['Is a lumen the same as a watt?', 'No. A watt measures power and a lumen measures light output. Lumens per watt (efficacy) links them, and it differs for every lamp.']]);
+  pair('specvolume', 'specific-volume-converter', S('ft3lb-to-m3kg', 'ft³/lb', 16, [1, 5, 10, 16, 20, 50, 100]), S('m3kg-to-ft3lb', 'm³/kg', 0.001, [0.0005, 0.001, 0.01, 0.1, 0.5, 1, 5]),
+    [], [['How is specific volume related to density?', 'It is the inverse: v = 1 ÷ ρ. Water at about 1,000 kg/m³ has a specific volume of 0.001 m³/kg. This page changes the unit only; it does not invert.']], [['Is 0.001 m³/kg the density of water?', 'It is the specific volume of water. Its density is the reciprocal, about 1,000 kg/m³.']]);
+  pair('kinvisc', 'viscosity-converter', S('cst-to-m2s', 'cSt', 32, [1, 5, 10, 32, 68, 100, 460]), S('m2s-to-cst', 'm²/s', 0.0001, [0.000001, 0.00001, 0.0001, 0.001, 0.01]),
+    [], [['Is a centistokes the same as mm²/s?', 'Yes. 1 cSt = 1 mm²/s = 10⁻⁶ m²/s.']], [['Is a stokes the same as cm²/s?', 'Yes. 1 St = 1 cm²/s = 10⁻⁴ m²/s, and 1 m²/s is 10⁶ cSt.']]);
+}
 const AFF = (dim) => !!(E.CONV_UNITS[dim] && E.CONV_UNITS[dim].affine);
 const dimUnits = (dim) => (E.CONV_UNITS[dim] || E.UNITS[dim]).units;
 const catOf = (slug) => CATS.find((c) => c.slug === slug);
@@ -541,13 +798,18 @@ function build(H) {
     const opts = (list, pick) => list.map((u) => '<option value="' + esc(u) + '"' + (u === pick ? ' selected' : '') + '>' + esc(u) + '</option>').join('');
     const res = convert(d0, cfg.v, a0, b0);
     return '<section class="card" aria-label="Unit converter"><div class="tgrid">' +
-      (dims.length > 1 ? '<div><label for="cv-q">Quantity</label><select id="cv-q">' + dims.map((d) => '<option value="' + d + '"' + (d === d0 ? ' selected' : '') + '>' + esc(DIM_LABEL[d]) + '</option>').join('') + '</select></div>' : '') +
+      (cfg.groups ? (() => { const g0 = cfg.groups.find((g) => g.dims.indexOf(d0) >= 0), tiers = [['A', 'Everyday'], ['B', 'Scientific and engineering'], ['C', 'Electrical and specialist']];
+        return '<div><label for=\"cv-g\">Category</label><select id=\"cv-g\">' + tiers.map(([k, t]) => '<optgroup label=\"' + t + '\">' + cfg.groups.filter((g) => g.tier === k).map((g) => '<option value=\"' + g.id + '\"' + (g === g0 ? ' selected' : '') + '>' + esc(g.label) + '</option>').join('') + '</optgroup>').join('') + '</select></div>' +
+          '<div id=\"cv-qw\"' + (g0.dims.length < 2 ? ' hidden' : '') + '><label for=\"cv-q\">Quantity</label><select id=\"cv-q\">' + g0.dims.map((d) => '<option value=\"' + d + '\"' + (d === d0 ? ' selected' : '') + '>' + esc(DIM_LABEL[d]) + '</option>').join('') + '</select></div>'; })()
+      : dims.length > 1 ? '<div><label for="cv-q">Quantity</label><select id="cv-q">' + dims.map((d) => '<option value="' + d + '"' + (d === d0 ? ' selected' : '') + '>' + esc(DIM_LABEL[d]) + '</option>').join('') + '</select></div>' : '') +
       '<div><label for="cv-v">Value</label><div class="trow"><input id="cv-v" inputmode="decimal" autocomplete="off" value="' + esc(String(cfg.v)) + '"></div></div>' +
       '<div><label for="cv-f">From</label><select id="cv-f">' + opts(units, a0) + '</select></div>' +
       '<div class="swp"><button type="button" class="btn" id="cv-sw" aria-label="Swap from and to units">Swap</button></div>' +
       '<div><label for="cv-t">To</label><select id="cv-t">' + opts(units, b0) + '</select></div></div>' +
+      (cfg.full ? '<div class="tgrid cv-x"><div><label for="cv-prec">Significant digits</label><select id="cv-prec">' + [4, 6, 8, 10].map((n) => '<option value="' + n + '"' + (n === 10 ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div><div class="swp"><button type="button" class="btn" id="cv-copy">Copy result</button></div><div class="swp"><button type="button" class="btn" id="cv-rst">Reset</button></div><div class="swp"><button type="button" class="btn" id="cv-fav" aria-pressed="false">Save as favourite</button></div></div><p class="note" id="cv-cn" role="status"></p><p class="note"><strong>Favourites</strong> <span id="cv-favs">None saved yet.</span></p><p class="note"><strong>Recent</strong> <span id="cv-recent">None yet.</span> <button type="button" class="chip" id="cv-hclr">Clear history</button></p>' : '') +
       '<div class="tres cvr" aria-live="polite"><div class="big"><small>Result</small><span id="cv-out">' + esc(convNum(res) + ' ' + b0) + '</span></div></div>' +
-      '<p class="note" id="cv-fac">' + esc(AFF(d0) ? convNum(0) + ' ' + a0 + ' = ' + convNum(convert(d0, 0, a0, b0)) + ' ' + b0 + ' (scales with different zero points need a formula, not one factor)' : '1 ' + a0 + ' = ' + convNum(factor(d0, a0, b0)) + ' ' + b0) + '</p><p class="err" id="cv-err" role="status"></p></section>';
+      '<p class="note" id="cv-fac">' + esc(AFF(d0) ? convNum(0) + ' ' + a0 + ' = ' + convNum(convert(d0, 0, a0, b0)) + ' ' + b0 + ' (scales with different zero points need a formula, not one factor)' : '1 ' + a0 + ' = ' + convNum(factor(d0, a0, b0)) + ' ' + b0) + '</p><p class="err" id="cv-err" role="status"></p>' + (cfg.full ? '<p class="note" id="cv-st"></p>' : '') +
+      (cfg.full ? '<details class="more cv-all-d" open><summary><h2>Same value in every ' + esc(DIM_LABEL[d0].replace(/ \(.*\)$/, '').toLowerCase()) + ' unit</h2></summary><div class="tw"><table><thead><tr><th>Value</th><th>Unit</th></tr></thead><tbody id="cv-all">' + units.map((u) => '<tr><td class="n">' + esc(convNum(convert(d0, cfg.v, a0, u))) + '</td><td>' + esc(u) + '</td></tr>').join('') + '</tbody></table></div></details>' : '') + '</section>';
   }
   const script = (cfg) => '<script defer src="../engine.js"></script><script>' + convNum.toString() + '\n' + convInit.toString() + '\ndocument.addEventListener("DOMContentLoaded", function () { convInit(window.Engine,' + JSON.stringify(cfg).replace(/</g, '\\u003c') + ',document); });</script>';
   const unitTable = (dim, units) => AFF(dim) ? table(['Unit', 'Reference point', 'What it is'], units.map((u) => [u, L2.AFFINE_EQ[u], NOTE[u] || '']), undefined, DIM_LABEL[dim]) : table(['Unit', 'Equals', 'What it is'], units.map((u) => { const [v, b] = baseView(dim, u); return [u, convNum(v) + ' ' + b, NOTE[u] || '']; }), undefined, DIM_LABEL[dim]);
@@ -592,7 +854,7 @@ function build(H) {
 
   /* ---- direction pages ---- */
   const nameOf = (u) => u;
-  const NAMES = { in: 'Inches', ft: 'Feet', m: 'Meters', lb: 'Pounds' };
+  const NAMES = { in: 'Inches', ft: 'Feet', m: 'Meters', lb: 'Pounds', h: 'Hours', min: 'Minutes', s: 'Seconds', d: 'Days', wk: 'Weeks', kn: 'Knots', gn: 'g (standard gravity)' };
   DIRS.forEach((d) => {
     const aff = AFF(d.dim), AF = aff ? L2.AFFINE_FORMULA[d.from + '>' + d.to] : null;
     const h1 = (NAMES[d.from] || d.from) + ' to ' + (NAMES[d.to] || d.to) + ' Converter', f = aff ? 0 : factor(d.dim, d.from, d.to), r = convert(d.dim, d.val, d.from, d.to);
@@ -807,10 +1069,10 @@ function build(H) {
       ['Which is used for cables?', 'IEC cable sizes are in mm². AWG is used in North American practice and SWG in older British and Commonwealth wire and winding data.']
     ];
     const fm = (x, p) => E.fmt(x, p).replace(/,/g, '');
-    const awgRows = E.awgChart().map((r) => [r.label, fm(r.dMm, 3), fm(r.dIn, 4), fm(r.AMm2, 3), fm(r.ohmPerKm, 2)]);
+    const awgRows = E.awgChart().map((r) => [r.label, fm(r.dMm, 3), fm(r.dIn, 4), fm(r.AMm2, 3), fm(r.kcmil, 4), fm(r.ohmPerKm, 2)]);
     const swgRows = E.swgChart().map((r) => [r.label, fm(r.dMm, 3), fm(r.dIn, 4), fm(r.AMm2, 4), r.awg || 'outside AWG 0000 to 40']);
     const body = head() + '<main class="w"><h1>' + esc(h1) + '</h1><p class="lede">' + esc(desc) + '</p>' +
-      '<h2>AWG chart</h2><p>American Wire Gauge, 0000 to 40, calculated from the AWG definition. Resistance is annealed copper at 20 °C.</p>' + table(['AWG', 'Diameter (mm)', 'Diameter (in)', 'Area (mm²)', 'Resistance (Ω/km)'], awgRows) +
+      '<h2>AWG chart</h2><p>American Wire Gauge, 0000 to 40, calculated from the AWG definition. Area in kcmil (thousands of circular mils) is the North American cable size unit; 1 kcmil = 0.5067 mm². AWG sizes are standard steps, not a continuous scale, so a size in mm² maps to the nearest standard AWG rather than converting exactly. Resistance is annealed copper at 20 °C.</p>' + table(['AWG', 'Diameter (mm)', 'Diameter (in)', 'Area (mm²)', 'Area (kcmil)', 'Resistance (Ω/km)'], awgRows) +
       '<h2>SWG chart</h2><p>Imperial Standard Wire Gauge, 7/0 to 50, from the published diameter table. Check the values against your own edition of the standard before relying on them for an order.</p>' + table(['SWG', 'Diameter (mm)', 'Diameter (in)', 'Area (mm²)', 'Nearest AWG by area'], swgRows) +
       '<h2>SWG and AWG are different systems</h2><p>Both count sizes with a number, and a higher number is a thinner wire, but the diameters are not the same. Do not swap one for the other without checking the table.</p>' +
       faqHtml(faq) + '<h2>Related</h2><p>' + chip('length-converter.html', 'Length Converter') + chip('area-converter.html', 'Area Converter') + chip('../pages/wire-gauge.html', 'AWG to mm² calculator') + chip('index.html', 'Conversion Centre') + '</p></main>' + FOOT('../');
@@ -824,10 +1086,20 @@ function build(H) {
 
   /* ---- hub with the universal converter ---- */
   {
-    const dims = ['power', 'apparent', 'reactive', 'voltage', 'current', 'resistance', 'energy', 'frequency', 'capacitance', 'inductance', 'length', 'area', 'volume', 'mass', 'force', 'torque', 'pressure', 'temperature', 'flow', 'bfield', 'illuminance', 'luminance', 'intensity', 'density', 'rotation', 'thermcond', 'tempdiff', 'specheat'];
-    const cfg = { dim0: 'power', v: 1, dims: {} };
-    const DEF = { power: ['kW', 'W'], apparent: ['kVA', 'VA'], reactive: ['kVAR', 'VAR'], voltage: ['kV', 'V'], current: ['A', 'mA'], resistance: ['kΩ', 'Ω'], energy: ['kWh', 'J'], frequency: ['kHz', 'Hz'], capacitance: ['µF', 'nF'], inductance: ['mH', 'µH'], length: ['mm', 'in'], area: ['m²', 'ft²'], volume: ['L', 'gal'], mass: ['kg', 'lb'], force: ['kN', 'N'], torque: ['N·m', 'lbf·ft'], pressure: ['bar', 'psi'], temperature: ['°C', '°F'], flow: ['m³/h', 'CFM'], bfield: ['µT', 'mG'], illuminance: ['lx', 'fc'], luminance: ['cd/m²', 'fL'], intensity: ['kcd', 'cd'], density: ['kg/m³', 'lb/ft³'], rotation: ['rpm', 'rad/s'], thermcond: ['W/(m·K)', 'BTU/(h·ft·°F)'], tempdiff: ['Δ°C', 'Δ°F'], specheat: ['kJ/(kg·K)', 'BTU/(lb·°F)'] };
+    const dims = ['power', 'apparent', 'reactive', 'voltage', 'current', 'resistance', 'energy', 'frequency', 'capacitance', 'inductance', 'length', 'area', 'volume', 'mass', 'force', 'torque', 'pressure', 'temperature', 'flow', 'bfield', 'illuminance', 'luminance', 'intensity', 'density', 'rotation', 'thermcond', 'tempdiff', 'specheat', 'charge', 'angle', 'time', 'velocity', 'storage', 'acceleration', 'specvolume', 'conductance', 'luminflux', 'dynvisc', 'kinvisc'];
+    const cfg = { dim0: 'power', v: 1, full: true, dims: {} };
+    const DEF = { power: ['kW', 'W'], apparent: ['kVA', 'VA'], reactive: ['kVAR', 'VAR'], voltage: ['kV', 'V'], current: ['A', 'mA'], resistance: ['kΩ', 'Ω'], energy: ['kWh', 'J'], frequency: ['kHz', 'Hz'], capacitance: ['µF', 'nF'], inductance: ['mH', 'µH'], length: ['mm', 'in'], area: ['m²', 'ft²'], volume: ['L', 'gal'], mass: ['kg', 'lb'], force: ['kN', 'N'], torque: ['N·m', 'lbf·ft'], pressure: ['bar', 'psi'], temperature: ['°C', '°F'], flow: ['m³/h', 'CFM'], bfield: ['µT', 'mG'], illuminance: ['lx', 'fc'], luminance: ['cd/m²', 'fL'], intensity: ['kcd', 'cd'], density: ['kg/m³', 'lb/ft³'], rotation: ['rpm', 'rad/s'], thermcond: ['W/(m·K)', 'BTU/(h·ft·°F)'], tempdiff: ['Δ°C', 'Δ°F'], specheat: ['kJ/(kg·K)', 'BTU/(lb·°F)'], charge: ['Ah', 'C'], angle: ['deg', 'rad'], time: ['h', 's'], velocity: ['km/h', 'mph'], storage: ['GiB', 'GB'], acceleration: ['gn', 'm/s²'], specvolume: ['m³/kg', 'L/kg'], conductance: ['mS', 'S'], luminflux: ['klm', 'lm'], dynvisc: ['cP', 'Pa·s'], kinvisc: ['cSt', 'm²/s'] };
     dims.forEach((d) => { cfg.dims[d] = DEF[d]; });
+    /* The 22 CEO categories (build spec section 3). Each physical quantity kind stays a separate quantity under its category: W, VA and var are never merged, nor are the viscosities or the photometric quantities. */
+    const CEO = [['length', 'Length', 'A', ['length']], ['mass', 'Weight and mass', 'A', ['mass']], ['area', 'Area', 'A', ['area']], ['volume', 'Volume', 'A', ['volume']],
+      ['temperature', 'Temperature', 'A', ['temperature', 'tempdiff', 'thermcond', 'specheat']], ['time', 'Time', 'A', ['time']], ['speed', 'Speed', 'A', ['velocity', 'rotation']], ['digital-storage', 'Digital storage', 'A', ['storage']],
+      ['angle', 'Angle', 'A', ['angle']], ['pressure', 'Pressure', 'A', ['pressure']],
+      ['force', 'Force', 'B', ['force']], ['energy', 'Energy and work', 'B', ['energy']], ['power', 'Power', 'B', ['power', 'apparent', 'reactive']], ['torque', 'Torque', 'B', ['torque']], ['density', 'Density', 'B', ['density']],
+      ['flow-rate', 'Flow rate', 'B', ['flow']], ['frequency', 'Frequency', 'B', ['frequency']], ['acceleration', 'Acceleration', 'B', ['acceleration']], ['viscosity', 'Viscosity', 'B', ['dynvisc', 'kinvisc']], ['specific-volume', 'Specific volume', 'B', ['specvolume']],
+      ['electrical', 'Electrical units', 'C', ['voltage', 'current', 'resistance', 'conductance', 'capacitance', 'inductance', 'charge', 'bfield']], ['photometry', 'Lighting and photometry', 'C', ['illuminance', 'luminance', 'luminflux', 'intensity']]];
+    cfg.groups = CEO.map(([id, label, tier, ds]) => ({ id, label, tier, dims: ds }));
+    cfg.labels = {}; dims.forEach((d) => { cfg.labels[d] = DIM_LABEL[d]; });
+    CEO_GROUPS = { groups: cfg.groups, dims };
     const h1 = 'Conversion Centre', faq = [
       ['Can I convert amps to kW with a unit converter?', 'No. Amps measure current and kW measures power. Going from one to the other needs the voltage and, for AC, the power factor and number of phases. The Elecmetric amps to kW calculator covers DC, single-phase and three-phase.'],
       ['Why does the converter keep kW, kVA and kVAR apart?', 'They are different quantities: real, apparent and reactive power. A fixed factor between them would be wrong. kVA to kW depends on the power factor of the load.'],
@@ -862,11 +1134,15 @@ function build(H) {
       '.cc-i{position:absolute;left:13px;top:14px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px var(--body);color:hsl(var(--h) 65% 30%);background:hsl(var(--h) 80% 92%)}.cc-c b{display:block;font-size:15px}.cc-c small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;line-height:1.4}.cc-c em{display:block;margin-top:6px;font:500 11.5px var(--mono);font-style:normal;color:var(--gold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-c[hidden]{display:none}' +
       '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc-i{color:hsl(var(--h) 80% 82%);background:hsl(var(--h) 40% 22%)}}:root[data-theme="dark"] .cc-i{color:hsl(var(--h) 80% 82%);background:hsl(var(--h) 40% 22%)}' +
       '.cc-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}.cc-help a{display:block;padding:14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}.cc-help a:hover{border-color:var(--gold)}.cc-help b{display:block}.cc-help small{color:var(--muted)}' +
-      'details.cc-ex{margin-top:14px}details.cc-ex summary{cursor:pointer;font-weight:600}@media (max-width:640px){.cc-g,.cc-help{grid-template-columns:minmax(0,1fr)}.cc-c{min-width:0}.cc-bar{position:static}}</style>';
+      'details.cc-ex{margin-top:14px}details.cc-ex summary{cursor:pointer;font-weight:600}@media (max-width:640px){.cc-g,.cc-help{grid-template-columns:minmax(0,1fr)}.cc-c{min-width:0}.cc-bar{position:static}}.cc-cs{margin-top:16px}.cc-cs h2{margin-top:0}.cc .cs-g{grid-template-columns:.8fr .8fr 1.2fr .8fr}@media (max-width:640px){.cc .cs-g{grid-template-columns:minmax(0,1fr)}}</style>';
     const finder = '<div class="cc-bar" role="search"><div class="cc-s"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.5 12.5L16 16"/></svg><input id="cc-q" type="search" autocomplete="off" placeholder="Find a converter: kW, psi, torque, AWG, dBm, hex…" aria-label="Find a converter"></div>' +
       '<div class="cc-t" id="cc-t" role="group" aria-label="Filter by group">' + tabs.map(([k, t], i) => '<button type="button" data-k="' + k + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(t) + '</button>').join('') + '</div><p class="cc-n" id="cc-n" aria-live="polite"></p></div>';
     const filterJs = '<script>(function(){var q=document.getElementById("cc-q"),t=document.getElementById("cc-t"),n=document.getElementById("cc-n");if(!q)return;var cards=[].slice.call(document.querySelectorAll(".cc-c")),k="all";function run(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean),c=0;cards.forEach(function(x){var ref=x.dataset.k==="reference",ok=(k==="all"?(!ref||w.length>0):x.dataset.k===k)&&w.every(function(y){return x.dataset.s.indexOf(y)>=0});x.hidden=!ok;if(ok)c++});n.textContent=(w.length||k!=="all")?(c?c+" converter"+(c===1?"":"s")+" shown":"No converter matches. Try a unit symbol such as kW or psi, or use the calculators below."):""}q.addEventListener("input",run);t.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;k=b.dataset.k;[].forEach.call(t.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});run()});document.addEventListener("keydown",function(e){if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}})})();</script>';
-    const body = head() + '<main class="w cc"><h1>' + esc(h1) + '</h1><p class="lede">Convert electrical and engineering units with the factor shown. Each quantity converts only within itself, because turning amps into kW or kVA into kW is a calculation, not a unit change.</p>' + widget(cfg) +
+    const cableHtml = '<section class="card cc-cs" aria-label="Cable size: AWG, SWG, kcmil and mm²"><h2>Cable size: AWG, SWG, kcmil and mm²</h2><p>AWG and SWG sizes are standard steps, so a size in mm² maps to the nearest standard size and is not an exact conversion. The same number is a different wire in AWG and SWG. IEC cable sizes (1.5, 2.5, 4, 6, 10 mm² and so on) are different steps from AWG. Check current rating and voltage drop for the actual installation.</p>' +
+      '<div class="tgrid cs-g"><div><label for="cs-sys">Gauge system</label><select id="cs-sys"><option value="AWG">AWG</option><option value="SWG">SWG</option></select></div><div><label for="cs-awg">Size</label><select id="cs-awg"><option value="10" selected>10</option></select></div><div><label for="cs-a">Or a size to look up</label><div class="trow"><input id="cs-a" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><div><label for="cs-u">Unit</label><select id="cs-u"><option value="mm²">mm²</option><option value="kcmil">kcmil</option></select></div></div>' +
+      '<p id="cs-out" aria-live="polite"></p><p id="cs-res" aria-live="polite"></p><p>' + chip('wire-gauge-converter.html', 'AWG and SWG charts') + chip('../pages/wire-gauge.html', 'AWG to mm² calculator') + '</p></section>';
+    const cableScript = '<script>' + convNum.toString() + '\n' + cableInit.toString() + '\ndocument.addEventListener("DOMContentLoaded", function () { cableInit(window.Engine, document); });</script>';
+    const body = head() + '<main class="w cc"><h1>' + esc(h1) + '</h1><p class="lede">Convert electrical and engineering units with the factor shown. Each quantity converts only within itself, because turning amps into kW or kVA into kW is a calculation, not a unit change.</p>' + widget(cfg) + cableHtml +
       '<h2>Most used conversions</h2>' + mostHtml +
       '<h2>Find the right converter</h2>' + finder + '<div class="cc-g" id="cc-g">' + qtyCards + numCards + refCards + '</div>' +
       '<h2>Is it a conversion or a calculation?</h2><p>If the two quantities are different things, a unit factor cannot connect them. These have their own calculators with the formula and working shown.</p><div class="cc-help">' +
@@ -875,10 +1151,10 @@ function build(H) {
       '<h2>All popular conversions</h2><p>' + DIRS.map((d) => chip(d.slug + '.html', d.from + ' to ' + d.to)).join('') + '</p>' +
       faqHtml(faq) +
       '<h2>Related</h2><p>' + chip('../pages/index.html', 'All electrical conversions') + chip('../calculators/', 'Engineering calculators') + chip('../calculators/all-tools/', 'All Tools') + '</p></main>' + FOOT('../');
-    pages['index.html'] = page('index', h1, desc, body, ld(h1, 'index', desc, faq) + styleHead + hubStyle, script(cfg) + filterJs, { url: BASE ? url('index') : '', prefix: '../' });
+    pages['index.html'] = page('index', h1, desc, body, ld(h1, 'index', desc, faq) + styleHead + hubStyle, script(cfg) + filterJs + cableScript, { url: BASE ? url('index') : '', prefix: '../' });
     meta.push({ slug: 'index', title: h1 + ' | Elecmetric', desc, kind: 'hub', dims });
   }
-  return { pages, meta, slugs: Object.keys(pages).map((f) => f.replace(/\.html$/, '')) };
+  return { pages, meta, moved: REF.moved, slugs: Object.keys(pages).map((f) => f.replace(/\.html$/, '')) };
 }
 
-module.exports = { build, baseConvert, sciNotation, dmsToDec, decToDms, powerLevel, dbRatio, binaryCalc, siPrefix, numInit, convNum, convInit, CATS, DIRS, DIM_LABEL, NOTE };
+module.exports = { get CEO_GROUPS() { return CEO_GROUPS; }, build, cableInit, baseConvert, sciNotation, dmsToDec, decToDms, powerLevel, dbRatio, binaryCalc, siPrefix, numInit, convNum, convInit, CATS, DIRS, DIM_LABEL, NOTE };

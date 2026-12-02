@@ -1,0 +1,1075 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><title>Universal Triangle Solver: SSS SAS ASA AAS SSA | Elecmetric</title><meta name="description" content="Solve any triangle from three known values: SSS, SAS, ASA, AAS or SSA, with both SSA triangles shown. Sides, angles, area, perimeter and steps."><meta property="og:title" content="Universal Triangle Solver: SSS SAS ASA AAS SSA | Elecmetric"><meta property="og:description" content="Solve any triangle from three known values: SSS, SAS, ASA, AAS or SSA, with both SSA triangles shown. Sides, angles, area, perimeter and steps."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Universal Triangle Solver: SSS SAS ASA AAS SSA | Elecmetric"><meta name="twitter:description" content="Solve any triangle from three known values: SSS, SAS, ASA, AAS or SSA, with both SSA triangles shown. Sides, angles, area, perimeter and steps."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>#tr .ns-card{padding:16px 16px 18px}#tr .ns-l,#tr label.ns-l{display:block;font-weight:600;font-size:13px;margin:0 0 4px}#tr .ns-in,#tr .ns-sel{display:block;width:100%;box-sizing:border-box;font:500 18px/1.3 var(--mono);padding:10px 12px;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}#tr .ns-sel{font:500 15px var(--body)}#tr .ns-in:focus,#tr .ns-sel:focus{outline:2px solid var(--gold);outline-offset:1px}#tr .ns-in.bad{border-color:var(--err)}#tr .ns-msg{min-height:1.4em;margin:8px 0 4px;color:var(--err)}#tr .ns-act{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px;align-items:center}#tr .btn2,#tr .chipb{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:38px;cursor:pointer}#tr .btn2:hover,#tr .chipb:hover{background:var(--field)}#tr .chipb{border-radius:999px;padding:5px 12px;min-height:32px;font-weight:500;margin:3px 4px 3px 0}#tr .btn2:focus-visible,#tr .chipb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#tr .ns-try{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}#tr .tr-grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:14px 0 4px}#tr .tr-f[hidden]{display:none}#tr .tr-role{display:block;font-size:12px;color:var(--muted);min-height:1.2em;margin-top:3px}#tr .tr-f.used .tr-role{color:var(--navy);font-weight:600}#tr .tr-f.used .ns-in{border-color:var(--navy)}#tr .tr-opts{display:grid;gap:12px;grid-template-columns:1.4fr 1fr 1fr;margin:14px 0 0;align-items:end}#tr .tr-opts .mseg button{flex:1 1 90px}#tr .tr-status{margin:10px 0 0;font-size:14px}#tr .tr-status b{font-family:var(--mono);color:var(--num)}#tr .tr-note{border-left:4px solid var(--gold);background:var(--gold-fill);padding:8px 12px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}#tr .tr-sol{margin:14px 0}#tr .tr-sol h2{margin:0 0 4px}#tr .tr-cols{display:grid;gap:18px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}#tr .tr-fig{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px}#tr .tr-fig svg{display:block;width:100%;height:auto}#tr .tr-sum{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#tr .tr-pill{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:3px 12px;font-size:13px}#tr .tr-pill b{font-family:var(--mono);color:var(--num)}#tr .tr-pill.hi{border-color:var(--gold);background:var(--gold-fill)}#tr table.ns-t{margin:6px 0 10px}#tr table.ns-t th,#tr table.ns-t td{padding:6px 10px;text-align:left;font-size:14px}#tr table.ns-t td.v{font:600 15px var(--mono);color:var(--num);white-space:nowrap}#tr table.ns-t td.v small{display:block;font:500 11px var(--mono);color:var(--muted)}#tr table.ns-t td.g{font-size:12px;color:var(--muted)}#tr table.ns-t tr.giv td.v{background:var(--gold-fill)}#tr details.tr-more{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:var(--surface)}#tr details.tr-more summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14px}#tr ol.steps{font:14px/1.55 var(--mono);padding-left:26px}#tr ol.steps li{overflow-wrap:anywhere;margin:0 0 4px}#tr h3{margin:14px 0 4px}#tr .nu-hist{list-style:none;margin:0 0 8px;padding:0}#tr .tr-err{color:var(--err);font-weight:600}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}code{font-family:var(--mono)}[hidden]{display:none!important}@media(max-width:820px){#tr .tr-cols{grid-template-columns:1fr}#tr .tr-opts{grid-template-columns:1fr 1fr}#tr .tr-opts>:first-child{grid-column:1/-1}}@media(max-width:560px){#tr .tr-grid{grid-template-columns:1fr 1fr}}@media print{header,.fb,#related,#faq,#cases,#ssa,#validation,#example,#verification,#limits,.ns-try,.ns-act,.ns-card,.jump,footer,.totop,.crumbs{display:none!important}#tr #tr-in{display:none}}</style><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}
+a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}
+a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}
+a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}
+a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}
+a.chip:active{box-shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}}
+:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0 0 26px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.mf-logo{display:block;flex:none;line-height:0;border-radius:12px}
+.mf-logo img{display:block;height:46px;width:auto;max-width:100%;background:#fff;border-radius:10px;padding:5px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
+.mf-logo:hover img{transform:translateY(-1px);box-shadow:0 5px 16px rgba(2,16,42,.5),0 0 0 1px rgba(255,255,255,.7)}
+.mf-tag{margin:0;flex:1 1 260px;max-width:56ch;color:#DCE5F5;font-size:14px;line-height:1.5}
+.mf-tag b{display:block;margin-bottom:2px;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}
+@media(max-width:600px){.mf-brand{gap:12px;margin-bottom:22px;padding-bottom:20px}.mf-logo img{height:42px}}
+.mf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid,.mf-brand{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style id="em-ux1">.ns-f:has(>.mseg){grid-column:1/-1}main.w{max-width:1080px}.ns-card .mseg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.ns-card .mseg button{flex:1 1 150px;font:600 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}.ns-card .mseg button:hover{border-color:var(--orange);background:var(--field)}.ns-card .mseg button[aria-checked="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--orange)}.ns-card .mseg button:focus-visible,.ns-try .try-tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ns-card .ns-try:not([role]){margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.ns-try .try-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:6px}.ns-try .try-h .ns-l{margin:0}.ns-try .try-tabs{display:flex;flex-wrap:wrap;gap:6px}.ns-try .try-tabs button{font:600 12px var(--body);color:var(--muted);background:transparent;border:0;border-bottom:2px solid transparent;padding:6px 8px;cursor:pointer}.ns-try .try-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--orange)}.ns-try .chipb[hidden]{display:none}@media(max-width:700px){.ns-card .mseg button{flex:1 1 calc(50% - 8px)}}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}@media print{.fmodes{display:none}}#tr .tr-grid>*,#tr .tr-two>*,#tr .tr-cols>*,#tr .tr-grp>*{min-width:0}#tr .tw{max-width:100%;overflow-x:auto}#tr .tr-fig svg{max-width:100%}</style><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../nav.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/mathematics/">Mathematics</a></li><li><a href="../../categories/mathematics/#geometry">Geometry</a></li><li><span aria-current="page">Universal Triangle Solver</span></li></ol></nav><h1>Universal Triangle Solver</h1><p class="lede">Solve any triangle from three known values. Choose the case you know (SSS, SAS, ASA, AAS or SSA) or let the page detect it. When two different triangles fit the same values, both are shown. Calculate. Solve. Visualise.</p><nav class="fmodes noprint" aria-label="Triangle calculator modes"><span class="ns-l">Triangle Calculator</span><a class="chip on" href="../universal-triangle-solver/" aria-current="page">01 Triangle Solver</a><a class="chip" href="../right-triangle-solver/">02 Right Triangle</a><a class="chip" href="../triangle-area-perimeter-calculator/">03 Area &amp; Perimeter</a><a class="chip" href="../heights-medians-bisectors-calculator/">04 Heights &amp; Medians</a><a class="chip" href="../inradius-circumradius-calculator/">05 Incircle &amp; Circumcircle</a><a class="chip" href="../triangle-classification-calculator/">06 Classification</a><a class="chip" href="../geometry-visualizer/">07 Visualizer</a></nav><nav class="jump" aria-label="On this page"><a class="chip" href="#cases">The five cases</a><a class="chip" href="#ssa">The SSA case</a><a class="chip" href="#validation">Validation</a><a class="chip" href="#example">Worked example</a><a class="chip" href="#faq">FAQ</a><a class="chip" href="#related">Related</a></nav><div id="tr"><section class="card ns-card" id="tr-in" aria-label="Triangle solver inputs">
+<span class="ns-l" id="tr-cfg-l">What do you know?</span><div class="mseg" role="radiogroup" aria-labelledby="tr-cfg-l" id="tr-cfg"></div>
+<p class="note" id="tr-cfg-hint"></p>
+<div class="tr-grid"><div class="tr-f" data-k="a"><label for="tr-a" class="ns-l" id="tr-a-l">Side a</label><input id="tr-a" class="ns-in" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="tr-msg" placeholder="length"><span class="tr-role" id="tr-a-r"></span></div><div class="tr-f" data-k="b"><label for="tr-b" class="ns-l" id="tr-b-l">Side b</label><input id="tr-b" class="ns-in" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="tr-msg" placeholder="length"><span class="tr-role" id="tr-b-r"></span></div><div class="tr-f" data-k="c"><label for="tr-c" class="ns-l" id="tr-c-l">Side c</label><input id="tr-c" class="ns-in" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="tr-msg" placeholder="length"><span class="tr-role" id="tr-c-r"></span></div><div class="tr-f" data-k="A"><label for="tr-A" class="ns-l" id="tr-A-l">Angle A</label><input id="tr-A" class="ns-in" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="tr-msg" placeholder="angle"><span class="tr-role" id="tr-A-r"></span></div><div class="tr-f" data-k="B"><label for="tr-B" class="ns-l" id="tr-B-l">Angle B</label><input id="tr-B" class="ns-in" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="tr-msg" placeholder="angle"><span class="tr-role" id="tr-B-r"></span></div><div class="tr-f" data-k="C"><label for="tr-C" class="ns-l" id="tr-C-l">Angle C</label><input id="tr-C" class="ns-in" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="tr-msg" placeholder="angle"><span class="tr-role" id="tr-C-r"></span></div></div>
+<div class="tr-opts"><div><span class="ns-l" id="tr-unit-l">Angle unit</span><div class="mseg" role="radiogroup" aria-labelledby="tr-unit-l" id="tr-unit"></div></div>
+<div><label class="ns-l" for="tr-len">Length unit</label><select id="tr-len" class="ns-sel"><option value="">Unitless</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">inches</option><option value="ft">feet</option></select></div>
+<div><label class="ns-l" for="tr-dp">Decimal places</label><select id="tr-dp" class="ns-sel"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div></div>
+<p class="note ns-msg" id="tr-msg" role="status"></p>
+<div class="ns-act"><button type="button" class="btn2" data-act="reset">Reset</button><button type="button" class="btn2" data-act="clear">Clear values</button></div>
+<div class="ns-try" id="tr-try"><span class="ns-l">Try</span>
+<button type="button" class="chipb" data-ex='{"cfg":"sss","unit":"deg","a":"3","b":"4","c":"5"}'>3, 4, 5 (SSS)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"sss","unit":"deg","a":"5","b":"6","c":"7"}'>5, 6, 7 (SSS)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"sas","unit":"deg","a":"7","b":"9","C":"60"}'>7, 9, 60° (SAS)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"asa","unit":"deg","c":"10","A":"50","B":"60"}'>c 10, A 50°, B 60° (ASA)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"aas","unit":"deg","a":"10","A":"50","B":"60"}'>a 10, A 50°, B 60° (AAS)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"ssa","unit":"deg","a":"10","b":"12","A":"30"}'>a 10, b 12, A 30° (two triangles)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"ssa","unit":"deg","a":"12","b":"10","A":"30"}'>a 12, b 10, A 30° (one triangle)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"ssa","unit":"deg","a":"4","b":"10","A":"30"}'>a 4, b 10, A 30° (none)</button>
+<button type="button" class="chipb" data-ex='{"cfg":"aas","unit":"deg","a":"1","A":"30","B":"60"}'>30-60-90</button>
+<button type="button" class="chipb" data-ex='{"cfg":"sas","unit":"rad","a":"3","b":"4","C":"pi/2"}'>3, 4, π/2 rad</button>
+<button type="button" class="chipb" data-ex='{"cfg":"sss","unit":"deg","a":"1","b":"2","c":"3"}'>1, 2, 3 (invalid)</button></div>
+<noscript><p class="note">This tool needs JavaScript. Nothing is sent anywhere.</p></noscript></section>
+<div id="tr-out" aria-live="polite"></div>
+<section class="card" id="tr-dl-card" hidden><div class="ns-act"><span class="ns-l">Export</span><button type="button" class="btn2" data-dl="txt">TXT</button><button type="button" class="btn2" data-dl="csv">CSV</button><button type="button" class="btn2" data-dl="json">JSON</button><button type="button" class="btn2" data-act="copy">Copy results</button><button type="button" class="btn2" data-act="print">Print report</button><button type="button" class="btn2" data-act="save">Save to history</button></div><p class="sr-only" id="tr-note" role="status" aria-live="polite"></p></section>
+<section class="card" id="tr-work-card" hidden><h2>Working</h2><div id="tr-steps"></div></section>
+<section class="card"><h2>History</h2><ul class="nu-hist" id="tr-hist"></ul><button type="button" class="btn2" id="tr-hclear" data-act="hclear" hidden>Clear history</button><p class="note">Kept only in this browser. Up to 10 calculations.</p></section></div>
+<section id="cases"><h2>The five cases</h2>
+<p>Three known values fix a triangle. The letters say which values you know: S is a side, A is an angle, and the order is the order around the triangle.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Scrollable table: the five triangle cases"><table><thead><tr><th>Case</th><th>You know</th><th>Method used</th><th>Triangles that fit</th></tr></thead><tbody>
+<tr><td>SSS</td><td>Three sides</td><td>Law of cosines, in its half-angle form</td><td>One, if the triangle inequality holds</td></tr>
+<tr><td>SAS</td><td>Two sides and the angle between them</td><td>Law of cosines for the third side, then the other two angles</td><td>Always one</td></tr>
+<tr><td>ASA</td><td>Two angles and the side between them</td><td>Third angle from the 180° sum, then the law of sines</td><td>One, if the angles total less than 180°</td></tr>
+<tr><td>AAS</td><td>Two angles and a side not between them</td><td>Third angle from the 180° sum, then the law of sines</td><td>One, if the angles total less than 180°</td></tr>
+<tr><td>SSA</td><td>Two sides and an angle opposite one of them</td><td>Law of sines, both possible angles tested</td><td>None, one or two</td></tr></tbody></table></div>
+<p class="note">Three angles with no side are refused: they fix the shape of a triangle, not its size.</p></section>
+<section id="ssa"><h2>The ambiguous SSA case</h2>
+<p>With two sides and an angle opposite one of them, the second side can swing to meet the base in two places. Call the known angle A (opposite side a), the other known side b, and h = b sin A the height from the far vertex.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Scrollable table: SSA outcomes"><table><thead><tr><th>Angle A</th><th>Side a compared with b and h</th><th>Triangles</th></tr></thead><tbody>
+<tr><td>Acute</td><td>a &lt; h</td><td>None: side a cannot reach the base</td></tr>
+<tr><td>Acute</td><td>a = h</td><td>One, a right triangle</td></tr>
+<tr><td>Acute</td><td>h &lt; a &lt; b</td><td><b>Two</b>: the second angle can be acute or obtuse</td></tr>
+<tr><td>Acute</td><td>a ≥ b</td><td>One</td></tr>
+<tr><td>Right or obtuse</td><td>a &gt; b</td><td>One</td></tr>
+<tr><td>Right or obtuse</td><td>a ≤ b</td><td>None</td></tr></tbody></table></div>
+<p>Example: a = 10, b = 12 and A = 30° gives h = 6. Since 6 &lt; 10 &lt; 12, two triangles fit. In one, B = 36.8699° and c = 18.3923. In the other, B = 143.1301° and c = 2.3923. The solver shows both, each with its own sides, angles, area and drawing.</p></section>
+<section id="validation"><h2>What the solver checks</h2>
+<ul><li>Every side is greater than zero. Every angle is greater than 0° and less than 180° (π radians).</li>
+<li>For three sides, the two shorter ones must add up to more than the longest. A flat triangle (the sum equals the longest side to within 1 part in 10<sup>12</sup>) is named as degenerate, not solved.</li>
+<li>For two angles, the total must be less than 180° so a third angle remains.</li>
+<li>For SSA, the sine of the unknown angle is computed first. If it is above 1 by more than 10<sup>-12</sup> there is no triangle. If it is within 10<sup>-12</sup> of 1 it is treated as exactly 1 and the right-angle triangle is returned. Anything else is never rounded into a triangle.</li>
+<li>Exactly three values are required. Four or more are refused, because extra values would not be cross-checked.</li>
+<li>Sides must lie between 10<sup>-60</sup> and 10<sup>60</sup>, so no intermediate square can overflow.</li></ul>
+<p class="note">Angles are held unrounded in radians inside the calculator; rounding happens only when a result is shown. Two sides count as equal when they differ by less than 1 part in 10<sup>9</sup>, and an angle counts as 90° when it is within 10<sup>-9</sup> radian of it.</p></section>
+<section id="example"><h2>Worked example: SAS</h2>
+<p>Two sides a = 7 and b = 9 with the angle C = 60° between them.</p>
+<ol class="steps"><li>Third side by the law of cosines: c² = a² + b² − 2ab cos C = 49 + 81 − 2 × 7 × 9 × cos 60° = 67, so c = √67 = 8.18535.</li>
+<li>Angle A from tan A = a sin C / (b − a cos C) = 7 sin 60° / (9 − 7 cos 60°), so A = 47.7837°.</li>
+<li>Angle B = 180° − A − C = 72.2163°.</li>
+<li>Area = ½ ab sin C = 27.2798. Perimeter = 24.1854.</li></ol></section>
+<section id="verification"><h2>How this page is checked</h2>
+<p class="note">Engineering reference. The engine is run against 258 reference cases that were rebuilt as vertex coordinates in 50-digit arithmetic from the typed values alone (circle intersection, vector layout, ray intersection, a quadratic for SSA), with every property read from the coordinates. That is a different route from the law of cosines and the law of sines used here. The same author wrote both, so this is not an independent review.</p></section>
+<section id="limits"><h2>Limits of this calculator</h2>
+<p>Lengths share one unit and are not converted; the unit you pick only labels the results. The exact forms (a radical such as √67) are given only for integer or two-decimal sides and, for SAS, an included angle of 60°, 90° or 120°. Results are for study and estimating, not a substitute for a survey or a design check.</p></section>
+<section id="faq"><h2>Questions</h2>
+<h3>Which three values do I need?</h3><p>Any three that include at least one side: three sides (SSS), two sides and the angle between them (SAS), two angles and the side between them (ASA), two angles and another side (AAS), or two sides and an angle opposite one of them (SSA).</p>
+<h3>Why are three angles not enough?</h3><p>Triangles of every size share the same angles. 60°, 60°, 60° describes an equilateral triangle of any side length, so one side is needed to fix the size.</p>
+<h3>What is the ambiguous case?</h3><p>With SSA, two different triangles can satisfy the same values. This page shows both when they exist, and says so when none or only one fits.</p>
+<h3>Can I enter angles in radians?</h3><p>Yes. Switch the angle unit to Radians and type a number such as 1.0472 or an expression such as pi/3 or π/4.</p>
+<h3>Why does it say "not a triangle"?</h3><p>The two shorter sides must add up to more than the longest. For 1, 2 and 3 they add up to exactly 3, which gives a flat line, not a triangle.</p>
+<h3>Why does it refuse four values?</h3><p>A triangle is fixed by three values. A fourth value would either repeat what the others already say or contradict them, so the solver asks you to clear it rather than guess.</p>
+<h3>Is anything sent to a server?</h3><p>The calculator runs in your browser. This page also loads Google Tag Manager; data collected by tags depends on its configuration.</p></section>
+<section id="related"><h2>Related Calculators and Tools</h2><p><a class="chip" href="../triangle-calculator/">Triangle Calculator (three sides)</a><a class="chip" href="../pythagorean-theorem-calculator/">Pythagorean Theorem Calculator</a><a class="chip" href="../trig-functions/">Trigonometric Functions</a><a class="chip" href="../area-calculator/">Area Calculator</a><a class="chip" href="../circle-calculator/">Circle Calculator</a><a class="chip" href="../volume-surface-area/">Volume and Surface Area</a><a class="chip" href="../square-root-calculator/">Square Root Calculator</a><a class="chip" href="../scientific-calculator/">Scientific Calculator</a><a class="chip" href="../../converters/degrees-to-radians.html">Degrees to Radians</a><a class="chip" href="../../converters/radians-to-degrees.html">Radians to Degrees</a><a class="chip" href="../../converters/angle-converter.html">Angle Converter</a></p></section></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../index.html#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a class="em-planned" href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a class="em-planned" href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>Developed by Elecmetric. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>/* Elecmetric Triangle Geometry Engine (Triangle Calculator, Mode 01 to 07).
+   One file, no dependencies, no DOM. Inlined into each triangle page; required by tests/triangle_test.js.
+
+   Conventions
+   - Sides a, b, c are opposite angles A, B, C. Angles are kept in radians internally, unrounded.
+   - Vertices: B = (0,0), C = (a,0), A = (c cos B, c sin B).
+   - Documented tolerances (relative unless stated):
+       TOL_DEGENERATE  1e-12  a+b-c at or below this share of the longest side is a flat (degenerate) triangle
+       TOL_ASIN        1e-12  an arcsine argument above 1 by no more than this is clamped to 1 (a right-angle SSA case)
+       TOL_ANGLE_SUM   1e-12  radians, margin for "angle sum below 180 degrees"
+       TOL_EQUAL_SIDES 1e-9   two sides are called equal when they differ by less than this share of the longer
+       TOL_RIGHT       1e-9   an angle is called 90 degrees when it is within this many radians of pi/2
+   - Nothing is silently repaired: invalid geometry returns { ok:false, error }.                                  */
+(function (root) {
+  'use strict';
+  var PI = Math.PI, DEG = PI / 180;
+  var LIM_MIN = 1e-60, LIM_MAX = 1e60;     /* a side outside this range would overflow the squared and fourth-power terms: refused, not wrapped */
+  var TOL = { degenerate: 1e-12, asin: 1e-12, angleSum: 1e-12, equalSides: 1e-9, right: 1e-9 };
+
+  /* ---------- units ---------- */
+  var LEN = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144 };
+  function lenFactor(from, to) { return LEN[from] / LEN[to]; }
+  function toRad(v, unit) { return unit === 'rad' ? v : v * DEG; }
+  function fromRad(v, unit) { return unit === 'rad' ? v : v / DEG; }
+
+  /* ---------- parsing ---------- */
+  /* Accepts 1.5, 1,5? no: a comma is not a decimal mark here. Accepts 1e-3, pi, pi/2, 2pi/3, π/4 for radians. */
+  function parseNum(text, allowPi) {
+    var s = String(text == null ? '' : text).trim().replace(/\u03c0/g, 'pi').replace(/\s+/g, '');
+    if (s === '') return { empty: true };
+    if (allowPi && /pi/i.test(s)) {
+      var m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)?\*?pi(?:\/([+-]?(?:\d+\.?\d*|\.\d+)))?$/i.exec(s);
+      if (!m) return { error: '\u2018' + text + '\u2019 is not a number. Use a number such as 1.5 or an expression such as pi/2.' };
+      var k = m[1] === undefined || m[1] === '' ? 1 : parseFloat(m[1]), d = m[2] === undefined ? 1 : parseFloat(m[2]);
+      if (d === 0) return { error: 'Division by zero in \u2018' + text + '\u2019.' };
+      return { v: k * PI / d };
+    }
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return { error: '\u2018' + text + '\u2019 is not a number. Use digits only, for example 12.5.' };
+    var v = parseFloat(s);
+    if (!isFinite(v)) return { error: '\u2018' + text + '\u2019 is too large.' };
+    return { v: v };
+  }
+
+  /* ---------- stable helpers ---------- */
+  /* Kahan's area formula: sides sorted a >= b >= c, brackets kept as written. Stable for needle triangles. */
+  function heron(a, b, c) {
+    var m = Math.max(a, b, c), t = [a / m, b / m, c / m].sort(function (x, y) { return y - x; }), x = t[0], y = t[1], z = t[2];   /* scaled by the longest side, so nothing overflows */
+    var q = (x + (y + z)) * (z - (x - y)) * (z + (x - y)) * (x + (y - z));
+    return q <= 0 ? 0 : Math.sqrt(q) / 4 * m * m;
+  }
+  function acosClamp(x) { return Math.acos(x > 1 ? 1 : x < -1 ? -1 : x); }
+
+  /* ---------- building a full triangle from a consistent set ---------- */
+  function mk(a, b, c, A, B, C) { return { a: a, b: b, c: c, A: A, B: B, C: C }; }
+  var SIDE = ['a', 'b', 'c'], ANG = ['A', 'B', 'C'];
+
+  /* s - a, s - b, s - c and s for given sides, without the cancellation of s - a when a is close to b + c.
+     Sorted x >= y >= z:  s-x = (z-(x-y))/2,  s-y = (z+(x-y))/2,  s-z = (x+(y-z))/2,  s = (x+(y+z))/2   (Kahan's brackets) */
+  function sParts(a, b, c) {
+    var idx = [0, 1, 2], v = [a, b, c];
+    idx.sort(function (i, j) { return v[j] - v[i]; });
+    var x = v[idx[0]], y = v[idx[1]], z = v[idx[2]], out = [0, 0, 0];
+    out[idx[0]] = (z - (x - y)) / 2; out[idx[1]] = (z + (x - y)) / 2; out[idx[2]] = (x + (y - z)) / 2;
+    return { sa: out[0], sb: out[1], sc: out[2], s: (x + (y + z)) / 2 };
+  }
+  /* SSS: half-angle form with the stable s - side values, so small angles keep their digits */
+  function fromSSS(a, b, c) {
+    var p = sParts(a, b, c), s = p.s, sa = p.sa, sb = p.sb, sc = p.sc;
+    var A = 2 * Math.atan2(Math.sqrt(sb * sc), Math.sqrt(s * sa));
+    var B = 2 * Math.atan2(Math.sqrt(sa * sc), Math.sqrt(s * sb));
+    var C = 2 * Math.atan2(Math.sqrt(sa * sb), Math.sqrt(s * sc));
+    var t = mk(a, b, c, A, B, C); t.mode = 'sss'; return t;
+  }
+  /* SAS: sides at indexes p,q with the included angle at index r (opposite the third side). */
+  function fromSAS(sp, sq, R, p, q, r) {
+    /* c^2 = (p - q)^2 + 4 p q sin^2(R/2): the same cosine law without the cancellation of p^2 + q^2 - 2pq cos R for a small R */
+    var hs = Math.sin(R / 2), sr = Math.sqrt((sp - sq) * (sp - sq) + 4 * sp * sq * hs * hs);
+    /* sq - sp cos R = (sq - sp) + 2 sp sin^2(R/2): no cancellation for a small R */
+    var P = Math.atan2(sp * Math.sin(R), (sq - sp) + 2 * sp * hs * hs);
+    var Q = Math.atan2(sq * Math.sin(R), (sp - sq) + 2 * sq * hs * hs);
+    var S = [0, 0, 0], An = [0, 0, 0];
+    S[p] = sp; S[q] = sq; S[r] = sr; An[p] = P; An[q] = Q; An[r] = R;
+    return mk(S[0], S[1], S[2], An[0], An[1], An[2]);
+  }
+  /* All three angles known and one side: law of sines. idx is the side index, ang the angles array. */
+  function fromAngles(An, idx, side) {
+    var sn = sines(An[0], An[1], An[2]), k = side / sn[idx];
+    return mk(k * sn[0], k * sn[1], k * sn[2], An[0], An[1], An[2]);
+  }
+
+  /* ---------- validation of the six fields ---------- */
+  /* vals: { a,b,c,A,B,C } numbers or null; angles already in radians. Returns { ok, error } or { ok, kind, known } */
+  function detect(vals) {
+    var sides = [], angs = [], i;
+    for (i = 0; i < 3; i++) { if (vals[SIDE[i]] != null) sides.push(i); if (vals[ANG[i]] != null) angs.push(i); }
+    var n = sides.length + angs.length;
+    if (n < 3) return { ok: false, error: 'Enter three known values (' + n + ' entered). At least one must be a side.' };
+    if (n > 3) return { ok: false, error: 'Enter exactly three known values (' + n + ' entered). A triangle is fixed by three; extra values are not cross-checked. Clear the others.' };
+    if (!sides.length) return { ok: false, scale: true, error: 'Three angles fix the shape of a triangle, not its size. Enter at least one side length.' };
+    var kind;
+    if (sides.length === 3) kind = 'SSS';
+    else if (sides.length === 2) {
+      var inc = 3 - sides[0] - sides[1];            /* index of the included angle (opposite the unknown side) */
+      kind = angs[0] === inc ? 'SAS' : 'SSA';
+    } else {
+      var oppOfSide = sides[0];                      /* the side's opposite angle has the same index */
+      kind = angs.indexOf(oppOfSide) >= 0 ? 'AAS' : 'ASA';
+    }
+    return { ok: true, kind: kind, sides: sides, angs: angs };
+  }
+
+  /* ---------- the universal solver ---------- */
+  /* solve({ a,b,c,A,B,C, angleUnit:'deg'|'rad' }) -> { ok, kind, solutions:[tri...], notes:[], steps:[[]...] } */
+  function solve(inp) {
+    var unit = inp.angleUnit === 'rad' ? 'rad' : 'deg', vals = {}, i, k;
+    for (i = 0; i < 3; i++) {
+      k = SIDE[i]; vals[k] = inp[k] == null || inp[k] === '' ? null : +inp[k];
+      k = ANG[i]; vals[k] = inp[k] == null || inp[k] === '' ? null : toRad(+inp[k], unit);
+    }
+    for (i = 0; i < 3; i++) {
+      k = SIDE[i]; if (vals[k] != null) { if (!isFinite(vals[k])) return { ok: false, error: 'Side ' + k + ' is not a finite number.' }; if (vals[k] <= 0) return { ok: false, error: 'Side ' + k + ' must be greater than zero (it is ' + inp[k] + ').' }; }
+      k = ANG[i]; if (vals[k] != null) {
+        if (!isFinite(vals[k])) return { ok: false, error: 'Angle ' + k + ' is not a finite number.' };
+        if (vals[k] <= 0) return { ok: false, error: 'Angle ' + k + ' must be greater than zero (it is ' + inp[k] + ' ' + (unit === 'rad' ? 'rad' : 'degrees') + ').' };
+        if (vals[k] >= PI) return { ok: false, error: 'Angle ' + k + ' must be less than 180 degrees (pi radians); it is ' + fmt(fromRad(vals[k], 'deg')) + ' degrees.' };
+      }
+    }
+    for (i = 0; i < 3; i++) { k = SIDE[i]; if (vals[k] != null && (vals[k] > LIM_MAX || vals[k] < LIM_MIN)) return { ok: false, error: 'Side ' + k + ' is outside the supported range 1e-60 to 1e60. Rescale the triangle (change the length unit) and solve again.' }; }
+    var d = detect(vals); if (!d.ok) return d;
+    var kind = d.kind, sol = [], notes = [], tri, S = d.sides, An = d.angs;
+
+    if (kind === 'SSS') {
+      var a = vals.a, b = vals.b, c = vals.c, mx = Math.max(a, b, c), gap = a + b + c - 2 * mx;
+      if (gap <= 0) return { ok: false, error: 'Not a triangle: the longest side (' + fmt(mx) + ') is not shorter than the other two added together (' + fmt(a + b + c - mx) + ').', kind: kind };
+      if (gap <= TOL.degenerate * mx) return { ok: false, error: 'Degenerate triangle: the two shorter sides add up to the longest side, so all three points lie on one line.', kind: kind };
+      sol.push(fromSSS(a, b, c));
+    } else if (kind === 'SAS') {
+      var p = S[0], q = S[1], r = An[0];
+      if (vals[ANG[r]] >= PI) return { ok: false, error: 'Included angle must be less than 180 degrees.', kind: kind };
+      sol.push(fromSAS(vals[SIDE[p]], vals[SIDE[q]], vals[ANG[r]], p, q, r));
+    } else if (kind === 'ASA' || kind === 'AAS') {
+      var sum = vals[ANG[An[0]]] + vals[ANG[An[1]]];
+      if (sum >= PI - TOL.angleSum) return { ok: false, error: 'The two angles add up to ' + fmt(fromRad(sum, 'deg')) + ' degrees. They must total less than 180 degrees so a third angle remains.', kind: kind };
+      var third = 3 - An[0] - An[1], A3 = [0, 0, 0];
+      A3[An[0]] = vals[ANG[An[0]]]; A3[An[1]] = vals[ANG[An[1]]]; A3[third] = PI - sum;
+      sol.push(fromAngles(A3, S[0], vals[SIDE[S[0]]]));
+    } else { /* SSA: known side x with opposite angle X, other known side y */
+      var ix = An[0], X = vals[ANG[ix]], x = vals[SIDE[ix]], iy = S[0] === ix ? S[1] : S[0], y = vals[SIDE[iy]], iz = 3 - ix - iy;
+      var sinY = y * Math.sin(X) / x, h = y * Math.sin(X);
+      if (sinY > 1 + TOL.asin) {
+        return { ok: false, kind: kind, none: true, error: 'No triangle: side ' + SIDE[ix] + ' (' + fmt(x) + ') is shorter than the height needed to reach the other side. The smallest side ' + SIDE[ix] + ' that works here is ' + fmt(h) + '.' };
+      }
+      var ys = [];
+      if (Math.abs(sinY - 1) <= TOL.asin) { ys.push(PI / 2); notes.push('Side ' + SIDE[ix] + ' equals the height exactly, so angle ' + ANG[iy] + ' is 90 degrees and there is one (right) triangle.'); }
+      else {
+        var Y1 = Math.asin(sinY), Y2 = PI - Y1;
+        if (X + Y1 < PI - TOL.angleSum) ys.push(Y1);
+        if (X + Y2 < PI - TOL.angleSum && Math.abs(Y2 - Y1) > 1e-12) ys.push(Y2);
+      }
+      if (!ys.length) return { ok: false, kind: kind, none: true, error: 'No triangle satisfies these values.' };
+      ys.forEach(function (Y) {
+        var Z = PI - X - Y, Ar = [0, 0, 0]; Ar[ix] = X; Ar[iy] = Y; Ar[iz] = Z;
+        sol.push(fromAngles(Ar, ix, x));
+      });
+      if (sol.length === 2) notes.push('Ambiguous case: two different triangles fit these three values. Both are shown.');
+      else if (!notes.length) notes.push('Only one triangle fits: the side opposite the given angle is at least as long as the other known side, or the second angle would push the total past 180 degrees.');
+      sol.ssa = { ix: ix, iy: iy, height: h, sinY: sinY };
+    }
+    var out = { ok: true, kind: kind, solutions: sol.map(function (t) { return analyse(t); }), notes: notes, given: { sides: S.map(function (i) { return SIDE[i]; }), angles: An.map(function (i) { return ANG[i]; }) }, ssa: sol.ssa || null };
+    return out;
+  }
+
+  /* ---------- classification ---------- */
+  function classify(t) {
+    var m = Math.max(t.a, t.b, t.c), eq = function (u, v) { return Math.abs(u - v) <= TOL.equalSides * Math.max(u, v); };
+    var ab = eq(t.a, t.b), bc = eq(t.b, t.c), ac = eq(t.a, t.c);
+    var side = ab && bc ? 'Equilateral' : (ab || bc || ac) ? 'Isosceles' : 'Scalene';
+    var big = Math.max(t.A, t.B, t.C), right = Math.abs(big - PI / 2) <= TOL.right;
+    var ang = right ? 'Right' : big > PI / 2 ? 'Obtuse' : 'Acute';
+    var special = '';
+    var sorted = [t.A, t.B, t.C].sort(function (u, v) { return u - v; }).map(function (x) { return x / DEG; });
+    if (side === 'Equilateral') special = 'Equilateral (equiangular, 60-60-60)';
+    else if (right && Math.abs(sorted[0] - 45) < 1e-7) special = '45-45-90 right triangle';
+    else if (right && Math.abs(sorted[0] - 30) < 1e-7) special = '30-60-90 right triangle';
+    else if (right) {
+      var s3 = [t.a, t.b, t.c].sort(function (u, v) { return u - v; }), r0 = s3[0] / s3[0];
+      if (Math.abs(s3[1] / s3[0] - 4 / 3) < 1e-9 && Math.abs(s3[2] / s3[0] - 5 / 3) < 1e-9) special = '3-4-5 right triangle';
+    }
+    return { side: side, angle: ang, text: side + ' ' + ang.toLowerCase(), equiangular: side === 'Equilateral', special: special, right: right };
+  }
+
+  /* centroid, incentre, circumcentre, orthocentre, nine-point centre and excentres of the triangle with vertices P.A, P.B, P.C (sides a, b, c opposite A, B, C) */
+  function centresOf(P, a, b, c) {
+    var per = a + b + c;
+    var G = [(P.A[0] + P.B[0] + P.C[0]) / 3, (P.A[1] + P.B[1] + P.C[1]) / 3];
+    var I = [(a * P.A[0] + b * P.B[0] + c * P.C[0]) / per, (a * P.A[1] + b * P.B[1] + c * P.C[1]) / per];
+    /* circumcentre by the standard determinant form, with the first vertex moved to the origin so large coordinates do not cancel */
+    var bx = P.B[0] - P.A[0], by = P.B[1] - P.A[1], cx = P.C[0] - P.A[0], cy = P.C[1] - P.A[1];
+    var D = 2 * (bx * cy - by * cx), b2 = bx * bx + by * by, c2 = cx * cx + cy * cy;
+    var U = [P.A[0] + (cy * b2 - by * c2) / D, P.A[1] + (bx * c2 - cx * b2) / D];
+    var H = [P.A[0] + P.B[0] + P.C[0] - 2 * U[0], P.A[1] + P.B[1] + P.C[1] - 2 * U[1]];   /* H = A + B + C - 2 O */
+    var ex = function (wa, wb, wc, den) { return [(wa * P.A[0] + wb * P.B[0] + wc * P.C[0]) / den, (wa * P.A[1] + wb * P.B[1] + wc * P.C[1]) / den]; };
+    return { centroid: G, incenter: I, circumcenter: U, orthocenter: H, ninePoint: [(U[0] + H[0]) / 2, (U[1] + H[1]) / 2],
+             excenters: { A: ex(-a, b, c, -a + b + c), B: ex(a, -b, c, a - b + c), C: ex(a, b, -c, a + b - c) } };
+  }
+
+  /* ---------- properties of one triangle ---------- */
+  /* sines without the loss near 0 or pi: an angle above 90 degrees takes its sine from the sum of the other two */
+  function sines(A, B, C) {
+    var an = [A, B, C], o = [0, 0, 0], i;
+    for (i = 0; i < 3; i++) o[i] = an[i] <= PI / 2 ? Math.sin(an[i]) : Math.sin(an[(i + 1) % 3] + an[(i + 2) % 3]);
+    return o;
+  }
+  /* area and s - a, s - b, s - c for a triangle built from angles (every case but SSS): from the angles and one well-conditioned ratio k = a / sin A = 2R */
+  function angleParts(t) {
+    var an = [t.A, t.B, t.C], sd = [t.a, t.b, t.c], sn = sines(t.A, t.B, t.C), m = 0, i;
+    for (i = 1; i < 3; i++) if (Math.abs(an[i] - PI / 2) < Math.abs(an[m] - PI / 2)) m = i;
+    var k = sd[m] / sn[m], hs = [0, 0, 0], hc = [0, 0, 0];
+    for (i = 0; i < 3; i++) { hs[i] = Math.sin(an[i] / 2); hc[i] = Math.sin((an[(i + 1) % 3] + an[(i + 2) % 3]) / 2); }   /* cos(A/2) = sin((B+C)/2) */
+    return { area: k * k / 2 * sn[0] * sn[1] * sn[2],
+             sa: 2 * k * hc[0] * hs[1] * hs[2], sb: 2 * k * hc[1] * hs[0] * hs[2], sc: 2 * k * hc[2] * hs[0] * hs[1],
+             s: (sd[0] + sd[1] + sd[2]) / 2 };
+  }
+  function analyse(t) {
+    var a = t.a, b = t.b, c = t.c, A = t.A, B = t.B, C = t.C;
+    var sp = t.mode === 'sss' ? sParts(a, b, c) : angleParts(t);
+    var area = t.area0 != null ? t.area0 : t.mode === 'sss' ? heron(a, b, c) : sp.area, per = a + b + c, s = per / 2;
+    var o = { a: a, b: b, c: c, A: A, B: B, C: C, area: area, perimeter: per, semi: s };
+    o.areaSAS = 0.5 * a * b * Math.sin(C);              /* second route, kept for the self-check */
+    o.ha = 2 * area / a; o.hb = 2 * area / b; o.hc = 2 * area / c;
+    o.ma = 0.5 * Math.sqrt(Math.max(0, 2 * b * b + 2 * c * c - a * a));
+    o.mb = 0.5 * Math.sqrt(Math.max(0, 2 * a * a + 2 * c * c - b * b));
+    o.mc = 0.5 * Math.sqrt(Math.max(0, 2 * a * a + 2 * b * b - c * c));
+    /* l_a = sqrt(b c ((b+c)^2 - a^2)) / (b+c), with (b+c)^2 - a^2 = (b+c+a)(b+c-a) = 2 s * 2 (s-a) */
+    o.la = Math.sqrt(b * c * 4 * s * sp.sa) / (b + c);
+    o.lb = Math.sqrt(a * c * 4 * s * sp.sb) / (a + c);
+    o.lc = Math.sqrt(a * b * 4 * s * sp.sc) / (a + b);
+    o.r = area / s; o.R = (a * b / (4 * area)) * c;
+    o.ra = area / sp.sa; o.rb = area / sp.sb; o.rc = area / sp.sc;
+    o.class = classify(t);
+    /* coordinates: B at origin, C on the x axis */
+    var P = { B: [0, 0], C: [a, 0], A: [c * Math.cos(B), c * Math.sin(B)] };
+    o.pts = P;
+    var cc = centresOf(P, a, b, c);
+    o.centroid = cc.centroid; o.incenter = cc.incenter; o.circumcenter = cc.circumcenter; o.orthocenter = cc.orthocenter;
+    o.ninePoint = cc.ninePoint; o.ninePointR = o.R / 2; o.excenters = cc.excenters;
+    return o;
+  }
+
+  /* ---------- formatting helpers shared by the pages ---------- */
+  function fmt(v, dp) {
+    if (v == null || !isFinite(v)) return String(v);
+    dp = dp == null ? 6 : dp;
+    var av = Math.abs(v);
+    if (av !== 0 && (av >= 1e9 || av < 1e-6)) return v.toExponential(Math.min(dp, 8)).replace(/\.?0+e/, 'e');
+    var s = v.toFixed(dp);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s === '-0' ? '0' : s;
+  }
+
+  /* ---------- scaled SVG diagram (pure string) ----------
+     opts: { w,h, unit:'deg'|'rad', dp, labels:true, angles:true, tickEqual:true, altitudes, medians, bisectors, centres, incircle, circumcircle, coords } */
+  /* label with a white halo drawn as a separate element underneath (works in every SVG renderer) */
+  function lab(x, y, size, wt, fill, txt) {
+    var at = ' x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-size="' + size + '"' + (wt ? ' font-weight="' + wt + '"' : '');
+    return '<text' + at + ' fill="#fff" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">' + txt + '</text><text' + at + ' fill="' + fill + '">' + txt + '</text>';
+  }
+  /* the window of the plane that a diagram of t needs: [xmin, xmax, ymin, ymax], covering the vertices and whatever extra points and circles the options draw */
+  function svgBounds(t, o) {
+    o = o || {}; var P = t.pts, xs = [P.A[0], P.B[0], P.C[0]], ys = [P.A[1], P.B[1], P.C[1]];
+    var ex = [Math.min.apply(0, xs), Math.max.apply(0, xs), Math.min.apply(0, ys), Math.max.apply(0, ys)];
+    var extra = [];                                   /* points that are drawn outside the triangle must stay inside the picture */
+    if (o.centres) extra.push(t.centroid, t.incenter, t.circumcenter, t.orthocenter);
+    if (o.altitudes) { [['A', 'B', 'C'], ['B', 'A', 'C'], ['C', 'A', 'B']].forEach(function (z) { var v = P[z[0]], p0 = P[z[1]], r0 = P[z[2]], dx = r0[0] - p0[0], dy = r0[1] - p0[1], tt = ((v[0] - p0[0]) * dx + (v[1] - p0[1]) * dy) / (dx * dx + dy * dy); extra.push([p0[0] + tt * dx, p0[1] + tt * dy]); }); }
+    extra.forEach(function (q) { ex[0] = Math.min(ex[0], q[0]); ex[1] = Math.max(ex[1], q[0]); ex[2] = Math.min(ex[2], q[1]); ex[3] = Math.max(ex[3], q[1]); });
+    var circs = [];
+    if (o.circumcircle) circs.push([t.circumcenter, t.R]);
+    if (o.ninepoint) circs.push([t.ninePoint, t.R / 2]);
+    if (o.excircles) { circs.push([t.excenters.A, t.ra], [t.excenters.B, t.rb], [t.excenters.C, t.rc]); }
+    circs.forEach(function (z) { ex[0] = Math.min(ex[0], z[0][0] - z[1]); ex[1] = Math.max(ex[1], z[0][0] + z[1]); ex[2] = Math.min(ex[2], z[0][1] - z[1]); ex[3] = Math.max(ex[3], z[0][1] + z[1]); });
+    return ex;
+  }
+  /* o.view = [xmin, xmax, ymin, ymax] fixes the window (zoom and pan); otherwise the window fits the drawing. The root carries data-map="ox,oy,scale,width,height" so a page can turn a pointer position back into plane coordinates. */
+  function svg(t, o) {
+    o = o || {}; var W = o.w || 520, Hh = o.h || 340, pad = 46, P = t.pts;
+    var ex = o.view ? o.view.slice() : svgBounds(t, o);
+    var bw = ex[1] - ex[0], bh = ex[3] - ex[2], sc = Math.min((W - 2 * pad) / bw, (Hh - 2 * pad) / bh);
+    var ox = (W - bw * sc) / 2 - ex[0] * sc, oy = (Hh + bh * sc) / 2 + ex[2] * sc;
+    var X = function (p) { return ox + p[0] * sc; }, Y = function (p) { return oy - p[1] * sc; };
+    var dp = o.dp == null ? 4 : o.dp, u = o.unit === 'rad' ? 'rad' : 'deg';
+    var e = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var q = function (p) { return X(p).toFixed(2) + ',' + Y(p).toFixed(2); };
+    var g = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + Hh + '" data-map="' + [ox, oy, sc, W, Hh].join(',') + '" class="tri-svg" role="img" aria-label="' + e(o.alt || ('Triangle drawn to scale: ' + t.class.text)) + '" font-family="system-ui,sans-serif">';
+    var gridStep = 0;
+    if (o.grid) {                                     /* scale grid on "nice" steps (1, 2, 5 times a power of ten) over the visible window, with the numbers on the edges */
+      var gx0 = -ox / sc, gx1 = (W - ox) / sc, gy0 = (oy - Hh) / sc, gy1 = oy / sc, span = Math.max(gx1 - gx0, gy1 - gy0), raw = span / 9, mag = Math.pow(10, Math.floor(Math.log10(raw))), rr = raw / mag;
+      var mant = rr < 1.5 ? 1 : rr < 3.5 ? 2 : rr < 7.5 ? 5 : 10, step = mant * mag, gi, kk = Math.round(Math.log10(mag));
+      gridStep = step;
+      /* labels are multiples of the step, so they need exactly -k decimals (step = mantissa x 10^k); extreme magnitudes use exponent form so no digit is lost */
+      var glab = function (i2) { var v = i2 * mant; if (v === 0) return '0'; return (kk < -6 || kk > 9) ? v + 'e' + kk : (kk >= 0 ? String(v * Math.pow(10, kk)) : (v * Math.pow(10, kk)).toFixed(-kk)); };
+      for (gi = Math.ceil(gx0 / step); gi <= Math.floor(gx1 / step) && gi - Math.ceil(gx0 / step) < 80; gi++) { var gxv = gi * step, sx = ox + gxv * sc; g += '<line x1="' + sx.toFixed(1) + '" y1="0" x2="' + sx.toFixed(1) + '" y2="' + Hh + '" stroke="' + (gi === 0 ? '#9FB0CF' : '#DCE3F0') + '" stroke-width="' + (gi === 0 ? 1.2 : 0.8) + '"/><text x="' + (sx + 2).toFixed(1) + '" y="' + (Hh - 3) + '" font-size="9.5" fill="#6A7C9F">' + glab(gi) + '</text>'; }
+      for (gi = Math.ceil(gy0 / step); gi <= Math.floor(gy1 / step) && gi - Math.ceil(gy0 / step) < 80; gi++) { var gyv = gi * step, sy = oy - gyv * sc; g += '<line x1="0" y1="' + sy.toFixed(1) + '" x2="' + W + '" y2="' + sy.toFixed(1) + '" stroke="' + (gi === 0 ? '#9FB0CF' : '#DCE3F0') + '" stroke-width="' + (gi === 0 ? 1.2 : 0.8) + '"/><text x="3" y="' + (sy - 2).toFixed(1) + '" font-size="9.5" fill="#6A7C9F">' + glab(gi) + '</text>'; }
+    }
+    var line = function (p, r, col, dash, wd) { return '<line x1="' + X(p).toFixed(2) + '" y1="' + Y(p).toFixed(2) + '" x2="' + X(r).toFixed(2) + '" y2="' + Y(r).toFixed(2) + '" stroke="' + col + '" stroke-width="' + (wd || 1.5) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; };
+    var dot = function (p, col, lab) { return '<circle cx="' + X(p).toFixed(2) + '" cy="' + Y(p).toFixed(2) + '" r="3.5" fill="' + col + '"/>' + (lab ? '<text x="' + (X(p) + 6).toFixed(1) + '" y="' + (Y(p) - 6).toFixed(1) + '" font-size="11" fill="' + col + '">' + lab + '</text>' : ''); };
+    var foot = function (V, p, r) { var dx = r[0] - p[0], dy = r[1] - p[1], tt = ((V[0] - p[0]) * dx + (V[1] - p[1]) * dy) / (dx * dx + dy * dy); return [p[0] + tt * dx, p[1] + tt * dy]; };
+    if (o.circumcircle) g += '<circle cx="' + X(t.circumcenter).toFixed(2) + '" cy="' + Y(t.circumcenter).toFixed(2) + '" r="' + (t.R * sc).toFixed(2) + '" fill="none" stroke="#0062DE" stroke-width="1.2" stroke-dasharray="5 4"/>';
+    if (o.excircles) [['A', t.ra], ['B', t.rb], ['C', t.rc]].forEach(function (z) { g += '<circle cx="' + X(t.excenters[z[0]]).toFixed(2) + '" cy="' + Y(t.excenters[z[0]]).toFixed(2) + '" r="' + (z[1] * sc).toFixed(2) + '" fill="none" stroke="#1B7F4B" stroke-width="1" stroke-dasharray="2 3"/>'; });
+    if (o.ninepoint) g += '<circle cx="' + X(t.ninePoint).toFixed(2) + '" cy="' + Y(t.ninePoint).toFixed(2) + '" r="' + (t.R / 2 * sc).toFixed(2) + '" fill="none" stroke="#7A3E9D" stroke-width="1.3" stroke-dasharray="7 3"/>';
+    if (o.incircle) g += '<circle cx="' + X(t.incenter).toFixed(2) + '" cy="' + Y(t.incenter).toFixed(2) + '" r="' + (t.r * sc).toFixed(2) + '" fill="none" stroke="#B34A00" stroke-width="1.4"/>';
+    g += '<polygon points="' + q(P.A) + ' ' + q(P.B) + ' ' + q(P.C) + '" fill="rgba(4,59,121,.08)" stroke="#043B79" stroke-width="2.2" stroke-linejoin="round"/>';
+    if (o.radii) {
+      var tc = t.touchPts || (function () { var out = []; [['B', 'C'], ['A', 'C'], ['A', 'B']].forEach(function (z) { var p0 = P[z[0]], r0 = P[z[1]], dx = r0[0] - p0[0], dy = r0[1] - p0[1], tt = ((t.incenter[0] - p0[0]) * dx + (t.incenter[1] - p0[1]) * dy) / (dx * dx + dy * dy); out.push([p0[0] + tt * dx, p0[1] + tt * dy]); }); return out; })();
+      tc.forEach(function (q) { g += line(t.incenter, q, '#B34A00', '', 1.3) + '<circle cx="' + X(q).toFixed(2) + '" cy="' + Y(q).toFixed(2) + '" r="3" fill="#B34A00"/>'; });
+      ['A', 'B', 'C'].forEach(function (k) { g += line(t.circumcenter, P[k], '#0062DE', '3 3', 1.1); });
+    }
+    if (o.altitudes) { g += line(P.A, foot(P.A, P.B, P.C), '#B34A00', '4 3') + line(P.B, foot(P.B, P.A, P.C), '#B34A00', '4 3') + line(P.C, foot(P.C, P.A, P.B), '#B34A00', '4 3'); }
+    if (o.medians) { var m = function (p, r) { return [(p[0] + r[0]) / 2, (p[1] + r[1]) / 2]; }; g += line(P.A, m(P.B, P.C), '#1B7F4B', '') + line(P.B, m(P.A, P.C), '#1B7F4B', '') + line(P.C, m(P.A, P.B), '#1B7F4B', ''); }
+    if (o.bisectors) { var bs = function (V, p, r, wp, wr) { return [(wp * p[0] + wr * r[0]) / (wp + wr), (wp * p[1] + wr * r[1]) / (wp + wr)]; }; g += line(P.A, bs(P.A, P.B, P.C, t.c, t.b), '#7A3E9D', '2 2') + line(P.B, bs(P.B, P.A, P.C, t.c, t.a), '#7A3E9D', '2 2') + line(P.C, bs(P.C, P.A, P.B, t.b, t.a), '#7A3E9D', '2 2'); }
+    if (o.euler && Math.hypot(t.orthocenter[0] - t.circumcenter[0], t.orthocenter[1] - t.circumcenter[1]) * sc >= 3) {   /* a line shorter than 3 px (an almost equilateral triangle) would only be a speck */ var ea = t.circumcenter, eb = t.orthocenter, ed = [eb[0] - ea[0], eb[1] - ea[1]]; g += line([ea[0] - ed[0] * 0.25, ea[1] - ed[1] * 0.25], [eb[0] + ed[0] * 0.25, eb[1] + ed[1] * 0.25], '#7A3E9D', '9 4 2 4', 1.2); }
+    if (o.centres) { g += dot(t.centroid, '#1B7F4B', 'G') + dot(t.incenter, '#B34A00', 'I') + dot(t.circumcenter, '#0062DE', 'O') + dot(t.orthocenter, '#7A3E9D', 'H') + (o.ninepoint ? dot(t.ninePoint, '#7A3E9D', 'N') : ''); }
+    /* right-angle marker, equal-side ticks, angle arcs */
+    var V = { A: P.A, B: P.B, C: P.C }, Nm = { A: [P.B, P.C], B: [P.A, P.C], C: [P.A, P.B] }, ang = { A: t.A, B: t.B, C: t.C };
+    var cent = [(P.A[0] + P.B[0] + P.C[0]) / 3, (P.A[1] + P.B[1] + P.C[1]) / 3];
+    ['A', 'B', 'C'].forEach(function (k) {
+      var v = V[k], n1 = Nm[k][0], n2 = Nm[k][1], d1 = [n1[0] - v[0], n1[1] - v[1]], d2 = [n2[0] - v[0], n2[1] - v[1]], l1 = Math.hypot(d1[0], d1[1]), l2 = Math.hypot(d2[0], d2[1]);
+      var u1 = [d1[0] / l1, d1[1] / l1], u2 = [d2[0] / l2, d2[1] / l2], rr = Math.min(l1, l2) * sc * 0.22; rr = Math.max(14, Math.min(rr, 30));
+      var ok = Math.abs(ang[k] - PI / 2) <= TOL.right;
+      var p1 = [X(v) + u1[0] * rr, Y(v) - u1[1] * rr], p2 = [X(v) + u2[0] * rr, Y(v) - u2[1] * rr];
+      if (ok) { var p3 = [p1[0] + (p2[0] - X(v)), p1[1] + (p2[1] - Y(v))]; g += '<polyline points="' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p3[0].toFixed(1) + ',' + p3[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="none" stroke="#B34A00" stroke-width="1.5"/>'; }
+      else if (o.angles !== false) {
+        var cross = u1[0] * u2[1] - u1[1] * u2[0], sw = cross > 0 ? 0 : 1; /* screen y is flipped, so sign inverts */
+        g += '<path d="M' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' A' + rr + ',' + rr + ' 0 0 ' + (cross > 0 ? 0 : 1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="none" stroke="#B34A00" stroke-width="1.3"/>';
+      }
+    });
+    if (o.tickEqual !== false) {
+      var sd = [['a', P.B, P.C], ['b', P.A, P.C], ['c', P.A, P.B]], sl = { a: t.a, b: t.b, c: t.c }, grp = [];
+      sd.forEach(function (s) { var gi = -1; grp.forEach(function (G2, i) { if (Math.abs(sl[G2[0]] - sl[s[0]]) <= TOL.equalSides * Math.max(sl[G2[0]], sl[s[0]])) gi = i; }); if (gi < 0) grp.push([s[0]]); else grp[gi].push(s[0]); });
+      var n = 0; grp.forEach(function (G2) { if (G2.length < 2) return; n++; G2.forEach(function (k) { var s = sd.filter(function (z) { return z[0] === k; })[0], mp = [(s[1][0] + s[2][0]) / 2, (s[1][1] + s[2][1]) / 2], dx = s[2][0] - s[1][0], dy = s[2][1] - s[1][1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l, tx = dx / l, ty = dy / l;
+        for (var i = 0; i < n; i++) { var off = (i - (n - 1) / 2) * 5, cx = X(mp) + tx * off * 1, cy = Y(mp) - ty * off; g += '<line x1="' + (cx - nx * 5).toFixed(1) + '" y1="' + (cy + ny * 5).toFixed(1) + '" x2="' + (cx + nx * 5).toFixed(1) + '" y2="' + (cy - ny * 5).toFixed(1) + '" stroke="#043B79" stroke-width="1.6"/>'; } }); });
+    }
+    if (o.labels !== false) {
+      ['A', 'B', 'C'].forEach(function (k) {
+        var v = V[k], dx = X(v) - X(cent), dy = Y(v) - Y(cent), l = Math.hypot(dx, dy) || 1;
+        if (o.vertexLabels !== false) g += lab(X(v) + dx / l * 15, Y(v) + dy / l * 15 + 5, 17, 700, '#0A2347', k);
+        if (o.angles !== false) {
+          var n1 = Nm[k][0], n2 = Nm[k][1], bx = (n1[0] - v[0]) / Math.hypot(n1[0] - v[0], n1[1] - v[1]) + (n2[0] - v[0]) / Math.hypot(n2[0] - v[0], n2[1] - v[1]), by = (n1[1] - v[1]) / Math.hypot(n1[0] - v[0], n1[1] - v[1]) + (n2[1] - v[1]) / Math.hypot(n2[0] - v[0], n2[1] - v[1]), bl = Math.hypot(bx, by) || 1;
+          var txt = Math.abs(ang[k] - PI / 2) <= TOL.right ? '90' + (u === 'deg' ? '\u00b0' : '') : fmt(fromRad(ang[k], u), Math.min(dp, 2)) + (u === 'deg' ? '\u00b0' : ' rad');
+          var dd = Math.min(Math.max(40, 22 / Math.sin(ang[k] / 2)), 0.5 * Math.min(Math.hypot(n1[0] - v[0], n1[1] - v[1]), Math.hypot(n2[0] - v[0], n2[1] - v[1])) * sc); dd = Math.max(dd, 34);
+          g += lab(X(v) + bx / bl * dd, Y(v) - by / bl * dd + 4, 11.5, 0, '#B34A00', txt);
+        }
+      });
+      if (o.sides !== false) [['a', P.B, P.C], ['b', P.A, P.C], ['c', P.A, P.B]].forEach(function (s) {
+        var mp = [(s[1][0] + s[2][0]) / 2, (s[1][1] + s[2][1]) / 2], ex2 = X(s[2]) - X(s[1]), ey2 = Y(s[2]) - Y(s[1]), l = Math.hypot(ex2, ey2) || 1, nx = -ey2 / l, ny = ex2 / l;
+        if (nx * (X(mp) - X(cent)) + ny * (Y(mp) - Y(cent)) < 0) { nx = -nx; ny = -ny; }          /* outward normal */
+        g += lab(X(mp) + nx * 17, Y(mp) + ny * 17 + 4, 12, 600, '#043B79', o.sideLabels === false ? s[0] : s[0] + ' = ' + fmt(t[s[0]], Math.min(dp, 4)) + (o.lenUnit ? ' ' + o.lenUnit : ''));
+      });
+    }
+    if (o.coords) { ['A', 'B', 'C'].forEach(function (k) { var dx = X(V[k]) - X(cent), dy = Y(V[k]) - Y(cent), l = Math.hypot(dx, dy) || 1; g += lab(X(V[k]) + dx / l * 20, Y(V[k]) + dy / l * 34 + 4, 10, 0, '#4B5F86', '(' + fmt(V[k][0], 3) + ', ' + fmt(V[k][1], 3) + ')'); }); }
+    if (o.handles) { g += '<g class="tri-handles">'; ['A', 'B', 'C'].forEach(function (k) { g += '<circle class="tri-h" data-v="' + k + '" cx="' + X(V[k]).toFixed(2) + '" cy="' + Y(V[k]).toFixed(2) + '" r="15" fill="rgba(179,74,0,.001)" stroke="none" tabindex="0" role="button" aria-label="Vertex ' + k + ' at (' + fmt(V[k][0], 4) + ', ' + fmt(V[k][1], 4) + '). Drag it, or use the arrow keys to move it." style="cursor:grab"/>'; }); g += '</g>'; }
+    g += '</svg>';
+    return gridStep ? g.replace('class="tri-svg"', 'data-step="' + gridStep + '" class="tri-svg"') : g;
+  }
+
+
+  /* ---------- exact radical results (integers or up to 2 decimals only) ---------- */
+  function scaleInts(vals) {      /* -> { k, ints } with every value times 10^k an integer (k = 0..2) and at most 20000, or null */
+    for (var k = 0; k <= 2; k++) {
+      var f = Math.pow(10, k), ok = vals.every(function (v) { var x = v * f; return isFinite(v) && v > 0 && Math.abs(x - Math.round(x)) < 1e-9 * Math.max(1, x) && Math.round(x) <= 20000; });
+      if (ok) return { k: k, f: f, ints: vals.map(function (v) { return Math.round(v * f); }) };
+    }
+    return null;
+  }
+  function gcd(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { var t = a % b; a = b; b = t; } return a; }
+  function isqrtBig(n) { if (n < 2n) return n; var x = BigInt(Math.floor(Math.sqrt(Number(n)))); while (x * x > n) x--; while ((x + 1n) * (x + 1n) <= n) x++; return x; }
+  /* sqrt(N) = m * sqrt(r), r square-free */
+  function simplifySqrt(N) {
+    var m = 1n, sf = 1n, w = N, p = 2n;
+    while (p * p * p <= w) {                        /* strip every small prime completely; what is left has at most two prime factors */
+      var e = 0; while (w % p === 0n) { w /= p; e++; }
+      if (e) { m *= p ** BigInt(e >> 1); if (e & 1) sf *= p; }
+      p += p === 2n ? 1n : 2n;
+    }
+    var q = isqrtBig(w); if (q * q === w) { m *= q; w = 1n; }
+    return [m, sf * w];
+  }
+  function radText(m, r, d) {      /* m sqrt(r) / d, reduced */
+    var g = gcd(m, d); m /= g; d /= g;
+    if (r === 1n) return d === 1n ? String(m) : m + '/' + d;
+    var core = (m === 1n ? '' : String(m)) + '\u221a' + r;
+    return d === 1n ? core : '(' + core + ')/' + d;
+  }
+  /* exact area of a triangle with integer or short-decimal sides: area = sqrt(16 A^2) / 4, 16 A^2 = (a+b+c)(-a+b+c)(a-b+c)(a+b-c) */
+  function exactArea(a, b, c) {
+    var sc = scaleInts([a, b, c]); if (!sc) return null;
+    var x = BigInt(sc.ints[0]), y = BigInt(sc.ints[1]), z = BigInt(sc.ints[2]), N = (x + y + z) * (-x + y + z) * (x - y + z) * (x + y - z);
+    if (N <= 0n) return null;
+    var sm = simplifySqrt(N), f = BigInt(Math.round(sc.f)), d = 4n * f * f, t = radText(sm[0], sm[1], d);
+    return { text: t, units: sc.k ? '' : '' };
+  }
+  /* exact third side for SAS when the included angle is 60, 90 or 120 degrees: c^2 = p^2 + q^2 - 2 p q cos C */
+  function exactSAS(p, q, Cdeg) {
+    var kind = Math.abs(Cdeg - 60) < 1e-9 ? 60 : Math.abs(Cdeg - 90) < 1e-9 ? 90 : Math.abs(Cdeg - 120) < 1e-9 ? 120 : 0; if (!kind) return null;
+    var sc = scaleInts([p, q]); if (!sc) return null;
+    var x = BigInt(sc.ints[0]), y = BigInt(sc.ints[1]), N = kind === 60 ? x * x + y * y - x * y : kind === 90 ? x * x + y * y : x * x + y * y + x * y;
+    var sm = simplifySqrt(N), f = BigInt(Math.round(sc.f));
+    return { text: radText(sm[0], sm[1], f), sq: kind === 60 ? 'p\u00b2 + q\u00b2 \u2212 pq' : kind === 90 ? 'p\u00b2 + q\u00b2' : 'p\u00b2 + q\u00b2 + pq', N: N, f: f };
+  }
+
+  /* ---------- right triangle (Mode 02) ----------
+     The right angle is C. Legs a, b; hypotenuse c; acute angles A (opposite a) and B (opposite b).
+     solveRight({ a,b,c,A,B,K,P, angleUnit }) takes exactly TWO of: a, b, c, A, B, K (area), P (perimeter). */
+  var RKEYS = ['a', 'b', 'c', 'A', 'B', 'K', 'P'];
+  function solveRight(inp) {
+    var unit = inp.angleUnit === 'rad' ? 'rad' : 'deg', v = {}, names = [], i, k;
+    for (i = 0; i < RKEYS.length; i++) { k = RKEYS[i]; v[k] = inp[k] == null || inp[k] === '' ? null : +inp[k]; if (v[k] != null) names.push(k); }
+    var fail = function (m, extra) { var o = { ok: false, error: m }; if (extra) for (var q in extra) o[q] = extra[q]; return o; };
+    var lab = { a: 'Leg a', b: 'Leg b', c: 'Hypotenuse c', K: 'Area', P: 'Perimeter' };
+    for (i = 0; i < names.length; i++) {
+      k = names[i];
+      if (!isFinite(v[k])) return fail((lab[k] || 'Angle ' + k) + ' is not a finite number.');
+      if (k === 'A' || k === 'B') {
+        var r = toRad(v[k], unit);
+        if (r <= 0) return fail('Angle ' + k + ' must be greater than zero (it is ' + inp[k] + ').');
+        if (r >= PI / 2) return fail('Angle ' + k + ' must be less than 90 degrees. The right angle is already 90 degrees, so each acute angle is smaller.');
+        v[k] = r;
+      } else {
+        if (v[k] <= 0) return fail(lab[k] + ' must be greater than zero (it is ' + inp[k] + ').');
+        var lim = k === 'K' ? [LIM_MIN * LIM_MIN, LIM_MAX * LIM_MAX] : [LIM_MIN, LIM_MAX];
+        if (v[k] < lim[0] || v[k] > lim[1]) return fail(lab[k] + ' is outside the supported range. Rescale the triangle (change the length unit) and solve again.');
+      }
+    }
+    if (names.length < 2) return fail('Enter two known values (' + names.length + ' entered).');
+    if (names.length > 2) return fail('Enter exactly two known values (' + names.length + ' entered). A right triangle is fixed by two; extra values are not cross-checked. Clear the others.');
+    if (v.A != null && v.B != null) return fail('The two acute angles of a right triangle always add up to 90 degrees, so they fix the shape but not the size. Enter one side, the area or the perimeter with one angle.', { scale: true });
+    var key = names.join(','), a, b, c, notes = [], sw = false;
+    var tn = Math.tan, sn = Math.sin, cs = Math.cos;
+    var legC = function (x, h, nm) { if (h <= x) return fail('The hypotenuse c (' + fmt(h) + ') must be longer than leg ' + nm + ' (' + fmt(x) + ').'); return Math.sqrt((h - x) * (h + x)); };
+    switch (key) {
+      case 'a,b': a = v.a; b = v.b; c = Math.hypot(a, b); break;
+      case 'a,c': a = v.a; c = v.c; b = legC(a, c, 'a'); if (b.ok === false) return b; break;
+      case 'b,c': b = v.b; c = v.c; a = legC(b, c, 'b'); if (a.ok === false) return a; break;
+      case 'a,A': a = v.a; c = a / sn(v.A); b = a / tn(v.A); break;
+      case 'a,B': a = v.a; b = a * tn(v.B); c = a / cs(v.B); break;
+      case 'b,A': b = v.b; a = b * tn(v.A); c = b / cs(v.A); break;
+      case 'b,B': b = v.b; a = b / tn(v.B); c = b / sn(v.B); break;
+      case 'c,A': c = v.c; a = c * sn(v.A); b = c * cs(v.A); break;
+      case 'c,B': c = v.c; b = c * sn(v.B); a = c * cs(v.B); break;
+      case 'a,K': a = v.a; b = 2 * v.K / a; c = Math.hypot(a, b); break;
+      case 'b,K': b = v.b; a = 2 * v.K / b; c = Math.hypot(a, b); break;
+      case 'c,K': {
+        c = v.c; var d2 = c * c - 4 * v.K, tl = 1e-12 * c * c;
+        if (d2 < -tl) return fail('No right triangle: the largest area a right triangle can have with hypotenuse ' + fmt(c) + ' is c\u00b2/4 = ' + fmt(c * c / 4) + ' (the isosceles one), and ' + fmt(v.K) + ' is more.', { none: true });
+        var sum = Math.sqrt(c * c + 4 * v.K), df = Math.sqrt(Math.max(0, d2)); a = (sum + df) / 2; b = (sum - df) / 2; sw = true;
+        if (d2 <= tl) notes.push('The area equals c\u00b2/4, so the legs are equal (isosceles right triangle).'); break; }
+      case 'A,K': a = Math.sqrt(2 * v.K * tn(v.A)); b = 2 * v.K / a; c = Math.hypot(a, b); break;
+      case 'B,K': b = Math.sqrt(2 * v.K * tn(v.B)); a = 2 * v.K / b; c = Math.hypot(a, b); break;
+      case 'a,P': a = v.a; if (v.P <= 2 * a) return fail('No right triangle: the perimeter (' + fmt(v.P) + ') must exceed twice the leg (' + fmt(2 * a) + ').', { none: true }); b = v.P * (v.P - 2 * a) / (2 * (v.P - a)); c = v.P - a - b; break;
+      case 'b,P': b = v.b; if (v.P <= 2 * b) return fail('No right triangle: the perimeter (' + fmt(v.P) + ') must exceed twice the leg (' + fmt(2 * b) + ').', { none: true }); a = v.P * (v.P - 2 * b) / (2 * (v.P - b)); c = v.P - a - b; break;
+      case 'c,P': {
+        c = v.c; var s1 = v.P - c;
+        if (s1 <= c) return fail('No right triangle: the perimeter (' + fmt(v.P) + ') must exceed twice the hypotenuse (' + fmt(2 * c) + ').', { none: true });
+        var dd = 2 * c * c - s1 * s1;
+        if (dd < -1e-12 * c * c) return fail('No right triangle: with hypotenuse ' + fmt(c) + ' the perimeter cannot exceed c(1 + \u221a2) = ' + fmt(c * (1 + Math.SQRT2)) + ' (the isosceles one).', { none: true });
+        /* a and b are the roots of t^2 - s1 t + ab with ab = (s1^2 - c^2) / 2, so the discriminant is 2c^2 - s1^2 */
+        var dsc = Math.sqrt(Math.max(0, dd)); a = (s1 + dsc) / 2; b = (s1 - dsc) / 2; sw = true;
+        if (dd <= 1e-12 * c * c) notes.push('The perimeter is c(1 + \u221a2), so the legs are equal (isosceles right triangle).'); break; }
+      case 'A,P': c = v.P / (1 + sn(v.A) + cs(v.A)); a = c * sn(v.A); b = c * cs(v.A); break;
+      case 'B,P': c = v.P / (1 + sn(v.B) + cs(v.B)); b = c * sn(v.B); a = c * cs(v.B); break;
+      case 'K,P': {
+        var S1 = (v.P * v.P + 4 * v.K) / (2 * v.P), D = S1 * S1 - 8 * v.K;
+        if (D < -1e-12 * S1 * S1) return fail('No right triangle has area ' + fmt(v.K) + ' and perimeter ' + fmt(v.P) + ': for this perimeter the area cannot exceed ' + fmt(v.P * v.P / (4 * (3 + 2 * Math.SQRT2))) + ' (the isosceles right triangle).', { none: true });
+        var Dq = Math.sqrt(Math.max(0, D)); a = (S1 + Dq) / 2; b = (S1 - Dq) / 2; c = v.P - S1; sw = true;
+        if (D <= 1e-12 * S1 * S1) notes.push('The area is the largest possible for this perimeter, so the legs are equal (isosceles right triangle).'); break; }
+      default: return fail('These two values do not determine a right triangle.');
+    }
+    if (!(a > 0 && b > 0 && c > 0 && isFinite(a + b + c))) return fail('These two values do not give a valid right triangle.', { none: true });
+    if (sw) notes.push('The legs are labelled so that a is the longer one. Swapping them gives the same triangle mirrored.');
+    var Ang = v.A != null ? v.A : Math.atan2(a, b), Bng = v.B != null ? v.B : (v.A != null ? PI / 2 - v.A : Math.atan2(b, a));
+    var t = analyse(mk(a, b, c, Ang, Bng, PI / 2));
+    var rat = { A: null, B: null };
+    rat.A = { sin: a / c, cos: b / c, tan: a / b, csc: c / a, sec: c / b, cot: b / a };
+    rat.B = { sin: b / c, cos: a / c, tan: b / a, csc: c / b, sec: c / a, cot: a / b };
+    var extra = { altitude: a * b / c, segB: a * a / c, segA: b * b / c, median: c / 2 };
+    var tri = pythTriple(a, b, c);
+    return { ok: true, kind: 'RIGHT', pair: key, given: names, solution: t, ratios: rat, extra: extra, triple: tri, notes: notes };
+  }
+  /* integer sides forming a Pythagorean triple -> { text, primitive } */
+  function pythTriple(a, b, c) {
+    var sc = scaleInts([a, b, c]); if (!sc || sc.k) return null;
+    var x = BigInt(sc.ints[0]), y = BigInt(sc.ints[1]), z = BigInt(sc.ints[2]);
+    if (x * x + y * y !== z * z) return null;
+    var g = gcd(gcd(x, y), z), s = [x, y, z].sort(function (p, q) { return p < q ? -1 : p > q ? 1 : 0; });
+    return { text: '(' + s.join(', ') + ')', primitive: g === 1n, factor: String(g) };
+  }
+  /* exact third side by Pythagoras: kind 'hyp' = sqrt(x^2 + y^2) from two legs; 'leg' = sqrt(x^2 - y^2) from hypotenuse x and leg y */
+  function exactPyth(kind, x, y) {
+    var sc = scaleInts([x, y]); if (!sc) return null;
+    var X = BigInt(sc.ints[0]), Y = BigInt(sc.ints[1]), N = kind === 'hyp' ? X * X + Y * Y : X * X - Y * Y;
+    if (N <= 0n) return null;
+    var sm = simplifySqrt(N); return { text: radText(sm[0], sm[1], BigInt(Math.round(sc.f))), N: N, f: BigInt(Math.round(sc.f)) };
+  }
+
+  /* ---------- area and perimeter (Mode 03) ---------- */
+  var AREA_UNITS = [['mm\u00b2', 1e-6], ['cm\u00b2', 1e-4], ['m\u00b2', 1], ['km\u00b2', 1e6], ['in\u00b2', 0.0254 * 0.0254], ['ft\u00b2', 0.3048 * 0.3048], ['yd\u00b2', 0.9144 * 0.9144], ['acre', 4046.8564224], ['hectare', 10000]];
+  var LEN_UNITS = [['mm', 0.001], ['cm', 0.01], ['m', 1], ['km', 1000], ['in', 0.0254], ['ft', 0.3048], ['yd', 0.9144]];
+  /* an area in the square of the length unit `from`, expressed in every unit of the table */
+  function areaUnits(area, from) { var m2 = area * LEN[from] * LEN[from]; return AREA_UNITS.map(function (u) { return [u[0], m2 / u[1]]; }); }
+  function lenUnits(len, from) { var m = len * LEN[from]; return LEN_UNITS.map(function (u) { return [u[0], m / u[1]]; }); }
+
+  function scaleAny(vals, maxAbs) {     /* like scaleInts but zero and negative values are allowed (coordinates) */
+    for (var k = 0; k <= 2; k++) {
+      var f = Math.pow(10, k), ok = vals.every(function (v) { var x = v * f; return isFinite(v) && Math.abs(x - Math.round(x)) < 1e-9 * Math.max(1, Math.abs(x)) && Math.abs(Math.round(x)) <= maxAbs; });
+      if (ok) return { k: k, f: f, ints: vals.map(function (v) { return Math.round(v * f); }) };
+    }
+    return null;
+  }
+  function exactRational(m, d) { return radText(m < 0n ? -m : m, 1n, d); }
+  /* exact area 1/2 b h for integer or short-decimal values */
+  function exactBH(b, h) { var sc = scaleInts([b, h]); if (!sc) return null; var f = BigInt(Math.round(sc.f)); return { text: exactRational(BigInt(sc.ints[0]) * BigInt(sc.ints[1]), 2n * f * f) }; }
+  /* exact area 1/2 p q sin C when sin C is a surd: C = 30, 45, 60, 90, 120, 135, 150 degrees */
+  function exactSASArea(p, q, Cdeg) {
+    var tab = [[30, 1n, 1n, 2n], [150, 1n, 1n, 2n], [90, 1n, 1n, 1n], [45, 1n, 2n, 2n], [135, 1n, 2n, 2n], [60, 1n, 3n, 2n], [120, 1n, 3n, 2n]], row = null, i;
+    for (i = 0; i < tab.length; i++) if (Math.abs(Cdeg - tab[i][0]) < 1e-9) row = tab[i];
+    if (!row) return null;
+    var sc = scaleInts([p, q]); if (!sc) return null; var f = BigInt(Math.round(sc.f));
+    return { text: radText(BigInt(sc.ints[0]) * BigInt(sc.ints[1]) * row[1], row[2], 2n * f * f * row[3]) };
+  }
+  /* exact area from three points with integer or short-decimal coordinates (shoelace) */
+  function exactShoelace(P) {
+    var sc = scaleAny([P[0][0], P[0][1], P[1][0], P[1][1], P[2][0], P[2][1]], 10000000); if (!sc) return null;
+    var q = sc.ints.map(BigInt), f = BigInt(Math.round(sc.f)), N = q[0] * (q[3] - q[5]) + q[2] * (q[5] - q[1]) + q[4] * (q[1] - q[3]);
+    if (N === 0n) return null; return { text: exactRational(N < 0n ? -N : N, 2n * f * f) };
+  }
+  /* exact height of an equilateral triangle: s sqrt(3) / 2 */
+  function exactEqHeight(s) { var sc = scaleInts([s]); if (!sc) return null; return radText(BigInt(sc.ints[0]), 3n, 2n * BigInt(Math.round(sc.f))); }
+
+  /* solveArea({ method, ... }) methods:
+       bh      { b, h }                     area = 1/2 b h (no perimeter)
+       sss     { a, b, c }                  Heron
+       sas     { a, b, C, angleUnit }       1/2 a b sin C, third side by the law of cosines
+       angles  { A, B, side:'a'|'b'|'c', value, angleUnit }   ASA (side c) or AAS (side a or b)
+       coords  { x1, y1, x2, y2, x3, y3 }   shoelace
+       eq      { s }                        equilateral
+     Result: { ok, method, area, perimeter, semi, tri, exact:{area}, check:[[label, value]], notes } or { ok:false, error } */
+  function solveArea(inp) {
+    var m = inp.method, notes = [], fail = function (e) { return { ok: false, error: e, method: m }; }, res;
+    var pos = function (v, nm) { if (v == null || v === '') return nm + ' is required.'; if (!isFinite(+v)) return nm + ' is not a finite number.'; if (+v <= 0) return nm + ' must be greater than zero (it is ' + v + ').'; if (+v > LIM_MAX || +v < LIM_MIN) return nm + ' is outside the supported range 1e-60 to 1e60.'; return ''; };
+    var e;
+    if (m === 'bh') {
+      e = pos(inp.b, 'Base') || pos(inp.h, 'Height'); if (e) return fail(e);
+      var b = +inp.b, h = +inp.h, ex = exactBH(b, h);
+      return { ok: true, method: m, area: 0.5 * b * h, perimeter: null, semi: null, tri: null, exact: { area: ex && ex.text }, check: [], notes: ['Base and height give the area only. The perimeter needs the other two sides: use Three sides or another method.'] };
+    }
+    var r, exA = null;
+    if (m === 'sss') { e = pos(inp.a, 'Side a') || pos(inp.b, 'Side b') || pos(inp.c, 'Side c'); if (e) return fail(e); r = solve({ a: inp.a, b: inp.b, c: inp.c }); if (!r.ok) return fail(r.error); exA = exactArea(+inp.a, +inp.b, +inp.c); }
+    else if (m === 'eq') { e = pos(inp.s, 'Side'); if (e) return fail(e); r = solve({ a: inp.s, b: inp.s, c: inp.s }); if (!r.ok) return fail(r.error); exA = exactArea(+inp.s, +inp.s, +inp.s); }
+    else if (m === 'sas') {
+      e = pos(inp.a, 'Side a') || pos(inp.b, 'Side b'); if (e) return fail(e); if (inp.C == null || inp.C === '') return fail('Angle C is required.');
+      r = solve({ a: inp.a, b: inp.b, C: inp.C, angleUnit: inp.angleUnit }); if (!r.ok) return fail(r.error); exA = exactSASArea(+inp.a, +inp.b, fromRad(toRad(+inp.C, inp.angleUnit), 'deg'));
+    } else if (m === 'angles') {
+      if (['a', 'b', 'c'].indexOf(inp.side) < 0) return fail('Say which side you know: a, b or c.'); e = pos(inp.value, 'Side ' + inp.side); if (e) return fail(e);
+      if (inp.A == null || inp.A === '' || inp.B == null || inp.B === '') return fail('Both angles A and B are required.');
+      var o = { A: inp.A, B: inp.B, angleUnit: inp.angleUnit }; o[inp.side] = inp.value; r = solve(o); if (!r.ok) return fail(r.error);
+    } else if (m === 'coords') {
+      var P = [[inp.x1, inp.y1], [inp.x2, inp.y2], [inp.x3, inp.y3]], i, j;
+      for (i = 0; i < 3; i++) for (j = 0; j < 2; j++) { if (P[i][j] == null || P[i][j] === '') return fail('Enter all six coordinates.'); P[i][j] = +P[i][j]; if (!isFinite(P[i][j])) return fail('A coordinate is not a finite number.'); if (Math.abs(P[i][j]) > 1e30) return fail('A coordinate is outside the supported range (1e30).'); }
+      var ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], vx = P[2][0] - P[0][0], vy = P[2][1] - P[0][1], cr = ux * vy - uy * vx;
+      var sa = Math.hypot(P[1][0] - P[2][0], P[1][1] - P[2][1]), sb = Math.hypot(P[0][0] - P[2][0], P[0][1] - P[2][1]), sc2 = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]);
+      if (sa === 0 || sb === 0 || sc2 === 0) return fail('Two of the points are the same, so there is no triangle.');
+      var mx = Math.max(sa, sb, sc2);
+      if (Math.abs(cr) <= TOL.degenerate * mx * mx || sa + sb + sc2 - 2 * mx <= TOL.degenerate * mx) return fail('The three points lie on one straight line, so the area is zero and there is no triangle.');
+      if (mx > LIM_MAX || Math.min(sa, sb, sc2) < LIM_MIN) return fail('The side lengths are outside the supported range 1e-60 to 1e60.');
+      var t = fromSSS(sa, sb, sc2); t.area0 = Math.abs(cr) / 2; var an = analyse(t);
+      var ex2 = exactShoelace(P);
+      return { ok: true, method: m, area: an.area, perimeter: an.perimeter, semi: an.semi, tri: an, exact: { area: ex2 && ex2.text }, ccw: cr > 0, pts: { A: P[0], B: P[1], C: P[2] },
+               check: crossChecks(an, Math.abs(cr) / 2), notes: ['The points are taken as vertices A, B and C in the order entered, so side a runs from B to C, b from A to C and c from A to B.'] };
+    } else return fail('Unknown method.');
+    var tri = r.solutions[0];
+    if (r.solutions.length > 1) notes.push('More than one triangle fits.');
+    return { ok: true, method: m, area: tri.area, perimeter: tri.perimeter, semi: tri.semi, tri: tri, kind: r.kind, exact: { area: exA && exA.text }, check: crossChecks(tri), notes: notes.concat(r.notes) };
+  }
+  function crossChecks(t, shoelace) {
+    var o = [['Heron (stable form)', heron(t.a, t.b, t.c)], ['\u00bd a b sin C', 0.5 * t.a * t.b * Math.sin(t.C)], ['\u00bd b c sin A', 0.5 * t.b * t.c * Math.sin(t.A)], ['\u00bd a c sin B', 0.5 * t.a * t.c * Math.sin(t.B)]];
+    if (shoelace != null) o.unshift(['Shoelace from the points', shoelace]);
+    return o;
+  }
+
+  /* ---------- heights, medians, angle bisectors and centres (Mode 04) ---------- */
+  /* put an analysed triangle into another frame: new vertices P = [A, B, C] as [x, y] pairs; the centres follow */
+  function reframe(t, P) {
+    t.pts = { A: P[0], B: P[1], C: P[2] };
+    var cc = centresOf(t.pts, t.a, t.b, t.c);
+    t.centroid = cc.centroid; t.incenter = cc.incenter; t.circumcenter = cc.circumcenter; t.orthocenter = cc.orthocenter; t.ninePoint = cc.ninePoint; t.excenters = cc.excenters;
+    return t;
+  }
+  /* triangle from three points: { ok, tri (frame = the points), ccw } or { ok:false, error } */
+  function triFromPoints(Pin) {
+    var P = [], i, j;
+    for (i = 0; i < 3; i++) { P[i] = []; for (j = 0; j < 2; j++) { var v = Pin[i][j]; if (v == null || v === '') return { ok: false, error: 'Enter all six coordinates.' }; v = +v; if (!isFinite(v)) return { ok: false, error: 'A coordinate is not a finite number.' }; if (Math.abs(v) > 1e30) return { ok: false, error: 'A coordinate is outside the supported range (1e30).' }; P[i][j] = v; } }
+    var ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], vx = P[2][0] - P[0][0], vy = P[2][1] - P[0][1], cr = ux * vy - uy * vx;
+    var sa = Math.hypot(P[1][0] - P[2][0], P[1][1] - P[2][1]), sb = Math.hypot(P[0][0] - P[2][0], P[0][1] - P[2][1]), sc = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]);
+    if (sa === 0 || sb === 0 || sc === 0) return { ok: false, error: 'Two of the points are the same, so there is no triangle.' };
+    var mx = Math.max(sa, sb, sc);
+    if (Math.abs(cr) <= TOL.degenerate * mx * mx || sa + sb + sc - 2 * mx <= TOL.degenerate * mx) return { ok: false, error: 'The three points lie on one straight line, so there is no triangle.' };
+    if (mx > LIM_MAX || Math.min(sa, sb, sc) < LIM_MIN) return { ok: false, error: 'The side lengths are outside the supported range 1e-60 to 1e60.' };
+    var t = fromSSS(sa, sb, sc); t.area0 = Math.abs(cr) / 2; var an = analyse(t); reframe(an, P);
+    return { ok: true, tri: an, ccw: cr > 0 };
+  }
+  /* altitudes, medians and angle bisectors from each vertex, with the foot on the opposite side and how it splits that side.
+     Everything is in the frame of t.pts. from[X] is the distance from the foot to the vertex X on the opposite side (negative when the foot lies beyond X). */
+  function cevians(t) {
+    var P = t.pts, V = { A: P.A, B: P.B, C: P.C }, opp = { A: ['B', 'C'], B: ['A', 'C'], C: ['A', 'B'] }, sd = { A: t.a, B: t.b, C: t.c };
+    var H = { A: t.ha, B: t.hb, C: t.hc }, Md = { A: t.ma, B: t.mb, C: t.mc }, Bs = { A: t.la, B: t.lb, C: t.lc };
+    var out = { alt: {}, med: {}, bis: {} };
+    ['A', 'B', 'C'].forEach(function (k) {
+      var n0 = opp[k][0], n1 = opp[k][1], p = V[n0], q = V[n1], v = V[k], L = sd[k], dx = q[0] - p[0], dy = q[1] - p[1];
+      var tt = ((v[0] - p[0]) * dx + (v[1] - p[1]) * dy) / (L * L), foot = [p[0] + tt * dx, p[1] + tt * dy], at = function (x) { return Math.abs(x) <= 1e-9; };
+      var fr = {}; fr[n0] = tt * L; fr[n1] = (1 - tt) * L;
+      out.alt[k] = { len: H[k], foot: foot, from: fr, inside: tt > 1e-9 && tt < 1 - 1e-9, atVertex: at(tt) ? n0 : at(tt - 1) ? n1 : null, beyond: tt < -1e-9 ? n0 : tt > 1 + 1e-9 ? n1 : null };
+      var mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; var fm = {}; fm[n0] = L / 2; fm[n1] = L / 2;
+      out.med[k] = { len: Md[k], foot: mid, from: fm };
+      var w0 = sd[n0], w1 = sd[n1], den = w0 + w1, bf = [(w0 * p[0] + w1 * q[0]) / den, (w0 * p[1] + w1 * q[1]) / den], fb = {}; fb[n0] = L * w1 / den; fb[n1] = L * w0 / den;
+      out.bis[k] = { len: Bs[k], foot: bf, from: fb };
+    });
+    return out;
+  }
+  /* Euler line: centroid G, circumcentre O, orthocentre H are collinear with GH = 2 GO; they coincide for an equilateral triangle */
+  function euler(t) {
+    var d = function (p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]); }, G = t.centroid, O = t.circumcenter, H = t.orthocenter;
+    var dOH = d(O, H), same = dOH <= 1e-9 * t.R, o = { dGO: d(G, O), dGH: d(G, H), dOH: dOH, coincide: same, dOHformula: Math.sqrt(Math.max(0, 9 * t.R * t.R - (t.a * t.a + t.b * t.b + t.c * t.c))) };
+    var big = Math.max(t.A, t.B, t.C), right = Math.abs(big - PI / 2) <= TOL.right;
+    o.orthoWhere = right ? 'at the right-angle vertex' : big > PI / 2 ? 'outside the triangle (obtuse)' : 'inside the triangle (acute)';
+    o.circumWhere = right ? 'at the midpoint of the hypotenuse' : big > PI / 2 ? 'outside the triangle (obtuse)' : 'inside the triangle (acute)';
+    return o;
+  }
+  /* solveCevians({ kind:'any', a,b,c,A,B,C, angleUnit } | { kind:'coords', x1,y1,x2,y2,x3,y3 }) -> { ok, kind, triangles:[{ tri, cev, euler }], notes } */
+  function solveCevians(inp) {
+    var triangles = [], notes = [], kind;
+    if (inp.kind === 'coords') {
+      var r = triFromPoints([[inp.x1, inp.y1], [inp.x2, inp.y2], [inp.x3, inp.y3]]); if (!r.ok) return r;
+      triangles = [r.tri]; kind = 'coords'; notes.push('The points are taken as vertices A, B and C in the order entered, so side a runs from B to C, b from A to C and c from A to B.'); var cc = r.ccw;
+    } else {
+      var q = solve(inp); if (!q.ok) return q; triangles = q.solutions; kind = q.kind; notes = q.notes.slice();
+      notes.push('Coordinates use B = (0, 0) with C on the positive x-axis and A above it.');
+    }
+    return { ok: true, kind: kind, ccw: cc, triangles: triangles.map(function (t) { return { tri: t, cev: cevians(t), euler: euler(t) }; }), notes: notes };
+  }
+
+  /* ---------- inradius, circumradius and the circles (Mode 05) ---------- */
+  /* exact r, R, exradii and nine-point radius for integer or two-decimal sides (N = 16 area^2 scaled; sqrt N = m sqrt rho) */
+  function exactRadii(a, b, c) {
+    var sc = scaleInts([a, b, c]); if (!sc) return null;
+    var x = BigInt(sc.ints[0]), y = BigInt(sc.ints[1]), z = BigInt(sc.ints[2]), f = BigInt(Math.round(sc.f)), N = (x + y + z) * (-x + y + z) * (x - y + z) * (x + y - z);
+    if (N <= 0n) return null;
+    var sm = simplifySqrt(N), m = sm[0], rho = sm[1], per = x + y + z;
+    return { r: radText(m, rho, 2n * f * per), R: radText(x * y * z, rho, f * m * rho), ra: radText(m, rho, 2n * f * (-x + y + z)), rb: radText(m, rho, 2n * f * (x - y + z)), rc: radText(m, rho, 2n * f * (x + y - z)), nine: radText(x * y * z, rho, 2n * f * m * rho) };
+  }
+  /* where the incircle touches each side, and the tangent lengths s-a, s-b, s-c from the vertices */
+  function incircleTouch(t) {
+    var P = t.pts, I = t.incenter, out = {}, sa = t.semi - t.a, sb = t.semi - t.b, sc = t.semi - t.c;
+    var proj = function (p, q) { var dx = q[0] - p[0], dy = q[1] - p[1], tt = ((I[0] - p[0]) * dx + (I[1] - p[1]) * dy) / (dx * dx + dy * dy); return [p[0] + tt * dx, p[1] + tt * dy]; };
+    out.a = { pt: proj(P.B, P.C), from: { B: t.semi - t.b, C: t.semi - t.c } };
+    out.b = { pt: proj(P.A, P.C), from: { A: t.semi - t.a, C: t.semi - t.c } };
+    out.c = { pt: proj(P.A, P.B), from: { A: t.semi - t.a, B: t.semi - t.b } };
+    out.tangent = { A: sa, B: sb, C: sc };
+    return out;
+  }
+  function circleData(t) {
+    var d = function (p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]); }, r = t.r, R = t.R, dOI = d(t.incenter, t.circumcenter);
+    var sp = t.mode === 'sss' ? sParts(t.a, t.b, t.c) : angleParts(t);
+    return { r: r, R: R, ratio: R / (2 * r), dOI: dOI, dOIformula: Math.sqrt(Math.max(0, R * (R - 2 * r))), eulerEq: R / (2 * r) - 1 <= 1e-9,
+      incircleArea: PI * r * r, incircleCirc: 2 * PI * r, circumArea: PI * R * R, circumCirc: 2 * PI * R, incircleShare: PI * r * r / t.area,
+      ra: t.ra, rb: t.rb, rc: t.rc, excenters: t.excenters, nineR: R / 2, nineC: t.ninePoint, touch: incircleTouch(t), exact: exactRadii(t.a, t.b, t.c),
+      id: { rByAngles: 4 * R * Math.sin(t.A / 2) * Math.sin(t.B / 2) * Math.sin(t.C / 2), exSum: t.ra + t.rb + t.rc, exSumFormula: 4 * R + r, recip: 1 / t.ra + 1 / t.rb + 1 / t.rc, recipFormula: 1 / r, sa: sp.sa, sb: sp.sb, sc: sp.sc } };
+  }
+  /* solveCircles({ kind:'any'|'coords', ... }) -> { ok, kind, triangles:[{ tri, circ, euler }], notes } */
+  function solveCircles(inp) {
+    var q = solveCevians(inp); if (!q.ok) return q;
+    return { ok: true, kind: q.kind, ccw: q.ccw, notes: q.notes, triangles: q.triangles.map(function (x) { return { tri: x.tri, circ: circleData(x.tri), euler: x.euler }; }) };
+  }
+
+  /* ---------- classification and special triangles (Mode 06) ----------
+     Two independent systems: by sides (equilateral, isosceles, scalene) and by angles (acute, right, obtuse). They are reported separately and combined.
+     Documented tolerances (user-selectable on the page, exact by default):
+       sideTol  two sides are equal when |u - v| <= sideTol * max(u, v)          default 1e-9 (relative)
+       angTol   an angle is 90 degrees when |angle - 90 deg| <= angTol; obtuse above 90 deg + angTol; angles are equal when they differ by <= angTol;
+                the 36-72-72, 30-60-90 and 45-45-90 shapes use the same angTol      default 1e-9 radian
+     "Isosceles" here means exactly two equal sides; "at least two equal sides" (the inclusive definition) is reported too, so an equilateral triangle is both. */
+  function sidesTable(a, b, c) {
+    var mx = Math.max(a, b, c), rows = [['a + b > c', a + b, c], ['a + c > b', a + c, b], ['b + c > a', b + c, a]], ok = true, flat = false, bad = false;
+    var out = rows.map(function (r) {
+      var margin = r[1] - r[2], rel = margin / mx, pass = margin > TOL.degenerate * mx, isFlat = Math.abs(margin) <= TOL.degenerate * mx;
+      if (!pass) { ok = false; if (isFlat) flat = true; else bad = true; }
+      return { text: r[0], sum: r[1], other: r[2], margin: margin, rel: rel, pass: pass, flat: isFlat };
+    });
+    return { ok: ok, degenerate: flat && !bad, rows: out };
+  }
+  var PHI = (1 + Math.sqrt(5)) / 2;
+  var PRIMS = (function () {                      /* primitive Pythagorean triples with hypotenuse up to 500, smallest leg first */
+    var o = [], m, n; for (m = 2; m < 23; m++) for (n = 1; n < m; n++) { if ((m - n) % 2 === 0) continue; var g = (function g(x, y) { return y ? g(y, x % y) : x; })(m, n); if (g !== 1) continue; var a = m * m - n * n, b = 2 * m * n, c = m * m + n * n; if (c > 500) continue; o.push([Math.min(a, b), Math.max(a, b), c]); }
+    return o.sort(function (x, y) { return x[2] - y[2]; });
+  })();
+  var NAMED = { '3,4,5': 'the 3-4-5 (Egyptian) triangle', '5,12,13': 'the 5-12-13 triangle', '8,15,17': 'the 8-15-17 triangle', '7,24,25': 'the 7-24-25 triangle', '20,21,29': 'the 20-21-29 triangle' };
+  function isHeronian(a, b, c) {                  /* integer sides with an integer area */
+    var sc = scaleInts([a, b, c]); if (!sc || sc.k) return false;
+    var x = BigInt(sc.ints[0]), y = BigInt(sc.ints[1]), z = BigInt(sc.ints[2]), N = (x + y + z) * (-x + y + z) * (x - y + z) * (x + y - z);
+    if (N <= 0n) return false; var q = isqrtBig(N); return q * q === N && q % 4n === 0n;
+  }
+  /* classify an analysed triangle t (or { A, B, C } angles only, sides unknown) */
+  function classifyDetail(t, opts) {
+    opts = opts || {}; var sideTol = opts.sideTol == null ? 1e-9 : opts.sideTol, angTol = opts.angTol == null ? 1e-9 : opts.angTol, hasSides = t.a != null;
+    var An = [t.A, t.B, t.C], Sd = hasSides ? [t.a, t.b, t.c] : null, i, j, o = { sideTol: sideTol, angTol: angTol, hasSides: hasSides };
+    var eqS = function (u, v) { return Math.abs(u - v) <= sideTol * Math.max(u, v); }, eqA = function (u, v) { return Math.abs(u - v) <= angTol; };
+    var pairs = [[0, 1], [0, 2], [1, 2]], L = ['a', 'b', 'c'], AL = ['A', 'B', 'C'];
+    o.equalAnglePairs = pairs.filter(function (z) { return eqA(An[z[0]], An[z[1]]); }).map(function (z) { return AL[z[0]] + AL[z[1]]; });
+    o.equalSidePairs = hasSides ? pairs.filter(function (z) { return eqS(Sd[z[0]], Sd[z[1]]); }).map(function (z) { return L[z[0]] + L[z[1]]; }) : pairs.filter(function (z) { return eqA(An[z[0]], An[z[1]]); }).map(function (z) { return L[z[0]] + L[z[1]]; });
+    var nEq = hasSides ? (function () { var cnt = 0; pairs.forEach(function (z) { if (eqS(Sd[z[0]], Sd[z[1]])) cnt++; }); return cnt; })() : o.equalAnglePairs.length;
+    /* three pairs equal means all three equal; with tolerance a chain a~b, b~c need not give a~c, so equilateral needs all three pairs */
+    o.side = nEq >= 3 ? 'Equilateral' : nEq >= 1 ? 'Isosceles' : 'Scalene';
+    o.atLeastTwoEqual = nEq >= 1; o.equiangular = o.equalAnglePairs.length >= 3;
+    var big = Math.max.apply(0, An), bi = An.indexOf(big);
+    o.largest = { label: AL[bi], angle: big, dev: big - PI / 2 };
+    o.angle = Math.abs(big - PI / 2) <= angTol ? 'Right' : big > PI / 2 ? 'Obtuse' : 'Acute';
+    o.right = o.angle === 'Right'; o.text = o.side + ' ' + o.angle.toLowerCase();
+    if (hasSides) { var sorted = Sd.slice().sort(function (u, v) { return u - v; }); o.pyth = { residual: (sorted[0] * sorted[0] + sorted[1] * sorted[1] - sorted[2] * sorted[2]) / (sorted[2] * sorted[2]), hyp: sorted[2] }; }
+    /* special triangles */
+    var sp = [], sd = An.map(function (x) { return x / DEG; }).sort(function (u, v) { return u - v; }), tolDeg = angTol / DEG, near = function (u, v) { return Math.abs(u - v) <= tolDeg; };
+    if (o.side === 'Equilateral' || o.equiangular) sp.push({ id: 'equilateral', name: 'Equilateral triangle', why: hasSides ? 'all three sides are equal' : 'all three angles are equal, so the sides are equal too' });
+    if (o.right && o.side !== 'Scalene' && near(sd[0], 45) && near(sd[1], 45)) sp.push({ id: '45-45-90', name: 'Isosceles right triangle (45\u00b0-45\u00b0-90\u00b0)', why: 'angles 45\u00b0, 45\u00b0, 90\u00b0; sides in the ratio 1 : 1 : \u221a2' });
+    if (o.right && near(sd[0], 30) && near(sd[1], 60)) sp.push({ id: '30-60-90', name: '30\u00b0-60\u00b0-90\u00b0 triangle', why: 'angles 30\u00b0, 60\u00b0, 90\u00b0; sides in the ratio 1 : \u221a3 : 2' });
+    if (near(sd[0], 36) && near(sd[1], 72) && near(sd[2], 72)) sp.push({ id: 'golden', name: 'Golden triangle (36\u00b0-72\u00b0-72\u00b0)', why: 'isosceles with apex 36\u00b0; the long side is \u03c6 \u2248 1.618 times the base' });
+    if (near(sd[0], 36) && near(sd[1], 36) && near(sd[2], 108)) sp.push({ id: 'gnomon', name: 'Golden gnomon (36\u00b0-36\u00b0-108\u00b0)', why: 'isosceles with apex 108\u00b0; the base is \u03c6 \u2248 1.618 times the equal sides' });
+    if (hasSides) {
+      var s2 = Sd.slice().sort(function (u, v) { return u - v; }), r1 = s2[0] / s2[2], r2 = s2[1] / s2[2], relEq = function (u, v) { return Math.abs(u - v) <= sideTol * Math.max(Math.abs(v), 1e-300) || Math.abs(u - v) <= 1e-12; };
+      if (o.right) {
+        for (i = 0; i < PRIMS.length; i++) { var q = PRIMS[i]; if (relEq(r1, q[0] / q[2]) && relEq(r2, q[1] / q[2])) { var k = s2[2] / q[2], nm = NAMED[q.join(',')] || ('the ' + q.join('-') + ' triangle'); sp.push({ id: 'triple', name: 'Pythagorean shape: ' + q.join('-') + ' family', why: 'the sides are ' + (Math.abs(k - 1) < 1e-9 ? '' : fmt(k, 6) + ' \u00d7 ') + nm.replace(/^the /, 'the ') + ' (' + q.join(', ') + ')', primitiveTriple: q, scale: k }); break; } }
+        if (relEq(r1, 1 / PHI) && relEq(r2, Math.sqrt(1 / PHI))) sp.push({ id: 'kepler', name: 'Kepler triangle', why: 'right triangle with sides in the ratio 1 : \u221a\u03c6 : \u03c6' });
+      }
+      var tr = pythTriple(Sd[0], Sd[1], Sd[2]); if (tr) { o.triple = tr; }
+      if (isHeronian(Sd[0], Sd[1], Sd[2])) sp.push({ id: 'heronian', name: 'Heronian triangle', why: 'integer sides and an integer area' });
+    }
+    o.special = sp;
+    return o;
+  }
+  /* solveClassify({ method:'sides'|'any'|'angles'|'coords', ..., angleUnit, sideTol, angTol }) -> { ok, method, items:[{ tri | angles, cls, exact, differs }], ineq, notes } */
+  function solveClassify(inp) {
+    var m = inp.method, sideTol = inp.sideTol == null ? 1e-9 : +inp.sideTol, angTol = inp.angTol == null ? 1e-9 : +inp.angTol, notes = [];
+    if (!(sideTol >= 0 && sideTol < 0.5) || !(angTol >= 0 && angTol < 0.5)) return { ok: false, error: 'The tolerances must be between 0 and 0.5.' };
+    var done = function (list, extra) { var items = list.map(function (t) { var cls = classifyDetail(t, { sideTol: sideTol, angTol: angTol }), ex = (sideTol === 1e-9 && angTol === 1e-9) ? cls : classifyDetail(t, {}); return { tri: t, cls: cls, exact: ex, differs: ex.text !== cls.text || ex.special.length !== cls.special.length }; }); var o = { ok: true, method: m, items: items, notes: notes, sideTol: sideTol, angTol: angTol }; for (var k in extra) o[k] = extra[k]; return o; };
+    if (m === 'sides') {
+      var v = [inp.a, inp.b, inp.c], nm = ['a', 'b', 'c'], i; for (i = 0; i < 3; i++) { if (v[i] == null || v[i] === '') return { ok: false, error: 'Enter all three sides.' }; if (!isFinite(+v[i])) return { ok: false, error: 'Side ' + nm[i] + ' is not a finite number.' }; if (+v[i] <= 0) return { ok: false, error: 'Side ' + nm[i] + ' must be greater than zero (it is ' + v[i] + ').' }; if (+v[i] > LIM_MAX || +v[i] < LIM_MIN) return { ok: false, error: 'Side ' + nm[i] + ' is outside the supported range 1e-60 to 1e60.' }; }
+      var a = +v[0], b = +v[1], c = +v[2], tb = sidesTable(a, b, c);
+      if (!tb.ok) return { ok: false, ineq: tb, sides: [a, b, c], error: tb.degenerate ? 'Degenerate triangle: the two shorter sides add up to the longest, so the three points lie on one line.' : 'Not a triangle: the longest side is not shorter than the other two added together.' };
+      var t = analyse(fromSSS(a, b, c)); return done([t], { ineq: tb });
+    }
+    if (m === 'any') { var r = solve(Object.assign({}, inp, { method: undefined })); if (!r.ok) return r; notes = r.notes.slice(); return done(r.solutions, { kind: r.kind, ineq: r.kind === 'SSS' ? sidesTable(r.solutions[0].a, r.solutions[0].b, r.solutions[0].c) : null }); }
+    if (m === 'coords') { var q = triFromPoints([[inp.x1, inp.y1], [inp.x2, inp.y2], [inp.x3, inp.y3]]); if (!q.ok) return q; notes.push('The points are taken as vertices A, B and C in the order entered.'); return done([q.tri], { ccw: q.ccw }); }
+    if (m === 'angles') {
+      var unit = inp.angleUnit === 'rad' ? 'rad' : 'deg', an = {}, cnt = 0, K = ['A', 'B', 'C'], j;
+      for (j = 0; j < 3; j++) { var x = inp[K[j]]; if (x == null || x === '') continue; x = +x; if (!isFinite(x)) return { ok: false, error: 'Angle ' + K[j] + ' is not a finite number.' }; var rr = toRad(x, unit); if (rr <= 0) return { ok: false, error: 'Angle ' + K[j] + ' must be greater than zero (it is ' + inp[K[j]] + ').' }; if (rr >= PI) return { ok: false, error: 'Angle ' + K[j] + ' must be less than 180 degrees (pi radians).' }; an[K[j]] = rr; cnt++; }
+      if (cnt < 2) return { ok: false, error: 'Enter at least two angles (' + cnt + ' entered). The third follows from the 180 degree total.' };
+      if (cnt === 3) { var tot = an.A + an.B + an.C, slack = Math.max(angTol, 1e-9); if (Math.abs(tot - PI) > slack) return { ok: false, error: 'The three angles add up to ' + fmt(fromRad(tot, 'deg'), 9) + ' degrees. They must total 180 degrees (within ' + (slack === 1e-9 ? '10\u207b\u2079 radian' : fmt(fromRad(slack, 'deg'), 6) + ' degrees') + ').', total: tot }; }
+      else { var missing = K.filter(function (k) { return an[k] == null; })[0], sum2 = K.reduce(function (z, k) { return an[k] != null ? z + an[k] : z; }, 0); if (sum2 >= PI - TOL.angleSum) return { ok: false, error: 'The two angles add up to ' + fmt(fromRad(sum2, 'deg'), 9) + ' degrees. They must total less than 180 degrees so a third angle remains.' }; an[missing] = PI - sum2; notes.push('Angle ' + missing + ' = 180\u00b0 \u2212 the other two = ' + fmt(fromRad(an[missing], 'deg'), 9) + '\u00b0.'); }
+      notes.push('Only angles are known, so side lengths are unknown. Equal angles mean equal opposite sides, so the side class is exact; the sides themselves cannot be given.');
+      return done([{ A: an.A, B: an.B, C: an.C }], {});
+    }
+    return { ok: false, error: 'Unknown method.' };
+  }
+
+  var api = { solveClassify: solveClassify, classifyDetail: classifyDetail, sidesTable: sidesTable, isHeronian: isHeronian, PRIMS: PRIMS, solveCircles: solveCircles, circleData: circleData, incircleTouch: incircleTouch, exactRadii: exactRadii, solveCevians: solveCevians, cevians: cevians, euler: euler, reframe: reframe, triFromPoints: triFromPoints, centresOf: centresOf, solveArea: solveArea, areaUnits: areaUnits, lenUnits: lenUnits, exactBH: exactBH, exactSASArea: exactSASArea, exactShoelace: exactShoelace, exactEqHeight: exactEqHeight, AREA_UNITS: AREA_UNITS, LEN_UNITS: LEN_UNITS, solveRight: solveRight, pythTriple: pythTriple, exactPyth: exactPyth, exactArea: exactArea, exactSAS: exactSAS, solve: solve, analyse: analyse, classify: classify, detect: detect, heron: heron, sParts: sParts, fromSSS: fromSSS, fromSAS: fromSAS, fromAngles: fromAngles,
+              parseNum: parseNum, toRad: toRad, fromRad: fromRad, lenFactor: lenFactor, LEN: LEN, fmt: fmt, svg: svg, svgBounds: svgBounds, TOL: TOL, DEG: DEG };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tri = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script><script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, Tri = window.Tri, DEGS = Tri.DEG;
+  var K = ['a', 'b', 'c', 'A', 'B', 'C'];
+  var CFG = [['auto', 'Auto-detect'], ['sss', 'SSS'], ['sas', 'SAS'], ['asa', 'ASA'], ['aas', 'AAS'], ['ssa', 'SSA']];
+  var SHOW = { auto: K, sss: ['a', 'b', 'c'], sas: ['a', 'b', 'C'], asa: ['c', 'A', 'B'], aas: ['a', 'A', 'B'], ssa: ['a', 'b', 'A'] };
+  var HINT = { auto: 'Fill any three of the six fields. At least one must be a side. The case is detected for you.',
+    sss: 'SSS: all three sides.', sas: 'SAS: two sides and the angle between them. Use Auto-detect for other sides or angles.',
+    asa: 'ASA: two angles and the side between them. Use Auto-detect for other sides or angles.', aas: 'AAS: two angles and a side that is not between them (here a, opposite A).',
+    ssa: 'SSA: two sides and an angle opposite one of them (here a, b and A). Two different triangles may fit.' };
+  var LAB = { sas: { C: 'Angle C (between a and b)' }, asa: { c: 'Side c (between A and B)' }, aas: { a: 'Side a (opposite A)' }, ssa: { A: 'Angle A (opposite a)' } };
+  var DEF = { cfg: 'auto', unit: 'deg', a: '7', b: '9', c: '', A: '', B: '', C: '60', len: '', dp: '4' };
+  var NAMES = { SSS: 'three sides', SAS: 'two sides and the angle between them', ASA: 'two angles and the side between them', AAS: 'two angles and a side not between them', SSA: 'two sides and an angle opposite one of them' };
+  var st = { cfg: 'auto', unit: 'deg' }, last = null, hist = [], HKEY = 'em-triangle-history';
+  try { hist = JSON.parse(localStorage.getItem(HKEY) || '[]'); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function say(t) { $('tr-note').textContent = t; }
+
+  /* segmented controls */
+  function seg(host, items, get, set) {
+    host.innerHTML = '';
+    items.forEach(function (it) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.v = it[0]; b.textContent = it[1]; b.onclick = function () { set(it[0]); }; host.appendChild(b); });
+    host.addEventListener('keydown', function (e) { var k = e.key, i = items.map(function (x) { return x[0]; }).indexOf(get()), n = k === 'ArrowRight' || k === 'ArrowDown' ? i + 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? i - 1 : -1; if (n < 0) return; e.preventDefault(); n = (n + items.length) % items.length; set(items[n][0]); host.children[n].focus(); });
+    return function mark() { [].forEach.call(host.children, function (b) { var on = b.dataset.v === get(); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; }); };
+  }
+  var markCfg = seg($('tr-cfg'), CFG, function () { return st.cfg; }, function (v) { st.cfg = v; layout(); run(); });
+  var markUnit = seg($('tr-unit'), [['deg', 'Degrees'], ['rad', 'Radians']], function () { return st.unit; }, function (v) { setUnit(v); });
+
+  function setUnit(v) {
+    if (v === st.unit) return;
+    /* convert the numbers already typed so the triangle stays the same */
+    ['A', 'B', 'C'].forEach(function (k) { var el = $('tr-' + k), p = Tri.parseNum(el.value, st.unit === 'rad'); if (p.v !== undefined && !p.error) el.value = Tri.fmt(v === 'rad' ? p.v * DEGS : (st.unit === 'rad' ? p.v / DEGS : p.v), 10); });
+    st.unit = v; markUnit(); run();
+  }
+  function layout() {
+    var vis = SHOW[st.cfg] || K;
+    K.forEach(function (k) {
+      var f = document.querySelector('.tr-f[data-k="' + k + '"]'); f.hidden = vis.indexOf(k) < 0;
+      var lab = (LAB[st.cfg] && LAB[st.cfg][k]) || (/[abc]/.test(k) ? 'Side ' + k + ' (opposite ' + k.toUpperCase() + ')' : 'Angle ' + k);
+      $('tr-' + k + '-l').textContent = lab;
+    });
+    $('tr-cfg-hint').textContent = HINT[st.cfg]; markCfg();
+  }
+  function fields() { var d = {}; K.forEach(function (k) { d[k] = $('tr-' + k).value; }); d.cfg = st.cfg; d.unit = st.unit; d.len = $('tr-len').value; d.dp = $('tr-dp').value; return d; }
+  function load(d) {
+    d = Object.assign({}, { a: '', b: '', c: '', A: '', B: '', C: '', len: $('tr-len').value, dp: $('tr-dp').value }, d);
+    st.cfg = d.cfg || 'auto'; st.unit = d.unit || 'deg'; K.forEach(function (k) { $('tr-' + k).value = d[k] == null ? '' : d[k]; });
+    $('tr-len').value = d.len; $('tr-dp').value = d.dp; markUnit(); layout(); run();
+  }
+
+  /* ------------ formatting ------------ */
+  var dp = 4, u = 'deg', lu = '';
+  function L(v) { return Tri.fmt(v, dp); }
+  function ANG(v, short) { var x = Tri.fromRad(v, u); return Tri.fmt(x, dp) + (u === 'deg' ? '\u00b0' : ' rad'); }
+  function ANGO(v) { var x = Tri.fromRad(v, u === 'deg' ? 'rad' : 'deg'); return Tri.fmt(x, dp) + (u === 'deg' ? ' rad' : '\u00b0'); }
+  function U() { return lu ? ' ' + lu : ''; }
+  function U2() { return lu ? ' ' + lu + '\u00b2' : ''; }
+
+  /* ------------ rendering ------------ */
+  var out = $('tr-out');
+  function clearOut() { out.innerHTML = ''; $('tr-dl-card').hidden = true; $('tr-work-card').hidden = true; last = null; }
+  function fail(msg, bad, keepWork) {
+    $('tr-msg').textContent = msg || ''; K.forEach(function (k) { var el = $('tr-' + k); el.classList.toggle('bad', !!(bad && bad.indexOf(k) >= 0)); el.setAttribute('aria-invalid', String(!!(bad && bad.indexOf(k) >= 0))); });
+    if (!keepWork) { $('tr-work-card').hidden = true; } $('tr-dl-card').hidden = true; last = null;
+  }
+  function read() {
+    var vals = {}, bad = [], vis = SHOW[st.cfg] || K, err = '';
+    vis.forEach(function (k) {
+      var raw = $('tr-' + k).value, isAng = /[ABC]/.test(k), p = Tri.parseNum(raw, isAng && u === 'rad');
+      if (p.empty) return;
+      if (p.error) { if (!err) err = (isAng ? 'Angle ' : 'Side ') + k + ': ' + p.error; bad.push(k); return; }
+      vals[k] = p.v;
+    });
+    return { vals: vals, bad: bad, err: err };
+  }
+  function row(label, val, sub, given) { return '<tr' + (given ? ' class="giv"' : '') + '><td>' + label + '</td><td class="v">' + val + (sub ? '<small>' + sub + '</small>' : '') + '</td><td class="g">' + (given === true ? 'given' : given === false ? 'calculated' : '') + '</td></tr>'; }
+  function table(head, rows) { return '<div class="tw" tabindex="0" role="region" aria-label="Scrollable table: ' + esc(head) + '"><table class="ns-t"><thead><tr><th>' + esc(head) + '</th><th>Value</th><th></th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'; }
+
+  function renderSolution(s, i, n, r) {
+    var gv = r.given, isGiven = function (k) { return gv.sides.indexOf(k) >= 0 || gv.angles.indexOf(k) >= 0; };
+    var cl = s.class, title = n > 1 ? 'Triangle ' + (i + 1) + ' of ' + n : 'Solution';
+    var exA = r.kind === 'SSS' ? Tri.exactArea(s.a, s.b, s.c) : null;
+    var rows1 = ['a', 'b', 'c'].map(function (k) { return row('Side ' + k, L(s[k]) + U(), '', isGiven(k)); }).concat(['A', 'B', 'C'].map(function (k) { return row('Angle ' + k, ANG(s[k]), ANGO(s[k]), isGiven(k)); }));
+    var rows2 = [row('Area', L(s.area) + U2(), exA ? 'exact ' + exA.text : '', null), row('Perimeter', L(s.perimeter) + U(), '', null), row('Semiperimeter', L(s.semi) + U(), '', null),
+      row('By sides', cl.side, '', null), row('By angles', cl.angle, '', null)];
+    if (cl.special) rows2.push(row('Special', esc(cl.special), '', null));
+    var rows3 = [row('Height onto a (h<sub>a</sub>)', L(s.ha) + U(), '', null), row('Height onto b (h<sub>b</sub>)', L(s.hb) + U(), '', null), row('Height onto c (h<sub>c</sub>)', L(s.hc) + U(), '', null),
+      row('Median to a (m<sub>a</sub>)', L(s.ma) + U(), '', null), row('Median to b (m<sub>b</sub>)', L(s.mb) + U(), '', null), row('Median to c (m<sub>c</sub>)', L(s.mc) + U(), '', null),
+      row('Bisector of A (l<sub>a</sub>)', L(s.la) + U(), '', null), row('Bisector of B (l<sub>b</sub>)', L(s.lb) + U(), '', null), row('Bisector of C (l<sub>c</sub>)', L(s.lc) + U(), '', null),
+      row('Inradius r', L(s.r) + U(), '', null), row('Circumradius R', L(s.R) + U(), '', null)];
+    var svg = Tri.svg(s, { unit: u, dp: Math.min(dp, 4), lenUnit: lu, alt: 'Triangle ' + (n > 1 ? (i + 1) + ' ' : '') + 'drawn to scale: sides ' + L(s.a) + ', ' + L(s.b) + ', ' + L(s.c) });
+    return '<article class="card tr-sol"><h2>' + title + '</h2><div class="tr-sum"><span class="tr-pill hi"><b>' + esc(cl.text) + '</b></span><span class="tr-pill">area <b>' + L(s.area) + U2() + '</b></span><span class="tr-pill">perimeter <b>' + L(s.perimeter) + U() + '</b></span></div>' +
+      '<div class="tr-cols"><div class="tr-fig">' + svg + '</div><div>' + table('Sides and angles', rows1) + table('Area, perimeter and type', rows2) + '<details class="tr-more"><summary>Heights, medians, bisectors and radii</summary>' + table('Property', rows3) + '</details></div></div></article>';
+  }
+
+  /* ------------ working ------------ */
+  function stepsFor(r) {
+    var s = r.solutions[0], S = [], g = r.given, k;
+    var sq = function (v) { return Tri.fmt(v * v, dp); };
+    var cs = function (v) { return Tri.fmt(Math.cos(v), Math.max(dp, 6)); };
+    if (r.kind === 'SSS') {
+      var a = s.a, b = s.b, c = s.c;
+      S.push('Check the triangle inequality: a + b = ' + L(a + b) + ' > c = ' + L(c) + ', a + c = ' + L(a + c) + ' > b = ' + L(b) + ', b + c = ' + L(b + c) + ' > a = ' + L(a) + '. All hold.');
+      S.push('Law of cosines for A: cos A = (b\u00b2 + c\u00b2 \u2212 a\u00b2) / (2bc) = (' + sq(b) + ' + ' + sq(c) + ' \u2212 ' + sq(a) + ') / (2 \u00d7 ' + L(b) + ' \u00d7 ' + L(c) + ') = ' + cs(s.A) + ', so A = ' + ANG(s.A) + '.');
+      S.push('Law of cosines for B: cos B = (a\u00b2 + c\u00b2 \u2212 b\u00b2) / (2ac) = (' + sq(a) + ' + ' + sq(c) + ' \u2212 ' + sq(b) + ') / (2 \u00d7 ' + L(a) + ' \u00d7 ' + L(c) + ') = ' + cs(s.B) + ', so B = ' + ANG(s.B) + '.');
+      S.push('Third angle: C = 180\u00b0 \u2212 A \u2212 B = ' + ANG(s.C) + '. Check by the law of cosines: cos C = (a\u00b2 + b\u00b2 \u2212 c\u00b2) / (2ab) = ' + cs(s.C) + '.');
+      S.push('Semiperimeter s = (a + b + c) / 2 = ' + L(s.semi) + '. Heron: area = \u221a(s(s \u2212 a)(s \u2212 b)(s \u2212 c)) = ' + L(s.area) + U2() + '.');
+      var ea = Tri.exactArea(a, b, c); if (ea) S.push('Exact area = ' + ea.text + U2() + ' (16 \u00d7 area\u00b2 = (a + b + c)(\u2212a + b + c)(a \u2212 b + c)(a + b \u2212 c)).');
+      if (s.class.right) S.push('A right angle is present: the squares of the two shorter sides add up to the square of the longest (within 10\u207b\u2079 rad of 90\u00b0).');
+    } else if (r.kind === 'SAS') {
+      var p = g.sides[0], q = g.sides[1], R = g.angles[0], t = ['a', 'b', 'c'].filter(function (x) { return x !== p && x !== q; })[0];
+      var cr = Math.cos(s[R]);
+      S.push('Third side by the law of cosines: ' + t + '\u00b2 = ' + p + '\u00b2 + ' + q + '\u00b2 \u2212 2' + p + q + ' cos ' + R + ' = ' + sq(s[p]) + ' + ' + sq(s[q]) + ' \u2212 2 \u00d7 ' + L(s[p]) + ' \u00d7 ' + L(s[q]) + ' \u00d7 ' + Tri.fmt(cr, 6) + ' = ' + sq(s[t]) + ', so ' + t + ' = ' + L(s[t]) + U() + '.');
+      var ee = Tri.exactSAS(s[p], s[q], Tri.fromRad(s[R], 'deg')); if (ee) S.push('Exact: ' + t + '\u00b2 = ' + ee.N / (ee.f * ee.f) + ', so ' + t + ' = ' + ee.text + U() + '.');
+      S.push('Angle ' + p.toUpperCase() + ' from tan ' + p.toUpperCase() + ' = ' + p + ' sin ' + R + ' / (' + q + ' \u2212 ' + p + ' cos ' + R + ') = ' + L(s[p]) + ' \u00d7 ' + Tri.fmt(Math.sin(s[R]), 6) + ' / (' + L(s[q]) + ' \u2212 ' + L(s[p]) + ' \u00d7 ' + Tri.fmt(cr, 6) + '), taking the angle between 0\u00b0 and 180\u00b0: ' + p.toUpperCase() + ' = ' + ANG(s[p.toUpperCase()]) + '.');
+      S.push('Last angle: ' + q.toUpperCase() + ' = 180\u00b0 \u2212 ' + p.toUpperCase() + ' \u2212 ' + R + ' = ' + ANG(s[q.toUpperCase()]) + '.');
+      S.push('Area = \u00bd ' + p + q + ' sin ' + R + ' = ' + L(s.area) + U2() + '. Perimeter = ' + L(s.perimeter) + U() + '.');
+    } else if (r.kind === 'ASA' || r.kind === 'AAS') {
+      var gs = g.sides[0], ga = g.angles, third = ['A', 'B', 'C'].filter(function (x) { return ga.indexOf(x) < 0; })[0], opp = gs.toUpperCase();
+      S.push('Third angle: ' + third + ' = 180\u00b0 \u2212 ' + ga[0] + ' \u2212 ' + ga[1] + ' = ' + ANG(s[third]) + '.');
+      S.push('Law of sines ratio from the known side: ' + gs + ' / sin ' + opp + ' = ' + L(s[gs]) + ' / sin(' + ANG(s[opp]) + ') = ' + Tri.fmt(s[gs] / Math.sin(s[opp]), 6) + '.');
+      ['a', 'b', 'c'].filter(function (x) { return x !== gs; }).forEach(function (x) { S.push('Side ' + x + ' = ratio \u00d7 sin ' + x.toUpperCase() + ' = ' + Tri.fmt(s[gs] / Math.sin(s[opp]), 6) + ' \u00d7 sin(' + ANG(s[x.toUpperCase()]) + ') = ' + L(s[x]) + U() + '.'); });
+      S.push('Area = \u00bd ab sin C = ' + L(s.area) + U2() + '. Perimeter = ' + L(s.perimeter) + U() + '.');
+    } else { /* SSA */
+      var ix = r.ssa.ix, iy = r.ssa.iy, X = 'ABC'[ix], Yl = 'ABC'[iy], x = 'abc'[ix], y = 'abc'[iy];
+      var sx = s[x], sy = s[y], Xv = s[X], sinY = r.ssa.sinY;
+      S.push('Height of the second side above the base: h = ' + y + ' sin ' + X + ' = ' + L(sy) + ' \u00d7 sin(' + ANG(Xv) + ') = ' + L(r.ssa.height) + U() + '. Side ' + x + ' = ' + L(sx) + U() + ' is compared with it.');
+      S.push('Law of sines: sin ' + Yl + ' = ' + y + ' sin ' + X + ' / ' + x + ' = ' + Tri.fmt(sinY, 8) + '.');
+      var y1 = Math.asin(Math.min(1, sinY));
+      S.push('Two angles have this sine: ' + Yl + '\u2081 = asin(' + Tri.fmt(sinY, 6) + ') = ' + ANG(y1) + ' and ' + Yl + '\u2082 = 180\u00b0 \u2212 ' + Yl + '\u2081 = ' + ANG(Math.PI - y1) + '. A candidate is kept only if ' + X + ' + ' + Yl + ' < 180\u00b0.');
+      r.solutions.forEach(function (t, i) {
+        var Z = 'ABC'[3 - ix - iy], z = 'abc'[3 - ix - iy];
+        S.push((r.solutions.length > 1 ? 'Triangle ' + (i + 1) + ': ' : '') + Yl + ' = ' + ANG(t[Yl]) + ', ' + Z + ' = 180\u00b0 \u2212 ' + X + ' \u2212 ' + Yl + ' = ' + ANG(t[Z]) + ', ' + z + ' = ' + x + ' sin ' + Z + ' / sin ' + X + ' = ' + L(t[z]) + U() + ', area = ' + L(t.area) + U2() + '.');
+      });
+      if (r.solutions.length === 1 && Math.abs(Math.abs(sinY) - 1) < 1e-12) S.push('sin ' + Yl + ' equals 1 within 10\u207b\u00b9\u00b2, so ' + Yl + ' is exactly 90\u00b0: the two candidates coincide and one right triangle remains.');
+      else if (r.solutions.length === 1) S.push('The other candidate, ' + Yl + '\u2082 = ' + ANG(Math.PI - y1) + ', fails: ' + X + ' + ' + Yl + '\u2082 is not below 180\u00b0.');
+    }
+    return S;
+  }
+  function failSteps(vals) {
+    var d = Tri.detect(['a', 'b', 'c'].reduce(function (o, k, i) { o[k] = vals[k] == null ? null : vals[k]; o['ABC'[i]] = vals['ABC'[i]] == null ? null : (u === 'rad' ? vals['ABC'[i]] : vals['ABC'[i]] * DEGS); return o; }, {}));
+    if (!d.ok || d.kind !== 'SSA') return '';
+    var ix = d.angs[0], iy = d.sides[0] === ix ? d.sides[1] : d.sides[0], x = 'abc'[ix], y = 'abc'[iy], X = 'ABC'[ix];
+    var Xr = u === 'rad' ? vals[X] : vals[X] * DEGS, h = vals[y] * Math.sin(Xr), sv = h / vals[x];
+    return '<ol class="steps"><li>Law of sines: sin ' + 'ABC'[iy] + ' = ' + y + ' sin ' + X + ' / ' + x + ' = ' + L(vals[y]) + ' \u00d7 ' + Tri.fmt(Math.sin(Xr), 6) + ' / ' + L(vals[x]) + ' = ' + Tri.fmt(sv, 6) + '.</li><li>A sine cannot be above 1, so no angle ' + 'ABC'[iy] + ' exists and no triangle fits. Side ' + x + ' would need to be at least ' + L(h) + U() + '.</li></ol>';
+  }
+
+  /* ------------ the main run ------------ */
+  function run() {
+    dp = +$('tr-dp').value; u = st.unit; lu = $('tr-len').value;
+    var rd = read();
+    K.forEach(function (k) { var f = document.querySelector('.tr-f[data-k="' + k + '"]'); f.classList.remove('used'); $('tr-' + k + '-r').textContent = ''; });
+    if (rd.err) { clearOut(); fail(rd.err, rd.bad); return; }
+    var n = Object.keys(rd.vals).length;
+    if (n === 0) { clearOut(); fail('', []); $('tr-cfg-hint').textContent = HINT[st.cfg]; return; }
+    var inp = Object.assign({ angleUnit: u }, rd.vals), r = Tri.solve(inp);
+    if (!r.ok) {
+      clearOut(); var bad = []; var m = /^(Side|Angle) ([abcABC])/.exec(r.error); if (m) bad.push(m[2]);
+      var emp = n < 3 && !/greater|less than/.test(r.error);
+      fail(emp ? '' : r.error, bad); out.innerHTML = emp ? '<p class="note tr-status">' + esc(r.error) + '</p>' : '';
+      if (r.none) { out.innerHTML = '<div class="card"><p class="tr-err">' + esc(r.error) + '</p></div>'; $('tr-steps').innerHTML = failSteps(rd.vals); $('tr-work-card').hidden = !$('tr-steps').innerHTML; }
+      return;
+    }
+    fail('', []);
+    r.given.sides.concat(r.given.angles).forEach(function (k) { var f = document.querySelector('.tr-f[data-k="' + k + '"]'); f.classList.add('used'); $('tr-' + k + '-r').textContent = 'given'; });
+    var head = '<p class="tr-status">Case detected: <b>' + r.kind + '</b>, ' + NAMES[r.kind] + ' (' + r.given.sides.concat(r.given.angles).join(', ') + ').' + (r.solutions.length > 1 ? ' <b>' + r.solutions.length + ' triangles fit.</b>' : '') + '</p>';
+    var notes = r.notes.map(function (t) { return '<div class="tr-note">' + esc(t) + '</div>'; }).join('');
+    out.innerHTML = head + notes + r.solutions.map(function (s, i) { return renderSolution(s, i, r.solutions.length, r); }).join('');
+    $('tr-steps').innerHTML = '<ol class="steps">' + stepsFor(r).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>'; $('tr-work-card').hidden = false;
+    $('tr-dl-card').hidden = false; last = { r: r, inp: rd.vals, unit: u, lu: lu, dp: dp };
+  }
+
+  /* ------------ export ------------ */
+  function rowsOf(l) {
+    var r = l.r, o = [['Case', r.kind], ['Angle unit', l.unit === 'rad' ? 'radians' : 'degrees'], ['Length unit', l.lu || 'unitless']];
+    var cols = r.solutions.length;
+    var names = [['a', 'Side a'], ['b', 'Side b'], ['c', 'Side c']], ang = [['A', 'Angle A'], ['B', 'Angle B'], ['C', 'Angle C']];
+    var add = function (label, f) { o.push([label].concat(r.solutions.map(f))); };
+    names.forEach(function (x) { add(x[1], function (s) { return Tri.fmt(s[x[0]], 12); }); });
+    ang.forEach(function (x) { add(x[1] + ' (' + (l.unit === 'rad' ? 'rad' : 'deg') + ')', function (s) { return Tri.fmt(Tri.fromRad(s[x[0]], l.unit), 12); }); });
+    [['Area', 'area'], ['Perimeter', 'perimeter'], ['Semiperimeter', 'semi'], ['Height ha', 'ha'], ['Height hb', 'hb'], ['Height hc', 'hc'], ['Median ma', 'ma'], ['Median mb', 'mb'], ['Median mc', 'mc'], ['Bisector la', 'la'], ['Bisector lb', 'lb'], ['Bisector lc', 'lc'], ['Inradius', 'r'], ['Circumradius', 'R']].forEach(function (x) { add(x[0], function (s) { return Tri.fmt(s[x[1]], 12); }); });
+    add('Classification', function (s) { return s.class.text; });
+    return o;
+  }
+  function csvq(v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function expTxt(l) { return 'Elecmetric - Universal Triangle Solver\n' + rowsOf(l).map(function (r) { return r[0] + ': ' + r.slice(1).join(' | '); }).join('\n') + '\n'; }
+  function expCsv(l) { return rowsOf(l).map(function (r) { return r.map(csvq).join(','); }).join('\n') + '\n'; }
+  function expJson(l) { var o = { tool: 'Universal Triangle Solver', case: l.r.kind, angleUnit: l.unit, lengthUnit: l.lu || null, triangles: l.r.solutions.map(function (s) { var t = {}; ['a', 'b', 'c'].forEach(function (k) { t[k] = s[k]; }); ['A', 'B', 'C'].forEach(function (k) { t[k] = Tri.fromRad(s[k], l.unit); }); ['area', 'perimeter', 'semi', 'ha', 'hb', 'hc', 'ma', 'mb', 'mc', 'la', 'lb', 'lc', 'r', 'R'].forEach(function (k) { t[k] = s[k]; }); t.classification = s.class.text; return t; }) }; return JSON.stringify(o, null, 2) + '\n'; }
+  function download(name, mime, text) { var a = document.createElement('a'), uu = URL.createObjectURL(new Blob([text], { type: mime })); a.href = uu; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(uu); }, 500); say('Downloaded ' + name); }
+  function copy(t) { var d = function () { say('Copied'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(d, d); else { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); d(); } }
+  function saveHist() { try { localStorage.setItem(HKEY, JSON.stringify(hist)); } catch (e) {} }
+  function drawHist() { $('tr-hist').innerHTML = hist.length ? hist.map(function (h, i) { return '<li><button type="button" class="chipb" data-h="' + i + '">' + esc(h.text) + '</button></li>'; }).join('') : '<li class="note">No saved calculations yet. Press Save to history.</li>'; $('tr-hclear').hidden = !hist.length; }
+  function addHist() { if (!last) return; var s0 = last.r.solutions[0], t = last.r.kind + ': ' + ['a', 'b', 'c'].filter(function (k) { return last.inp[k] != null; }).map(function (k) { return k + ' ' + last.inp[k]; }).concat(['A', 'B', 'C'].filter(function (k) { return last.inp[k] != null; }).map(function (k) { return k + ' ' + last.inp[k] + (last.unit === 'deg' ? '\u00b0' : ' rad'); })).join(', ') + (last.r.solutions.length > 1 ? ' (2 triangles)' : ''); hist = hist.filter(function (h) { return h.text !== t; }); hist.unshift({ text: t, d: fields() }); hist = hist.slice(0, 10); saveHist(); drawHist(); say('Saved to history'); }
+
+  $('tr').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.dl && last) { if (b.dataset.dl === 'txt') download('triangle-solution.txt', 'text/plain', expTxt(last)); if (b.dataset.dl === 'csv') download('triangle-solution.csv', 'text/csv', expCsv(last)); if (b.dataset.dl === 'json') download('triangle-solution.json', 'application/json', expJson(last)); return; }
+    if (b.dataset.act === 'save') { addHist(); return; }
+    if (b.dataset.act === 'copy' && last) { copy(expTxt(last)); return; }
+    if (b.dataset.act === 'print') { window.print(); return; }
+    if (b.dataset.act === 'hclear') { hist = []; saveHist(); drawHist(); return; }
+    if (b.dataset.h !== undefined) { var h = hist[+b.dataset.h]; if (h) load(h.d); return; }
+    if (b.dataset.ex) { load(JSON.parse(b.dataset.ex)); return; }
+    if (b.dataset.act === 'reset') { load(DEF); $('tr-a').focus(); return; }
+    if (b.dataset.act === 'clear') { K.forEach(function (k) { $('tr-' + k).value = ''; }); run(); $('tr-' + (SHOW[st.cfg] || K)[0]).focus(); }
+  });
+  K.forEach(function (k) { $('tr-' + k).addEventListener('input', run); });
+  $('tr-len').addEventListener('change', run); $('tr-dp').addEventListener('change', run);
+  load(DEF); drawHist();
+})();
+</script><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body></html>

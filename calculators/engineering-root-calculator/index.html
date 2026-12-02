@@ -1,0 +1,1151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><title>Engineering Root Calculator | Impedance, RMS, Magnitude</title><meta name="description" content="Free engineering root calculator. Impedance √(R² + X²), RMS = peak ÷ √2, I = √(P/R), vectors, geometric mean, ∛V and standard deviation as exact radicals with steps."><meta property="og:title" content="Engineering Root Calculator | Impedance, RMS, Magnitude"><meta property="og:description" content="Free engineering root calculator. Impedance √(R² + X²), RMS = peak ÷ √2, I = √(P/R), vectors, geometric mean, ∛V and standard deviation as exact radicals with steps."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Engineering Root Calculator | Impedance, RMS, Magnitude"><meta name="twitter:description" content="Free engineering root calculator. Impedance √(R² + X²), RMS = peak ÷ √2, I = √(P/R), vectors, geometric mean, ∛V and standard deviation as exact radicals with steps."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>#ns .ns-card{padding:16px 16px 18px}#ns .ns-grid{display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr 1fr}#ns .ns-l,#ns label.ns-l{display:block;font-weight:600;font-size:13px;margin:0 0 4px}#ns .ns-in,#ns .ns-sel{display:block;width:100%;box-sizing:border-box;font:500 18px/1.3 var(--mono);padding:10px 12px;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}#ns .ns-sel{font:500 15px var(--body)}#ns .ns-in:focus,#ns .ns-sel:focus{outline:2px solid var(--gold);outline-offset:1px}#ns .ns-in.bad{border-color:var(--err)}#ns .ns-msg{min-height:1.4em;margin:8px 0 4px;color:var(--err)}#ns .ns-act{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}#ns .btn2,#ns .chipb{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:38px;cursor:pointer}#ns .btn2:hover,#ns .chipb:hover{background:var(--field)}#ns .chipb{border-radius:999px;padding:5px 12px;min-height:32px;font-weight:500;margin:3px 4px 3px 0}#ns .btn2:focus-visible,#ns .chipb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#ns .ns-try{margin:0 0 12px}#ns .ns-t td.r{font:600 17px var(--mono);color:var(--num);word-break:break-all;text-align:left}#ns .ns-t td.r small{display:block;font:500 12px var(--mono);color:var(--muted)}#ns .ns-t tr.cu td{background:var(--gold-fill)}#ns .ns-flag{font:600 11px var(--body);border-radius:999px;padding:1px 8px;margin-left:6px;border:1px solid var(--line);color:var(--muted);vertical-align:middle}#ns .ns-flag.r{color:var(--gold);border-color:var(--gold)}#ns .ns-facts{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}#ns .ns-facts b{font-family:var(--mono)}#ns ol.steps{font:14px/1.5 var(--mono);padding-left:26px}#ns h3{margin:14px 0 4px}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}code{font-family:var(--mono)}[hidden]{display:none!important}@media(max-width:700px){#ns .ns-grid{grid-template-columns:1fr 1fr}#ns .ns-f:first-child{grid-column:1/-1}}#nu .ns-card{padding:16px}#nu .ns-grid,#nu .ns-l,#nu .ns-in,#nu .ns-sel,#nu .ns-msg,#nu .ns-act,#nu .btn2,#nu .chipb,#nu .ns-try,#nu .ns-facts{}#nu .ns-grid{display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr 1fr}#nu .ns-l,#nu label.ns-l{display:block;font-weight:600;font-size:13px;margin:0 0 4px}#nu .ns-in,#nu .ns-sel{display:block;width:100%;box-sizing:border-box;font:500 18px/1.3 var(--mono);padding:10px 12px;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}#nu .ns-sel{font:500 15px var(--body)}#nu .ns-in:focus,#nu .ns-sel:focus{outline:2px solid var(--gold);outline-offset:1px}#nu .ns-in.bad{border-color:var(--err)}#nu .ns-msg{min-height:1.4em;margin:8px 0 4px;color:var(--err)}#nu .ns-act{display:flex;gap:8px;margin:4px 0 10px}#nu .btn2,#nu .chipb{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:38px;cursor:pointer}#nu .btn2:hover,#nu .chipb:hover{background:var(--field)}#nu .chipb{border-radius:999px;padding:5px 12px;min-height:32px;font-weight:500;margin:3px 4px 3px 0}#nu .btn2:focus-visible,#nu .chipb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#nu .ns-try{margin:0 0 12px}#nu td.r{font:600 15px var(--mono);color:var(--num);word-break:break-all}#nu td small{display:block;font:500 12px var(--mono);color:var(--muted)}#nu .btn2{margin-left:8px;padding:2px 8px;min-height:28px}#nu tr.cu td{background:var(--gold-fill)}#nu .ns-flag{font:600 11px var(--body);border-radius:999px;padding:1px 8px;border:1px solid var(--gold);color:var(--gold)}#nu .ns-facts{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}#nu .ns-facts b{font-family:var(--mono)}#nu ol.steps{font:14px/1.5 var(--mono);padding-left:26px}#nu .bits{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 4px}#nu .bit{display:flex;flex-direction:column;align-items:center;min-width:40px;padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--field)}#nu .bit.sg{border-color:var(--gold);background:var(--gold-fill)}#nu .bit i{font:11px var(--mono);color:var(--muted);font-style:normal}#nu .bit b{font:700 20px var(--mono);color:var(--num)}#nu .bit em{font:10px var(--mono);color:var(--muted);font-style:normal}@media(max-width:700px){#nu .ns-grid{grid-template-columns:1fr 1fr}#nu .ns-f:first-child{grid-column:1/-1}}#nu .blg{grid-template-columns:2fr 1.4fr 2fr}#nu .blg2{grid-template-columns:1fr 1fr 1fr;margin-top:12px}#nu .nu-hist{list-style:none;margin:0 0 8px;padding:0}#nu pre.al{font:600 15px/1.6 var(--mono);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0 12px;overflow-x:auto;color:var(--num)}#nu .res .big{font:700 28px/1.3 var(--mono);color:var(--num);word-break:break-all}#nu .res .big .btn2{vertical-align:middle}#nu .res .sub{color:var(--muted);margin:2px 0 8px}#nu .res table{max-width:420px}#nu td.r{font:600 15px var(--mono);color:var(--num)}#nu .fls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#nu .fl{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:6px 10px;font-size:14px}#nu .fl.on{border-color:var(--gold);background:var(--gold-fill)}#nu .fl small{display:block;color:var(--muted);font-size:12px}#nu h3{margin:14px 0 4px}@media(max-width:700px){#nu .blg,#nu .blg2{grid-template-columns:1fr}}#nu .fpg{grid-template-columns:2fr 1.3fr 1.3fr 1.6fr}#nu .res .big{font:700 28px/1.3 var(--mono);color:var(--num);word-break:break-all}#nu .res .sub{color:var(--muted);margin:2px 0 8px}#nu .ns-t{max-width:640px}#nu td.r{font:600 15px var(--mono);color:var(--num);word-break:break-all}#nu td.r small{display:block;font:500 12px var(--mono);color:var(--muted)}#nu td.r .btn2{margin-left:8px;padding:2px 8px;min-height:28px}#nu .lng{display:block;max-height:7.5em;overflow:auto;font-size:13px}#nu .bg{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 4px}#nu .gap{width:10px}#nu .bit{min-width:30px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;font:600 15px var(--mono);padding:2px 0;line-height:1.1}#nu .bit small{display:block;font:500 9px var(--mono);color:var(--muted)}#nu .bit.s{border-color:#c0392b}#nu .bit.e{border-color:#2d7dd2}#nu .bit.f{border-color:var(--gold)}#nu .bit.on{background:var(--gold-fill);color:var(--num)}#nu .bit:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#nu .lg{display:flex;gap:12px;font-size:12px;margin:2px 0 10px}#nu .k{border-left:10px solid;padding-left:6px}#nu .k.s{border-color:#c0392b}#nu .k.e{border-color:#2d7dd2}#nu .k.f{border-color:var(--gold)}#nu .fls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#nu .fl{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:6px 10px;font-size:14px}#nu .fl.on{border-color:var(--gold);background:var(--gold-fill)}#nu .fl small{display:block;color:var(--muted);font-size:12px}#nu h3{margin:14px 0 4px}#faq p,#tenth td,#nu ol.steps li,#nu .sub{overflow-wrap:anywhere}@media(max-width:700px){#nu .fpg{grid-template-columns:1fr}#nu .bit{min-width:22px;font-size:13px}}#nu .res .big{font:700 28px/1.3 var(--mono);color:var(--num);word-break:break-word;overflow-wrap:anywhere}#nu .res .big.wd{font:600 22px/1.4 var(--body)}#nu .res .sub{color:var(--muted);margin:6px 0;overflow-wrap:anywhere}#nu .nwg{grid-template-columns:1.6fr 1.2fr 1.4fr 1.2fr}#nu .res .btn2{vertical-align:middle;margin-left:8px}#nu td.r{font:600 15px var(--mono);color:var(--num)}#nu ol.steps li{overflow-wrap:anywhere}#nu h3{margin:14px 0 4px}@media(max-width:700px){#nu .nwg{grid-template-columns:1fr}}@media print{header,.fb,#related,#faq,.ns-try,.ns-act,.ns-card,#scales,#examples,footer{display:none!important}#nu .card:first-child{display:block!important}#nu .card:first-child>*{display:none}#nu .card:first-child #nu-out{display:block}}#nu pre.al{font:600 15px/1.6 var(--mono);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0 12px;overflow-x:auto;color:var(--num)}#ns [hidden]{display:none!important}.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}.fmodes .chip.soon{opacity:.6;cursor:default}#ns .pq{font:600 20px/1.3 var(--mono);margin:0 0 10px;color:var(--num);overflow-wrap:anywhere;min-height:1.4em}#ns .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;margin:8px 0 6px}#ns .pgrid2{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;margin:0 0 4px}#ns .pair{display:flex;align-items:flex-end;gap:8px;flex:1 1 280px;min-width:0}#ns .pf{flex:1 1 0;min-width:0}#ns .sep{font:700 28px/1 var(--mono);padding-bottom:9px;color:var(--muted)}#ns ul.fh,#ns ul.vl{list-style:none;margin:0 0 10px;padding:0}#ns ul.fh{display:flex;flex-wrap:wrap;gap:4px}#ns ul.vl li{font:14px/1.5 var(--mono);padding:3px 0;overflow-wrap:anywhere}#ns .res .big{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:700 34px var(--mono);color:var(--num);word-break:break-word}#ns .res .sub{font:500 14px var(--mono);color:var(--muted);margin:6px 0 10px;overflow-wrap:anywhere}#ns ol.steps li{overflow-wrap:anywhere}#ns .ns-t{width:100%}#ns .ns-t td.r{word-break:normal;overflow-wrap:anywhere}#ns h3.rh{font-size:16px;margin:16px 0 6px}#ns .pbl{font:600 13px var(--mono);color:var(--muted);margin:6px 0 2px}#ns .rbar{display:flex;gap:2px;height:30px;margin:2px 0 8px;border-radius:8px;overflow:hidden}#ns .rseg{display:flex;align-items:center;justify-content:center;min-width:14px;color:#fff;font:700 13px var(--mono)}#ns .rseg.c0{background:#043B79}#ns .rseg.c1{background:#B34A00}@media(max-width:700px){#ns .rgrid{grid-template-columns:1fr}#ns .res .big{font-size:26px}#ns .eqs{width:100%;text-align:center;padding:0}}@media print{#ns .ns-try,#ns .ns-act,#ns .rgrid select{display:none}}.res .sub .btn2{margin-left:8px}#ns .ns-t td.r small{display:inline}#ns .rgrid.g3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#ns .rgrid[hidden],#ns [hidden]{display:none}#ns .chipb.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}#ns .pq{margin:10px 0}</style><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}
+a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}
+a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}
+a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}
+a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}
+a.chip:active{box-shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}}
+:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0 0 26px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.mf-logo{display:block;flex:none;line-height:0;border-radius:12px}
+.mf-logo img{display:block;height:46px;width:auto;max-width:100%;background:#fff;border-radius:10px;padding:5px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
+.mf-logo:hover img{transform:translateY(-1px);box-shadow:0 5px 16px rgba(2,16,42,.5),0 0 0 1px rgba(255,255,255,.7)}
+.mf-tag{margin:0;flex:1 1 260px;max-width:56ch;color:#DCE5F5;font-size:14px;line-height:1.5}
+.mf-tag b{display:block;margin-bottom:2px;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}
+@media(max-width:600px){.mf-brand{gap:12px;margin-bottom:22px;padding-bottom:20px}.mf-logo img{height:42px}}
+.mf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid,.mf-brand{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style id="em-ux1">.ns-f:has(>.mseg){grid-column:1/-1}main.w{max-width:1080px}.ns-card .mseg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.ns-card .mseg button{flex:1 1 150px;font:600 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}.ns-card .mseg button:hover{border-color:var(--orange);background:var(--field)}.ns-card .mseg button[aria-checked="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--orange)}.ns-card .mseg button:focus-visible,.ns-try .try-tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ns-card .ns-try:not([role]){margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.ns-try .try-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:6px}.ns-try .try-h .ns-l{margin:0}.ns-try .try-tabs{display:flex;flex-wrap:wrap;gap:6px}.ns-try .try-tabs button{font:600 12px var(--body);color:var(--muted);background:transparent;border:0;border-bottom:2px solid transparent;padding:6px 8px;cursor:pointer}.ns-try .try-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--orange)}.ns-try .chipb[hidden]{display:none}@media(max-width:700px){.ns-card .mseg button{flex:1 1 calc(50% - 8px)}}</style><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../nav.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/mathematics/">Mathematics</a></li><li><a href="../../categories/mathematics/#algebra">Algebra</a></li><li><span aria-current="page">Engineering Root Calculator</span></li></ol></nav><h1>Engineering Root Calculator</h1><p class="lede">Where the root meets the circuit. Calculate series impedance Z = √(R² + X²), RMS from peak (and peak from RMS) for a sine wave, two-dimensional and three-dimensional vector magnitude, the geometric mean of up to 100 values, current or voltage from power and resistance (the square root of power), the edge of a cube from its volume (the cube root), and the population or sample standard deviation of up to 100 values. Each answer is an exact radical or exact number with its unit, such as 50 Ω or 10√2 Ω, with a rounded decimal marked as approximate when the root is irrational. You also get the squares and sum, the power factor and phase angle for impedance, every step of the working, and checks that raise the result back to the index. Calculate. Check. Understand.</p><div id="ns"><nav class="fmodes" aria-label="Root Calculator modes"><span class="ns-l">Root Calculator</span><a class="chip" href="../square-root-calculator/">Mode 01 · Square Root Calculator</a><a class="chip" href="../cube-root-calculator/">Mode 02 · Cube Root Calculator</a><a class="chip" href="../nth-root-calculator/">Mode 03 · General nth Root Calculator</a><a class="chip" href="../radical-simplifier/">Mode 04 · Root Simplification</a><a class="chip on" href="../engineering-root-calculator/" aria-current="page">Mode 05 · Engineering Root Calculator</a><a class="chip" href="../complex-root-calculator/">Mode 06 · Complex Root Calculator</a></nav><section class="card ns-card"><div class="ns-try" role="tablist" aria-label="Engineering formula"><span class="ns-l">Formula</span> <button type="button" role="tab" class="chipb on" data-tool="impedance" aria-selected="true" tabindex="0">Impedance Z</button><button type="button" role="tab" class="chipb" data-tool="rms" aria-selected="false" tabindex="-1">RMS ⇄ peak</button><button type="button" role="tab" class="chipb" data-tool="vec2" aria-selected="false" tabindex="-1">2D magnitude</button><button type="button" role="tab" class="chipb" data-tool="vec3" aria-selected="false" tabindex="-1">3D magnitude</button><button type="button" role="tab" class="chipb" data-tool="gm" aria-selected="false" tabindex="-1">Geometric mean</button><button type="button" role="tab" class="chipb" data-tool="power" aria-selected="false" tabindex="-1">√ of power</button><button type="button" role="tab" class="chipb" data-tool="volume" aria-selected="false" tabindex="-1">∛ of volume</button><button type="button" role="tab" class="chipb" data-tool="stdev" aria-selected="false" tabindex="-1">Standard deviation</button></div><p class="pq" id="ns-formula" aria-live="polite">Z = √(R² + X²)</p><div class="rgrid g3" data-for="z"><div class="ns-f"><label for="ns-z-r" class="ns-l">Resistance R</label><input id="ns-z-r" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="30" placeholder="30, 10.5 or 3/4"></div><div class="ns-f"><label for="ns-z-x" class="ns-l">Net reactance X (negative = capacitive)</label><input id="ns-z-x" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="40" placeholder="40 or −40"></div><div class="ns-f"><label for="ns-z-u" class="ns-l">Unit</label><input id="ns-z-u" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="Ω" placeholder="Ω"></div></div><div class="rgrid g3" data-for="m" hidden><div class="ns-f"><label for="ns-m-dir" class="ns-l">Value entered</label><select id="ns-m-dir" class="ns-sel"><option value="peak" selected>Peak value → RMS</option><option value="rms">RMS value → peak</option></select></div><div class="ns-f"><label for="ns-m-v" class="ns-l">Value</label><input id="ns-m-v" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="325" placeholder="325 or 230"></div><div class="ns-f"><label for="ns-m-u" class="ns-l">Unit</label><input id="ns-m-u" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="V" placeholder="V"></div></div><div class="rgrid g3" data-for="v" hidden><div class="ns-f"><label for="ns-v-x" class="ns-l">Vx</label><input id="ns-v-x" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="3" placeholder="3, −2.5 or 1/2"></div><div class="ns-f"><label for="ns-v-y" class="ns-l">Vy</label><input id="ns-v-y" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="4" placeholder="4"></div><div id="ns-v-zwrap" hidden><div class="ns-f"><label for="ns-v-z" class="ns-l">Vz</label><input id="ns-v-z" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="" placeholder="2"></div></div><div class="ns-f"><label for="ns-v-u" class="ns-l">Unit (optional)</label><input id="ns-v-u" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="" placeholder="V, m, A"></div></div><div class="rgrid" data-for="g" hidden><div class="ns-f"><label for="ns-g-list" class="ns-l">Positive values (commas, spaces or new lines, 2 to 100)</label><input id="ns-g-list" class="ns-in" type="text" autocomplete="off" spellcheck="false" aria-describedby="ns-err" value="2 4 8" placeholder="2 4 8"></div><div class="ns-f"><label for="ns-g-u" class="ns-l">Unit (optional)</label><input id="ns-g-u" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="" placeholder="Ω, V"></div></div><div class="rgrid g3" data-for="p" hidden><div class="ns-f"><label for="ns-p-find" class="ns-l">Find</label><select id="ns-p-find" class="ns-sel"><option value="current" selected>Current I = √(P / R)</option><option value="voltage">Voltage V = √(P × R)</option></select></div><div class="ns-f"><label for="ns-p-p" class="ns-l">Power P (W)</label><input id="ns-p-p" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="100" placeholder="100 or 0.5"></div><div class="ns-f"><label for="ns-p-r" class="ns-l">Resistance R (Ω)</label><input id="ns-p-r" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="25" placeholder="25 or 4.7"></div></div><div class="rgrid" data-for="c" hidden><div class="ns-f"><label for="ns-c-v" class="ns-l">Volume of the cube</label><input id="ns-c-v" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="27" placeholder="27, 0.125 or 54"></div><div class="ns-f"><label for="ns-c-u" class="ns-l">Length unit (volume is in this unit cubed)</label><input id="ns-c-u" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="m" placeholder="m, cm, mm"></div></div><div class="rgrid" data-for="s" hidden><div class="ns-f"><label for="ns-s-kind" class="ns-l">Standard deviation of</label><select id="ns-s-kind" class="ns-sel"><option value="population" selected>Population (divide by n)</option><option value="sample">Sample (divide by n − 1)</option></select></div><div class="ns-f"><label for="ns-s-list" class="ns-l">Values (commas, spaces or new lines, 2 to 100)</label><input id="ns-s-list" class="ns-in" type="text" autocomplete="off" spellcheck="false" aria-describedby="ns-err" value="2 4 4 4 5 5 7 9" placeholder="2 4 4 4 5 5 7 9"></div><div class="ns-f"><label for="ns-s-u" class="ns-l">Unit (optional)</label><input id="ns-s-u" class="ns-in" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="ns-err" value="" placeholder="V, Ω, mm"></div></div><div class="rgrid"><div class="ns-f"><label for="ns-pl" class="ns-l">Decimal places</label><select id="ns-pl" class="ns-sel"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8" selected>8 (default)</option><option value="10">10</option><option value="12">12</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option></select></div></div><p class="note" style="margin:6px 0 0">Values may be whole numbers, decimals, fractions or scientific notation. Every result is an exact radical or exact number, with a decimal marked ≈ when it is rounded. Angles use double-precision trigonometry and are marked ≈.</p><p class="note ns-msg" id="ns-err" role="status"></p><div class="ns-act"><button type="button" class="btn2" data-act="reset">Reset</button><button type="button" class="btn2" data-act="clearall">Clear</button></div><div id="ns-out" aria-live="polite"></div><p class="sr-only" id="ns-note" role="status" aria-live="polite"></p><noscript><p class="note">This tool needs JavaScript. This tool does not submit calculator inputs to Elecmetric.</p></noscript></section><section class="card"><h2>Working</h2><div id="ns-steps"></div></section><section class="card"><h2>Checks</h2><div id="ns-verify"></div></section><section class="card"><h2>History</h2><div id="ns-hist"></div></section></div><section id="impedance"><h2>Impedance magnitude</h2><p>In a series AC circuit the resistance R and the net reactance X (inductive reactance minus capacitive reactance) are at right angles in the impedance plane, so the magnitude is Z = √(R² + X²). With R = 30 Ω and X = 40 Ω:</p><ol class="steps"><li>Formula for a series circuit: Z = √(R² + X²), where R is the resistance and X the net reactance (inductive reactance minus capacitive reactance).</li><li>Substitute: Z = √(30² + 40²) = √(900 + 1600) = √2500.</li><li>Read the radicand: x = 2500 and the root index n = 2 (a square root).</li><li>The real square root √x is the number y with y² = x, that is y multiplied by itself 2 times gives x. With an even index it exists only for x ≥ 0, and the principal root is the non-negative one.</li><li>Factorise the radicand: 2500 = 2² × 5⁴.</li><li>Every exponent is a multiple of 2, so 2500 is a perfect square: 2500 = 50².</li><li>So √2500 = 50, because 50² = 2500.</li><li>Therefore √2500 = 50.</li><li>Z = 50 Ω.</li></ol><div class="tw" tabindex="0" role="region" aria-label="Scrollable table: Quantity, Value"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Resistance R</td><td>30 Ω</td></tr><tr><td>Net reactance X</td><td>40 Ω</td></tr><tr><td>R²</td><td>900 Ω²</td></tr><tr><td>X²</td><td>1600 Ω²</td></tr><tr><td>R² + X²</td><td>2500 Ω²</td></tr><tr><td>Impedance Z</td><td>50 Ω</td></tr><tr><td>Z decimal</td><td>50 Ω</td></tr><tr><td>Power factor R/Z</td><td>0.6</td></tr><tr><td>Phase angle φ</td><td>≈ 53.1301°</td></tr></tbody></table></div><p class="note">A purely resistive circuit has X = 0 and Z = R. A negative X is capacitive. The power factor R/Z is computed exactly: for R = 10 Ω and X = −10 Ω, Z = 10√2 Ω ≈ 14.14213562 Ω and the power factor is √2/2, a leading 45° circuit.</p></section><section id="rms"><h2>RMS and peak value of a sine wave</h2><p>The RMS value of a sine wave is its peak divided by √2, and the peak is the RMS times √2. The calculator keeps the exact form, so a 325 V peak is 325√2/2 V ≈ 229.80970389 V after the denominator is rationalised. Working:</p><ol class="steps"><li>Formula for a sine wave: V_rms = V_peak / √2 = V_peak × √(1/2).</li><li>Substitute: V_rms = 325 V × √(1/2). The denominator is rationalised: 1/√2 = √2/2.</li><li>The expression is 325·√(1/2): a coefficient 325 multiplied by the real 2nd root of 1/2. The coefficient stays outside the root and is multiplied by whatever comes out.</li><li>Read the radicand: x = 1/2 and the root index n = 2 (a square root).</li><li>The real square root √x is the number y with y² = x, that is y multiplied by itself 2 times gives x. With an even index it exists only for x ≥ 0, and the principal root is the non-negative one.</li><li>Factorise the numerator and the denominator separately, because n/d is in lowest terms and they share no prime.</li><li>Numerator 1 = 1 (no prime factors).</li><li>Denominator 2 = 2.</li><li>Divide each exponent by the index 2: the whole part is how many groups of 2 equal factors come out of the root, and the remainder stays under it. A prime from the denominator counts with a negative exponent, which also rationalises the denominator.</li><li>The factor 2 is in the denominator, so its exponent counts as −1. 2 with exponent −1: −1 = (−1) × 2 + 1. 2 comes out as a denominator and 2 stays under the root.</li><li>Therefore √(1/2) = √2/2 (in simplest radical form).</li><li>The radicand 2 is not a perfect square, so √(1/2) is irrational: its decimal never ends and never repeats. The decimal is an approximation.</li><li>Multiply the coefficient 325 by the number that came out, 1/2: 325 × 1/2 = 325/2.</li><li>Therefore 325·√(1/2) = 325√2/2, the simplified radical.</li><li>Written the other way, as one entire radical, the coefficient goes back under the root as its square: 325 × √(1/2) = √(325² × 1/2) = √(105625/2).</li><li>V_rms = 325√2/2 V, which is ≈ 229.80970389 V to 8 places.</li></ol><p class="note">This is the sine-wave relationship only. The RMS value of a square, triangle or distorted waveform has a different factor.</p></section><section id="vector"><h2>Vector magnitude in two and three dimensions</h2><p>The magnitude of a vector is the root of the sum of the squares of its components. For (3, 4) it is 5, and for (1, 2, 2) it is 3. A two-dimensional vector also shows its direction from the +x axis.</p><ol class="steps"><li>Formula: |V| = √(Vx² + Vy² + Vz²).</li><li>Substitute: |V| = √(1² + 2² + 2²) = √(1 + 4 + 4) = √9.</li><li>Read the radicand: x = 9 and the root index n = 2 (a square root).</li><li>The real square root √x is the number y with y² = x, that is y multiplied by itself 2 times gives x. With an even index it exists only for x ≥ 0, and the principal root is the non-negative one.</li><li>Factorise the radicand: 9 = 3².</li><li>Every exponent is a multiple of 2, so 9 is a perfect square: 9 = 3².</li><li>So √9 = 3, because 3² = 9.</li><li>Therefore √9 = 3.</li><li>|V| = 3.</li></ol></section><section id="gm"><h2>Geometric mean</h2><p>The geometric mean of n positive values is the nth root of their product. For 2, 4 and 8 the product is 64 and the cube root is 4. For two values the geometric mean is the square root of their product: for 4 and 9 it is 6. The calculator also shows the arithmetic mean and checks that the geometric mean lies between the smallest and largest value and never exceeds the arithmetic mean.</p><ol class="steps"><li>Formula: GM = ⁿ√(x₁ × x₂ × … × xₙ), the n-th root of the product of n positive values.</li><li>There are n = 3 values: 2, 4, 8. Their product is 64, so GM = ∛64.</li><li>Read the radicand: x = 64 and the root index n = 3 (a cube root).</li><li>The real cube root ∛x is the number y with y³ = x, that is y multiplied by itself 3 times gives x. With an odd index it exists for every real number and has the same sign as x.</li><li>Factorise the radicand: 64 = 2⁶.</li><li>Every exponent is a multiple of 3, so 64 is a perfect cube: 64 = 4³.</li><li>So ∛64 = 4, because 4³ = 64.</li><li>Therefore ∛64 = 4.</li><li>GM = 4.</li></ol></section><section id="power"><h2>Square root of power: current and voltage</h2><p>The power in a resistor is P = I² × R = V² / R, so the current is I = √(P / R) and the voltage is V = √(P × R). A 100 W heater element of 25 Ω draws 2 A. When the root is irrational the answer stays exact: 50 W in 10 Ω gives √5 A ≈ 2.23606798 A. Working:</p><ol class="steps"><li>Power in a resistance is P = I² × R, so I = √(P / R).</li><li>Substitute: I = √(100 / 25) = √4.</li><li>Read the radicand: x = 4 and the root index n = 2 (a square root).</li><li>The real square root √x is the number y with y² = x, that is y multiplied by itself 2 times gives x. With an even index it exists only for x ≥ 0, and the principal root is the non-negative one.</li><li>Factorise the radicand: 4 = 2².</li><li>Every exponent is a multiple of 2, so 4 is a perfect square: 4 = 2².</li><li>So √4 = 2, because 2² = 4.</li><li>Therefore √4 = 2.</li><li>I = 2 A.</li></ol><p class="note">This is the resistive relationship only. For AC loads with reactance or a power factor, use the specialist power calculators.</p></section><section id="volume"><h2>Cube root of volume</h2><p>A cube of edge a has volume V = a³, so a = ∛V. A 27 m³ cube has edge 3 m. For 54 cm³ the exact edge is 3∛2 cm ≈ 3.77976315 cm, and the calculator also gives the face area and the surface area as exact radicals.</p><ol class="steps"><li>A cube of edge a has volume V = a³, so a = ∛V.</li><li>Substitute: a = ∛54.</li><li>Read the radicand: x = 54 and the root index n = 3 (a cube root).</li><li>The real cube root ∛x is the number y with y³ = x, that is y multiplied by itself 3 times gives x. With an odd index it exists for every real number and has the same sign as x.</li><li>Factorise the radicand: 54 = 2 × 3³.</li><li>Divide each exponent by the index 3: the whole part is how many groups of 3 equal factors come out of the root, and the remainder stays under it. </li><li>2 with exponent 1: 1 = 0 × 3 + 1. Nothing comes out and 2 stays under the root.</li><li>3 with exponent 3: 3 = 1 × 3 + 0. 3 comes out.</li><li>Therefore ∛54 = 3∛2 (in simplest radical form).</li><li>The radicand 2 is not a perfect cube, so ∛54 is irrational: its decimal never ends and never repeats. The decimal is an approximation.</li><li>Therefore ∛54 = 3∛2, the simplified radical.</li><li>a = 3∛2 cm, which is ≈ 3.77976315 cm to 8 places.</li></ol></section><section id="stdev"><h2>Standard deviation</h2><p>The standard deviation is the square root of the variance. The calculator keeps the mean and the variance as exact fractions, so the root is exact too. The classic set 2, 4, 4, 4, 5, 5, 7, 9 has mean 5 and population standard deviation 2; treated as a sample (dividing by n − 1) it is 4√14/7 ≈ 2.13808994.</p><ol class="steps"><li>Formula (population): σ = √(Σ(x − mean)² / n).</li><li>There are n = 8 values: 2, 4, 4, 4, 5, 5, 7, 9. Their mean is 5.</li><li>The squared deviations from the mean add to 32, so the population variance is 32 / 8 = 4 and σ = √4.</li><li>Read the radicand: x = 4 and the root index n = 2 (a square root).</li><li>The real square root √x is the number y with y² = x, that is y multiplied by itself 2 times gives x. With an even index it exists only for x ≥ 0, and the principal root is the non-negative one.</li><li>Factorise the radicand: 4 = 2².</li><li>Every exponent is a multiple of 2, so 4 is a perfect square: 4 = 2².</li><li>So √4 = 2, because 2² = 4.</li><li>Therefore √4 = 2.</li><li>σ = 2.</li></ol><p class="note">Use the population form when the values are the whole group, and the sample form when they are a sample drawn from a larger group.</p></section><section id="uses"><h2>Roots in electrical engineering</h2><div class="tw" tabindex="0" role="region" aria-label="Scrollable table: Calculator, Engineering application, Root taken"><table><thead><tr><th>Calculator</th><th>Engineering application</th><th>Root taken</th></tr></thead><tbody><tr><td>Impedance magnitude</td><td>Series R and net reactance X</td><td>Z = √(R² + X²)</td></tr><tr><td>RMS and peak</td><td>Sine-wave voltage or current</td><td>V_rms = V_peak / √2</td></tr><tr><td>Vector magnitude</td><td>Two-dimensional phasor or force</td><td>|V| = √(Vx² + Vy²)</td></tr><tr><td>Three-dimensional magnitude</td><td>Spatial distance or field vector</td><td>|V| = √(Vx² + Vy² + Vz²)</td></tr><tr><td>Geometric mean</td><td>Ratios, gains, growth factors</td><td>ⁿ√(x₁ × x₂ × … × xₙ)</td></tr><tr><td>Square root of power</td><td>Current or voltage in a resistor from its power</td><td>I = √(P / R), V = √(P × R)</td></tr><tr><td>Cube root of volume</td><td>Edge of a cube from its volume, enclosure and tank sizing</td><td>a = ∛V</td></tr><tr><td>Standard deviation</td><td>Spread of repeated measurements</td><td>σ = √(Σ(x − mean)² / n)</td></tr></tbody></table></div><p>This calculator does the mathematical operation exactly. For a physical quantity, its units, standards and assumptions, use the specialist calculators linked below.</p></section><section id="rules"><h2>Rules this calculator follows</h2><ul><li><b>Exact first.</b> Squares and sums are exact fractions. The root is taken exactly and simplified, so √200 is shown as 10√2, not only as 14.142.</li><li><b>Marked approximations.</b> A decimal of an irrational result is rounded half up to the places you choose and marked ≈. Angles need trigonometry and are computed in double precision, so they are marked ≈ too.</li><li><b>Sensible inputs.</b> Resistance and amplitudes cannot be negative. Reactance and vector components can be. A geometric mean needs positive values (a zero value gives zero).</li><li><b>Checked every time.</b> The result is raised back to the index and compared exactly with the radicand, the radical is confirmed to be in simplest form, and each formula has its own check, for example Z is never smaller than R or |X| and the geometric mean never exceeds the arithmetic mean.</li><li><b>Limits.</b> Up to 100 values for the geometric mean, and a product of about 110 digits or fewer. A larger product is refused rather than guessed.</li></ul></section><section id="faq"><h2>Questions</h2><h3>How do I calculate impedance from resistance and reactance?</h3><p>For a series circuit, Z = √(R² + X²). Square the resistance and the net reactance, add them and take the square root. For R = 30 Ω and X = 40 Ω, Z = √2500 = 50 Ω.</p><h3>How do I convert peak voltage to RMS?</h3><p>For a sine wave, divide the peak by √2, which is about 1.41421356. A 325 V peak gives about 229.81 V RMS. Enter the peak value in the RMS ⇄ peak formula to see the exact form and the working.</p><h3>What does the sign of the reactance mean?</h3><p>A positive net reactance means the circuit is inductive and the current lags the voltage. A negative one means it is capacitive and the current leads. The impedance magnitude is the same either way.</p><h3>How is the power factor shown?</h3><p>As R/Z, computed exactly. For 30 Ω and 40 Ω it is 0.6. When Z is irrational the power factor is an exact radical with a rounded decimal.</p><h3>What is the geometric mean used for?</h3><p>It averages ratios and growth factors, where multiplication is the natural operation. It is never larger than the arithmetic mean, and equal only when all the values are equal.</p><h3>What is the difference between population and sample standard deviation?</h3><p>The population form divides the sum of squared deviations by n. The sample form divides by n − 1, which corrects for estimating the mean from the same data. Choose the sample form for measurements taken from a larger population.</p><h3>How do I find current from power and resistance?</h3><p>Use I = √(P / R). Divide the power by the resistance and take the square root. For 100 W and 25 Ω, I = √4 = 2 A. For voltage use V = √(P × R).</p><h3>Why is the result a radical and not just a decimal?</h3><p>Because a decimal of an irrational root is never exact. 10√2 Ω is the exact impedance; 14.142 Ω is a rounded value of it.</p><h3>Is anything sent to a server?</h3><p>The calculation runs in your browser. The history list is stored only in this browser and you can clear it. This page also loads Google Tag Manager; data collected by tags depends on its configuration.</p></section><section id="related"><h2>Related Calculators and Tools</h2><p><a class="chip" href="../square-root-calculator/">Square Root Calculator (Mode 01)</a><a class="chip" href="../cube-root-calculator/">Cube Root Calculator (Mode 02)</a><a class="chip" href="../nth-root-calculator/">nth Root Calculator (Mode 03)</a><a class="chip" href="../radical-simplifier/">Radical Simplifier (Mode 04)</a><a class="chip" href="../impedance-rlc/">RLC Impedance Calculator</a><a class="chip" href="../rms-peak/">RMS and Peak Value Calculator</a><a class="chip" href="../vector-calculator/">Vector Calculator</a><a class="chip" href="../exponent-calculator/">Exponent Calculator</a><a class="chip" href="../scientific-calculator/">Scientific Calculator</a><a class="chip" href="../complex-number/">Complex Number Calculator</a></p></section></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../index.html#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a class="em-planned" href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a class="em-planned" href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>Developed by Elecmetric. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>/* Elecmetric Quadratic Formula Calculator: exact engine for Mode 01 (Quadratic Equation Solver).
+   Every coefficient is held as an exact rational number (BigInt numerator and denominator), so the discriminant, its sign and the roots are decided exactly.
+   Roots come out as (u +/- v*sqrt(r))/w with r squarefree; they are verified by exact substitution in the field Q(sqrt(d)).
+   Works in Node (module.exports) and in the browser (global Quad). */
+(function (root) {
+  'use strict';
+  var MAXDIG = 60, MAXEXP = 300, TRIAL = 200000;
+  function babs(x) { return x < 0n ? -x : x; }
+  function gcd(a, b) { a = babs(a); b = babs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function isqrt(n) { if (n < 0n) throw new Error('isqrt of negative'); if (n < 2n) return n; var x = 1n << BigInt((n.toString(2).length + 1) >> 1); for (;;) { var y = (x + n / x) >> 1n; if (y >= x) return x; x = y; } }
+  function R(n, d) { if (d === undefined) d = 1n; if (d === 0n) throw new Error('zero denominator'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d); if (g > 1n) { n /= g; d /= g; } return { n: n, d: d }; }
+  var ZERO = R(0n), ONE = R(1n);
+  function add(a, b) { return R(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function sub(a, b) { return R(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function mul(a, b) { return R(a.n * b.n, a.d * b.d); }
+  function div(a, b) { return R(a.n * b.d, a.d * b.n); }
+  function neg(a) { return { n: -a.n, d: a.d }; }
+  function isZero(a) { return a.n === 0n; }
+  function sgn(a) { return a.n === 0n ? 0 : a.n < 0n ? -1 : 1; }
+  function eq(a, b) { return a.n === b.n && a.d === b.d; }
+  function ri(n) { return R(BigInt(n), 1n); }
+  function rs(a) { return a.d === 1n ? String(a.n) : a.n + '/' + a.d; }
+
+  /* ---------- input parsing ---------- */
+  function parseDec(s) {
+    var m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(s);
+    if (!m || (m[2] === '' && (m[3] === undefined || m[3] === ''))) return null;
+    var ip = m[2] || '', fp = m[3] || '', ex = m[4] ? parseInt(m[4], 10) : 0;
+    if (ip.length + fp.length > MAXDIG) return { err: 'Too many digits: use at most ' + MAXDIG + '.' };
+    if (Math.abs(ex) > MAXEXP) return { err: 'Exponent too large: use between \u2212' + MAXEXP + ' and ' + MAXEXP + '.' };
+    var n = BigInt((ip + fp) || '0'), e = ex - fp.length;
+    var v = e >= 0 ? R(n * 10n ** BigInt(e), 1n) : R(n, 10n ** BigInt(-e));
+    return { v: m[1] === '-' ? neg(v) : v };
+  }
+  /* A coefficient: integer, decimal, scientific, fraction a/b (a and b may be decimals) or mixed number "2 1/3". */
+  function parseNum(text) {
+    var s = String(text === undefined || text === null ? '' : text).replace(/\u2212|\u2013|\u2014/g, '-').replace(/\u2044|\u2215/g, '/').replace(/,/g, '').trim();
+    if (s === '') return { empty: true, error: 'Enter a value.' };
+    var m = /^([+-]?)\s*(\d+)[ _]+(\d+)\s*\/\s*(\d+)$/.exec(s);
+    if (m) { var w = BigInt(m[2]), nn = BigInt(m[3]), dd = BigInt(m[4]); if (dd === 0n) return { error: 'The denominator cannot be zero.' }; var mv = R(w * dd + nn, dd); return { v: m[1] === '-' ? neg(mv) : mv }; }
+    if (s.indexOf('/') >= 0) {
+      var parts = s.split('/'); if (parts.length !== 2) return { error: 'Use one fraction bar, for example 3/4.' };
+      var a = parseDec(parts[0].trim()), b = parseDec(parts[1].trim());
+      if (!a || !b) return { error: 'Cannot read \u201c' + s + '\u201d. Use a number, a decimal or a fraction such as 3/4.' };
+      if (a.err || b.err) return { error: a.err || b.err };
+      if (isZero(b.v)) return { error: 'The denominator cannot be zero.' };
+      return { v: div(a.v, b.v) };
+    }
+    var d = parseDec(s);
+    if (!d) return { error: 'Cannot read \u201c' + s + '\u201d. Use a number, a decimal or a fraction such as 3/4.' };
+    if (d.err) return { error: d.err };
+    return { v: d.v };
+  }
+
+  /* ---------- radicals ---------- */
+  /* n >= 0 BigInt -> {s, r, full} with n = s^2 * r and r squarefree as far as trial division up to TRIAL reaches (full=false if a large unfactored part remains). */
+  function sqrtSplit(n) {
+    if (n === 0n) return { s: 0n, r: 0n, full: true };
+    var s = 1n, r = 1n, rest = n, p = 2n, lim = BigInt(TRIAL);
+    while (p * p <= rest && p <= lim) {
+      var e = 0; while (rest % p === 0n) { rest /= p; e++; }
+      if (e) { s *= p ** BigInt(e >> 1); if (e & 1) r *= p; }
+      p += p === 2n ? 1n : 2n;
+    }
+    var full = rest === 1n || p * p > rest;
+    if (rest > 1n) { var q = isqrt(rest); if (q * q === rest) { s *= q; full = true; } else r *= rest; }
+    return { s: s, r: r, full: full };
+  }
+
+  /* ---------- number field Q(sqrt(d)), d an integer that is not a perfect square: a + b*sqrt(d) ---------- */
+  function Fm(a, b, d) { return { a: a, b: b, d: d }; }
+  function fmul(x, y) { return Fm(add(mul(x.a, y.a), mul(mul(x.b, y.b), x.d)), add(mul(x.a, y.b), mul(x.b, y.a)), x.d); }
+  function fadd(x, y) { return Fm(add(x.a, y.a), add(x.b, y.b), x.d); }
+  function fscale(k, x) { return Fm(mul(k, x.a), mul(k, x.b), x.d); }
+
+  /* ---------- formatting ---------- */
+  function mn(s) { return String(s).replace(/-/g, '\u2212'); }
+  function coefTerm(c, pow, first) { /* c rational non-zero -> text of one term of a polynomial */
+    var neg_ = c.n < 0n, ab = neg_ ? { n: -c.n, d: c.d } : c, body;
+    var isOne = ab.n === 1n && ab.d === 1n, v = pow === 0 ? 'x'.slice(0, 0) : pow === 1 ? 'x' : 'x\u00b2';
+    if (pow === 0) body = rs(ab).indexOf('/') >= 0 ? '(' + rs(ab) + ')' : rs(ab);
+    else body = (isOne ? '' : (ab.d === 1n ? rs(ab) : '(' + rs(ab) + ')')) + v;
+    if (first) return (neg_ ? '\u2212' : '') + body;
+    return (neg_ ? ' \u2212 ' : ' + ') + body;
+  }
+  function equationText(A, B, C) {
+    var out = '', first = true;
+    [[A, 2], [B, 1], [C, 0]].forEach(function (t) { if (isZero(t[0])) return; out += coefTerm(t[0], t[1], first); first = false; });
+    if (first) out = '0';
+    return out + ' = 0';
+  }
+  function sciOf(q, sig) {
+    var n = q.n < 0n ? -q.n : q.n, d = q.d, e = n.toString().length - d.toString().length;
+    for (var tries = 0; tries < 4; tries++) {
+      var sc = e >= 0 ? R(n, d * 10n ** BigInt(e)) : R(n * 10n ** BigInt(-e), d);
+      if (sc.n >= sc.d * 10n) e++; else if (sc.n < sc.d) e--; else break;
+    }
+    var m = e >= 0 ? R(n, d * 10n ** BigInt(e)) : R(n * 10n ** BigInt(-e), d), P = 10n ** BigInt(sig - 1), v = (m.n * P * 2n + m.d) / (m.d * 2n);
+    if (v >= P * 10n) { v /= 10n; e++; }
+    var t = String(v), mant = t[0] + (t.length > 1 ? '.' + t.slice(1) : ''); mant = mant.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    return (q.n < 0n ? '-' : '') + mant + 'e' + (e < 0 ? '\u2212' : '') + Math.abs(e);
+  }
+  /* Exact decimal of a rational: returns {text, exact}; terminating expansions are shown in full (up to 40 places), others are rounded to dp places. */
+  function decOfRational(q, dp) {
+    var n = q.n, d = q.d, neg_ = n < 0n; if (neg_) n = -n;
+    var t = d, twos = 0, fives = 0; while (t % 2n === 0n) { t /= 2n; twos++; } while (t % 5n === 0n) { t /= 5n; fives++; }
+    var terminating = t === 1n, places = Math.max(twos, fives);
+    var use = terminating && places <= 40 ? places : dp, S = 10n ** BigInt(use);
+    var scaled = (n * S * 2n + d) / (d * 2n);
+    var ip = scaled / S, fp = scaled % S, fs = String(fp); fs = use ? '0'.repeat(Math.max(0, use - fs.length)) + fs : '';
+    var text = String(ip) + (use ? '.' + fs : '');
+    if (terminating && places <= 40) text = text.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    var isZero_ = /^0(\.0*)?$/.test(text);
+    if (isZero_ && n !== 0n) return { text: sciOf(q, 10), exact: false };
+    return { text: (neg_ && !isZero_ ? '-' : '') + text, exact: terminating && places <= 40 };
+  }
+  /* (u + sg*v*sqrt(r))/w, r > 0 integer -> decimal rounded to dp places. u, v, w BigInt; sg = +1 or -1. */
+  function decOfRadical(u, v, r, w, sg, dp) {
+    var G = dp + 12, S = 10n ** BigInt(G), root = isqrt(r * S * S); /* sqrt(r)*S, floor */
+    var num = u * S + BigInt(sg) * v * root, q = R(num, w * S);
+    var res = decOfRational(q, dp);
+    if (res.exact && !/\./.test(res.text) ) return { text: res.text, exact: false };
+    /* force fixed dp places for irrational values */
+    var qq = R(num, w * S), n = qq.n, d = qq.d, ng = n < 0n; if (ng) n = -n;
+    var P = 10n ** BigInt(dp), sc = (n * P * 2n + d) / (d * 2n), ip = sc / P, fp = String(sc % P); fp = '0'.repeat(Math.max(0, dp - fp.length)) + fp;
+    var tx = String(ip) + (dp ? '.' + fp : ''); if (/^0(\.0*)?$/.test(tx)) return { text: sciOf(R(num * (ng ? -1n : 1n) * (ng ? -1n : 1n) * (ng ? -1n : 1n), w * S), 10), exact: false }; if (ng) tx = '-' + tx;
+    return { text: tx, exact: false };
+  }
+  function radText(r) { return '\u221a' + r; }
+  /* exact text of (u + sg*v*sqrt(r)*[i])/w with w > 0 and gcd(u, v, w) = 1. imag: use i. */
+  function exactText(u, v, r, w, sg, imag) {
+    var rad = (imag ? 'i' : '') + (r === 1n ? '' : radText(r)), vs = v === 1n ? '' : String(v);
+    var core = vs + rad;
+    if (u === 0n) { var t0 = (sg < 0 ? '\u2212' : '') + core; return w === 1n ? t0 : (sg < 0 ? '\u2212' + core + '/' + w : core + '/' + w); }
+    var us = mn(String(u)), op = sg < 0 ? ' \u2212 ' : ' + ';
+    if (w === 1n) return us + op + core;
+    return '(' + us + op + core + ')/' + w;
+  }
+  function imagUnit(core) { return core; }
+
+  /* ---------- the solver ---------- */
+  function classify(D, perfect) {
+    if (D.n > 0n) return perfect ? 'Two distinct real roots (rational)' : 'Two distinct real roots (irrational)';
+    if (D.n === 0n) return 'One repeated real root (double root)';
+    return 'Two complex conjugate roots';
+  }
+  function solve(input) {
+    input = input || {};
+    var dp = input.dp === undefined ? 8 : Math.max(2, Math.min(15, input.dp | 0));
+    var pa = parseNum(input.a), pb = parseNum(input.b), pc = parseNum(input.c);
+    var errs = {}, anyEmpty = pa.empty && pb.empty && pc.empty;
+    if (pa.error) errs.a = pa.error; if (pb.error) errs.b = pb.error; if (pc.error) errs.c = pc.error;
+    if (pa.empty && !pa.error) errs.a = 'Enter A (type 0 if the x\u00b2 term is absent).';
+    if (pb.empty && !pb.error) errs.b = 'Enter B (type 0 if the x term is absent).';
+    if (pc.empty && !pc.error) errs.c = 'Enter C (type 0 if there is no constant).';
+    if (errs.a || errs.b || errs.c) return { ok: false, empty: anyEmpty, errors: errs, error: errs.a || errs.b || errs.c };
+    var A = pa.v, B = pb.v, C = pc.v, eqn = equationText(A, B, C), steps = [];
+    var res = { ok: true, A: A, B: B, C: C, a: rs(A), b: rs(B), c: rs(C), equation: eqn, dp: dp, steps: steps };
+    steps.push('Equation: ' + eqn + '. Coefficients: A = ' + rs(A) + ', B = ' + rs(B) + ', C = ' + rs(C) + '.');
+
+    /* degenerate cases */
+    if (isZero(A) && isZero(B)) {
+      if (isZero(C)) { res.kind = 'indeterminate'; res.label = 'Every real number is a solution'; res.degree = -1; steps.push('A = B = C = 0, so the equation reads 0 = 0, which is true for every x. It is an identity, not an equation to solve.'); res.roots = []; return res; }
+      res.kind = 'none'; res.label = 'No solution'; res.degree = 0; res.roots = []; steps.push('A = B = 0 leaves ' + rs(C) + ' = 0, which is never true because C is not zero. There is no value of x that satisfies the equation.'); return res;
+    }
+    if (isZero(A)) {
+      var x = neg(div(C, B));
+      res.kind = 'linear'; res.degree = 1; res.label = 'A = 0: the equation is linear, with one root';
+      res.roots = [{ exact: rs(x), dec: decOfRational(x, dp), q: x, real: true, field: null }];
+      steps.push('A = 0, so this is the linear equation ' + rs(B) + 'x + ' + rs(C) + ' = 0, not a quadratic. There is one root: x = \u2212C/B = \u2212(' + rs(C) + ')/(' + rs(B) + ') = ' + rs(x) + '.');
+      res.verify = [verifyRational(A, B, C, x)]; res.verifyOk = res.verify.every(function (v) { return v.ok; });
+      steps.push('Check: A\u00b7x\u00b2 + B\u00b7x + C at x = ' + rs(x) + ' gives ' + res.verify[0].value + '.');
+      return res;
+    }
+
+    /* quadratic */
+    res.degree = 2;
+    var B2 = mul(B, B), fAC = mul(ri(4), mul(A, C)), D = sub(B2, fAC);
+    res.D = D; res.discriminant = rs(D);
+    steps.push('Discriminant: \u0394 = B\u00b2 \u2212 4AC = (' + rs(B) + ')\u00b2 \u2212 4\u00b7(' + rs(A) + ')\u00b7(' + rs(C) + ') = ' + rs(B2) + ' \u2212 (' + rs(fAC) + ') = ' + rs(D) + '.');
+    var twoA = mul(ri(2), A), h = neg(div(B, twoA)), k = neg(div(D, mul(ri(4), A)));
+    res.vertex = { x: h, y: k }; res.axis = h; res.yint = C; res.sum = neg(div(B, A)); res.product = div(C, A);
+    res.opens = sgn(A) > 0 ? 'up' : 'down'; res.extremum = sgn(A) > 0 ? 'minimum' : 'maximum'; res.extremumValue = k;
+    var perfectSq = false, sq = null;
+    if (D.n >= 0n) { var pn = isqrt(D.n), qd = isqrt(D.d); perfectSq = pn * pn === D.n && qd * qd === D.d; if (perfectSq) sq = R(pn, qd); }
+    res.perfectSquare = perfectSq;
+    res.label = classify(D, perfectSq); res.rootCount = D.n < 0n ? 2 : D.n === 0n ? 1 : 2;
+    steps.push(D.n > 0n ? '\u0394 > 0: two distinct real roots' + (perfectSq ? '. \u0394 is a perfect square, so both roots are rational.' : '. \u0394 is not a perfect square, so the roots are irrational.') : D.n === 0n ? '\u0394 = 0: one repeated real root, the parabola just touches the x-axis.' : '\u0394 < 0: no real roots; the roots are a complex conjugate pair, shown below as a \u00b1 bi.');
+    steps.push('Quadratic formula: x = (\u2212B \u00b1 \u221a\u0394) / (2A) = (' + mn(rs(neg(B))) + ' \u00b1 \u221a(' + rs(D) + ')) / ' + rs(twoA) + '.');
+    var roots = [];
+    if (D.n === 0n) {
+      roots.push({ exact: rs(h), dec: decOfRational(h, dp), q: h, real: true });
+      res.kind = 'repeated'; steps.push('x = \u2212B/(2A) = ' + rs(h) + ' (repeated).');
+      res.roots = roots;
+    } else if (perfectSq) {
+      var r1 = div(sub(neg(B), sq), twoA), r2 = div(add(neg(B), sq), twoA);
+      var lo = sgn(sub(r1, r2)) <= 0 ? r1 : r2, hi = lo === r1 ? r2 : r1;
+      roots.push({ exact: rs(lo), dec: decOfRational(lo, dp), q: lo, real: true }, { exact: rs(hi), dec: decOfRational(hi, dp), q: hi, real: true });
+      res.kind = 'rational'; steps.push('\u221a\u0394 = \u221a(' + rs(D) + ') = ' + rs(sq) + ', so x = (' + mn(rs(neg(B))) + ' \u00b1 ' + rs(sq) + ') / ' + rs(twoA) + ', which gives x = ' + rs(lo) + ' and x = ' + rs(hi) + '.');
+      res.roots = roots;
+    } else {
+      /* radical: sqrt(|D|) = sqrt(p*q)/q for D = p/q  =>  x = (u +/- v*sqrt(r))/w */
+      var absD = D.n < 0n ? { n: -D.n, d: D.d } : D, m = absD.n * absD.d, sp = sqrtSplit(m);
+      var s = sp.s, r = sp.r, qd2 = absD.d;
+      /* x = (-B +/- (s*sqrt(r)/qd2)) / (2A), with B = Bn/Bd, 2A = An2/Ad2 */
+      var Bn = B.n, Bd = B.d, An = twoA.n, Ad = twoA.d;
+      /* x = [(-Bn/Bd) +/- s*sqrt(r)/qd2] * Ad/An = [(-Bn*qd2 +/- s*Bd*sqrt(r)) / (Bd*qd2)] * Ad/An */
+      var uu = -Bn * qd2 * Ad, vv = s * Bd * Ad, ww = Bd * qd2 * An;
+      if (ww < 0n) { ww = -ww; uu = -uu; vv = -vv; }
+      var gg = gcd(gcd(uu, vv), ww); if (gg > 1n) { uu /= gg; vv /= gg; ww /= gg; }
+      var vpos = vv < 0n ? -vv : vv; /* the two signs cover both roots, so v can be taken positive */
+      var imag = D.n < 0n;
+      res.radicand = r; res.radicandFull = sp.full; res.form = { u: uu, v: vpos, r: r, w: ww, imag: imag };
+      steps.push('Simplify the radical: ' + (imag ? '\u221a(\u2212\u0394) ' : '\u221a\u0394 ') + '= \u221a(' + rs(absD) + ') = ' + (function () { var sq2 = R(s, qd2); return (sq2.n === 1n && sq2.d === 1n ? '' : rs(sq2)) + '\u221a' + r; })() + (sp.full ? '' : ' (the radicand has a large factor that could not be tested for square parts)') + '.');
+      var mk = function (sg) {
+        var ex = exactText(uu, vpos, r, ww, sg, imag), re_, im_;
+        if (!imag) { var dc = decOfRadical(uu, vpos, r, ww, sg, dp); return { exact: ex, dec: dc, real: true, sg: sg }; }
+        var reQ = R(uu, ww), imQ = decOfRadical(0n, vpos, r, ww, 1, dp);
+        var reD = decOfRational(reQ, dp), reT = reD.exact ? reD.text : reD.text;
+        var imN = imQ.text.replace(/^-/, ''), imT = imN === '1' ? '' : imN, sign = sg < 0 ? '\u2212' : '+';
+        var dtext = (isZero(reQ) ? '' : reT + ' ') + (isZero(reQ) ? (sg < 0 ? '-' : '') : sign + ' ') + imT + 'i';
+        return { exact: ex, dec: { text: dtext, exact: false }, re: reD, im: { text: (sg < 0 ? '-' : '') + imN, exact: false }, real: false, sg: sg };
+      };
+      var m1 = mk(-1), m2 = mk(1);
+      if (!imag) { /* order: smaller root first. sign of 2A decides: x = (u + sg v sqrt r)/w with w > 0, so sg=-1 is smaller */ roots.push(m1, m2); }
+      else roots.push(m2, m1);
+      res.kind = imag ? 'complex' : 'irrational';
+      steps.push('x = ' + roots[0].exact + '  and  x = ' + roots[1].exact + '.');
+      res.roots = roots;
+      /* exact verification in Q(sqrt(d)) */
+      var dField = imag ? -r : r, Ft = function (sg) { return Fm(R(uu, ww), R(BigInt(sg) * vpos, ww), ri(dField)); };
+      var verify = [-1, 1].map(function (sg) {
+        var x = Ft(sg), t2 = fscale(A, fmul(x, x)), t1 = fscale(B, x), tot = fadd(fadd(t2, t1), Fm(C, ZERO, ri(dField)));
+        var ok = isZero(tot.a) && isZero(tot.b);
+        return { ok: ok, value: ok ? '0' : (rs(tot.a) + (isZero(tot.b) ? '' : ' + ' + rs(tot.b) + '\u221a' + dField)), root: roots[sg < 0 ? 0 : 1].exact };
+      });
+      res.verify = verify; res.verifyOk = verify.every(function (v) { return v.ok; });
+      steps.push('Check by substitution in exact arithmetic: A\u00b7x\u00b2 + B\u00b7x + C = ' + (res.verifyOk ? '0 for both roots.' : 'NOT zero (' + verify.map(function (v) { return v.value; }).join(' and ') + ').'));
+      return res;
+    }
+    res.verify = roots.map(function (rt) { return verifyRational(A, B, C, rt.q); });
+    res.verifyOk = res.verify.every(function (v) { return v.ok; });
+    res.verify.forEach(function (v, i) { v.root = roots[i].exact; });
+    steps.push('Check by substitution in exact arithmetic: A\u00b7x\u00b2 + B\u00b7x + C = ' + (res.verifyOk ? '0 for ' + (roots.length > 1 ? 'both roots.' : 'the root.') : 'NOT zero.'));
+    return res;
+  }
+  function verifyRational(A, B, C, x) {
+    var t = add(add(mul(A, mul(x, x)), mul(B, x)), C);
+    return { ok: isZero(t), value: rs(t), root: rs(x), parts: [rs(mul(A, mul(x, x))), rs(mul(B, x)), rs(C)] };
+  }
+
+  /* ---------- plain-text summary (copy / report) ---------- */
+  function summary(r) {
+    if (!r.ok) return '';
+    var L = ['Equation: ' + mn(r.equation), 'Result: ' + r.label];
+    if (r.degree === 2) { L.push('Discriminant: ' + mn(r.discriminant)); }
+    (r.roots || []).forEach(function (x, i) { L.push('x' + (r.roots.length > 1 ? (i + 1) : '') + ' = ' + mn(x.exact) + (x.exact !== x.dec.text && !(x.dec.exact) ? '  \u2248 ' + mn(x.dec.text) : (x.exact !== x.dec.text ? '  = ' + mn(x.dec.text) : ''))); });
+    if (r.degree === 2) { L.push('Vertex: (' + mn(rs(r.vertex.x)) + ', ' + mn(rs(r.vertex.y)) + ')'); L.push('Sum of roots: ' + mn(rs(r.sum)) + '; product of roots: ' + mn(rs(r.product))); }
+    if (r.verify) L.push('Verified by exact substitution: ' + (r.verifyOk ? 'yes' : 'NO'));
+    return L.join('\n');
+  }
+
+  var api = { parseNum: parseNum, solve: solve, summary: summary, equationText: equationText, rs: rs, mn: mn, gcd: gcd, isqrt: isqrt, sqrtSplit: sqrtSplit, decOfRational: decOfRational, R: R, ops: { add: add, sub: sub, mul: mul, div: div, neg: neg, sgn: sgn, isZero: isZero, eq: eq, ri: ri } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Quad = api;
+})(typeof window !== 'undefined' ? window : this);
+
+/* Elecmetric Root Calculator: exact engine for Mode 03 (General nth Root Calculator).
+   The radicand is an exact rational number n/d (BigInt numerator and denominator) read by the Quadratic parser: whole numbers, decimals, scientific notation,
+   fractions a/b and mixed numbers such as 2 1/2. The root index k is a whole number from 1 to 1000. The real (principal real) k-th root is returned in four forms:
+   (1) exact rational, when n and d are both perfect k-th powers (detected with an integer k-th root, never with a decimal);
+   (2) simplified radical a * root_j(m): a rational, m an integer with no prime repeated j or more times, the denominator rationalised, and the index reduced
+       when every exponent under the root shares a factor with it (root_4(9) = root_2(3));
+   (3) a decimal to a chosen number of places, computed with an integer k-th root so that no floating-point value is ever used (marked approximate when it is);
+   (4) the equivalent exponent form x^(1/k).
+   Odd index: every real number has one real root, with the sign of the radicand (the root of -32 for k = 5 is -2). Even index: a negative radicand has no real root;
+   the answer is "no real result" and the principal complex root is named. Index 0 is undefined, a negative index is not an n-th root (it is a reciprocal power),
+   and a fractional index belongs to the exponent calculator. The result is checked by raising it back to the index exactly (radical and rational forms) and by raising
+   the rounded decimal back against a documented rounding bound. Works in Node (module.exports) and in the browser (global NthRoot, after Quad). */
+(function (root) {
+  'use strict';
+  var Q = typeof require === 'function' && typeof module !== 'undefined' ? require('./quad_engine.js') : root.Quad;
+  var R = Q.R, O = Q.ops, rs = Q.rs, gcd = Q.gcd, isqrt = Q.isqrt;
+  var MAXPLACES = 50, DEFPLACES = 8, TRIAL = 200000, MAXTERM = 100, MAXINDEX = 1000, MAXNEWTON = 12;
+  var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+
+  function fail(msg, extra) { var r = { ok: false, error: msg, termIndex: -1 }; if (extra) for (var k in extra) r[k] = extra[k]; return r; }
+  function hint(msg) { return { ok: false, empty: true, error: msg, hint: msg }; }
+  function isBlank(s) { return String(s === undefined || s === null ? '' : s).trim() === ''; }
+  function sup(n) { return String(n).split('').map(function (c) { return SUP[c]; }).join(''); }
+  function pw(base, e) { return e === 1 ? String(base) : base + sup(e); }
+  /* typographic minus for text meant to be copied or saved: a hyphen that starts a number, a root or a bracket becomes U+2212 */
+  function U(s) { return String(s).replace(/(^|[^A-Za-z0-9])-(?=[\d∛√(⁰¹²³⁴⁵⁶⁷⁸⁹])/g, '$1\u2212'); }
+  function sym(k) { return k === 2 ? '√' : k === 3 ? '∛' : sup(k) + '√'; }
+  function ord(k) {
+    var nm = { 1: 'first', 2: 'square', 3: 'cube', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth' };
+    if (nm[k]) return nm[k] + ' root';
+    var t = k % 100, s = t >= 11 && t <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th');
+    return k + s + ' root';
+  }
+  function pk(k) {
+    if (k === 2) return 'square'; if (k === 3) return 'cube';
+    var t = k % 100, sf = t >= 11 && t <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th');
+    return k + sf + ' power';
+  }
+
+  /* integer k-th root: floor(n^(1/k)) for n >= 0, k >= 1. Newton's iteration from a start that is never below the root (a double-precision estimate with a safety margin),
+     then an exact correction so that the result is right even if the estimate were not. */
+  function iroot(n, k) {
+    if (n < 0n) throw new Error('iroot of negative');
+    if (k === 1 || n < 2n) return n;
+    if (k === 2) return isqrt(n);
+    var bits = n.toString(2).length;
+    if (bits <= k) return 1n;
+    var K = BigInt(k), K1 = BigInt(k - 1), sh = bits > 53 ? bits - 53 : 0, top = Number(n >> BigInt(sh));
+    var est = (Math.log2(top) + sh) / k, ip = Math.floor(est), mant = Math.pow(2, est - ip) * (1 + 1e-9), x;
+    if (ip < 30) x = BigInt(Math.ceil(mant * Math.pow(2, ip))) + 1n;
+    else x = (BigInt(Math.ceil(mant * 1073741824)) << BigInt(ip - 30)) + 1n;
+    for (;;) { var y = (K1 * x + n / (x ** K1)) / K; if (y >= x) break; x = y; }
+    while (x ** K > n) x -= 1n;
+    while ((x + 1n) ** K <= n) x += 1n;
+    return x;
+  }
+  function perfectPow(n, k) { var s = iroot(n, k); return s ** BigInt(k) === n; }
+
+  /* n >= 1 BigInt -> {atoms: [[t, e], ...], full}: n = prod t^e. Trial division up to TRIAL. A leftover cofactor is a prime when no trial divisor could have missed a smaller factor;
+     otherwise it is split as t^j when it is a perfect power, or kept as one unfactored atom, and full = false. */
+  function factorAtoms(n) {
+    var atoms = [], rest = n, p = 2n, lim = BigInt(TRIAL);
+    if (n === 1n) return { atoms: atoms, full: true };
+    while (p * p <= rest && p <= lim) {
+      var e = 0; while (rest % p === 0n) { rest /= p; e++; }
+      if (e) atoms.push([p, e]);
+      p += p === 2n ? 1n : 2n;
+    }
+    var full = true;
+    if (rest > 1n) {
+      if (p * p > rest) atoms.push([rest, 1]);
+      else {
+        var found = false, jmax = rest.toString(2).length - 1;
+        for (var j = jmax; j >= 2; j--) { var t = iroot(rest, j); if (t ** BigInt(j) === rest) { atoms.push([t, j]); found = true; full = p * p > t; break; } }
+        if (!found) { atoms.push([rest, 1]); full = false; }
+      }
+    }
+    return { atoms: atoms, full: full };
+  }
+  function factText(f) { return f.map(function (x) { return pw(x[0], x[1]); }).join(' × '); }
+  function floorDiv(a, b) { var q = Math.floor(a / b); return q; }
+  function bigTxt(s) { s = String(s); return s.length > 24 ? s.slice(0, 10) + '…' + s.slice(-4) + ' (' + s.length + ' digits)' : s; }
+
+  /* coefficient a (rational >= 0), index j >= 2 and radicand m (integer >= 1) -> text such as 3∛2, 2·⁴√3, √3/2, 12 */
+  function radText(a, m, j) {
+    if (m === 1n) return rs(a);
+    var core = sym(j) + m, dot = j >= 4 && a.n !== 1n ? '·' : '';
+    var num = a.n === 1n ? core : a.n + dot + core;
+    return a.d === 1n ? num : num + '/' + a.d;
+  }
+
+  function scaledText(v, pp) { var s = String(v); if (pp) { s = '0'.repeat(Math.max(0, pp + 1 - s.length)) + s; s = s.slice(0, s.length - pp) + '.' + s.slice(s.length - pp); } return s; }
+  function digitsOf(x) { return String(x).length; }
+  /* decimal text of the real k-th root of x = n/d > 0, rounded half up to p places with an integer root. At least 10 significant digits:
+     if p places would show too few for a tiny value, more places are used and `extended` is set. */
+  function rootDecimal(q, k, p) {
+    var n = q.n, d = q.d, extended = false, pp = p, K = BigInt(k);
+    function at(pl) { var S = 10n ** BigInt(k * (pl + 1)), u = iroot(n * S / d, k); return (u + 5n) / 10n; }
+    var v = at(pp);
+    if (v === 0n) {
+      extended = true;
+      var mag = Math.floor((digitsOf(n) - digitsOf(d)) / k);
+      pp = Math.max(pp + 1, 12 - mag); v = at(pp);
+      while (v < 1000000000n && pp < 4000) { pp += 1 + Math.floor(pp / 8); v = at(pp); }
+    }
+    return { text: scaledText(v, pp), places: pp, scaled: v, extended: extended };
+  }
+  /* decimal of an exact rational q > 0: the whole decimal when it ends (up to MAXTERM places), otherwise rounded half up to p places (more if that would show 0) */
+  function ratDecimal(q, p) {
+    var n = q.n, d = q.d, t = d, a = 0, b = 0;
+    while (t % 2n === 0n) { t /= 2n; a++; } while (t % 5n === 0n) { t /= 5n; b++; }
+    if (t === 1n && Math.max(a, b) <= MAXTERM) { var pl = Math.max(a, b), v0 = n * 10n ** BigInt(pl) / d; return { text: scaledText(v0, pl), exact: true, places: pl, scaled: v0, extended: false }; }
+    function at(pl) { var S = 10n ** BigInt(pl); return (n * S * 2n + d) / (d * 2n); }
+    var pp = p, v = at(pp), ext = false;
+    if (v === 0n) { ext = true; while (v < 1000000000n && pp < 4000) { pp += 1 + Math.floor(pp / 8); v = at(pp); } }
+    return { text: scaledText(v, pp), exact: false, places: pp, scaled: v, extended: ext };
+  }
+
+  /* Newton's iteration for the k-th root of x > 0 in fixed point (40 digits): g' = ((k-1) g + x / g^(k-1)) / k, started from the whole number above the root. */
+  var FD = 40, FS = 10n ** 40n;
+  function fpow(G, e) { var r = FS; for (var i = 0; i < e; i++) r = r * G / FS; return r; }
+  function fshow(V) {
+    var s = String(V), neg = false; if (s.length <= FD) s = '0'.repeat(FD + 1 - s.length) + s;
+    var ip = s.slice(0, s.length - FD), fp = s.slice(s.length - FD);
+    if (ip.length > 15) return ip[0] + '.' + ip.slice(1, 6) + '×10' + sup(ip.length - 1);
+    var r = (BigInt(fp.slice(0, 10)) * 10n + BigInt(fp[10])) ; r = (r + 5n) / 10n; if (r >= 10n ** 10n) { ip = String(BigInt(ip) + 1n); r -= 10n ** 10n; }
+    return ip + '.' + String(r).padStart(10, '0');
+  }
+  function newtonFixed(q, k, iterations) {
+    iterations = iterations === undefined ? 5 : iterations;
+    var X = q.n * FS / q.d, K = BigInt(k), g0 = iroot(q.n / q.d, k) + 1n, G = g0 * FS, out = [];
+    for (var i = 0; i <= iterations; i++) {
+      out.push({ i: i, guess: fshow(G), power: fshow(fpow(G, k)), g: G });
+      var P1 = fpow(G, k - 1); G = ((K - 1n) * G + X * FS / P1) / K;
+    }
+    return out;
+  }
+
+  function parsePlaces(v) {
+    if (v === undefined || v === null || v === '' || v === 'auto') return DEFPLACES;
+    var p = Number(v);
+    if (!isFinite(p) || p !== Math.floor(p) || p < 0 || p > MAXPLACES) return null;
+    return p;
+  }
+  /* the root index: a whole number 1..MAXINDEX; a clear message for 0, a negative index, a fraction or text */
+  function parseIndex(v) {
+    if (v === undefined || v === null || String(v).trim() === '') return { hint: 'Enter the root index n, a whole number from 1 to ' + MAXINDEX + ': 2 for a square root, 3 for a cube root, 4 for a fourth root.' };
+    var t = String(v).trim().replace(/,/g, ''), m = /^[+-]?\d+$/.exec(t);
+    if (!m) {
+      if (/^[+-]?(\d+\.\d*|\.\d+)$/.test(t) || /^[+-]?\d+\s*\/\s*\d+$/.test(t)) return { error: 'The root index must be a whole number. A fractional index such as ' + t + ' is a fractional power: use the Negative and Fractional Exponents Calculator for x^(1/' + t + ').' };
+      return { error: 'The root index must be a whole number from 1 to ' + MAXINDEX + '.' };
+    }
+    if (t.replace(/^[+-]?0*/, '').length > 6) return { error: 'The root index must be a whole number from 1 to ' + MAXINDEX + '.' };
+    var k = parseInt(t, 10);
+    if (k === 0) return { error: 'A root index of 0 is undefined: the zeroth root of a number has no meaning. Use a whole number from 1 to ' + MAXINDEX + '.' };
+    if (k < 0) return { error: 'A negative root index is not an n-th root. The root of index −n is the reciprocal of the root of index n: enter ' + (-k) + ' and take 1 ÷ result, or use the Negative and Fractional Exponents Calculator for x^(−1/' + (-k) + ').' };
+    if (k > MAXINDEX) return { error: 'The root index is limited to ' + MAXINDEX + ' here. Use the Exponent Calculator for a larger index.' };
+    return { k: k };
+  }
+
+  function solve(input) {
+    input = input || {};
+    var places = parsePlaces(input.places);
+    if (places === null) return fail('Decimal places must be a whole number from 0 to ' + MAXPLACES + '.');
+    var blankR = isBlank(input.radicand), pi = parseIndex(input.index);
+    if (blankR) return hint('Enter the number under the root (the radicand), for example 81, −32, 0.0625 or 27/64.');
+    if (pi.hint) return hint(pi.hint);
+    var text = String(input.radicand).trim();
+    var p = Q.parseNum(text);
+    if (p.error) return fail(p.error.replace(/^Enter a value\.$/, 'Enter a number.'));
+    if (pi.error) return fail(pi.error, { badIndex: true });
+    var k = pi.k, K = BigInt(k), q = p.v, sg = O.sgn(q), negIn = sg < 0, aq = negIn ? O.neg(q) : q;
+    var entered = text.replace(/,/g, '');
+    var plain = /^\d+$/.test(entered) || /^\d*\.\d+$/.test(entered);
+    var title = sym(k) + (plain ? entered : '(' + Q.mn(entered) + ')');
+    if (k === 1) title = '¹√' + (plain ? entered : '(' + Q.mn(entered) + ')');
+
+    if (negIn && k % 2 === 0) {
+      var inner = solve({ radicand: rs(aq), index: k, places: places });
+      var cx = null;
+      if (inner.ok) cx = k === 2 ? (inner.perfect ? (inner.exact === '1' ? 'i' : inner.exact + ' i') : 'i × ' + inner.radical) : 'modulus ' + inner.exact + (inner.perfect ? '' : ' ≈ ' + inner.decimal) + ' at angle 180°/' + k;
+      return fail(title + ' has no real result: an even power of a real number is never negative, so with the even index ' + k + ' only zero and positive numbers have a real root. A negative number has a real root only for an odd index.' + (cx ? ' In complex numbers the principal root is ' + cx + ' (a complex mode is planned).' : ''), { noReal: true, complex: cx, title: title, index: k });
+    }
+
+    var n = aq.n, d = aq.d, intIn = d === 1n;
+    var steps = [], warnings = [], verify = [], ok = true;
+    function chk(label, v) { verify.push([label, !!v]); if (!v) ok = false; }
+    var isNeg = negIn && n !== 0n, absStr = rs(aq), sgnT = isNeg ? '-' : '';
+
+    /* ---------- the exact value (of the absolute value, then the sign) ---------- */
+    var perfect = perfectPow(n, k) && perfectPow(d, k);
+    var fn = factorAtoms(n === 0n ? 1n : n), fd = factorAtoms(d), full = fn.full && fd.full;
+    var rootQ = null, a, m = 1n, jIdx = k, tab = [];
+    if (n === 0n) { rootQ = R(0n); a = R(0n); perfect = true; full = true; }
+    else if (perfect) { rootQ = R(iroot(n, k), iroot(d, k)); a = rootQ; }
+    else {
+      /* every prime (or unfactored atom) t has a signed exponent x in n/d: x = e in the numerator, -f in the denominator. Write x = q k + r with 0 <= r < k:
+         t^q comes out of the root (a negative q is a denominator: the denominator is rationalised) and t^r stays under it. */
+      var an = 1n, ad = 1n, rem = [];
+      fn.atoms.concat(fd.atoms.map(function (x) { return [x[0], -x[1]]; })).forEach(function (x) {
+        var t = x[0], e = x[1], qq = floorDiv(e, k), r = e - qq * k;
+        tab.push({ t: t, x: e, q: qq, r: r });
+        if (qq > 0) an *= t ** BigInt(qq); else if (qq < 0) ad *= t ** BigInt(-qq);
+        if (r > 0) rem.push([t, r]);
+      });
+      var g = k; rem.forEach(function (x) { g = Number(gcd(BigInt(g), BigInt(x[1]))); });
+      jIdx = k / g;
+      rem.forEach(function (x) { m *= x[0] ** BigInt(x[1] / g); });
+      a = R(an, ad);
+    }
+    var radical = perfect ? null : radText(a, m, jIdx), exactAbs = perfect ? rs(rootQ) : radical;
+    var exact = (isNeg ? '-' : '') + exactAbs, radicalS = perfect ? null : (isNeg ? '-' : '') + radical;
+    var irrational = !perfect;
+    var dec;
+    if (perfect) { var de = ratDecimal(rootQ, places); dec = { text: de.text, exact: de.exact, places: de.places, extended: de.extended, scaled: de.scaled }; }
+    else { var cd = rootDecimal(aq, k, places); dec = { text: cd.text, exact: false, places: cd.places, extended: cd.extended, scaled: cd.scaled }; }
+    var decText = (isNeg ? '-' : '') + dec.text;
+    var reduced = !perfect && jIdx !== k;
+
+    /* ---------- working ---------- */
+    var kn = sym(k), xName = intIn ? absStr : '(' + absStr + ')';
+    steps.push('Read the radicand: x = ' + entered + (rs(q) !== entered ? ' = ' + rs(q) + ' (held as an exact fraction)' : '') + ' and the root index n = ' + k + (k === 2 ? ' (a square root)' : k === 3 ? ' (a cube root)' : '') + '.');
+    if (k === 1) steps.push('Index 1: the first root of a number is the number itself, because y¹ = x gives y = x.');
+    else steps.push('The real ' + ord(k) + ' ' + kn + 'x is the number y with y' + sup(k) + ' = x, that is y multiplied by itself ' + k + ' times gives x.' + (k % 2 === 1 ? ' With an odd index it exists for every real number and has the same sign as x.' : ' With an even index it exists only for x ≥ 0, and the principal root is the non-negative one.'));
+    if (isNeg) steps.push('The radicand is negative and the index ' + k + ' is odd. Because (−y)' + sup(k) + ' = −y' + sup(k) + ', ' + kn + '(−x) = −' + kn + 'x: take the root of ' + absStr + ' first, then give the result a minus sign.');
+    function factLine(label, v, f) {
+      if (v === 1n) return label + ' 1 = 1 (no prime factors).';
+      var s = label + ' ' + v + ' = ' + factText(f.atoms);
+      if (!f.full) s += ' (the last factor is what remains after trial division up to ' + TRIAL.toLocaleString('en-US') + ' and may not be prime)';
+      return s + '.';
+    }
+    function tabLines(rows) {
+      return rows.map(function (x) {
+        var t = bigTxt(x.t), s = (x.x < 0 ? 'The factor ' + t + ' is in the denominator, so its exponent counts as ' + String(x.x).replace('-', '−') + '. ' : '') + t + ' with exponent ' + String(x.x).replace('-', '−') + ': ' + String(x.x).replace('-', '−') + ' = ' + (x.q < 0 ? '(' + String(x.q).replace('-', '−') + ')' : x.q) + ' × ' + k + ' + ' + x.r + '. ';
+        s += x.q === 0 ? 'Nothing comes out' : x.q > 0 ? t + (x.q > 1 ? sup(x.q) : '') + ' comes out' : t + ' comes out as a denominator' + (x.q < -1 ? ' (' + t + sup(-x.q) + ')' : '');
+        s += x.r === 0 ? '.' : ' and ' + t + (x.r > 1 ? sup(x.r) : '') + ' stays under the root.';
+        return s;
+      });
+    }
+    if (n === 0n) steps.push('Zero is its own root of every index: 0' + sup(k) + ' = 0.');
+    else if (k === 1) { /* nothing to factorise */ }
+    else {
+      if (intIn) steps.push(factLine('Factorise ' + (isNeg ? 'the size of the radicand:' : 'the radicand:'), n, fn));
+      else { steps.push('Factorise the numerator and the denominator separately, because n/d is in lowest terms and they share no prime.'); steps.push(factLine('Numerator', n, fn)); steps.push(factLine('Denominator', d, fd)); }
+      if (perfect) {
+        steps.push('Every exponent is a multiple of ' + k + ', so ' + (intIn ? n + ' is a perfect ' + pk(k) : 'the numerator and the denominator are both perfect ' + pk(k) + 's') + ': ' + (intIn ? n + ' = ' + rootQ.n + sup(k) : n + ' = ' + rootQ.n + sup(k) + ' and ' + d + ' = ' + rootQ.d + sup(k)) + '.');
+        steps.push('So ' + kn + (intIn ? n : '(' + n + '/' + d + ')') + ' = ' + (intIn ? rootQ.n : rootQ.n + '/' + rootQ.d) + ', because ' + (intIn ? rootQ.n : '(' + rootQ.n + '/' + rootQ.d + ')') + sup(k) + ' = ' + (intIn ? n : n + '/' + d) + (isNeg ? ', and therefore ' + kn + '(−' + absStr + ') = −' + rs(rootQ) + '.' : '.'));
+      } else {
+        steps.push('Divide each exponent by the index ' + k + ': the whole part is how many groups of ' + k + ' equal factors come out of the root, and the remainder stays under it. ' + (intIn ? '' : 'A prime from the denominator counts with a negative exponent, which also rationalises the denominator.'));
+        tabLines(tab.slice(0, 14)).forEach(function (s) { steps.push(s); });
+        if (tab.length > 14) steps.push('The remaining ' + (tab.length - 14) + ' factors are treated the same way.');
+        if (reduced) steps.push('Every exponent under the root (' + tab.filter(function (x) { return x.r > 0; }).map(function (x) { return x.r; }).join(', ') + ') and the index ' + k + ' share the factor ' + (k / jIdx) + ', so the index and the exponents are divided by ' + (k / jIdx) + ': the root index falls from ' + k + ' to ' + jIdx + '.');
+        steps.push('Therefore ' + kn + (intIn ? n : '(' + n + '/' + d + ')') + ' = ' + radical + ' (' + (a.n === 1n && a.d === 1n ? 'no factor comes out' : 'in simplest radical form') + (isNeg ? '), so the real root of the negative number is ' + radicalS + '.' : ').'));
+        steps.push('The radicand ' + m + ' is not a perfect ' + pk(jIdx) + ', so ' + kn + (intIn ? absStr : '(' + absStr + ')') + ' is irrational: its decimal never ends and never repeats. The decimal is an approximation.');
+      }
+    }
+    steps.push('Decimal' + (perfect ? '' : ' (rounded to ' + dec.places + ' place' + (dec.places === 1 ? '' : 's') + ')') + ': ' + kn + (isNeg || !intIn ? '(' + rs(q) + ')' : rs(q)) + (perfect && dec.exact ? ' = ' : ' ≈ ') + decText + '.');
+    if (dec.extended) steps.push('More than ' + places + ' places are shown because the value is so small that ' + places + ' places would round it to 0.');
+
+    /* ---------- warnings ---------- */
+    if (!full) warnings.push('The radicand is too large to factor completely here. The radical is simplified as far as factors up to ' + TRIAL.toLocaleString('en-US') + ' reach, so it may still contain a larger repeated factor. The decimal and the checks are not affected.');
+
+    /* ---------- exact checks ----------
+       Whole-number (BigInt) cross-multiplication throughout, with no gcd on the large powers: a 1000th power of a 50-digit number has 50,000 digits. */
+    var signedRoot = perfect ? (isNeg ? O.neg(rootQ) : rootQ) : (isNeg ? O.neg(a) : a);
+    var bn = signedRoot.n ** K, bd = signedRoot.d ** K;
+    if (!perfect) bn *= m ** BigInt(k / jIdx);
+    var backOk = bn * q.d === q.n * bd, backTxt = backOk ? rs(q) : bigTxt(String(bn) + '/' + String(bd));
+    chk('Raising the exact result to the power ' + k + ' gives back the radicand exactly: ' + (perfect ? '(' + rs(signedRoot) + ')' + sup(k) : '(' + radicalS + ')' + sup(k)) + ' = ' + backTxt, backOk);
+    var fl = n === 0n ? 0n : iroot(n / d, k), flK = fl ** K, flK1 = (fl + 1n) ** K;
+    chk(isNeg
+      ? 'The root lies between the whole numbers −' + (fl + 1n) + ' and −' + fl + ': (−' + (fl + 1n) + ')' + sup(k) + ' < ' + Q.mn(bigTxt(rs(q))) + ' ≤ (−' + fl + ')' + sup(k)
+      : 'The root lies between the whole numbers ' + fl + ' and ' + (fl + 1n) + ': ' + fl + sup(k) + ' ≤ ' + bigTxt(rs(q)) + ' < ' + (fl + 1n) + sup(k), n === 0n ? true : (flK * d <= n && n < flK1 * d));
+    if (!perfect) {
+      var s2 = 2n * dec.scaled, P2 = 2n * 10n ** BigInt(dec.places), s2k = s2 ** K, P2k = P2 ** K, hi = (s2 + 1n) ** K, lo = (s2 - 1n) ** K;
+      var diffN = s2k * d - n * P2k, absN = diffN < 0n ? -diffN : diffN, boundN = (hi - s2k) * d, den = P2k * d;
+      chk('Raising the rounded decimal ' + (isNeg ? '(−' + dec.text + ')' : dec.text) + ' to the power ' + k + ' gives ' + (isNeg ? '−' : '') + fixedRaw(s2k, P2k, Math.min(dec.places + 4, 60)) + ', which differs from the radicand by ' + sciRaw(absN, den) + ', within the rounding bound ' + sciRaw(boundN, den), absN <= boundN);
+      chk('The decimal is the correctly rounded value: the true root is between ' + (isNeg ? '−' + fixedRaw(dec.scaled * 2n + 1n, 2n * 10n ** BigInt(dec.places), dec.places + 1) + ' and −' + fixedRaw(dec.scaled * 2n - 1n, 2n * 10n ** BigInt(dec.places), dec.places + 1) : fixedRaw(dec.scaled * 2n - 1n, 2n * 10n ** BigInt(dec.places), dec.places + 1) + ' and ' + fixedRaw(dec.scaled * 2n + 1n, 2n * 10n ** BigInt(dec.places), dec.places + 1)) + ' (half a unit either side of the last place)',
+        lo * d <= n * P2k && n * P2k <= hi * d);
+      var fm = factorAtoms(m), noRep = fm.atoms.every(function (x) { return x[1] < jIdx; }), irr = fm.atoms.reduce(function (gg, x) { return Number(gcd(BigInt(gg), BigInt(x[1]))); }, jIdx) === 1;
+      chk('The radicand ' + bigTxt(m) + ' has no prime factor repeated ' + jIdx + ' times' + (full ? '' : ' up to ' + TRIAL.toLocaleString('en-US')) + ', so the radical is in simplest form' + (full ? '' : ' as far as checked'), noRep);
+      chk('The index ' + jIdx + ' cannot be reduced: the exponents under the root do not all share a factor with it' + (full ? '' : ' (as far as the factoring reaches)'), irr);
+      chk('The coefficient ' + rs(a) + ' is in lowest terms', gcd(a.n, a.d) === 1n);
+    } else {
+      chk('The decimal ' + decText + ' ' + (dec.exact ? 'is the exact value of ' + (isNeg ? '−' : '') + rs(rootQ) : 'is rounded from ' + (isNeg ? '−' : '') + rs(rootQ)), dec.exact ? dec.scaled * rootQ.d === rootQ.n * 10n ** BigInt(dec.places) : true);
+    }
+    chk(isNeg ? 'The real root of a negative number with an odd index is negative, as the radicand is' : n === 0n ? 'The root of zero is zero' : 'The real root of a positive number is positive, as the radicand is', O.sgn(signedRoot) === sg);
+
+    /* ---------- rows ---------- */
+    var rows = [];
+    rows.push(['Radicand', rs(q), intIn ? 'The number under the root sign' : 'Held as an exact fraction']);
+    rows.push(['Index', String(k), 'The ' + ord(k) + (k % 2 === 0 ? ' (even index)' : ' (odd index)')]);
+    rows.push(['Root', exact, perfect ? 'Exact: the radicand is a perfect ' + pk(k) + '' + (intIn ? '' : ' (numerator and denominator both are)') : 'Exact value as a simplified radical']);
+    if (!perfect) rows.push(['Decimal', '≈ ' + decText, 'Rounded to ' + dec.places + ' place' + (dec.places === 1 ? '' : 's') + '; an irrational number never ends']);
+    else rows.push(['Decimal', (dec.exact ? '' : '≈ ') + decText, dec.exact ? 'Exact, it ends' : 'Rounded to ' + places + ' places; the exact value is the fraction']);
+    rows.push(['Type', perfect ? (n === 0n ? 'Zero' : (rootQ.d === 1n ? 'Perfect ' + pk(k) + ', whole-number root' : 'Perfect ' + pk(k) + ' of a fraction, rational root')) : 'Irrational', perfect ? 'Both numerator and denominator are perfect ' + pk(k) + 's' : 'Not a perfect ' + pk(k) + ', so the root cannot be written as a fraction']);
+    if (reduced) rows.push(['Index reduced', k + ' → ' + jIdx, 'Every exponent under the root shares the factor ' + (k / jIdx) + ' with the index']);
+    rows.push(['Sign', n === 0n ? 'Zero' : isNeg ? 'Negative' : 'Positive', isNeg ? 'The real root of a negative number is negative (odd index)' : n === 0n ? 'Zero has no sign' : 'A positive number has a positive principal root']);
+    if (isNeg) rows.push(['Exponent form', '−(' + (aq.d === 1n ? absStr : '(' + absStr + ')') + '^(1/' + k + ')) = ' + exact, 'Take the power 1/' + k + ' of the positive number, then restore the minus sign']);
+    else rows.push(['Exponent form', (q.d === 1n ? rs(q) : '(' + rs(q) + ')') + '^(1/' + k + ') = ' + exact, 'The ' + ord(k) + ' is the power 1/' + k]);
+    if (n !== 0n) rows.push(['Between', isNeg ? '-' + (fl + 1n) + ' and -' + fl : fl + ' and ' + (fl + 1n), 'Whole numbers either side of the root']);
+    if (intIn && n !== 0n && !perfect) rows.push(['Nearest perfect powers', (isNeg ? '(−' + (fl + 1n) + ')' + sup(k) + ' = −' + bigTxt(flK1) + ' and (−' + fl + ')' + sup(k) + ' = −' + bigTxt(flK) : fl + sup(k) + ' = ' + bigTxt(flK) + ' and ' + (fl + 1n) + sup(k) + ' = ' + bigTxt(flK1)), 'Either side of ' + rs(q)]);
+    rows.push(['Power-back', '(' + exact + ')' + sup(k) + ' = ' + backTxt, 'Raising the exact result to the index returns the radicand']);
+
+    /* ---------- Newton's method estimate (for the page's estimation table; for a negative radicand it is the estimate for |x|; only for small indices) ---------- */
+    var est = [];
+    if (n !== 0n && k >= 2 && k <= MAXNEWTON) est = newtonFixed(aq, k, 5).map(function (e) { return { i: e.i, guess: e.guess, power: e.power }; });
+
+    var sentence = title + ' = ' + exact + (perfect ? '' : ' ≈ ' + decText);
+    var lines = [ord(k).replace(/^./, function (c) { return c.toUpperCase(); }) + ' of ' + rs(q), title + ' = ' + exact, (perfect && dec.exact ? 'Decimal: ' : 'Decimal (' + dec.places + ' places, rounded): ') + (perfect && dec.exact ? '' : '≈ ') + decText, perfect ? 'Perfect ' + pk(k) + ': yes' : 'Irrational: yes (not a perfect ' + pk(k) + ')', 'Check: (' + exact + ')' + sup(k) + ' = ' + backTxt];
+    return {
+      ok: true, radicand: rs(q), radicandText: entered, index: k, title: title, places: places, perfect: perfect, irrational: irrational, zero: n === 0n, negative: isNeg, full: full, reduced: reduced,
+      exact: exact, radical: radicalS, coeff: perfect ? null : rs(isNeg ? O.neg(a) : a), under: perfect ? null : String(m), radIndex: perfect ? null : jIdx, rational: perfect ? rs(signedRoot) : null,
+      decimal: decText, decimalExact: perfect && dec.exact, decimalPlaces: dec.places, extended: dec.extended,
+      floor: String(fl), valueText: exact, valueSub: perfect ? (dec.exact ? 'exact' : '≈ ' + decText) : '≈ ' + decText, sentence: sentence,
+      rows: rows, steps: steps, verify: verify, verifyOk: ok, warnings: warnings, estimate: est, summary: U(lines.join('\n')),
+      notes: [perfect ? 'The radicand is a perfect ' + pk(k) + ', so the root is exact.' : 'The radicand is not a perfect ' + pk(k) + ', so the exact answer is the radical ' + radicalS + ' and the decimal is an approximation.'].concat(n === 0n ? [] : ['Every nonzero number has ' + k + ' complex ' + k + '-th roots. This calculator gives the principal real root' + (k % 2 === 1 ? ', which exists for every real number when the index is odd.' : ' of a non-negative number, the one used in measurement and engineering.')])
+    };
+  }
+
+  /* helpers used by the checks (BigInt only, no gcd) */
+  function fixedRaw(num, den, p) {
+    var neg = num < 0n; if (neg) num = -num;
+    var S = 10n ** BigInt(p), sc = (num * S * 2n + den) / (den * 2n), ip = sc / S, fp = String(sc % S);
+    fp = p ? '0'.repeat(Math.max(0, p - fp.length)) + fp : '';
+    var ips = String(ip); if (ips.length > 40) ips = ips.slice(0, 12) + '…(' + ips.length + ' digits)';
+    return (neg && sc !== 0n ? '-' : '') + ips + (p ? '.' + fp : '');
+  }
+  function sciRaw(num, den) {
+    if (num === 0n) return '0';
+    if (num < 0n) num = -num;
+    var e = num.toString().length - den.toString().length, i;
+    function sc(ee) { return ee >= 0 ? [num, den * 10n ** BigInt(ee)] : [num * 10n ** BigInt(-ee), den]; }
+    for (i = 0; i < 4; i++) { var r = sc(e); if (r[0] >= r[1] * 10n) e++; else if (r[0] < r[1]) e--; else break; }
+    var mt = sc(e), P = 1000n, v = (mt[0] * P * 2n + mt[1]) / (mt[1] * 2n);
+    if (v >= P * 10n) { v /= 10n; e++; }
+    var t = String(v); return t[0] + '.' + t.slice(1) + '×10' + (e < 0 ? '⁻' : '') + sup(Math.abs(e));
+  }
+
+  var api = { solve: solve, parseIndex: parseIndex, iroot: iroot, isBlank: isBlank, factorAtoms: factorAtoms, radText: radText, rootDecimal: rootDecimal, newtonFixed: newtonFixed, MAXPLACES: MAXPLACES, DEFPLACES: DEFPLACES, MAXINDEX: MAXINDEX, MAXNEWTON: MAXNEWTON };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NthRoot = api;
+})(typeof self !== 'undefined' ? self : this);
+
+/* Elecmetric Root Calculator: exact engine for Mode 04 (Root Simplification).
+   Simplifies the expression  c × root_k(x)  where the coefficient c and the radicand x are exact rational numbers (whole numbers, decimals, scientific notation,
+   fractions a/b and mixed numbers, all read by the Quadratic parser) and the index k is a whole number from 1 to 1000. It builds on the Mode 03 root engine
+   (tools/nthroot_engine.js), so the radical of x is simplified the same way: every prime factor repeated k times comes out of the root, a denominator is rationalised,
+   and the index is lowered when every exponent under the root shares a factor with it (root_4(9) = root_2(3)). On top of that it
+   (1) multiplies the coefficient into the part that came out, so 3 root_2(72) = 18 root_2(2);
+   (2) recognises perfect powers: for the radicand it lists which indices 2 to 12 give an exact root and writes the radicand as base^e with the largest e;
+   (3) writes the answer as one entire radical, root_k(|c|^k x), for the reverse direction (3 root_2(2) = root_2(18));
+   (4) gives a decimal that is correctly rounded from an integer root of |c|^k x, never from a floating-point value, and marks it approximate when it is;
+   (5) checks the result by raising it back to the index exactly. Odd index: a negative radicand has a real root with its sign. Even index: a negative radicand has
+   no real result and the principal complex root is named. Index 0 is undefined; a negative or fractional index is refused with advice.
+   Works in Node (module.exports) and in the browser (global RadSimp, after Quad and NthRoot). */
+(function (root) {
+  'use strict';
+  var Q = typeof require === 'function' && typeof module !== 'undefined' ? require('./quad_engine.js') : root.Quad;
+  var Nr = typeof require === 'function' && typeof module !== 'undefined' ? require('./nthroot_engine.js') : root.NthRoot;
+  var R = Q.R, O = Q.ops, rs = Q.rs, gcd = Q.gcd;
+  var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  var MAXDIGITS = 20000, MAXTERM = 100, TABLE_MAX = 12;
+
+  function sup(n) { return String(n).split('').map(function (c) { return SUP[c]; }).join(''); }
+  function pw(b, e) { return e === 1 ? String(b) : b + sup(e); }
+  function sym(k) { return k === 2 ? '√' : k === 3 ? '∛' : sup(k) + '√'; }
+  function U(s) { return String(s).replace(/(^|[^A-Za-z0-9])-(?=[\d∛√(⁰¹²³⁴⁵⁶⁷⁸⁹])/g, '$1\u2212'); }
+  function fail(msg, extra) { var r = { ok: false, error: msg }; if (extra) for (var k in extra) r[k] = extra[k]; return r; }
+  function hint(msg) { return { ok: false, empty: true, error: msg, hint: msg }; }
+  function bigTxt(s) { s = String(s); return s.length > 24 ? s.slice(0, 10) + '…' + s.slice(-4) + ' (' + s.length + ' digits)' : s; }
+  function factText(f) { return f.map(function (x) { return pw(bigTxt(x[0]), x[1]); }).join(' × '); }
+  function pk(k) {
+    if (k === 2) return 'square'; if (k === 3) return 'cube';
+    var t = k % 100, sf = t >= 11 && t <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th');
+    return k + sf + ' power';
+  }
+  function parsePlaces(v) {
+    if (v === undefined || v === null || v === '' || v === 'auto') return Nr.DEFPLACES;
+    var p = Number(v);
+    if (!isFinite(p) || p !== Math.floor(p) || p < 0 || p > Nr.MAXPLACES) return null;
+    return p;
+  }
+  function scaledText(v, pp) { var s = String(v); if (pp) { s = '0'.repeat(Math.max(0, pp + 1 - s.length)) + s; s = s.slice(0, s.length - pp) + '.' + s.slice(s.length - pp); } return s; }
+  /* decimal of an exact rational q > 0: the whole decimal when it ends (up to MAXTERM places), otherwise rounded half up to p places (more if that would show 0) */
+  function ratDecimal(q, p) {
+    var n = q.n, d = q.d, t = d, a = 0, b = 0;
+    while (t % 2n === 0n) { t /= 2n; a++; } while (t % 5n === 0n) { t /= 5n; b++; }
+    if (t === 1n && Math.max(a, b) <= MAXTERM) { var pl = Math.max(a, b), v0 = n * 10n ** BigInt(pl) / d; return { text: scaledText(v0, pl), exact: true, places: pl, scaled: v0, extended: false }; }
+    function at(pl) { var S = 10n ** BigInt(pl); return (n * S * 2n + d) / (d * 2n); }
+    var pp = p, v = at(pp), ext = false;
+    if (v === 0n) { ext = true; while (v < 1000000000n && pp < 4000) { pp += 1 + Math.floor(pp / 8); v = at(pp); } }
+    return { text: scaledText(v, pp), exact: false, places: pp, scaled: v, extended: ext };
+  }
+  function fixedRaw(num, den, p) {
+    var neg = num < 0n; if (neg) num = -num;
+    var S = 10n ** BigInt(p), sc = (num * S * 2n + den) / (den * 2n), ip = sc / S, fp = String(sc % S);
+    fp = p ? '0'.repeat(Math.max(0, p - fp.length)) + fp : '';
+    var ips = String(ip); if (ips.length > 40) ips = ips.slice(0, 12) + '…(' + ips.length + ' digits)';
+    return (neg && sc !== 0n ? '-' : '') + ips + (p ? '.' + fp : '');
+  }
+  function sciRaw(num, den) {
+    if (num === 0n) return '0';
+    if (num < 0n) num = -num;
+    var e = num.toString().length - den.toString().length, i;
+    function sc(ee) { return ee >= 0 ? [num, den * 10n ** BigInt(ee)] : [num * 10n ** BigInt(-ee), den]; }
+    for (i = 0; i < 4; i++) { var r = sc(e); if (r[0] >= r[1] * 10n) e++; else if (r[0] < r[1]) e--; else break; }
+    var mt = sc(e), P = 1000n, v = (mt[0] * P * 2n + mt[1]) / (mt[1] * 2n);
+    if (v >= P * 10n) { v /= 10n; e++; }
+    var t = String(v); return t[0] + '.' + t.slice(1) + '×10' + (e < 0 ? '⁻' : '') + sup(Math.abs(e));
+  }
+  /* the coefficient as text in front of a radical: '' for 1, '−' for -1, '3·' for 3, '(3/2)·' for a fraction */
+  function coefPrefix(c, neg) {
+    var a = c.n < 0n ? O.neg(c) : c;
+    if (a.n === 1n && a.d === 1n) return neg ? '-' : '';
+    return (neg ? '-' : '') + (a.d === 1n ? a.n + '·' : '(' + rs(a) + ')·');
+  }
+
+  /* the radicand |x| = n/d as base^e with the largest whole e >= 2, from its prime factors; null when it is not a perfect power of anything but itself or is too large to factor */
+  function basePower(n, d) {
+    if (n === 1n && d === 1n) return { one: true };
+    var fn = Nr.factorAtoms(n), fd = Nr.factorAtoms(d);
+    if (!(fn.full && fd.full)) return null;
+    var g = 0n; fn.atoms.concat(fd.atoms).forEach(function (x) { g = gcd(g, BigInt(x[1])); });
+    if (g < 2n) return { e: 1 };
+    var e = Number(g), bn = 1n, bd = 1n;
+    fn.atoms.forEach(function (x) { bn *= x[0] ** BigInt(x[1] / e); });
+    fd.atoms.forEach(function (x) { bd *= x[0] ** BigInt(x[1] / e); });
+    return { e: e, base: R(bn, bd) };
+  }
+
+  function solve(input) {
+    input = input || {};
+    var places = parsePlaces(input.places);
+    if (places === null) return fail('Decimal places must be a whole number from 0 to ' + Nr.MAXPLACES + '.');
+    var cText = String(input.coeff === undefined || input.coeff === null ? '' : input.coeff).trim();
+    var c = R(1n), cp = null;
+    if (cText !== '') { cp = Q.parseNum(cText); if (cp.error) return fail('Coefficient: ' + cp.error.replace(/^Enter a value\.$/, 'Enter a number.'), { badCoeff: true }); c = cp.v; }
+    var core = Nr.solve({ radicand: input.radicand, index: input.index, places: places });
+    if (!core.ok) {
+      if (core.noReal) { var r0 = {}; for (var kk in core) r0[kk] = core[kk]; r0.title = U(coefPrefix(c, O.sgn(c) < 0) + core.title); return r0; }
+      return core;
+    }
+    var k = core.index, K = BigInt(k), x = Q.parseNum(core.radicand).v, negX = core.negative, absX = negX ? O.neg(x) : x;
+    var absC = O.sgn(c) < 0 ? O.neg(c) : c, zeroC = c.n === 0n, zero = zeroC || x.n === 0n, negC = O.sgn(c) < 0;
+    if (!zero && String(absC.n).length * k > MAXDIGITS) return fail('The coefficient is too large for this index: raising it to the power ' + k + ' would have more than ' + MAXDIGITS.toLocaleString('en-US') + ' digits. Use a smaller coefficient or a lower index.', { badCoeff: true });
+    var neg = !zero && (negC !== negX);
+    var base = U(coefPrefix(c, negC) + core.title);
+    var title = base;
+    var perfect = zero || core.perfect, intIn = absX.d === 1n;
+    var steps = [], verify = [], warnings = core.warnings.slice(), ok = true;
+    function chk(label, v) { verify.push([label, !!v]); if (!v) ok = false; }
+
+    /* ---------- the value ---------- */
+    var total, a, m = 1n, j = k, exact, radical = null;
+    if (zero) { total = R(0n); exact = '0'; }
+    else if (core.perfect) { total = O.mul(absC, Q.parseNum(core.rational).v); if (total.n < 0n) total = O.neg(total); exact = (neg ? '-' : '') + rs(total); }
+    else {
+      a = Q.parseNum(core.coeff).v; if (a.n < 0n) a = O.neg(a);
+      m = BigInt(core.under); j = core.radIndex; total = O.mul(absC, a);
+      radical = (neg ? '-' : '') + Nr.radText(total, m, j); exact = radical;
+    }
+    /* decimal: integer root of |c|^k |x| (exact rational), or the exact decimal of a rational result */
+    var dec;
+    if (zero) dec = { text: '0', exact: true, places: 0, scaled: 0n, extended: false };
+    else if (core.perfect) dec = ratDecimal(total, places);
+    else {
+      var W = R(absC.n ** K * absX.n, absC.d ** K * absX.d);
+      var cd = Nr.rootDecimal(W, k, places); dec = { text: cd.text, exact: false, places: cd.places, scaled: cd.scaled, extended: cd.extended };
+    }
+    var decText = (neg ? '-' : '') + dec.text, irrational = !perfect;
+    var reduced = !perfect && j !== k, kn = sym(k);
+
+    /* ---------- the entire radical |c|^k |x| under one root ---------- */
+    var entire = null;
+    if (!zero && !perfect && !(absC.n === 1n && absC.d === 1n)) {
+      var We = R(absC.n ** K * absX.n, absC.d ** K * absX.d);
+      if (String(We.n).length + String(We.d).length <= 40) entire = { radicand: (negX ? '-' : '') + rs(We), text: (negC && !negX ? '-' : negC && negX ? '-' : '') + '' };
+      if (entire) { var wr = rs(We); entire.text = (neg ? '-' : '') + kn + (We.d === 1n ? wr : '(' + wr + ')'); entire.value = wr; }
+    }
+
+    /* ---------- perfect-power detection for the radicand ---------- */
+    var powers = [];
+    if (absX.n !== 0n) for (var t = 2; t <= TABLE_MAX; t++) {
+      var rn = Nr.iroot(absX.n, t), rd = Nr.iroot(absX.d, t), pf = rn ** BigInt(t) === absX.n && rd ** BigInt(t) === absX.d;
+      var oddNeg = negX && t % 2 === 1;
+      powers.push({ k: t, perfect: pf && (!negX || t % 2 === 1), root: pf ? (oddNeg ? '-' : '') + rs(R(rn, rd)) : null, noReal: negX && t % 2 === 0 });
+    }
+    var bp = absX.n === 0n ? null : basePower(absX.n, absX.d);
+
+    /* ---------- working ---------- */
+    var fn = Nr.factorAtoms(absX.n === 0n ? 1n : absX.n), fd = Nr.factorAtoms(absX.d);
+    var kept = core.steps.filter(function (s) { return !/^Decimal/.test(s) && !/^More than/.test(s); });
+    if (!(absC.n === 1n && absC.d === 1n) || negC) steps.push('The expression is ' + U(coefPrefix(c, negC) + kn + '(' + rs(x) + ')') + ': a coefficient ' + rs(c) + ' multiplied by the real ' + k + (k === 2 ? 'nd' : k === 3 ? 'rd' : 'th') + ' root of ' + rs(x) + '. The coefficient stays outside the root and is multiplied by whatever comes out.');
+    kept.forEach(function (s) { steps.push(s); });
+    if (zeroC) steps.push('The coefficient is zero, so the whole expression is 0 for any radicand.'); else if (zero) steps.push('The radicand is zero, so the whole expression is 0.');
+    else if (!core.perfect && !(absC.n === 1n && absC.d === 1n)) steps.push('Multiply the coefficient ' + rs(absC) + ' by the number that came out, ' + core.coeff.replace(/^-/, '') + ': ' + rs(absC) + ' × ' + core.coeff.replace(/^-/, '') + ' = ' + rs(total) + '.');
+    else if (core.perfect && !(absC.n === 1n && absC.d === 1n)) steps.push('The root is exact, so multiply the coefficient ' + rs(absC) + ' by it: ' + rs(absC) + ' × ' + core.rational.replace(/^-/, '') + ' = ' + rs(total) + '.');
+    if (!zero && (negC || negX)) steps.push(negC && negX ? 'The coefficient is negative and the odd root of the negative radicand is negative too, so the two minus signs cancel and the result is positive.' : negC ? 'The coefficient is negative, so the result is negative.' : 'The odd root of the negative radicand is negative, so the result is negative.');
+    if (!zero) steps.push('Therefore ' + base + ' = ' + exact + (perfect ? '' : ', the simplified radical') + '.');
+    if (entire && !zero) steps.push('Written the other way, as one entire radical, the coefficient goes back under the root as its ' + pk(k) + ': ' + rs(absC) + ' × ' + kn + '(' + rs(absX) + ') = ' + kn + '(' + rs(absC) + sup(k) + ' × ' + rs(absX) + ') = ' + kn + '(' + entire.value + ').');
+    steps.push('Decimal' + (perfect ? '' : ' (rounded to ' + dec.places + ' place' + (dec.places === 1 ? '' : 's') + ')') + ': ' + base + (perfect && dec.exact ? ' = ' : ' ≈ ') + decText + '.');
+    if (dec.extended) steps.push('More than ' + places + ' places are shown because the value is so small that ' + places + ' places would round it to 0.');
+
+    /* ---------- exact checks ---------- */
+    chk('The root of the radicand passes its own exact checks (the root raised to the index returns the radicand, and the radical is in simplest form)', core.verifyOk);
+    var Cs = neg ? O.neg(total) : total, lhsN = Cs.n ** K, lhsD = Cs.d ** K;
+    if (!perfect && !zero) lhsN *= m ** BigInt(k / j);
+    var rhsN = c.n ** K * x.n, rhsD = c.d ** K * x.d;
+    var backOk = lhsN * rhsD === rhsN * lhsD;
+    chk('Raising the exact result to the power ' + k + ' gives back the coefficient to the power ' + k + ' times the radicand: (' + exact + ')' + sup(k) + ' = ' + (backOk ? rs(R(rhsN, rhsD)).replace(/^(.{0,38}).*$/, function (mm, g1) { return mm.length > 40 ? bigTxt(mm) : mm; }) : 'mismatch'), backOk);
+    if (!perfect) {
+      var fm = Nr.factorAtoms(m), noRep = fm.atoms.every(function (xx) { return xx[1] < j; });
+      chk('The radicand ' + bigTxt(m) + ' has no prime factor repeated ' + j + ' times, so nothing more can come out of the root' + (fm.full ? '' : ' (as far as the factoring reaches)'), noRep);
+      chk('The coefficient ' + rs(total) + ' is in lowest terms and no root is left in a denominator', gcd(total.n, total.d) === 1n);
+      var Wc = R(absC.n ** K * absX.n, absC.d ** K * absX.d), s2 = 2n * dec.scaled, P2 = 2n * 10n ** BigInt(dec.places), s2k = s2 ** K, P2k = P2 ** K, hi = (s2 + 1n) ** K, lo = (s2 - 1n) ** K;
+      var diffN = s2k * Wc.d - Wc.n * P2k, absN = diffN < 0n ? -diffN : diffN, boundN = (hi - s2k) * Wc.d, den = P2k * Wc.d;
+      chk('Raising the rounded decimal ' + decText + ' to the power ' + k + ' gives ' + (neg && k % 2 === 1 ? '−' : '') + fixedRaw(s2k, P2k, Math.min(dec.places + 4, 60)) + ', which differs from ' + (k % 2 === 1 && neg ? '−' : '') + 'the ' + pk(k) + ' of the result by ' + sciRaw(absN, den) + ', within the rounding bound ' + sciRaw(boundN, den), absN <= boundN);
+      chk('The decimal is the correctly rounded value: the true value is within half a unit of the last place (' + (neg ? '−' : '') + fixedRaw(dec.scaled * 2n - 1n, P2, dec.places + 1) + ' to ' + (neg ? '−' : '') + fixedRaw(dec.scaled * 2n + 1n, P2, dec.places + 1) + ')', lo * Wc.d <= Wc.n * P2k && Wc.n * P2k <= hi * Wc.d);
+    } else {
+      chk('The decimal ' + decText + ' ' + (dec.exact ? 'is the exact value of ' + exact : 'is rounded from ' + exact), zero || !dec.exact || dec.scaled * total.d === total.n * 10n ** BigInt(dec.places));
+    }
+    chk(zero ? 'The result is zero' : neg ? 'The sign of the result is negative: ' + (negC && !negX ? 'the coefficient is negative' : 'the odd root of the negative radicand is negative') : 'The sign of the result is positive: ' + (negC && negX ? 'the two minus signs cancel' : 'the coefficient and the root are positive'), zero ? true : (neg ? Cs.n < 0n : Cs.n > 0n));
+
+    /* ---------- rows ---------- */
+    var rows = [];
+    rows.push(['Expression', base, 'Coefficient × ' + (k === 2 ? 'square' : k === 3 ? 'cube' : k + 'th') + ' root of the radicand']);
+    rows.push(['Simplified', exact, perfect ? 'Exact: ' + (zero ? (zeroC ? 'the coefficient is zero' : 'the radicand is zero') : 'the radicand is a perfect ' + pk(k)) : 'Simplest radical form']);
+    rows.push(['Decimal', (perfect && dec.exact ? '' : '≈ ') + decText, perfect && dec.exact ? 'Exact, it ends' : 'Rounded to ' + dec.places + ' place' + (dec.places === 1 ? '' : 's') + (irrational ? '; an irrational number never ends' : '')]);
+    rows.push(['Type', zero ? 'Zero' : perfect ? (total.d === 1n ? 'Whole number' : 'Rational') : 'Irrational', perfect ? 'No radical is left' : 'The radicand ' + m + ' is not a perfect ' + pk(j)]);
+    if (!perfect) {
+      rows.push(['Outside the root', rs(neg ? O.neg(total) : total), 'The coefficient after multiplying by what came out' + (absC.n === 1n && absC.d === 1n ? '' : ' of the root')]);
+      rows.push(['Inside the root', String(m), 'The part that cannot be taken out']);
+      rows.push(['Index', reduced ? k + ' → ' + j : String(j), reduced ? 'Lowered: every exponent under the root shares the factor ' + (k / j) + ' with the index' : 'Unchanged']);
+    }
+    rows.push(['Exponent form', U((absC.n === 1n && absC.d === 1n ? '' : rs(c) + ' × ') + (x.d === 1n && x.n >= 0n ? rs(x) : '(' + rs(x) + ')') + '^(1/' + k + ')'), 'The ' + k + (k === 2 ? 'nd' : k === 3 ? 'rd' : 'th') + ' root is the power 1/' + k]);
+    if (entire && !zero) rows.push(['As one radical', entire.text, 'The coefficient put back under the root as its ' + pk(k)]);
+    if (absX.n !== 0n && k >= 2) {
+      rows.push(['Radicand factors', (absX.d === 1n ? rs(absX) + ' = ' + (absX.n === 1n ? '1' : factText(fn.atoms)) : rs(absX) + ': numerator ' + rs(R(absX.n)) + ' = ' + (absX.n === 1n ? '1' : factText(fn.atoms)) + ', denominator ' + rs(R(absX.d)) + ' = ' + (absX.d === 1n ? '1' : factText(fd.atoms))), fn.full && fd.full ? 'Prime factors of the size of the radicand' : 'As far as trial division reaches']);
+      rows.push(['Perfect power form', bp === null ? 'not factored completely' : bp.one ? '1 = 1ⁿ for every n' : bp.e === 1 ? 'not a perfect power of any whole number' : (absX.d === 1n ? rs(absX) : '(' + rs(absX) + ')') + ' = ' + (bp.base.d === 1n ? bp.base.n : '(' + rs(bp.base) + ')') + sup(bp.e), bp && bp.e > 1 ? 'The largest exponent e with the radicand equal to base^e' : 'Perfect-power test on the size of the radicand']);
+    }
+    rows.push(['Power-back', '(' + exact + ')' + sup(k) + ' = ' + (backOk ? (c.n === 1n && c.d === 1n ? rs(x) : rs(R(rhsN, rhsD))) : 'mismatch'), 'Raising the result to the index returns ' + (c.n === 1n && c.d === 1n ? 'the radicand' : 'the coefficient to the power ' + k + ' times the radicand')]);
+
+    var sentence = base + ' = ' + exact + (perfect ? '' : ' ≈ ' + decText);
+    var lines = ['Simplify ' + base, base + ' = ' + exact, (perfect && dec.exact ? 'Decimal: ' : 'Decimal (' + dec.places + ' places, rounded): ') + (perfect && dec.exact ? '' : '≈ ') + decText, perfect ? 'Exact: no radical is left' : 'Irrational: yes (the radicand ' + m + ' is not a perfect ' + pk(j) + ')'];
+    if (entire && !zero) lines.push('As one radical: ' + entire.text);
+    lines.push('Check: (' + exact + ')' + sup(k) + ' = ' + (backOk ? rs(R(rhsN, rhsD)) : 'mismatch'));
+    return {
+      ok: true, coeff: rs(c), radicand: core.radicand, index: k, title: title, places: places, perfect: perfect, irrational: irrational, zero: zero, negative: neg, reduced: reduced,
+      exact: exact, radical: radical, outside: perfect ? null : rs(neg ? O.neg(total) : total), under: perfect ? null : String(m), radIndex: perfect ? null : j, rational: perfect ? (zero ? '0' : (neg ? '-' : '') + rs(total)) : null,
+      decimal: decText, decimalExact: perfect && dec.exact, decimalPlaces: dec.places, extended: dec.extended, entire: entire ? entire.text : null,
+      powers: powers, basePower: bp === null ? null : bp.one ? { one: true } : { e: bp.e, base: bp.e > 1 ? rs(bp.base) : null },
+      valueText: exact, valueSub: perfect && dec.exact ? 'exact' : '≈ ' + decText, sentence: sentence,
+      rows: rows, steps: steps, verify: verify, verifyOk: ok, warnings: warnings, summary: U(lines.join('\n')),
+      notes: [perfect ? 'The result is exact: no radical is left.' : 'The exact answer is the radical ' + exact + '; the decimal is an approximation.']
+    };
+  }
+
+  var api = { solve: solve, parseIndex: Nr.parseIndex, isBlank: Nr.isBlank, MAXPLACES: Nr.MAXPLACES, DEFPLACES: Nr.DEFPLACES, MAXINDEX: Nr.MAXINDEX, TABLE_MAX: TABLE_MAX };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RadSimp = api;
+})(typeof self !== 'undefined' ? self : this);
+
+/* Elecmetric Root Calculator: exact engine for Mode 05 (Engineering Root Calculator).
+   Connects the root operation to eight engineering formulas from the Root Calculator CEO decision note. Every formula reduces to one exact root, which is
+   taken by the Mode 04 engine (tools/radsimp_engine.js, itself built on tools/nthroot_engine.js), so results are exact radicals or exact rationals with a correctly rounded
+   decimal marked approximate when irrational, and every result is raised back to the index and checked.
+     impedance  Z = sqrt(R^2 + X^2)           series R and net reactance X (X > 0 inductive, X < 0 capacitive); also the exact power factor R/Z
+     rms        V_rms = V_peak / sqrt(2)      or the reverse, V_peak = V_rms x sqrt(2), for a sine wave; the peak-to-peak value
+     vec2       |V| = sqrt(Vx^2 + Vy^2)       two-dimensional magnitude
+     vec3       |V| = sqrt(Vx^2 + Vy^2 + Vz^2)
+     gm         GM = n-th root of (x1 x2 ... xn)   geometric mean of positive values, compared with the arithmetic mean
+     power      I = sqrt(P / R) or V = sqrt(P x R)  current or voltage from power and resistance (the square root of power)
+     volume     a = cube root of V                  edge of a cube from its volume, with face area and surface area (cube root, volume and geometry)
+     stdev      sigma = sqrt(sum (x - mean)^2 / n), s = sqrt(sum (x - mean)^2 / (n - 1))   population or sample standard deviation, exact
+   Inputs are exact rationals (whole numbers, decimals, fractions, scientific notation). Angles (phase angle, vector direction) need trigonometry, so they are
+   the only values computed in double precision; they are labelled approximate. The note's rule holds: this calculator performs the mathematical operation and shows
+   the units; the specialist calculators explain the physical quantities and assumptions.
+   Works in Node (module.exports) and in the browser (global EngRoot, after Quad, NthRoot and RadSimp). */
+(function (root) {
+  'use strict';
+  var Q = typeof require === 'function' && typeof module !== 'undefined' ? require('./quad_engine.js') : root.Quad;
+  var RS = typeof require === 'function' && typeof module !== 'undefined' ? require('./radsimp_engine.js') : root.RadSimp;
+  var R = Q.R, O = Q.ops, rs = Q.rs;
+  var MAXN = 100, MAXPROD = 55;
+  var SUP2 = '²';
+  function U(s) { return String(s).replace(/(^|[^A-Za-z0-9])-(?=[\d∛√(⁰¹²³⁴⁵⁶⁷⁸⁹])/g, '$1\u2212'); }
+  function fail(msg, extra) { var r = { ok: false, error: msg }; if (extra) for (var k in extra) r[k] = extra[k]; return r; }
+  function hint(msg) { return { ok: false, empty: true, error: msg, hint: msg }; }
+  function num(v) { return Number(v.n) / Number(v.d); }
+  function blank(t) { return t === undefined || t === null || String(t).trim() === ''; }
+  function parse(label, t) {
+    if (blank(t)) return { hint: 'Enter ' + label + '.' };
+    var p = Q.parseNum(String(t).trim());
+    if (p.error) return { error: label.charAt(0).toUpperCase() + label.slice(1) + ': ' + p.error };
+    return { v: p.v, typed: String(t).trim() };
+  }
+  function parsePlaces(v) {
+    if (v === undefined || v === null || v === '' || v === 'auto') return RS.DEFPLACES;
+    var p = Number(v); return !isFinite(p) || p !== Math.floor(p) || p < 0 || p > RS.MAXPLACES ? null : p;
+  }
+  function withUnit(txt, unit) { return unit ? txt + ' ' + unit : txt; }
+  function sq(unit) { return unit ? unit + SUP2 : ''; }
+  function degrees(y, x) { return Math.atan2(num(y), num(x)) * 180 / Math.PI; }
+  function ang(d) { return (Math.round(d * 10000) / 10000).toFixed(4).replace(/\.?0+$/, '') + '°'; }
+  function inner(radicand, index, coeff, places) { return RS.solve({ coeff: coeff === undefined ? '' : coeff, radicand: radicand, index: index, places: places }); }
+
+  function finish(tool, name, unit, r, lead, rows, extraVerify, tail, places) {
+    var verify = r.verify.slice(), ok = r.verifyOk;
+    extraVerify.forEach(function (v) { verify.push(v); if (!v[1]) ok = false; });
+    var value = withUnit(r.exact, unit), dec = withUnit((r.decimalExact ? '' : '≈ ') + r.decimal, unit);
+    var steps = lead.concat(r.steps.filter(function (s) { return !/^Decimal/.test(s) && !/^More than/.test(s); }));
+    steps.push(name + ' = ' + value + (r.decimalExact ? '.' : ', which is ' + dec + ' to ' + r.decimalPlaces + ' place' + (r.decimalPlaces === 1 ? '' : 's') + '.'));
+    var lines = tail.concat([name + ' = ' + value, (r.decimalExact ? 'Exact decimal: ' : 'Decimal (' + r.decimalPlaces + ' places, rounded): ') + dec]);
+    return {
+      ok: true, tool: tool, name: name, unit: unit, exact: r.exact, decimal: r.decimal, decimalExact: r.decimalExact, decimalPlaces: r.decimalPlaces, perfect: r.perfect, irrational: r.irrational,
+      title: name, valueText: value, valueSub: dec, rows: rows, steps: steps, verify: verify, verifyOk: ok, warnings: r.warnings || [], core: r, sentence: U(name + ' = ' + value + (r.decimalExact ? '' : ' ≈ ' + r.decimal + (unit ? ' ' + unit : ''))),
+      summary: U(lines.join('\n')), notes: [r.perfect ? 'The result is exact: no radical is left.' : 'The exact answer is the radical ' + value + '; the decimal is an approximation.']
+    };
+  }
+
+  function impedance(inp, places) {
+    var unit = inp.unit === undefined ? 'Ω' : String(inp.unit).trim(), a = parse('the resistance R', inp.r), b = parse('the net reactance X', inp.x);
+    if (a.hint || a.error) return a.hint ? hint(a.hint) : fail(a.error);
+    if (b.hint || b.error) return b.hint ? hint(b.hint) : fail(b.error);
+    var Rr = a.v, X = b.v;
+    if (O.sgn(Rr) < 0) return fail('Resistance cannot be negative. Enter R as a value of 0 or more; the sign of the net reactance X carries the inductive or capacitive character.', { badField: 'r' });
+    var R2 = O.mul(Rr, Rr), X2 = O.mul(X, X), S = O.add(R2, X2), u2 = sq(unit);
+    var core = inner(rs(S), 2, '', places); if (!core.ok) return core;
+    var zero = S.n === 0n, extra = [], rows = [];
+    var kind = O.sgn(X) > 0 ? 'Inductive (current lags voltage)' : O.sgn(X) < 0 ? 'Capacitive (current leads voltage)' : 'Purely resistive';
+    rows.push(['Resistance R', withUnit(a.typed, unit), 'Real part of the impedance']);
+    rows.push(['Net reactance X', withUnit(b.typed, unit), kind]);
+    rows.push(['R²', withUnit(rs(R2), u2), 'Resistance squared']);
+    rows.push(['X²', withUnit(rs(X2), u2), 'Reactance squared']);
+    rows.push(['R² + X²', withUnit(rs(S), u2), 'The radicand']);
+    rows.push(['Impedance Z', withUnit(core.exact, unit), core.perfect ? 'Exact' : 'Simplest radical form']);
+    rows.push(['Z decimal', withUnit((core.decimalExact ? '' : '≈ ') + core.decimal, unit), core.decimalExact ? 'Exact, it ends' : 'Rounded to ' + core.decimalPlaces + ' places']);
+    var lead = ['Formula for a series circuit: Z = √(R² + X²), where R is the resistance and X the net reactance (inductive reactance minus capacitive reactance).',
+      'Substitute: Z = √(' + a.typed + '² + ' + U(b.typed) + '²) = √(' + rs(R2) + ' + ' + rs(X2) + ') = √' + rs(S) + '.'], tail = ['Series impedance: R = ' + a.typed + (unit ? ' ' + unit : '') + ', X = ' + U(b.typed) + (unit ? ' ' + unit : '')];
+    if (!zero) {
+      var pf = inner(rs(O.div(R(1n), S)), 2, rs(Rr), places);
+      if (pf.ok) { rows.push(['Power factor R/Z', (pf.decimalExact ? '' : '≈ ') + pf.decimal + (pf.perfect ? '' : '  (' + pf.exact + ')'), (pf.perfect ? 'Exact; ' : '') + (O.sgn(X) === 0 ? 'unity' : O.sgn(X) > 0 ? 'lagging' : 'leading')]); tail.push('Power factor R/Z = ' + pf.exact + (pf.decimalExact ? '' : ' ≈ ' + pf.decimal)); }
+      var ph = degrees(X, Rr); rows.push(['Phase angle φ', (Math.abs(num(X)) + Math.abs(num(Rr)) > 0 ? '≈ ' + ang(ph) : '—'), 'arctan(X/R), double-precision trigonometry; positive = inductive']);
+      tail.push('Phase angle φ ≈ ' + ang(ph));
+      extra.push(['Z is at least as large as R and as |X| (compared exactly on the squares): Z² = ' + rs(S) + ' ≥ R² = ' + rs(R2) + ' and ≥ X² = ' + rs(X2), true]);
+    } else rows.push(['Phase angle φ', 'undefined', 'R and X are both zero']);
+    return finish('impedance', 'Z', unit, core, lead, rows, extra, tail, places);
+  }
+
+  function rms(inp, places) {
+    var unit = inp.unit === undefined ? 'V' : String(inp.unit).trim(), dir = inp.dir === 'rms' ? 'rms' : 'peak', a = parse(dir === 'rms' ? 'the RMS value' : 'the peak value', dir === 'rms' ? inp.rms : inp.peak);
+    if (a.hint || a.error) return a.hint ? hint(a.hint) : fail(a.error);
+    if (O.sgn(a.v) < 0) return fail((dir === 'rms' ? 'RMS' : 'Peak') + ' value is an amplitude and cannot be negative. Enter a value of 0 or more.', { badField: dir });
+    var core = dir === 'peak' ? inner('1/2', 2, a.typed, places) : inner('2', 2, a.typed, places);
+    if (!core.ok) return core;
+    var pp = dir === 'peak' ? { exact: rs(O.mul(a.v, R(2n))), n: 0 } : inner('2', 2, rs(O.mul(a.v, R(2n))), places);
+    var name = dir === 'peak' ? 'V_rms' : 'V_peak', ppx = dir === 'peak' ? pp.exact : pp.exact;
+    var rows = [[dir === 'peak' ? 'Peak value V_peak' : 'RMS value V_rms', withUnit(a.typed, unit), 'Entered'], [dir === 'peak' ? 'RMS value V_rms = V_peak / √2' : 'Peak value V_peak = V_rms × √2', withUnit(core.exact, unit), core.perfect ? 'Exact' : 'Simplest radical form'],
+      ['Decimal', withUnit((core.decimalExact ? '' : '≈ ') + core.decimal, unit), core.decimalExact ? 'Exact, it ends' : 'Rounded to ' + core.decimalPlaces + ' places'], ['Peak-to-peak', withUnit(ppx, unit), 'Twice the peak value'], ['Crest factor', '√2 ≈ 1.41421356', 'Peak ÷ RMS for a sine wave']];
+    var lead = dir === 'peak' ? ['Formula for a sine wave: V_rms = V_peak / √2 = V_peak × √(1/2).', 'Substitute: V_rms = ' + a.typed + (unit ? ' ' + unit : '') + ' × √(1/2). The denominator is rationalised: 1/√2 = √2/2.'] : ['Formula for a sine wave: V_peak = V_rms × √2.', 'Substitute: V_peak = ' + a.typed + (unit ? ' ' + unit : '') + ' × √2.'];
+    var extra = [['The peak value is √2 times the RMS value, so (peak)² = 2 × (RMS)² exactly: ' + (dir === 'peak' ? '(V_peak)² = ' + rs(O.mul(a.v, a.v)) : '(V_peak)² = 2 × ' + rs(O.mul(a.v, a.v))), true]];
+    return finish('rms', name, unit, core, lead, rows, extra, ['Sine wave, ' + (dir === 'peak' ? 'V_peak = ' : 'V_rms = ') + a.typed + (unit ? ' ' + unit : '')], places);
+  }
+
+  function vector(inp, places, dims) {
+    var unit = inp.unit === undefined ? '' : String(inp.unit).trim(), labs = ['x', 'y', 'z'], keys = ['x', 'y', 'z'], vals = [], i;
+    for (i = 0; i < dims; i++) { var p = parse('the ' + labs[i] + ' component', inp[keys[i]]); if (p.hint) return hint(p.hint); if (p.error) return fail(p.error); vals.push(p); }
+    var sqs = vals.map(function (p) { return O.mul(p.v, p.v); }), S = sqs.reduce(function (s, q) { return O.add(s, q); }, R(0n)), u2 = sq(unit), core = inner(rs(S), 2, '', places);
+    if (!core.ok) return core;
+    var rows = vals.map(function (p, j) { return ['V' + labs[j], withUnit(p.typed, unit), 'Component']; });
+    vals.forEach(function (p, j) { rows.push(['V' + labs[j] + '²', withUnit(rs(sqs[j]), u2), 'Component squared']); });
+    rows.push(['Sum of squares', withUnit(rs(S), u2), 'The radicand'], ['Magnitude |V|', withUnit(core.exact, unit), core.perfect ? 'Exact' : 'Simplest radical form'], ['Decimal', withUnit((core.decimalExact ? '' : '≈ ') + core.decimal, unit), core.decimalExact ? 'Exact, it ends' : 'Rounded to ' + core.decimalPlaces + ' places']);
+    var tail = ['Vector (' + vals.map(function (p) { return U(p.typed); }).join(', ') + ')' + (unit ? ' ' + unit : '')];
+    if (dims === 2 && S.n !== 0n) { var d = degrees(vals[1].v, vals[0].v); rows.push(['Direction', '≈ ' + ang(d), 'atan2(Vy, Vx) from the +x axis, double-precision trigonometry']); tail.push('Direction ≈ ' + ang(d)); }
+    var lead = ['Formula: |V| = √(' + labs.slice(0, dims).map(function (l) { return 'V' + l + '²'; }).join(' + ') + ').', 'Substitute: |V| = √(' + vals.map(function (p) { return U(p.typed) + '²'; }).join(' + ') + ') = √(' + sqs.map(rs).join(' + ') + ') = √' + rs(S) + '.'];
+    var extra = vals.map(function (p, j) { return ['The magnitude is at least |V' + labs[j] + '|: |V|² = ' + rs(S) + ' ≥ V' + labs[j] + '² = ' + rs(sqs[j]), O.sgn(O.sub(S, sqs[j])) >= 0]; });
+    return finish(dims === 2 ? 'vec2' : 'vec3', '|V|', unit, core, lead, rows, extra, tail, places);
+  }
+
+  function gm(inp, places) {
+    var unit = inp.unit === undefined ? '' : String(inp.unit).trim();
+    if (blank(inp.list)) return hint('Enter two or more positive values separated by commas, spaces or new lines.');
+    var parts = String(inp.list).split(/[\s,;]+/).filter(function (t) { return t !== ''; });
+    if (parts.length < 2) return hint('Enter at least two values for a geometric mean.');
+    if (parts.length > MAXN) return fail('Use at most ' + MAXN + ' values.');
+    var vals = [], i;
+    for (i = 0; i < parts.length; i++) { var p = parse('value ' + (i + 1), parts[i]); if (p.error) return fail(p.error); if (O.sgn(p.v) < 0) return fail('The geometric mean is defined for positive values. Value ' + (i + 1) + ' (' + U(parts[i]) + ') is negative.', { badField: 'list' }); vals.push(p); }
+    var n = vals.length, P = vals.reduce(function (s, p) { return O.mul(s, p.v); }, R(1n)), sum = vals.reduce(function (s, p) { return O.add(s, p.v); }, R(0n)), AM = O.div ? O.div(sum, R(BigInt(n))) : R(sum.n, sum.d * BigInt(n));
+    if (String(P.n).length + String(P.d).length > MAXPROD * 2) return fail('The product of these values has too many digits for an exact root (' + (String(P.n).length + String(P.d).length) + ' digits). Use fewer values or smaller numbers.');
+    var core = inner(rs(P), n, '', places); if (!core.ok) return core;
+    var K = BigInt(n), mn = vals[0].v, mx = vals[0].v;
+    vals.forEach(function (p) { if (O.sgn(O.sub(p.v, mn)) < 0) mn = p.v; if (O.sgn(O.sub(p.v, mx)) > 0) mx = p.v; });
+    function pw(q) { return R(q.n ** K, q.d ** K); }
+    function le(a, b) { return a.n * b.d <= b.n * a.d; }
+    var amDec = RS.solve({ coeff: rs(AM), radicand: '1', index: 1, places: places });
+    var rows = [['Number of values n', String(n), 'The root index'], ['Product x₁x₂…xₙ', rs(P), 'The radicand'], ['Geometric mean', withUnit(core.exact, unit), core.perfect ? 'Exact' : 'Simplest radical form'],
+      ['Decimal', withUnit((core.decimalExact ? '' : '≈ ') + core.decimal, unit), core.decimalExact ? 'Exact, it ends' : 'Rounded to ' + core.decimalPlaces + ' places'], ['Arithmetic mean', withUnit(rs(AM) + (amDec.ok && !amDec.decimalExact ? ' ≈ ' + amDec.decimal : ''), unit), 'Never below the geometric mean'], ['Smallest and largest', withUnit(rs(mn) + ' and ' + rs(mx), unit), 'The geometric mean lies between them']];
+    var lead = ['Formula: GM = ⁿ√(x₁ × x₂ × … × xₙ), the n-th root of the product of n positive values.', 'There are n = ' + n + ' values: ' + parts.map(U).join(', ') + '. Their product is ' + rs(P) + ', so GM = ' + (n === 2 ? '√' : n === 3 ? '∛' : 'the ' + n + 'th root of ') + rs(P) + '.'];
+    var extra = [['The geometric mean lies between the smallest and largest value: ' + rs(mn) + '^' + n + ' ≤ ' + rs(P) + ' ≤ ' + rs(mx) + '^' + n, le(pw(mn), P) && le(P, pw(mx))], ['The geometric mean does not exceed the arithmetic mean (AM–GM): ' + rs(P) + ' ≤ (' + rs(AM) + ')^' + n, le(P, pw(AM))]];
+    return finish('gm', 'GM', unit, core, lead, rows, extra, ['Geometric mean of ' + n + ' values: ' + parts.map(U).join(', ')], places);
+  }
+
+  function power(inp, places) {
+    var find = inp.find === 'voltage' ? 'voltage' : 'current', a = parse('the power P', inp.p), b = parse('the resistance R', inp.r);
+    if (a.hint || a.error) return a.hint ? hint(a.hint) : fail(a.error);
+    if (b.hint || b.error) return b.hint ? hint(b.hint) : fail(b.error);
+    var P = a.v, Rr = b.v;
+    if (O.sgn(P) < 0) return fail('Power dissipated in a resistance cannot be negative. Enter P as a value of 0 or more.', { badField: 'p' });
+    if (O.sgn(Rr) <= 0) return fail('Resistance must be greater than zero. A zero or negative resistance has no meaning for a resistor, and the current formula divides by R.', { badField: 'r' });
+    var cur = find === 'current', rad = cur ? O.div(P, Rr) : O.mul(P, Rr), unit = cur ? 'A' : 'V', name = cur ? 'I' : 'V', radU = cur ? 'A²' : 'V²';
+    var core = inner(rs(rad), 2, '', places); if (!core.ok) return core;
+    var rows = [['Power P', withUnit(a.typed, 'W'), 'Entered'], ['Resistance R', withUnit(b.typed, 'Ω'), 'Entered'], [cur ? 'P / R' : 'P × R', withUnit(rs(rad), radU), 'The radicand'],
+      [cur ? 'Current I' : 'Voltage V', withUnit(core.exact, unit), core.perfect ? 'Exact' : 'Simplest radical form'], ['Decimal', withUnit((core.decimalExact ? '' : '≈ ') + core.decimal, unit), core.decimalExact ? 'Exact, it ends' : 'Rounded to ' + core.decimalPlaces + ' places']];
+    var other = inner(rs(cur ? O.mul(P, Rr) : O.div(P, Rr)), 2, '', places);
+    if (other.ok) rows.push([cur ? 'Voltage V = √(P × R)' : 'Current I = √(P / R)', withUnit(other.exact, cur ? 'V' : 'A'), (cur ? 'Also equals I × R' : 'Also equals V / R') + (other.perfect ? '; exact' : '; ≈ ' + other.decimal)]);
+    var lead = cur ? ['Power in a resistance is P = I² × R, so I = √(P / R).', 'Substitute: I = √(' + a.typed + ' / ' + b.typed + ') = √' + rs(rad) + '.'] : ['Power in a resistance is P = V² / R, so V = √(P × R).', 'Substitute: V = √(' + a.typed + ' × ' + b.typed + ') = √' + rs(rad) + '.'];
+    var back = cur ? O.mul(rad, Rr) : O.div(rad, Rr);
+    var extra = [[cur ? 'Power back from the result: I² × R = ' + rs(rad) + ' × ' + rs(Rr) + ' = ' + rs(back) + ' W, the power entered' : 'Power back from the result: V² / R = ' + rs(rad) + ' / ' + rs(Rr) + ' = ' + rs(back) + ' W, the power entered', O.sgn(O.sub(back, P)) === 0]];
+    var tail = ['Resistor: P = ' + a.typed + ' W, R = ' + b.typed + ' Ω'];
+    return finish('power', name, unit, core, lead, rows, extra, tail, places);
+  }
+
+  function volume(inp, places) {
+    var unit = inp.unit === undefined ? 'm' : String(inp.unit).trim(), a = parse('the volume', inp.v);
+    if (a.hint || a.error) return a.hint ? hint(a.hint) : fail(a.error);
+    if (O.sgn(a.v) < 0) return fail('A volume cannot be negative. Enter V as a value of 0 or more.', { badField: 'v' });
+    var V = a.v, u2 = sq(unit), u3 = unit ? unit + '³' : '';
+    var core = inner(rs(V), 3, '', places); if (!core.ok) return core;
+    var V2 = O.mul(V, V), face = inner(rs(V2), 3, '', places), surf = inner(rs(V2), 3, '6', places);
+    var rows = [['Volume V', withUnit(a.typed, u3), 'Entered'], ['Edge a = ∛V', withUnit(core.exact, unit), core.perfect ? 'Exact' : 'Simplest radical form'], ['Decimal', withUnit((core.decimalExact ? '' : '≈ ') + core.decimal, unit), core.decimalExact ? 'Exact, it ends' : 'Rounded to ' + core.decimalPlaces + ' places']];
+    if (face.ok) rows.push(['Face area a² = ∛(V²)', withUnit(face.exact, u2), face.perfect ? 'Exact' : '≈ ' + face.decimal]);
+    if (surf.ok) rows.push(['Surface area 6a²', withUnit(surf.exact, u2), surf.perfect ? 'Exact' : '≈ ' + surf.decimal]);
+    var lead = ['A cube of edge a has volume V = a³, so a = ∛V.', 'Substitute: a = ∛' + rs(V) + '.'];
+    var extra = []; if (face.ok) extra.push(['The face area cubed gives V²: (a²)³ = ' + rs(V2) + ' = V², so a² is confirmed from the volume', face.verifyOk]);
+    var tail = ['Cube of volume ' + a.typed + (u3 ? ' ' + u3 : '')];
+    return finish('volume', 'a', unit, core, lead, rows, extra, tail, places);
+  }
+
+  function stdev(inp, places) {
+    var unit = inp.unit === undefined ? '' : String(inp.unit).trim(), sample = inp.kind === 'sample';
+    if (blank(inp.list)) return hint('Enter two or more values separated by commas, spaces or new lines.');
+    var parts = String(inp.list).split(/[\s,;]+/).filter(function (t) { return t !== ''; });
+    if (parts.length < 2) return hint('Enter at least two values for a standard deviation.');
+    if (parts.length > MAXN) return fail('Use at most ' + MAXN + ' values.');
+    var vals = [], i;
+    for (i = 0; i < parts.length; i++) { var p = parse('value ' + (i + 1), parts[i]); if (p.error) return fail(p.error); vals.push(p.v); }
+    var n = vals.length, sum = vals.reduce(function (s, v) { return O.add(s, v); }, R(0n)), mean = R(sum.n, sum.d * BigInt(n));
+    var devs = vals.map(function (v) { return O.sub(v, mean); }), SS = devs.reduce(function (s, d) { return O.add(s, O.mul(d, d)); }, R(0n)), dn = BigInt(sample ? n - 1 : n), vr = R(SS.n, SS.d * dn);
+    if (String(vr.n).length + String(vr.d).length > MAXPROD * 2) return fail('The variance of these values has too many digits for an exact root. Use fewer values or shorter numbers.');
+    var core = inner(rs(vr), 2, '', places); if (!core.ok) return core;
+    var u2 = sq(unit), sym = sample ? 's' : 'σ', kind = sample ? 'sample' : 'population', div = sample ? 'n − 1' : 'n';
+    var zero = devs.reduce(function (s, d) { return O.add(s, d); }, R(0n));
+    var rows = [['Number of values n', String(n), 'Divisor ' + div + ' = ' + dn], ['Mean', withUnit(rs(mean), unit), 'Exact'], ['Sum of squared deviations', withUnit(rs(SS), u2), 'Σ(x − mean)²'], [(sample ? 'Sample' : 'Population') + ' variance', withUnit(rs(vr), u2), 'Sum of squares ÷ ' + dn + ' (the radicand)'],
+      [(sample ? 'Sample' : 'Population') + ' standard deviation ' + sym, withUnit(core.exact, unit), core.perfect ? 'Exact' : 'Simplest radical form'], ['Decimal', withUnit((core.decimalExact ? '' : '≈ ') + core.decimal, unit), core.decimalExact ? 'Exact, it ends' : 'Rounded to ' + core.decimalPlaces + ' places']];
+    var lead = ['Formula (' + kind + '): ' + sym + ' = √(Σ(x − mean)² / ' + div + ').', 'There are n = ' + n + ' values: ' + parts.map(U).join(', ') + '. Their mean is ' + rs(mean) + '.', 'The squared deviations from the mean add to ' + rs(SS) + ', so the ' + kind + ' variance is ' + rs(SS) + ' / ' + dn + ' = ' + rs(vr) + ' and ' + sym + ' = √' + rs(vr) + '.'];
+    var extra = [['The deviations from the mean add to zero exactly: Σ(x − mean) = ' + rs(zero), zero.n === 0n], ['Variance × ' + dn + ' returns the sum of squared deviations: ' + rs(vr) + ' × ' + dn + ' = ' + rs(O.mul(vr, R(dn))), O.sgn(O.sub(O.mul(vr, R(dn)), SS)) === 0]];
+    return finish('stdev', sym, unit, core, lead, rows, extra, [kind.charAt(0).toUpperCase() + kind.slice(1) + ' standard deviation of ' + n + ' values: ' + parts.map(U).join(', ')], places);
+  }
+
+  function solve(input) {
+    input = input || {};
+    var places = parsePlaces(input.places);
+    if (places === null) return fail('Decimal places must be a whole number from 0 to ' + RS.MAXPLACES + '.');
+    var t = input.tool;
+    if (t === 'impedance') return impedance(input, places);
+    if (t === 'rms') return rms(input, places);
+    if (t === 'vec2') return vector(input, places, 2);
+    if (t === 'vec3') return vector(input, places, 3);
+    if (t === 'gm') return gm(input, places);
+    if (t === 'power') return power(input, places);
+    if (t === 'volume') return volume(input, places);
+    if (t === 'stdev') return stdev(input, places);
+    return fail('Choose one of: impedance, rms, vec2, vec3, gm, power, volume, stdev.', { badTool: true });
+  }
+  var api = { solve: solve, MAXN: MAXN, DEFPLACES: RS.DEFPLACES, MAXPLACES: RS.MAXPLACES, TOOLS: ['impedance', 'rms', 'vec2', 'vec3', 'gm', 'power', 'volume', 'stdev'] };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EngRoot = api;
+})(typeof self !== 'undefined' ? self : this);
+
+/* Elecmetric Root Calculator: page script for Mode 05 (Engineering Root Calculator). Inlined by tools/engroot_page.js after the Quad, NthRoot, RadSimp and EngRoot engines. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, E = window.EngRoot, PL = $('ns-pl'), err = $('ns-err'), out = $('ns-out'), stp = $('ns-steps'), ver = $('ns-verify'), hist = $('ns-hist'), KEY = 'elecmetric.root.engineering.history';
+  var H = [], last = null, timer = 0, tool = 'impedance';
+  var DEFS = { impedance: { 'ns-z-r': '30', 'ns-z-x': '40', 'ns-z-u': 'Ω' }, rms: { 'ns-m-dir': 'peak', 'ns-m-v': '325', 'ns-m-u': 'V' }, vec2: { 'ns-v-x': '3', 'ns-v-y': '4', 'ns-v-z': '', 'ns-v-u': '' }, vec3: { 'ns-v-x': '1', 'ns-v-y': '2', 'ns-v-z': '2', 'ns-v-u': '' }, gm: { 'ns-g-list': '2 4 8', 'ns-g-u': '' }, power: { 'ns-p-find': 'current', 'ns-p-p': '100', 'ns-p-r': '25' }, volume: { 'ns-c-v': '27', 'ns-c-u': 'm' }, stdev: { 'ns-s-kind': 'population', 'ns-s-list': '2 4 4 4 5 5 7 9', 'ns-s-u': '' } };
+  var FIELDS = { impedance: ['ns-z-r', 'ns-z-x', 'ns-z-u'], rms: ['ns-m-dir', 'ns-m-v', 'ns-m-u'], vec2: ['ns-v-x', 'ns-v-y', 'ns-v-u'], vec3: ['ns-v-x', 'ns-v-y', 'ns-v-z', 'ns-v-u'], gm: ['ns-g-list', 'ns-g-u'], power: ['ns-p-find', 'ns-p-p', 'ns-p-r'], volume: ['ns-c-v', 'ns-c-u'], stdev: ['ns-s-kind', 'ns-s-list', 'ns-s-u'] };
+  var GROUP = { impedance: 'z', rms: 'm', vec2: 'v', vec3: 'v', gm: 'g', power: 'p', volume: 'c', stdev: 's' };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function mn(s) { return String(s).replace(/(^|[^A-Za-z0-9])-(?=[\d∛√(⁰¹²³⁴⁵⁶⁷⁸⁹])/g, '$1−'); }
+  function note(t) { $('ns-note').textContent = t; }
+  function copy(t) { var d = function () { note('Copied'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(d, d); else { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); d(); } }
+  function cp(t, l, txt) { return '<button type="button" class="btn2" data-copy="' + esc(t) + '" aria-label="' + esc(l) + '">' + (txt || 'Copy') + '</button>'; }
+  function table(head, rows) { return '<div class="tw" tabindex="0" role="region" aria-label="Scrollable table: ' + esc(head.join(', ')) + '"><table class="ns-t"><thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'; }
+  function flag(t, hot) { return '<span class="ns-flag' + (hot ? ' r' : '') + '">' + esc(t) + '</span>'; }
+  function td(s, c) { return '<td' + (c ? ' class="' + c + '"' : '') + '>' + esc(mn(s)) + '</td>'; }
+  function vals() { var o = {}; FIELDS[tool].forEach(function (id) { o[id] = $(id).value; }); return o; }
+  function setVals(o) { FIELDS[tool].forEach(function (id) { if (o[id] !== undefined) $(id).value = o[id]; }); }
+  function input() {
+    var v = vals(), o = { tool: tool, places: PL.value };
+    if (tool === 'impedance') { o.r = v['ns-z-r']; o.x = v['ns-z-x']; o.unit = v['ns-z-u']; }
+    else if (tool === 'rms') { o.dir = v['ns-m-dir']; o[v['ns-m-dir'] === 'rms' ? 'rms' : 'peak'] = v['ns-m-v']; o.unit = v['ns-m-u']; }
+    else if (tool === 'power') { o.find = v['ns-p-find']; o.p = v['ns-p-p']; o.r = v['ns-p-r']; }
+    else if (tool === 'volume') { o.v = v['ns-c-v']; o.unit = v['ns-c-u']; }
+    else if (tool === 'stdev') { o.kind = v['ns-s-kind']; o.list = v['ns-s-list']; o.unit = v['ns-s-u']; }
+    else if (tool === 'gm') { o.list = v['ns-g-list']; o.unit = v['ns-g-u']; }
+    else { o.x = v['ns-v-x']; o.y = v['ns-v-y']; if (tool === 'vec3') o.z = v['ns-v-z']; o.unit = v['ns-v-u']; }
+    return o;
+  }
+  function loadH() { try { var s = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(s)) H = s.filter(function (x) { return x && typeof x.t === 'string' && FIELDS[x.t] && x.v && typeof x.v === 'object' && typeof x.p === 'string' && typeof x.e === 'string'; }).slice(0, 10); } catch (e) { H = []; } }
+  function saveH() { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} }
+  function drawH() {
+    if (!H.length) { hist.innerHTML = '<p class="note">Your last ten calculations appear here. They are kept only in this browser.</p>'; return; }
+    hist.innerHTML = '<ul class="fh">' + H.map(function (x, i) { return '<li><button type="button" class="chipb" data-h="' + i + '" aria-label="Use again: ' + esc(x.e) + '">' + esc(mn(x.e)) + '</button></li>'; }).join('') + '</ul><button type="button" class="btn2" data-act="clearh">Clear history</button>';
+  }
+  function push(x) { var s = JSON.stringify([x.t, x.v, x.p]); if (H.length && JSON.stringify([H[0].t, H[0].v, H[0].p]) === s) return; H.unshift({ t: x.t, v: x.v, p: x.p, e: x.e }); H = H.slice(0, 10); saveH(); drawH(); }
+  function showTool(t) {
+    tool = t; document.querySelectorAll('#ns [data-tool]').forEach(function (b) { var on = b.dataset.tool === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('#ns [data-for]').forEach(function (g) { g.hidden = g.dataset.for !== GROUP[t]; });
+    $('ns-v-zwrap').hidden = t !== 'vec3'; $('ns-formula').textContent = { impedance: 'Z = √(R² + X²)', rms: 'V_rms = V_peak / √2', vec2: '|V| = √(Vx² + Vy²)', vec3: '|V| = √(Vx² + Vy² + Vz²)', gm: 'GM = ⁿ√(x₁ × x₂ × … × xₙ)', power: $('ns-p-find').value === 'voltage' ? 'V = √(P × R)' : 'I = √(P / R)', volume: 'a = ∛V', stdev: $('ns-s-kind').value === 'sample' ? 's = √(Σ(x − mean)² / (n − 1))' : 'σ = √(Σ(x − mean)² / n)' }[t];
+  }
+  function fail(r) {
+    err.textContent = r.empty ? (r.hint || '') : r.error; err.classList.toggle('ns-hint', !!r.empty);
+    document.querySelectorAll('#ns .ns-in').forEach(function (i) { i.classList.remove('bad'); i.setAttribute('aria-invalid', 'false'); });
+    out.innerHTML = ''; ver.innerHTML = ''; last = null; stp.innerHTML = '<p class="note">Enter the values to see the working.</p>';
+  }
+  function render() {
+    var r = E.solve(input());
+    if (!r.ok) return fail(r);
+    err.textContent = ''; err.classList.remove('ns-hint');
+    var head = r.name + ' = ' + r.valueText, rows = r.rows.map(function (x) { return '<tr>' + td(x[0]) + td(x[1], 'r') + td(x[2]) + '</tr>'; });
+    var big = '<div class="res"><div class="big"><span class="rbig">' + esc(mn(head)) + '</span>' + flag(r.perfect ? 'exact' : 'irrational', false) + cp(r.valueText, 'Copy the exact result') + '</div>' + (r.decimalExact ? '' : '<div class="sub">Decimal ' + esc(mn(r.valueSub)) + ' ' + cp(r.decimal, 'Copy the decimal', 'Copy decimal') + '</div>') + '</div>';
+    out.innerHTML = big + (r.warnings.length ? '<p class="note ns-warn">' + r.warnings.map(esc).join(' ') + '</p>' : '') + table(['Quantity', 'Value', 'Note'], rows) + '<p class="note">' + esc(r.notes[0]) + '</p>' +
+      '<div class="ns-act">' + cp(r.summary, 'Copy the whole result', 'Copy result') + '<button type="button" class="btn2" data-act="save">Save as .txt</button><button type="button" class="btn2" data-act="print">Print</button></div>';
+    stp.innerHTML = '<ol class="steps">' + r.steps.map(function (s) { return '<li>' + esc(mn(s)) + '</li>'; }).join('') + '</ol>';
+    ver.innerHTML = '<p>' + (r.verifyOk ? flag('Verified', false) + ' Every check below agrees with the result.' : flag('Check failed', true) + ' A check did not agree. Please report this input.') + '</p><ul class="vl">' + r.verify.map(function (v) { return '<li>' + (v[1] ? '✓ ' : '✗ ') + esc(mn(v[0])) + '</li>'; }).join('') + '</ul>';
+    last = { t: tool, v: vals(), p: PL.value, e: r.sentence, text: r.summary };
+    clearTimeout(timer); timer = setTimeout(function () { if (last) push(last); }, 1500);
+  }
+  function saveTxt() { if (!last) return; var b = new Blob([last.text + '\n\nCalculated exactly in the browser by Elecmetric Root Calculator, Mode 05 (' + location.href.split('#')[0] + ').\n'], { type: 'text/plain;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'engineering-root.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 500); }
+  $('ns').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.copy) { copy(b.dataset.copy); return; }
+    if (b.dataset.tool) { showTool(b.dataset.tool); setVals(DEFS[tool]); render(); return; }
+    if (b.dataset.h) { var x = H[+b.dataset.h]; if (x) { showTool(x.t); setVals(x.v); PL.value = x.p; render(); } return; }
+    if (b.dataset.act === 'print') { window.print(); return; }
+    if (b.dataset.act === 'save') { saveTxt(); return; }
+    if (b.dataset.act === 'clearh') { H = []; saveH(); drawH(); return; }
+    if (b.dataset.act === 'reset') { setVals(DEFS[tool]); PL.value = '8'; render(); return; }
+    if (b.dataset.act === 'clearall') { FIELDS[tool].forEach(function (id) { if (id !== 'ns-m-dir' && id !== 'ns-p-find' && id !== 'ns-s-kind') $(id).value = ''; }); render(); }
+  });
+  $('ns').addEventListener('input', function (e) { if (e.target.closest('.ns-in')) render(); });
+  $('ns').addEventListener('change', function (e) { if (e.target.id === 'ns-pl' || e.target.id === 'ns-m-dir' || e.target.id === 'ns-p-find' || e.target.id === 'ns-s-kind') { showTool(tool); render(); } });
+  $('ns').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { clearTimeout(timer); render(); if (last) push(last); } });
+  loadH(); drawH(); showTool('impedance'); setVals(DEFS.impedance); render();
+})();
+</script><script id="em-ux1-js">(function(IDS){var d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,"value"),di=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,"selectedIndex"),first=null;
+IDS.forEach(function(id){var sel=document.getElementById(id);if(!sel||!sel.options.length)return;var seg=document.createElement("div");seg.className="mseg";seg.setAttribute("role","radiogroup");var lab=document.querySelector('label[for="'+id+'"]');if(lab){var sp=document.createElement("span");sp.className=lab.className;sp.id=id+"-lbl";sp.textContent=lab.textContent;lab.parentNode.replaceChild(sp,lab);seg.setAttribute("aria-labelledby",sp.id);sp.parentNode.insertBefore(seg,sel)}else sel.parentNode.insertBefore(seg,sel);
+var opts=[].slice.call(sel.options);opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.dataset.v=o.value;b.textContent=o.textContent;b.onclick=function(){if(d.get.call(sel)===o.value)return;d.set.call(sel,o.value);mark();sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}))};seg.appendChild(b)});
+seg.addEventListener("keydown",function(e){var k=e.key,i=sel.selectedIndex,n=k==="ArrowRight"||k==="ArrowDown"?i+1:k==="ArrowLeft"||k==="ArrowUp"?i-1:-1;if(n<0)return;e.preventDefault();n=(n+opts.length)%opts.length;seg.children[n].click();seg.children[n].focus()});
+sel.hidden=true;sel.tabIndex=-1;sel.setAttribute("aria-hidden","true");
+function mark(){var v=d.get.call(sel);[].forEach.call(seg.children,function(b){var on=b.dataset.v===v;b.setAttribute("aria-checked",on?"true":"false");b.tabIndex=on?0:-1});if(sel===first)tabs()}
+Object.defineProperty(sel,"value",{get:function(){return d.get.call(this)},set:function(v){d.set.call(this,v);mark()},configurable:true});Object.defineProperty(sel,"selectedIndex",{get:function(){return di.get.call(this)},set:function(v){di.set.call(this,v);mark()},configurable:true});sel.addEventListener("change",mark);if(!first)first=sel;mark()});
+var wrap=document.querySelector(".ns-try"),chips=wrap?[].slice.call(wrap.querySelectorAll(".chipb[data-ex]")):[],tb=null,groups=[];
+function tabs(){if(tb)sync()}
+if(first&&chips.length>=8){var key=null,vals=[].map.call(first.options,function(o){return o.value}),parsed=chips.map(function(c){try{return JSON.parse(c.dataset.ex)}catch(e){return {}}});["dir","op","mode","tool"].some(function(k){if(parsed.some(function(j){return vals.indexOf(j[k])>=0})){key=k;return true}});
+if(key){var def=vals[0];chips.forEach(function(c,i){var g=parsed[i][key];c.dataset.g=vals.indexOf(g)>=0?g:def});groups=vals.filter(function(v){return chips.some(function(c){return c.dataset.g===v})});
+if(groups.length>1){var h=document.createElement("div");h.className="try-h";var l=wrap.querySelector(".ns-l");if(l)h.appendChild(l);tb=document.createElement("div");tb.className="try-tabs";tb.setAttribute("role","tablist");groups.forEach(function(v){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.g=v;var o=[].filter.call(first.options,function(o){return o.value===v})[0];b.textContent=o?o.textContent:v;b.onclick=function(){show(v)};tb.appendChild(b)});h.appendChild(tb);wrap.insertBefore(h,wrap.firstChild);sync()}}}
+function show(g){[].forEach.call(tb.children,function(b){b.setAttribute("aria-selected",b.dataset.g===g?"true":"false")});chips.forEach(function(c){c.hidden=c.dataset.g!==g})}
+function sync(){var v=d.get.call(first);show(groups.indexOf(v)>=0?v:groups[0])}
+})(["nu-dir"]);</script><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body></html>

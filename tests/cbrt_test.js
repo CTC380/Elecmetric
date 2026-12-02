@@ -80,8 +80,8 @@ eq(S('27').summary.split('\n')[1], '∛27 = 3', 'summary line'); eq(S('-27').sum
 eq(/every nonzero number has three cube roots/i.test(S('-8').notes.join(' ')), true, 'note about the complex cube roots');
 // the built page
 const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'cube-root-calculator', 'index.html'), 'utf8');
-['<h1>Cube Root Calculator</h1>', 'id="ns-r"', 'id="ns-pl"', 'Mode 02', 'href="../square-root-calculator/"', 'href="../nth-root-calculator/"', 'Root Simplification (coming)', 'Engineering Root Calculator (coming)', 'aria-current="page"', 'Cube Root Calculator | Exact Radical'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
-eq(/href="\.\.\/(radical|engineering)/.test(html), false, 'no link to a mode that is not built');
+['<h1>Cube Root Calculator</h1>', 'id="ns-r"', 'id="ns-pl"', 'Mode 02', 'href="../square-root-calculator/"', 'href="../nth-root-calculator/"', 'href="../radical-simplifier/"', 'href="../engineering-root-calculator/"', 'aria-current="page"', 'Cube Root Calculator | Exact Radical'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
+eq(/\(coming\)/.test(html), false, 'every mode in the strip is built');
 eq(html.indexOf('3∛2') >= 0 && html.indexOf('1.25992105') >= 0 && html.indexOf('3.77976315') >= 0 && html.indexOf('−3') >= 0, true, 'page examples computed by the engine');
 eq((html.match(/<h1/g) || []).length, 1, 'one h1');
 const sqh = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'square-root-calculator', 'index.html'), 'utf8');

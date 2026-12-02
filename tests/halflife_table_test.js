@@ -117,7 +117,9 @@ if (fs.existsSync(page)) {
   ok((html.match(/<h3>/g) || []).length >= 10, 'ten questions'); ok(/id=\"ladder\"/.test(html) && /id=\"formulas\"/.test(html) && /id=\"examples\"/.test(html) && /id=\"rules\"/.test(html) && /id=\"reading\"/.test(html), 'page sections');
   ok(/type=\"range\"/.test(html) && /type=\"checkbox\" id=\"dt-log\"/.test(html), 'probe slider and log switch'); ok(/data-dl=\"svg\"/.test(html) && /data-dl=\"png\"/.test(html) && /data-dl=\"csv\"/.test(html), 'graph and table downloads');
   ['half-life-calculator', 'decay-constant-calculator', 'decay-percentage-calculator'].forEach((d) => { const h = fs.readFileSync(path.join(base, d, 'index.html'), 'utf8'); ok(/href=\"\.\.\/decay-table-calculator\/\"/.test(h), d + ' page links to Mode 04'); ok(!/Mode 04 \u00b7 Decay Table &amp; Graph \(coming\)|Mode 04 \u00b7 Decay Table & Graph \(coming\)/.test(h), d + ' page no longer marks Mode 04 as coming'); ok(/href=\"\.\.\/engineering-exponential-decay-calculator\/\"/.test(h), d + ' page links to Mode 05'); });
-  ['sw.js', 'sitemap.xml'].forEach((f) => ok(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').indexOf('decay-table-calculator') > 0, f + ' lists the page'));
+  ['sitemap.xml'].forEach((f) => ok(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').indexOf('decay-table-calculator') > 0, f + ' lists the page'));
+  /* v1.99.127: the service worker no longer precaches every page; it keeps a calculator page when it is first visited. */
+  ok(/res\.ok/.test(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8')), 'sw.js caches the page when it is first visited');
 } else console.log('(page not built yet: skipping page checks)');
 
 console.log(n + ' checks, ' + fail + ' failed');

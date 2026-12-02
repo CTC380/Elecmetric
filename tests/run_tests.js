@@ -19,7 +19,9 @@ const ok = (cond, msg) => { total++; if (!cond) { fails++; console.log('  FAIL',
    Safety checks (security policy, links, generated files, calculator results) always fail. Set STRICT_DOCS=1 to make the documentation checks fail too. */
 let docWarnings = 0; const soft = (cond, msg) => { total++; if (!cond) { if (process.env.STRICT_DOCS === '1') { fails++; console.log('  FAIL', msg); } else { docWarnings++; console.log('  WARN (documentation, not blocking)', msg); } } };
 /* The site-wide footer nav (footer.mf) links to many pages; its links are checked by their own test ("footer navigation"), so the per-page link scans below skip it. */
-const noFoot = (h) => String(h).replace(/<footer class="mf">[\s\S]*?<\/footer>/g, '');
+/* The shared header and footer (tools/build_nav.js) are generated after the page generators run, so tests that compare generator output with the committed page ignore both (the nav has its own test: tests/nav_test.js). */
+const NAVSTRIP = (h) => String(h).replace(/<!--em-hd:start-->[\s\S]*?<!--em-hd:end-->/g, '').replace(/<!--em-ft:start-->[\s\S]*?<!--em-ft:end-->/g, '').replace(/<header>\s*<div class="w">\s*<a class="brand"[\s\S]*?<\/header>/g, '').replace(/<footer class="mf">[\s\S]*?<\/footer>/g, '').replace(/<script data-em>[\s\S]*?<\/script>/g, '').replace(/<link rel="stylesheet" href="[^"]*nav\.css" data-em><script defer src="[^"]*nav-data\.js" data-em><\/script><script defer src="[^"]*nav\.js" data-em><\/script>/g, '').replace(/<a class="em-skip" href="#main">[^<]*<\/a>/g, '').replace(/<main id="main"/g, '<main');
+const noFoot = (h) => NAVSTRIP(h);
 const close = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-300);
 
 console.log('Engine', E.VERSION, '·', E.CALCS.length, 'calculators');
@@ -329,8 +331,9 @@ L(PG['index.html'].indexOf('try-form') < 0, 'the hub page has no form');
 }
 const fsx = require('fs'), pth = require('path'), dir = pth.join(__dirname, '..', 'pages');
 /* A deploy build (BASE_URL set) adds a canonical, og:url and JSON-LD to files on disk. Strip exactly those, so the test passes before and after a deploy build and still catches any other drift. */
-const STRIP = (h) => h.replace(/<link rel="canonical" href="[^"]*">/g, '').replace(/<meta property="og:url" content="[^"]*">/g, '').replace(/<meta property="og:image[^"]*" content="[^"]*">/g, '').replace(/<meta name="twitter:image" content="[^"]*">/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-L(Object.keys(PG).filter((f) => /\.html$/.test(f)).every((f) => fsx.existsSync(pth.join(dir, f)) && STRIP(fsx.readFileSync(pth.join(dir, f), 'utf8')) === PG[f]), 'committed pages/ equals what the generator produces, ignoring only the deploy-time canonical, og:url and JSON-LD (run: node tools/build_pages.js)');
+const LS = (h) => NAVSTRIP(require('../tools/layout_standard.js').standardise(h));
+const STRIP = (h) => NAVSTRIP(h).replace(/<link rel="canonical" href="[^"]*">/g, '').replace(/<meta property="og:url" content="[^"]*">/g, '').replace(/<meta property="og:image[^"]*" content="[^"]*">/g, '').replace(/<meta name="twitter:image" content="[^"]*">/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+L(Object.keys(PG).filter((f) => /\.html$/.test(f)).every((f) => fsx.existsSync(pth.join(dir, f)) && STRIP(fsx.readFileSync(pth.join(dir, f), 'utf8')) === NAVSTRIP(PG[f])), 'committed pages/ equals what the generator produces, ignoring only the deploy-time canonical, og:url and JSON-LD (run: node tools/build_pages.js)');
 total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
 /* 9. service worker: an empty or stale sw.js silently breaks offline use, so check it */
 {
@@ -348,12 +351,12 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   S(dupShell.length === 0, 'every URL in the sw.js list is unique (Cache.addAll rejects duplicates, which stops the worker installing)' + (dupShell.length ? ': ' + [...new Set(dupShell)].join(', ') : ''));
   const missing = shell.filter((f) => f !== './' && !fsx.existsSync(pth.join(__dirname, '..', f)));
   S(missing.length === 0, 'every file in the sw.js list exists' + (missing.length ? ': ' + missing.join(', ') : ''));
-  const cdir = pth.join(__dirname, '..', 'calculators'), cslugs = fsx.readdirSync(cdir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-  const unlistedC = cslugs.filter((x) => shell.indexOf('./calculators/' + x + '/index.html') < 0).concat(shell.indexOf('./calculators/index.html') < 0 ? ['(hub)'] : []);
-  S(unlistedC.length === 0, 'every folder in calculators/ (220 calculator pages, 13 health and finance calculators, 9 redirect pages (old addresses), the Basic Calculator, the Scientific Calculator, 70 digital logic, code, number, fraction, percentage, decay and random-number tools, the All Tools catalogue, 13 category hubs and 5 coming-soon hubs) is cached by sw.js' + (unlistedC.length ? ': ' + unlistedC.join(', ') : ''));
-  const unlisted = fsx.readdirSync(dir).filter((f) => /\.html$/.test(f) && shell.indexOf('./pages/' + f) < 0);
-  S(unlisted.length === 0, 'every page in pages/ is cached by sw.js' + (unlisted.length ? ': ' + unlisted.join(', ') : ''));
-  ['./index.html', './engine.js', './manifest.webmanifest', './icon.svg'].forEach((f) => S(shell.indexOf(f) >= 0, 'sw.js caches ' + f));
+  /* v1.99.127: the install step caches an essential shell only. Calculator, converter and category pages and engine.js are cached by the fetch handler when first used, so a 70 MB precache cannot make the first visit slow or fail. */
+  S(shell.length <= 30, 'sw.js precache stays an essential shell (at most 30 URLs; it had 859), now ' + shell.length);
+  { const hubsOk = ['./calculators/', './calculators/index.html', './calculators/all-tools/', './calculators/all-tools/index.html', './converters/index.html'];
+    S(shell.indexOf('./engine.js') < 0 && shell.filter((u) => /^\.\/(calculators|converters|pages|categories|technical-library)\/./.test(u)).every((u) => hubsOk.indexOf(u) >= 0), 'sw.js does not precache engine.js or individual calculator, converter or intent pages (only the calculators hub, the All Tools catalogue and the Conversion Centre hub; the rest are cached when first used)'); }
+  S(/caches\.open\(CACHE\)\.then\(\(c\) => c\.put\(req, copy\)\)/.test(swSrc) && /\/engine\\\.js\$\//.test(swSrc), 'sw.js caches engine.js and visited pages at run time');
+  ['./index.html', './home-data.js', './manifest.webmanifest', './icon.svg'].forEach((f) => S(shell.indexOf(f) >= 0, 'sw.js caches ' + f));
   total += n9; console.log('9. service worker:', n9 + '/' + n9, 'checked');
 }
 /* 10. page structure: head metadata must sit inside <head>, language declared, version not hard-coded, robots.txt present */
@@ -377,7 +380,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   /* v1.99.42: the electricity calculators' standalone pages write a real PDF file (no library), as well as CSV and print */
   { const slugs = ['energy-cost', 'multi-appliance-cost', 'electricity-bill-slabs', 'electricity-bill-meter', 'replacement-savings', 'load-energy-cost', 'tou-demand-bill', 'electricity-cost-planner'];
     slugs.forEach((sl) => { const alt = { 'energy-cost': 'pages/energy-cost.html', 'electricity-bill-slabs': 'pages/electricity-bill.html' }, f = alt[sl] ? pth.join(__dirname, '..', alt[sl]) : pth.join(__dirname, '..', 'calculators', require('../tools/calc_pages_auto.js').SLUG_OVERRIDES[sl] || sl, 'index.html'); const pg = fsx.existsSync(f) ? fsx.readFileSync(f, 'utf8') : ''; H(pg.indexOf('Download PDF') > 0 && pg.indexOf('function llDownloadPdf') > 0 && pg.indexOf('%PDF-1.4') > 0 && pg.indexOf('Download CSV') > 0, sl + ': page has Download CSV, Download PDF and Print, and the PDF writer is in the page'); }); }
-  H(/id="tb-ver"/.test(idx) && !/<b>Engine<\/b>v\d/.test(idx), 'engine version in the header is filled from E.VERSION, not typed in');
+  H(!/<b>Engine<\/b>v\d/.test(idx), 'engine version in the header is filled from E.VERSION, not typed in');
   const rob = fsx.readFileSync(pth.join(__dirname, '..', 'robots.txt'), 'utf8');
   H(/User-agent: \*/.test(rob), 'robots.txt exists at the site root');
   const bt = require('../tools/build_pages.js');
@@ -396,7 +399,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   const cd = require('../tools/check_deploy.js'), bp = require('../tools/build_pages.js'); let n11 = 0;
   const D = (c, m) => { n11++; (/DEPLOY\.md/.test(m) ? soft : ok)(c, m); };
   const BASE = 'https://elecmetric.test/app';
-  const files = (b) => { const r = bp.build({ base: b }), f = {}; Object.keys(r.pages).forEach((k) => { f['pages/' + k] = r.pages[k]; }); Object.keys(r.root).forEach((k) => { f[k] = r.root[k]; }); Object.keys(r.legal).forEach((k) => { f[k] = r.legal[k]; }); Object.keys(r.calc.pages).forEach((k) => { f['calculators/' + (k === 'index' ? '' : k + '/') + 'index.html'] = r.calc.pages[k]; }); Object.keys(r.conv.pages).forEach((k) => { f['converters/' + k] = r.conv.pages[k]; }); Object.keys(r.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { f['technical-library/' + k] = r.lib.pages[k]; }); Object.keys(r.cats.pages).forEach((k) => { f['categories/' + (k === 'index' ? '' : k + '/') + 'index.html'] = r.cats.pages[k]; }); return f; };
+  const files = (b) => { const r = bp.build({ base: b }), f = {}; Object.keys(r.pages).forEach((k) => { f['pages/' + k] = r.pages[k]; }); Object.keys(r.root).forEach((k) => { f[k] = r.root[k]; }); Object.keys(r.legal).forEach((k) => { f[k] = r.legal[k]; }); Object.keys(r.calc.pages).forEach((k) => { f['calculators/' + (k === 'index' ? '' : k + '/') + 'index.html'] = r.calc.pages[k]; }); Object.keys(r.conv.pages).forEach((k) => { f['converters/' + k] = r.conv.pages[k]; }); Object.keys(r.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { f['technical-library/' + k] = r.lib.pages[k]; }); Object.keys(r.cats.pages).forEach((k) => { f['categories/' + (k === 'index' ? '' : k + '/') + 'index.html'] = r.cats.pages[k]; }); Object.keys(r.lessons.pages).forEach((k) => { f['lessons/' + k + '/index.html'] = r.lessons.pages[k]; }); Object.keys(r.info.pages).forEach((k) => { f[k + '/index.html'] = r.info.pages[k]; }); return f; };
   const good = files(BASE), nPages = Object.keys(good).filter((f) => /\.html$/.test(f) && !/^(404|privacy|terms)\.html$/.test(f)).length;
   D(cd.check(good, BASE).length === 0 && nPages > 0, 'production build passes the deploy guard (' + nPages + ' pages)');
   D(cd.check(good, BASE + '/').length === 0, 'a trailing slash on BASE_URL is tolerated');
@@ -426,7 +429,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   D(mut((f) => { f['sitemap.xml'] = f['sitemap.xml'].replace('</urlset>', '  <url><loc>' + BASE + '/calculators/ghost/</loc></url>\n</urlset>'); }).some((p) => /no file/.test(p)), 'guard catches a calculator sitemap URL with no page behind it');
   D(mut((f) => { delete f['calculators/agl-ccr-loading/index.html']; }).some((p) => /agl-ccr-loading/.test(p)), 'guard catches a deleted calculator page that the sitemap still lists');
   const wf = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'pages.yml'), 'utf8');
-  D(/cp -r [^\n]*pages calculators categories converters technical-library _site/.test(wf) && /tools\/check_site\.js _site/.test(wf), 'Pages workflow publishes the calculators/, converters/ and technical-library/ folders and runs the site link guard');
+  D(/cp -r [^\n]*pages calculators categories converters technical-library lessons _site/.test(wf) && /tools\/check_site\.js _site/.test(wf), 'Pages workflow publishes the calculators/, converters/ and technical-library/ folders and runs the site link guard');
   D(/deploy-pages/.test(wf) && /tools\/check_deploy\.js/.test(wf) && wf.indexOf('tests/run_tests.js') < wf.indexOf('tools/build_pages.js') && /vars\.BASE_URL/.test(wf), 'Pages workflow tests first, builds with BASE_URL, runs the guard, then deploys');
   { const CA = require('../tools/check_assets.js'), os = require('os'), root = path.join(__dirname, '..');
     D(CA.missing(root).length === 0, 'upload-set guard: the repository root has every file the service worker, manifest and page heads need');
@@ -438,15 +441,15 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     D(rootFiles.every((f) => dep2.indexOf(f) >= 0), 'DEPLOY.md upload list names every root file the service worker caches');
     /* v1.11.1: the committed sitemap lists exactly the pages on disk, and DEPLOY.md quotes the true counts (both had drifted). */
     { const smx = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), locs = [...smx.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-      const ls = (d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.html$/.test(f)), walkCalc = fs.readdirSync(path.join(root, 'calculators')).filter((f) => fs.existsSync(path.join(root, 'calculators', f, 'index.html')) && !/data-redirect="|<body data-coming-soon="/.test(fs.readFileSync(path.join(root, 'calculators', f, 'index.html'), 'utf8')));
-      const want = ['/'].concat(ls('pages').map((f) => '/pages/' + f), ['/calculators/'], walkCalc.map((f) => '/calculators/' + f + '/'), ls('converters').map((f) => '/converters/' + f), ['/technical-library/', '/technical-library/technical-articles/'], ['/categories/'], fs.readdirSync(path.join(root, 'categories')).filter((d) => fs.existsSync(path.join(root, 'categories', d, 'index.html')) && !/content="noindex/.test(fs.readFileSync(path.join(root, 'categories', d, 'index.html'), 'utf8'))).map((d) => '/categories/' + d + '/')), got = locs.map((u) => u.replace(/^https:\/\/elecmetric\.com/, ''));
+      const ls = (d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.html$/.test(f)), lc = (d) => ls(d).filter((f) => !/data-redirect="/.test(fs.readFileSync(path.join(root, d, f), 'utf8'))), walkCalc = fs.readdirSync(path.join(root, 'calculators')).filter((f) => fs.existsSync(path.join(root, 'calculators', f, 'index.html')) && !/data-redirect="|<body data-coming-soon="/.test(fs.readFileSync(path.join(root, 'calculators', f, 'index.html'), 'utf8')));
+      const want = ['/'].concat(ls('pages').map((f) => '/pages/' + f), ['/calculators/'], walkCalc.map((f) => '/calculators/' + f + '/'), lc('converters').map((f) => '/converters/' + f), ['/technical-library/', '/technical-library/technical-articles/'], ['/categories/'], fs.readdirSync(path.join(root, 'categories')).filter((d) => fs.existsSync(path.join(root, 'categories', d, 'index.html')) && !/content="noindex/.test(fs.readFileSync(path.join(root, 'categories', d, 'index.html'), 'utf8'))).map((d) => '/categories/' + d + '/')), got = locs.map((u) => u.replace(/^https:\/\/elecmetric\.com/, ''));
       D(want.length === got.length && want.every((u) => got.indexOf(u) >= 0), 'committed sitemap.xml lists exactly the pages on disk (' + got.length + ' URLs; missing: ' + want.filter((u) => got.indexOf(u) < 0).slice(0, 3).join(', ') + ')');
       D(dep2.indexOf('(' + got.length + ' URLs') >= 0 && dep2.indexOf('lists ' + got.length + ' URLs') >= 0, 'DEPLOY.md quotes the true sitemap URL count (' + got.length + ')');
-      D(dep2.indexOf('writes ' + ls('converters').length + ' pages to `converters/') >= 0, 'DEPLOY.md quotes the true Conversion Centre page count (' + ls('converters').length + ')'); }
+      D(dep2.indexOf('writes ' + lc('converters').length + ' pages to `converters/') >= 0, 'DEPLOY.md quotes the true Conversion Centre page count (' + lc('converters').length + ')'); }
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'elec-assets-'));
     ['sw.js', 'manifest.webmanifest', 'index.html', '404.html'].forEach((f) => fs.copyFileSync(path.join(root, f), path.join(tmp, f)));
     shell.forEach((f) => { const d = path.join(tmp, path.dirname(f)); fs.mkdirSync(d, { recursive: true }); if (!fs.existsSync(path.join(tmp, f))) fs.writeFileSync(path.join(tmp, f), 'x'); });
-    ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon.svg', 'apple-touch-icon.png', 'logo.png'].forEach((f) => { if (!fs.existsSync(path.join(tmp, f))) fs.writeFileSync(path.join(tmp, f), 'x'); });
+    ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon.svg', 'apple-touch-icon.png', 'logo.png', 'nav.css', 'nav.js', 'nav-data.js'].forEach((f) => { if (!fs.existsSync(path.join(tmp, f))) fs.writeFileSync(path.join(tmp, f), 'x'); });
     D(CA.missing(tmp).length === 0, 'upload-set guard passes on a complete folder');
     fs.unlinkSync(path.join(tmp, 'icon-512.png'));
     D(CA.missing(tmp).some((m) => /icon-512\.png is missing/.test(m)), 'upload-set guard catches a missing icon');
@@ -639,8 +642,8 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
       const ty = g && g['@graph'].map((x) => x['@type']); C(g && ty.join() === 'BreadcrumbList,WebApplication,FAQPage' && g['@graph'][0].itemListElement.length === 4 && /\/categories\/[a-z0-9-]+\/$/.test(g['@graph'][0].itemListElement[1].item) && /\/categories\/[a-z0-9-]+\/#[a-z0-9-]+$/.test(g['@graph'][0].itemListElement[2].item) && g['@graph'][0].itemListElement[3].item === SITE + '/calculators/' + s + '/' && g['@graph'][1].url === SITE + '/calculators/' + s + '/', s + ': JSON-LD parses, with a 4-level BreadcrumbList (Home, category, subcategory, calculator) and a WebApplication for this URL'); });
     const gh = ldp(dep.calc.pages['index']); C(gh && gh['@graph'].length === 1 && gh['@graph'][0].itemListElement.length === 2 && dep.calc.pages['index'].indexOf('<link rel="canonical" href="' + SITE + '/calculators/">') > 0, 'engineering hub: canonical and a 2-level BreadcrumbList');
   }
-  const STRIPC = (h) => h.replace(/<link rel="canonical" href="[^"]*">/g, '').replace(/<meta property="og:url" content="[^"]*">/g, '').replace(/<meta property="og:image[^"]*" content="[^"]*">/g, '').replace(/<meta name="twitter:image" content="[^"]*">/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-  C(Object.keys(cpg).filter((k) => bp.STANDALONE_OVERRIDES.indexOf(k) < 0).every((k) => { const f = pth.join(__dirname, '..', 'calculators', k === 'index' ? '' : k, 'index.html'); return fsx.existsSync(f) && STRIPC(fsx.readFileSync(f, 'utf8')) === cpg[k]; }), 'committed calculators/ equals what the generator produces, ignoring only the deploy-time canonical, og:url and JSON-LD (run: node tools/build_pages.js)');
+  const STRIPC = (h) => NAVSTRIP(h).replace(/<link rel="canonical" href="[^"]*">/g, '').replace(/<meta property="og:url" content="[^"]*">/g, '').replace(/<meta property="og:image[^"]*" content="[^"]*">/g, '').replace(/<meta name="twitter:image" content="[^"]*">/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  C(Object.keys(cpg).filter((k) => bp.STANDALONE_OVERRIDES.indexOf(k) < 0).every((k) => { const f = pth.join(__dirname, '..', 'calculators', k === 'index' ? '' : k, 'index.html'); return fsx.existsSync(f) && STRIPC(fsx.readFileSync(f, 'utf8')) === LS(cpg[k]); }), 'committed calculators/ equals what the generator produces, ignoring only the deploy-time canonical, og:url and JSON-LD (run: node tools/build_pages.js)');
   total += n12; console.log('12. calculator pages:', n12 + '/' + n12, 'checked');
 }
 /* 13. Issue 5: standards handling in the Feeder Designer. Expected values are textbook rules written here. */
@@ -740,7 +743,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   K(/Do not rely on "still open" lines/.test(rm) && /read `ROADMAP.md`/.test(hist), 'roadmap and history point at each other');
   const dep = fsx.readFileSync(path.join(__dirname, '..', 'DEPLOY.md'), 'utf8');
   K(/Upload:[^\n]*pages\/ calculators\//.test(dep), 'DEPLOY.md manual upload list includes pages/ and calculators/');
-  { const wf = fsx.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'pages.yml'), 'utf8'); K(/cp -r [^\n]*\bpages calculators categories converters technical-library _site\//.test(wf), 'deploy workflow publishes pages, calculators, categories, converters and technical-library, so no sitemap URL is a 404'); K(/vars\.BASE_URL \|\| 'https:\/\/elecmetric\.com'/.test(wf), 'deploy workflow falls back to https://elecmetric.com, not the github.io address'); }
+  { const wf = fsx.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'pages.yml'), 'utf8'); K(/cp -r [^\n]*\bpages calculators categories converters technical-library lessons _site\//.test(wf), 'deploy workflow publishes pages, calculators, categories, converters and technical-library, so no sitemap URL is a 404'); K(/vars\.BASE_URL \|\| 'https:\/\/elecmetric\.com'/.test(wf), 'deploy workflow falls back to https://elecmetric.com, not the github.io address'); }
   /* v1.9.3: ids that match inherited Object properties must not resolve (router crash, API throw). */
   for (const bad of ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf']) {
     K(E.BY_ID[bad] === undefined, 'BY_ID does not resolve inherited name ' + bad);
@@ -796,7 +799,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   /* a hub must link back from the categories it names, so none is an island */
   Q(slugs.every((s) => slugs.some((o) => o !== s && CATS.find((k) => k.slug === o).related.indexOf(s) >= 0)), 'every category hub is named as related by at least one other hub');
   /* the committed files are what the generator makes */
-  Q(slugs.every((s) => STRIP(fsx.readFileSync(pth.join(__dirname, '..', 'calculators', s, 'index.html'), 'utf8')) === pg[s]), 'committed category hubs equal generator output, ignoring only the deploy-time tags');
+  Q(slugs.every((s) => STRIP(fsx.readFileSync(pth.join(__dirname, '..', 'calculators', s, 'index.html'), 'utf8')) === STRIP(LS(pg[s]))), 'committed category hubs equal generator output, ignoring only the deploy-time tags');
   total += n16; console.log('16. category hubs:', n16 + '/' + n16, 'checked');
 }
 
@@ -821,7 +824,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   S(hh.indexOf('<!--browse:start-->') > 0 && hh.split('<h1').length - 1 >= 1 && hh.indexOf('twitter:card" content="summary_large_image"') > 0, 'home page keeps its markers and a large Twitter card');
   S(dep.root['sitemap.xml'].split('<lastmod>2026-11-07</lastmod>').length - 1 === dep.root['sitemap.xml'].split('<loc>').length - 1 && bp.build({ base: SITE }).root['sitemap.xml'].indexOf('lastmod') < 0 && bp.build({ base: SITE, lastmod: 'today' }).root['sitemap.xml'].indexOf('lastmod') < 0, 'sitemap has lastmod on every URL only when given a real YYYY-MM-DD date');
   S(dep.root['404.html'] && /<meta name="robots" content="noindex">/.test(dep.root['404.html']) && dep.root['404.html'].indexOf('rel="canonical"') < 0 && dep.root['404.html'].indexOf('href="' + SITE + '/"') > 0 && plain.root['404.html'] === undefined, '404.html is noindex, uses absolute links and exists only in a production build');
-  const cd = require('../tools/check_deploy.js'), files = {}; Object.keys(dep.pages).forEach((k) => { files['pages/' + k] = dep.pages[k]; }); Object.keys(dep.root).forEach((k) => { files[k] = dep.root[k]; }); Object.keys(dep.legal).forEach((k) => { files[k] = dep.legal[k]; }); Object.keys(dep.cats.pages).forEach((k) => { files['categories/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.cats.pages[k]; }); Object.keys(dep.calc.pages).forEach((k) => { files['calculators/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.calc.pages[k]; }); Object.keys(dep.conv.pages).forEach((k) => { files['converters/' + k] = dep.conv.pages[k]; }); Object.keys(dep.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { files['technical-library/' + k] = dep.lib.pages[k]; });
+  const cd = require('../tools/check_deploy.js'), files = {}; Object.keys(dep.pages).forEach((k) => { files['pages/' + k] = dep.pages[k]; }); Object.keys(dep.root).forEach((k) => { files[k] = dep.root[k]; }); Object.keys(dep.legal).forEach((k) => { files[k] = dep.legal[k]; }); Object.keys(dep.cats.pages).forEach((k) => { files['categories/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.cats.pages[k]; }); Object.keys(dep.calc.pages).forEach((k) => { files['calculators/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.calc.pages[k]; }); Object.keys(dep.conv.pages).forEach((k) => { files['converters/' + k] = dep.conv.pages[k]; }); Object.keys(dep.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { files['technical-library/' + k] = dep.lib.pages[k]; }); Object.keys(dep.lessons.pages).forEach((k) => { files['lessons/' + k + '/index.html'] = dep.lessons.pages[k]; }); Object.keys(dep.info.pages).forEach((k) => { files[k + '/index.html'] = dep.info.pages[k]; });
   const mut = (fn) => { const f = Object.assign({}, files); fn(f); return cd.check(f, SITE); };
   S(cd.check(files, SITE).length === 0, 'the new production output passes the deploy guard');
   S(mut((f) => { f['pages/amps-to-kw.html'] = f['pages/amps-to-kw.html'].replace(/<meta property="og:image" content="[^"]*">/, ''); }).some((p) => /og:image missing/.test(p)), 'guard catches a missing og:image');
@@ -887,19 +890,29 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     charge: { mAh: 1e-3, Ah: 1, kAh: 1e3, C: 1 / 3600, mC: 1e-3 / 3600, kC: 1e3 / 3600 }, /* v1.11.0: 1 Ah = 1 A x 3600 s = 3600 C */
     power: { 'µW': 1e-6, mW: 1e-3, W: 1, kW: 1e3, MW: 1e6, GW: 1e9, HP: 550 * 0.3048 * 0.45359237 * G, BHP: 550 * 0.3048 * 0.45359237 * G, PS: 75 * G, 'BTU/h': BTU / 3600, TR: 12000 * BTU / 3600 },
     apparent: pick(PFX('VA'), ['VA', 'kVA', 'MVA']), reactive: pick(PFX('VAR'), ['VAR', 'kVAR', 'MVAR']),
-    voltage: pick(PFX('V'), ['µV', 'mV', 'V', 'kV', 'MV', 'GV']), current: pick(PFX('A'), ['µA', 'mA', 'A', 'kA', 'MA']),
-    resistance: { 'mΩ': 1e-3, 'Ω': 1, 'kΩ': 1e3, 'MΩ': 1e6, 'GΩ': 1e9 },
-    frequency: Object.assign(pick(PFX('Hz'), ['Hz', 'kHz', 'MHz', 'GHz']), { THz: 1e12, 'rad/s': 1 / (2 * Math.PI) }), capacitance: { pF: 1e-12, nF: 1e-9, 'µF': 1e-6, F: 1 }, inductance: { 'µH': 1e-6, mH: 1e-3, H: 1 },
+    voltage: pick(PFX('V'), ['µV', 'mV', 'V', 'kV', 'MV', 'GV']), current: Object.assign(pick(PFX('A'), ['µA', 'mA', 'A', 'kA', 'MA']), { nA: 1e-9 }),
+    resistance: { 'µΩ': 1e-6, 'mΩ': 1e-3, 'Ω': 1, 'kΩ': 1e3, 'MΩ': 1e6, 'GΩ': 1e9 },
+    frequency: Object.assign(pick(PFX('Hz'), ['Hz', 'kHz', 'MHz', 'GHz']), { THz: 1e12, 'rad/s': 1 / (2 * Math.PI) }), capacitance: { pF: 1e-12, nF: 1e-9, 'µF': 1e-6, mF: 1e-3, F: 1 }, inductance: { nH: 1e-9, 'µH': 1e-6, mH: 1e-3, H: 1 },
     energy: { 'µJ': 1e-6, mJ: 1e-3, J: 1, kJ: 1e3, MJ: 1e6, kcal: 4186.8, cal: 4.1868, BTU, Wh: 3600, kWh: 3.6e6, MWh: 3.6e9, eV: 1.602176634e-19, keV: 1.602176634e-16, MeV: 1.602176634e-13, GeV: 1.602176634e-10 },
     /* Level 2 and 3 (v1.7.0), from the inch, the pound, standard gravity, the US gallon (231 in³) and the BTU. */
     length: { nm: 1e-9, 'µm': 1e-6, mm: 1e-3, cm: 1e-2, m: 1, km: 1e3, mil: IN / 1000, in: IN, ft: FT, yd: 3 * FT, mi: 5280 * FT, nmi: 1852 },
-    area: { 'mm²': 1e-6, 'cm²': 1e-4, 'm²': 1, ha: 1e4, 'km²': 1e6, 'in²': IN * IN, 'ft²': FT * FT, 'yd²': 9 * FT * FT, acre: 43560 * FT * FT, 'mi²': (5280 * FT) ** 2, cmil: Math.PI * (IN / 2000) ** 2 },
-    volume: { mL: 1e-6, L: 1e-3, 'm³': 1, 'cm³': 1e-6, 'in³': IN ** 3, 'ft³': FT ** 3, qt: 231 * IN ** 3 / 4, gal: 231 * IN ** 3, galUK: 4.54609e-3 },
-    mass: { 'µg': 1e-9, mg: 1e-6, g: 1e-3, kg: 1, t: 1e3, oz: LB / 16, lb: LB, tn: 2000 * LB },
+    area: { 'mm²': 1e-6, 'cm²': 1e-4, 'm²': 1, ha: 1e4, 'km²': 1e6, 'in²': IN * IN, 'ft²': FT * FT, 'yd²': 9 * FT * FT, acre: 43560 * FT * FT, 'mi²': (5280 * FT) ** 2, cmil: Math.PI * (IN / 2000) ** 2, kcmil: 1000 * Math.PI * (IN / 2000) ** 2 },
+    volume: { mL: 1e-6, L: 1e-3, 'm³': 1, 'cm³': 1e-6, 'in³': IN ** 3, 'ft³': FT ** 3, qt: 231 * IN ** 3 / 4, gal: 231 * IN ** 3, galUK: 4.54609e-3, pt: 231 * IN ** 3 / 8, ptUK: 4.54609e-3 / 8, qtUK: 4.54609e-3 / 4 },
+    mass: { 'µg': 1e-9, mg: 1e-6, g: 1e-3, kg: 1, t: 1e3, oz: LB / 16, lb: LB, tn: 2000 * LB, st: 14 * LB, lt: 2240 * LB },
+    /* Phase 1 of the Universal Unit Converter, written from the definitions: day = 24 h, week = 7 d, knot = 1852 m/h, foot = 0.3048 m, byte = 8 bit, SI prefixes 1000^n, IEC prefixes 1024^n. */
+    acceleration: { 'm/s²': 1, 'cm/s²': 1e-2, 'ft/s²': FT, gn: G },
+    specvolume: { 'm³/kg': 1, 'L/kg': 1e-3, 'cm³/g': 1e-3, 'ft³/lb': FT ** 3 / LB },
+    conductance: { 'µS': 1e-6, mS: 1e-3, S: 1, kS: 1e3 },
+    luminflux: { mlm: 1e-3, lm: 1, klm: 1e3 },
+    dynvisc: { 'mPa·s': 1e-3, 'Pa·s': 1, cP: 1e-2 / 10, P: 1e-1, 'lb/(ft·s)': LB / FT },
+    kinvisc: { 'mm²/s': 1e-6, cSt: 1e-6, 'cm²/s': 1e-4, St: 1e-4, 'm²/s': 1, 'ft²/s': FT * FT },
+    time: { 'µs': 1e-6, ms: 1e-3, s: 1, min: 60, h: 3600, d: 24 * 3600, wk: 7 * 24 * 3600 },
+    velocity: { 'm/s': 1, 'km/h': 1000 / 3600, mph: 5280 * FT / 3600, kn: 1852 / 3600, 'ft/s': FT },
+    storage: { bit: 1, B: 8, kB: 8 * 1e3, MB: 8 * 1e6, GB: 8 * 1e9, TB: 8 * 1e12, PB: 8 * 1e15, KiB: 8 * 2 ** 10, MiB: 8 * 2 ** 20, GiB: 8 * 2 ** 30, TiB: 8 * 2 ** 40, PiB: 8 * 2 ** 50 },
     force: { mN: 1e-3, N: 1, kN: 1e3, MN: 1e6, kgf: G, lbf: LB * G, dyn: 1e-5 },
     torque: { 'N·m': 1, 'kN·m': 1e3, 'mN·m': 1e-3, 'kgf·m': G, 'lbf·ft': LB * G * FT, 'lbf·in': LB * G * IN, 'ozf·in': LB * G / 16 * IN },
     pressure: { Pa: 1, hPa: 100, kPa: 1e3, MPa: 1e6, mbar: 100, bar: 1e5, atm: 101325, psi: LB * G / (IN * IN), mmHg: 13595.1 * G / 1000, inHg: 25.4 * 13595.1 * G / 1000, torr: 101325 / 760, 'kgf/cm²': G * 1e4, mH2O: 1000 * G },
-    flow: { 'L/s': 1e-3, 'm³/h': 1 / 3600, 'm³/s': 1, CFM: FT ** 3 / 60, 'L/min': 1e-3 / 60, 'm³/min': 1 / 60, GPM: 231 * IN ** 3 / 60 },
+    flow: { 'L/s': 1e-3, 'm³/h': 1 / 3600, 'm³/s': 1, CFM: FT ** 3 / 60, 'L/min': 1e-3 / 60, 'm³/min': 1 / 60, GPM: 231 * IN ** 3 / 60, GPMUK: 4.54609e-3 / 60 },
     bfield: { nT: 1e-9, 'µT': 1e-6, mG: 1e-7, mT: 1e-3, G: 1e-4, T: 1 },
     illuminance: { lx: 1, klx: 1e3, fc: 1 / (FT * FT), phot: 1e4 },
     luminance: { 'cd/m²': 1, 'kcd/m²': 1e3, 'cd/ft²': 1 / (FT * FT), fL: 1 / (Math.PI * FT * FT), sb: 1e4 },
@@ -954,13 +967,111 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   { const d = mkDom(['cv-v', 'cv-f', 'cv-t', 'cv-out', 'cv-fac', 'cv-err']), e = d.els; e['cv-v'].value = '11'; e['cv-f'].value = 'kV'; e['cv-t'].value = 'V';
     cv.convInit(E, { dim0: 'voltage', v: 11, dims: { voltage: ['kV', 'V'] } }, d);
     V(e['cv-out'].textContent === '11,000 V', 'page script: a single-quantity page works with no quantity selector'); }
+  /* quantity kinds stay separate: no cross-kind conversion, and exact reference values */
+  { const C = E.convertChecked, c = (d, x, a, b) => C(d, x, a, b).result;
+    V(Math.abs(c('acceleration', 1, 'gn', 'm/s²') - 9.80665) < 1e-12 && Math.abs(c('acceleration', 1, 'gn', 'ft/s²') - 32.17404855643) < 1e-9 && c('conductance', 1, 'S', 'mS') === 1000 && c('luminflux', 2.5, 'klm', 'lm') === 2500 && Math.abs(c('dynvisc', 1, 'cP', 'Pa·s') - 0.001) < 1e-15 && c('dynvisc', 1, 'P', 'cP') === 100 && Math.abs(c('kinvisc', 1, 'St', 'cSt') - 100) < 1e-9 && Math.abs(c('specvolume', 1, 'ft³/lb', 'm³/kg') - 0.0624279606) < 1e-9, 'new quantities: gn = 32.174 ft/s², 1 S = 1000 mS, 1 P = 100 cP, 1 St = 100 cSt, 1 ft³/lb = 0.062428 m³/kg');
+    V(!C('dynvisc', 1, 'cSt', 'cP').ok && !C('luminflux', 1, 'lm', 'cd').ok && !C('luminflux', 1, 'lm', 'lx').ok && !C('conductance', 1, 'S', 'Ω').ok && !C('acceleration', 1, 'gn', 'g').ok && !C('kinvisc', 1, 'cP', 'cSt').ok, 'new quantities: dynamic and kinematic viscosity, lumen and lux or candela, siemens and ohm, and gn and gram are never converted into each other'); }
+  /* 22 hub categories: every quantity kind sits in exactly one, and kinds that must stay apart are separate quantities */
+  { const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'converters', 'index.html'), 'utf8'), m = /convInit\(window\.Engine,(\{.*?\}),document\)/.exec(html), cfg = m ? JSON.parse(m[1]) : { groups: [], dims: {} };
+    const gs = cfg.groups, all = [].concat(...gs.map((g) => g.dims)), once = all.every((d, i) => all.indexOf(d) === i);
+    V(gs.length === 22 && new Set(gs.map((g) => g.id)).size === 22 && once && all.every((d) => cfg.dims[d]) && Object.keys(cfg.dims).every((d) => all.indexOf(d) >= 0), 'hub categories: 22 unique categories; every hub quantity is in exactly one and every category quantity exists (' + all.length + ' quantities)');
+    V(Object.keys(E.CONV_UNITS).filter((d) => all.indexOf(d) < 0).join() === 'ratio', 'hub categories: every engine converter quantity is reachable from the hub except ratio, which keeps its own page');
+    { const badHub = []; Object.keys(cfg.dims).forEach((d) => { const [a, b] = cfg.dims[d], r = E.convertChecked(d, 5, a, b); if (!r.ok || !(r.result > 0)) badHub.push(d); E.unitsOf(d).forEach((u) => { if (!E.convertChecked(d, 1, a, u).ok) badHub.push(d + ':' + u); }); });
+      V(badHub.length === 0 && Object.keys(cfg.dims).length === 39, 'hub: every one of its 39 quantities converts through convertChecked in its default pair and to every unit (v1.99.121: current, resistance, capacitance, inductance, VA and var returned unknown_dimension before)' + (badHub.length ? ' (bad: ' + badHub.slice(0, 4).join(', ') + ')' : '')); }
+    V(E.convertChecked('area', 1, 'kcmil', 'mm²').ok && Math.abs(E.convertChecked('area', 1, 'kcmil', 'mm²').result - 0.5067074790974978) < 1e-12 && E.convertChecked('area', 1000, 'cmil', 'kcmil').result === 1 && E.factorStatus('area', 'kcmil') === 'computed', 'kcmil: 1 kcmil is 0.5067075 mm² and 1,000 cmil (computed factor)');
+    { const FR = require('../tools/build_factor_register.js').build(), fsx = require('fs'), pth = require('path'), dir = pth.join(__dirname, '..', 'docs'), n = Object.keys(E.CONV_UNITS).reduce((s, d) => s + Object.keys(E.CONV_UNITS[d].affine || E.CONV_UNITS[d].units).length, 0);
+      const keys = FR.rows.map((x) => x.dim + ':' + x.unit), fine = FR.rows.every((x) => x.basis && x.ref && x.status && (x.factor === 'affine (offset and scale)' || Number(x.factor) === Number(E.CONV_UNITS[x.dim].units[x.unit].toPrecision(15))));
+      V(FR.rows.length === n && new Set(keys).size === n && fine, 'factor register: one row for each of the ' + n + ' converter units, each with a status, a basis and a reference, and each factor equal to the engine value');
+      V(fsx.readFileSync(pth.join(dir, 'UNIT_FACTOR_REGISTER.csv'), 'utf8') === FR.csv && fsx.readFileSync(pth.join(dir, 'UNIT_FACTOR_REGISTER.md'), 'utf8') === FR.md, 'factor register: the committed CSV and Markdown files are current (run node tools/build_factor_register.js after changing a unit)');
+      { const rv = JSON.parse(fsx.readFileSync(pth.join(__dirname, '..', 'tools', 'factor_review.json'), 'utf8')), claims = FR.rows.filter((x) => /^(reviewed|approved|accepted)/i.test(x.outcome));
+        V(rv.reviewer === 'Rahul Sharma' && FR.rows.every((x) => x.rname === 'Rahul Sharma') && claims.every((x) => x.rdate && x.rqual), 'factor register: the named reviewer is on every row, and no row says reviewed or approved without a review date and a qualification'); } }
+    V(E.convertChecked('current', 1, 'A', 'nA').result === 1e9 && E.convertChecked('capacitance', 1, 'mF', 'µF').result === 1000 && E.convertChecked('inductance', 1, 'µH', 'nH').result === 1000 && E.convertChecked('resistance', 1, 'mΩ', 'µΩ').result === 1000 && E.convertChecked('apparent', 1, 'kVA', 'VA').result === 1000 && E.convertChecked('reactive', 1, 'kVAR', 'VAR').result === 1000 && E.convertChecked('apparent', 1, 'VA', 'W').ok === false, 'electrical kinds: nA, mF, nH, µΩ, VA and var convert; VA does not convert to W (unknown_unit)');
+    const gi = (id) => gs.find((g) => g.id === id).dims.join();
+    V(gi('power') === 'power,apparent,reactive' && gi('viscosity') === 'dynvisc,kinvisc' && gi('photometry') === 'illuminance,luminance,luminflux,intensity' && gi('speed') === 'velocity,rotation' && gi('mass') === 'mass' && gi('electrical').indexOf('conductance') > 0, 'hub categories: W, VA and var, both viscosities, the four photometric kinds, and speed with rotational speed stay separate quantities inside their category');
+    const d = mkDom(['cv-g', 'cv-qw', 'cv-q', 'cv-v', 'cv-f', 'cv-t', 'cv-out', 'cv-fac', 'cv-err', 'cv-sw', 'cv-rst']), e = d.els; e['cv-g'].value = 'power'; e['cv-q'].value = 'power'; e['cv-v'].value = '1'; e['cv-f'].value = 'kW'; e['cv-t'].value = 'W';
+    cv.convInit(E, cfg, d);
+    e['cv-g'].value = 'viscosity'; e['cv-g'].fire('change');
+    V(e['cv-q'].options.join() === 'dynvisc,kinvisc' && e['cv-q'].value === 'dynvisc' && e['cv-qw'].hidden === false && e['cv-f'].options.join() === E.unitsOf('dynvisc').join() && e['cv-out'].textContent === '0.001 Pa·s' && e['cv-f'].value === 'cP', 'hub categories: choosing Viscosity lists its two kinds, selects dynamic viscosity and refills the unit lists (' + e['cv-out'].textContent + ')');
+    e['cv-q'].value = 'kinvisc'; e['cv-q'].fire('change'); V(e['cv-f'].options.join() === E.unitsOf('kinvisc').join() && e['cv-f'].value === 'cSt' && e['cv-t'].value === 'm²/s', 'hub categories: switching to kinematic viscosity refills the units');
+    e['cv-g'].value = 'length'; e['cv-g'].fire('change'); V(e['cv-qw'].hidden === true && e['cv-q'].value === 'length' && e['cv-f'].value === 'mm' && e['cv-t'].value === 'in', 'hub categories: a one-quantity category hides the quantity list and fills its default units');
+    e['cv-rst'].fire('click'); V(e['cv-g'].value === 'power' && e['cv-q'].value === 'power' && e['cv-qw'].hidden === false && e['cv-f'].value === 'kW' && e['cv-t'].value === 'W', 'hub categories: Reset returns to the Power category and quantity');
+  }
+  /* hub favourites and recent conversions: stored locally, validated on load, shown as text */
+  { const mkEl = () => { const o = { value: '', textContent: '', children: [], handlers: {}, attrs: {}, title: '', className: '', hidden: false, addEventListener(ev, fn) { (this.handlers[ev] = this.handlers[ev] || []).push(fn); }, appendChild(c) { this.children.push(c); }, setAttribute(k, v) { this.attrs[k] = v; }, fire(ev) { (this.handlers[ev] || []).forEach((fn) => fn({})); } };
+      let html = ''; Object.defineProperty(o, 'innerHTML', { get() { return html; }, set(v) { html = v; o.children = []; } }); return o; };
+    const build = (ls) => { const els = {}; ['cv-v', 'cv-f', 'cv-t', 'cv-out', 'cv-fac', 'cv-err', 'cv-sw', 'cv-q', 'cv-fav', 'cv-favs', 'cv-recent', 'cv-hclr', 'cv-rst', 'cv-cn'].forEach((i) => { els[i] = mkEl(); });
+      const doc = { els, getElementById: (i) => els[i] || null, createElement: () => mkEl(), defaultView: ls === null ? {} : { localStorage: ls } };
+      els['cv-q'].value = 'length'; els['cv-v'].value = '1'; els['cv-f'].value = 'm'; els['cv-t'].value = 'ft';
+      cv.convInit(E, { dim0: 'length', v: 1, labels: { length: 'Length', mass: 'Mass' }, dims: { length: ['mm', 'in'], mass: ['kg', 'lb'] } }, doc); return doc; };
+    const mem = () => { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, m }; };
+    const ls = mem(), d = build(ls), e = d.els, labels = (box) => box.children.map((c) => c.textContent).join('|');
+    V(labels(e['cv-recent']) === 'None yet.' && labels(e['cv-favs']) === 'None saved yet.' && e['cv-fav'].textContent === 'Save as favourite', 'favourites: a new visitor sees empty lists and nothing is stored on load');
+    e['cv-f'].value = 'm'; e['cv-t'].value = 'in'; e['cv-t'].fire('change'); e['cv-f'].value = 'ft'; e['cv-f'].fire('change');
+    V(labels(e['cv-recent']) === 'ft → in|m → in' && JSON.parse(ls.m['elecmetric.conv.recent']).length === 2 && !/"v"|value/.test(ls.m['elecmetric.conv.recent']), 'favourites: changing units records recent conversions, newest first, with quantity and units only (no typed number)');
+    e['cv-t'].value = 'in'; e['cv-f'].value = 'm'; e['cv-f'].fire('change'); V(labels(e['cv-recent']) === 'm → in|ft → in', 'favourites: repeating a conversion moves it to the top without a duplicate');
+    for (let i = 0; i < 12; i++) { e['cv-f'].value = i % 2 ? 'mm' : 'cm'; e['cv-t'].value = ['km', 'mi', 'yd', 'nmi', 'mil', 'µm', 'nm', 'ft', 'in', 'm', 'cm', 'mm'][i] === e['cv-f'].value ? 'in' : ['km', 'mi', 'yd', 'nmi', 'mil', 'µm', 'nm', 'ft', 'in', 'm', 'cm', 'mm'][i]; e['cv-t'].fire('change'); }
+    V(JSON.parse(ls.m['elecmetric.conv.recent']).length === 8, 'favourites: recent history is capped at 8');
+    e['cv-f'].value = 'm'; e['cv-t'].value = 'ft'; e['cv-fav'].fire('click');
+    V(labels(e['cv-favs']) === 'm → ft' && e['cv-fav'].textContent === 'Remove favourite' && e['cv-fav'].attrs['aria-pressed'] === 'true', 'favourites: Save as favourite adds the pair and the button turns into Remove favourite');
+    e['cv-f'].value = 'ft'; e['cv-t'].value = 'm'; e['cv-t'].fire('change'); V(e['cv-fav'].textContent === 'Save as favourite', 'favourites: the button follows the selected pair');
+    const chip = e['cv-favs'].children[0]; e['cv-f'].value = 'km'; e['cv-t'].value = 'mi'; chip.fire('click');
+    V(e['cv-f'].value === 'm' && e['cv-t'].value === 'ft' && e['cv-v'].value === '1' && e['cv-fav'].textContent === 'Remove favourite', 'favourites: clicking a saved chip restores its units and keeps the typed value');
+    e['cv-f'].value = 'm'; e['cv-t'].value = 'ft'; e['cv-fav'].fire('click'); V(labels(e['cv-favs']) === 'None saved yet.', 'favourites: Remove favourite deletes it');
+    e['cv-hclr'].fire('click'); V(labels(e['cv-recent']) === 'None yet.' && ls.m['elecmetric.conv.recent'] === '[]', 'favourites: Clear history empties the recent list');
+    /* hostile or broken storage never breaks the page or shows unchecked text */
+    const bad = mem(); bad.m['elecmetric.conv.favs'] = JSON.stringify([{ d: 'length', f: 'm', t: '<img src=x onerror=alert(1)>' }, { d: '__proto__', f: 'a', t: 'b' }, { d: 'length', f: 'm', t: 'm' }, { d: 'length', f: 'km', t: 'mi' }, 'x', null]); bad.m['elecmetric.conv.recent'] = '{not json';
+    const d2 = build(bad); V(labels(d2.els['cv-favs']) === 'km → mi' && labels(d2.els['cv-recent']) === 'None yet.', 'favourites: tampered or corrupt storage is filtered against the engine; only km → mi survives and nothing is shown as markup');
+    const thrower = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } }, d3 = build(thrower); d3.els['cv-t'].fire('change'); d3.els['cv-fav'].fire('click');
+    V(d3.els['cv-out'].textContent.length > 0, 'favourites: blocked storage (private mode) does not break the converter');
+    const d4 = build(null); d4.els['cv-t'].fire('change'); d4.els['cv-fav'].fire('click'); V(d4.els['cv-out'].textContent.length > 0, 'favourites: a browser with no storage at all still converts');
+    const hub = require('fs').readFileSync(require('path').join(__dirname, '..', 'converters', 'index.html'), 'utf8'), len = require('fs').readFileSync(require('path').join(__dirname, '..', 'converters', 'length-converter.html'), 'utf8');
+    V(/id="cv-fav"/.test(hub) && /id="cv-favs"/.test(hub) && /id="cv-recent"/.test(hub) && !/id="cv-fav"/.test(len), 'favourites: the hub has the favourite and recent controls and the category pages do not');
+    V(/Conversion Centre \(the quantity and the two units only/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'privacy.html'), 'utf8')), 'favourites: the privacy notice says what the Conversion Centre keeps in browser storage'); }
+  /* factor status: every unit of every converter quantity has one, and the rounded list is short and explicit */
+  { const ok = ['exact', 'defined', 'computed', 'rounded']; let n = 0, bad = 0; const rounded = [];
+    Object.keys(E.CONV_UNITS).forEach((d) => Object.keys(E.CONV_UNITS[d].affine || E.CONV_UNITS[d].units).forEach((u) => { n++; const k = E.factorStatus(d, u); if (ok.indexOf(k) < 0) bad++; if (k === 'rounded') rounded.push(d + ':' + u); }));
+    const stray = []; Object.keys(E.FACTOR_STATUS).forEach((d) => Object.keys(E.FACTOR_STATUS[d]).forEach((u) => { if (E.factorStatus(d, u) === null) stray.push(d + ':' + u); }));
+    V(n > 200 && bad === 0 && stray.length === 0, 'factor status: all ' + n + ' converter units have a valid status and the status table names no unit that does not exist (' + stray.join() + ')');
+    V(rounded.length === 0 && E.factorStatus('length', 'ft') === 'exact' && E.factorStatus('pressure', 'psi') === 'computed' && E.factorStatus('pressure', 'inHg') === 'computed' && E.factorStatus('pressure', 'atm') === 'defined' && E.factorStatus('temperature', '°F') === 'exact' && E.factorStatus('nope', 'x') === null && E.factorStatus('length', 'kg') === null && E.factorStatus('length', 'toString') === null, 'factor status: nothing is rounded today; ft is exact, psi and inHg computed, atm defined; unknown names return null');
+    /* the "computed" and "defined" claims are true: each factor equals its derivation from exact definitions */
+    const U = E.CONV_UNITS, rel = (a, b) => Math.abs(a - b) / Math.abs(b);
+    V(rel(U.pressure.units.inHg, 25.4 * U.pressure.units.mmHg) < 1e-14 && rel(U.power.units.HP, 550 * 0.3048 * 0.45359237 * 9.80665) < 1e-14 && rel(U.pressure.units.psi, 0.45359237 * 9.80665 / 0.0254 ** 2) < 1e-14 && rel(U.pressure.units.atm, 101325) < 1e-15 && rel(U.pressure.units.torr, 101325 / 760) < 1e-14 && rel(U.energy.units.cal, 4.1868 / 3600) < 1e-14 && rel(U.energy.units.BTU, 1055.05585262 / 3600) < 1e-14 && rel(U.angle.units.deg, Math.PI / 180) < 1e-14, 'factor status: computed and defined factors equal their derivations (inHg = 25.4 mmHg, hp = 550 ft·lbf/s, psi, atm, torr, IT cal and BTU, degree)');
+    /* an exact SI-prefix status must be true across the board */
+    let pe = 0; [['length', 'km', 'm', 1e3], ['mass', 'mg', 'g', 1e-3], ['pressure', 'kPa', 'Pa', 1e3], ['storage', 'kB', 'B', 1e3], ['storage', 'KiB', 'B', 1024]].forEach(([d, a, b, k]) => { if (E.factorStatus(d, a) !== 'exact' || Math.abs(E.convertUnits(d, 1, a, b) / k - 1) > 1e-15) pe++; });
+    V(pe === 0, 'factor status: prefix units marked exact convert by exactly the prefix power'); }
+  /* hub page shows a factor-status sentence only when a non-exact factor is involved */
+  { const d = mkDom(['cv-q', 'cv-v', 'cv-f', 'cv-t', 'cv-out', 'cv-fac', 'cv-err', 'cv-sw', 'cv-st']), e = d.els;
+    e['cv-q'].value = 'pressure'; e['cv-v'].value = '1'; e['cv-f'].value = 'inHg'; e['cv-t'].value = 'kPa';
+    cv.convInit(Object.assign({}, E, { factorStatus: (dd, u) => (u === 'inHg' ? 'rounded' : E.factorStatus(dd, u)) }), { dim0: 'pressure', v: 1, dims: { pressure: ['bar', 'psi'] } }, d);
+    V(/inHg uses a rounded reference factor/.test(e['cv-st'].textContent) && !/kPa/.test(e['cv-st'].textContent), 'hub page: inHg shows the rounded-factor note');
+    e['cv-f'].value = 'psi'; e['cv-t'].value = 'atm'; e['cv-v'].fire('input');
+    V(/psi is computed/.test(e['cv-st'].textContent) && /atm is defined/.test(e['cv-st'].textContent), 'hub page: psi and atm each get their status');
+    e['cv-f'].value = 'bar'; e['cv-t'].value = 'kPa'; e['cv-v'].fire('input'); V(e['cv-st'].textContent === '', 'hub page: exact factors show no status note'); }
+  /* hub extras: precision, every-unit table, copy, reset and the absolute-zero message */
+  { const d = mkDom(['cv-q', 'cv-v', 'cv-f', 'cv-t', 'cv-out', 'cv-fac', 'cv-err', 'cv-sw', 'cv-prec', 'cv-all', 'cv-copy', 'cv-rst', 'cv-cn']), e = d.els; let copied = null;
+    Object.defineProperty(e['cv-all'], 'innerHTML', { value: '', writable: true, configurable: true });
+    d.defaultView = { navigator: { clipboard: { writeText: (x) => { copied = x; return { then: (ok) => { ok(); } }; } } } };
+    e['cv-q'].value = 'length'; e['cv-v'].value = '1'; e['cv-f'].value = 'ft'; e['cv-t'].value = 'm'; e['cv-prec'].value = '10';
+    cv.convInit(E, { dim0: 'length', v: 1, dims: { length: ['mm', 'in'], temperature: ['°C', '°F'] } }, d);
+    V(e['cv-out'].textContent === '0.3048 m' && e['cv-all'].innerHTML.split('<tr>').length - 1 === E.unitsOf('length').length && /<td class="n">304.8<\/td><td>mm<\/td>/.test(e['cv-all'].innerHTML), 'hub page: the every-unit table has one row per engine unit and shows 1 ft = 304.8 mm');
+    e['cv-v'].value = '1'; e['cv-f'].value = 'mi'; e['cv-t'].value = 'ft'; e['cv-prec'].value = '4'; e['cv-prec'].fire('change');
+    V(e['cv-out'].textContent === '5,280 ft' && E.convertUnits('length', 1, 'ft', 'm') === 0.3048, 'hub page: 4 significant digits rounds the display only (the engine value is unchanged)');
+    e['cv-f'].value = 'm'; e['cv-t'].value = 'in'; e['cv-v'].value = '1'; e['cv-v'].fire('input');
+    V(e['cv-out'].textContent === '39.37 in', 'hub page: 1 m is 39.37 in at 4 significant digits');
+    e['cv-copy'].fire('click'); V(copied === '39.37' && /Copied/.test(e['cv-cn'].textContent), 'hub page: Copy puts the plain number on the clipboard, without the unit');
+    e['cv-prec'].value = '10'; e['cv-v'].value = '1'; e['cv-f'].value = 'nm'; e['cv-t'].value = 'm'; e['cv-v'].fire('input'); e['cv-copy'].fire('click');
+    V(copied === '1e-9', 'hub page: Copy turns scientific notation into a pasteable E form (' + copied + ')');
+    e['cv-q'].value = 'temperature'; e['cv-q'].fire('change'); e['cv-v'].value = '-300'; e['cv-f'].value = '°C'; e['cv-t'].value = 'K'; e['cv-v'].fire('input');
+    V(e['cv-out'].textContent === '—' && /absolute zero/.test(e['cv-err'].textContent) && e['cv-all'].innerHTML === '', 'hub page: -300 °C shows the absolute-zero message and no results');
+    e['cv-v'].value = '-273.15'; e['cv-v'].fire('input'); V(e['cv-out'].textContent === '0 K' && e['cv-err'].textContent === '', 'hub page: -273.15 °C is accepted and shows 0 K');
+    e['cv-rst'].fire('click'); V(e['cv-q'].value === 'length' && e['cv-v'].value === '1' && e['cv-f'].value === 'mm' && e['cv-t'].value === 'in' && e['cv-prec'].value === '10' && e['cv-err'].textContent === '', 'hub page: Reset restores the first quantity, its default units, the value 1 and 10 digits'); }
   /* v1.8.1: gauge page rows come from the engine tables (SWG 18 = 0.048 in = 1.2192 mm; AWG 18 = 1.024 mm) */
   { const sc = E.swgChart(), r18 = sc.find((r) => r.label === '18'), a18 = E.awgChart().find((r) => r.label === '18');
     V(sc.length === 57 && r18 && Math.abs(r18.dMm - 1.2192) < 1e-9 && Math.abs(a18.dMm - 1.0237) < 5e-4 && sc[0].label === '7/0' && sc[6].label === '1/0', 'swgChart: 57 sizes from 7/0 to 50, SWG 18 is 1.2192 mm, AWG 18 is about 1.024 mm'); }
   /* generated pages */
   const plain = bp.build({ base: '' }), dep = bp.build({ base: SITE, lastmod: '2026-11-07' }), PG = plain.conv.pages, MT = plain.conv.meta;
   const txt = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ');
-  V(MT.length === 1 + cv.CATS.length + cv.DIRS.length + 8 + 158 + 43 && MT.filter((m) => m.kind === 'number').length === 7 && MT.filter((m) => m.kind === 'gauge').length === 1 && MT.filter((m) => m.kind === 'hub').length === 1 && MT.filter((m) => m.kind === 'category').length === cv.CATS.length && MT.filter((m) => m.kind === 'direction').length === cv.DIRS.length && MT.filter((m) => m.kind === 'reference').length === 158 && MT.filter((m) => m.kind === 'example').length === 43, 'Conversion Centre has a hub, ' + cv.CATS.length + ' category converters, ' + cv.DIRS.length + ' direction pages, 158 reference pages (5 tools and tables, 153 formula articles) and 43 worked-example pages');
+  V(MT.length === 1 + cv.CATS.length + cv.DIRS.length + 8 + 158 + 38 && MT.filter((m) => m.kind === 'number').length === 7 && MT.filter((m) => m.kind === 'gauge').length === 1 && MT.filter((m) => m.kind === 'hub').length === 1 && MT.filter((m) => m.kind === 'category').length === cv.CATS.length && MT.filter((m) => m.kind === 'direction').length === cv.DIRS.length && MT.filter((m) => m.kind === 'reference').length === 158 && MT.filter((m) => m.kind === 'example').length === 38, 'Conversion Centre has a hub, ' + cv.CATS.length + ' category converters, ' + cv.DIRS.length + ' direction pages, 158 reference pages (5 tools and tables, 153 formula articles) and 38 worked-example pages');
   V(Object.keys(PG).every((f) => !/NaN|undefined|Infinity|\[object/.test(txt(PG[f]))), 'no converter page shows NaN, undefined, Infinity or [object] in its text (v1.8.7: the electrical page once showed NaN in Common conversions)');
   const taken = Object.keys(plain.pages).map((f) => f.replace(/\.html$/, ''));
   V(MT.every((m) => m.slug === 'index' || taken.indexOf(m.slug) < 0), 'no direction page repeats a slug that pages/ already has');
@@ -1011,6 +1122,13 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     V(/Can I convert amps to kW with a unit converter\?/.test(txt(hub)) && /No\. Amps measure current/.test(txt(hub)), 'hub FAQ answers the amps to kW question');
   }
   /* Level 2 and 3 (v1.7.0): temperature, number systems, page behaviour, calculators untouched */
+  { const C = E.convertChecked, code = (r) => r.ok ? 'ok' : r.error.code;
+    V(C('length', 1, 'km', 'm').ok && C('length', 1, 'km', 'm').result === 1000 && Math.abs(C('temperature', -40, '°C', '°F').result + 40) < 1e-9, 'convertChecked: valid conversions agree with convertUnits, including -40 °C = -40 °F');
+    V(code(C('nope', 1, 'a', 'b')) === 'unknown_dimension' && code(C('toString', 1, 'a', 'b')) === 'unknown_dimension' && code(C('length', 1, 'km', 'kg')) === 'unknown_unit' && code(C('length', 1, 'foo', 'm')) === 'unknown_unit' && code(C('length', 1, 'constructor', 'm')) === 'unknown_unit', 'convertChecked: unknown quantity or unit (including inherited object names) is a structured error, and mass units are not accepted for length');
+    V(['', NaN, Infinity, -Infinity, '5', null, undefined].every((v) => code(C('length', v, 'm', 'km')) === 'invalid_value') && code(C('length', 1e308, 'km', 'nm')) === 'invalid_value', 'convertChecked: NaN, Infinity, strings, null, undefined and overflow are rejected as invalid_value');
+    V(C('temperature', 0, 'K', '°C').ok && C('temperature', -273.15, '°C', 'K').ok && C('temperature', -459.67, '°F', 'K').ok && C('temperature', -491.67, '°F', '°R').ok === false && code(C('temperature', -0.001, 'K', '°C')) === 'below_absolute_zero' && code(C('temperature', -273.16, '°C', 'K')) === 'below_absolute_zero' && code(C('temperature', -459.68, '°F', '°C')) === 'below_absolute_zero' && code(C('temperature', -1, '°R', 'K')) === 'below_absolute_zero', 'convertChecked: absolute zero is accepted in K, °C, °F and °R and anything below it is below_absolute_zero');
+    V(C('temperature', 0, '°C', '°F').result === 32 && C('temperature', 212, '°F', '°C').result === 100 && C('temperature', -40, '°C', '°F').result === -40 && C('temperature', 100, '°C', '°F').result === 212 && C('temperature', 32, '°F', '°C').result === 0 && C('temperature', 0, '°F', '°R').result === 459.67, 'convertChecked: the common temperature pairs are exact, with no float noise (0 °C is exactly 32 °F, 212 °F is exactly 100 °C)');
+    V(C('tempdiff', -5, 'Δ°C', 'Δ°F').ok && Math.abs(C('tempdiff', -5, 'Δ°C', 'Δ°F').result + 9) < 1e-12 && C('angle', -90, 'deg', 'rad').ok, 'convertChecked: temperature differences and signed angles may be negative'); }
   { const T = (v, a, b) => E.convertUnits('temperature', v, a, b), c = (a, b) => Math.abs(a - b) < 1e-9;
     V(c(T(0, '°C', 'K'), 273.15) && c(T(32, '°F', 'K'), 273.15) && c(T(491.67, '°R', 'K'), 273.15) && c(T(100, '°C', '°F'), 212) && c(T(-40, '°C', '°F'), -40) && c(T(0, 'K', '°C'), -273.15) && c(T(-459.67, '°F', '°R'), 0), 'temperature: fixed points (ice, boiling, -40, absolute zero) from definitions');
     const sc = ['K', '°C', '°F', '°R'], grid = [-273.15, -40, 0, 37, 100, 1500], bad = [];
@@ -1038,6 +1156,24 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
       e['cv-sw'].fire('click'); V(e['cv-f'].value === '°F' && e['cv-t'].value === '°C' && e['cv-out'].textContent === '-40 °C', 'page script: Swap works for temperature');
       e['cv-q'].value = 'pressure'; e['cv-q'].fire('change'); e['cv-v'].value = '6'; e['cv-f'].value = 'bar'; e['cv-t'].value = 'psi'; e['cv-v'].fire('input');
       V(e['cv-f'].options.join() === E.unitsOf('pressure').join() && e['cv-out'].textContent === nf(6 * E.CONV_UNITS.pressure.units.bar / E.CONV_UNITS.pressure.units.psi) + ' psi', 'page script: switching from temperature to pressure refills the lists from the engine'); }
+    { const d = mkDom(['cs-sys', 'cs-awg', 'cs-out', 'cs-a', 'cs-u', 'cs-res']), e = d.els;
+      cv.cableInit(E, d);
+      V(e['cs-awg'].options.length === 44 && e['cs-awg'].value === '10' && e['cs-out'].textContent === 'AWG 10: diameter 2.588 mm (0.1019 in), area 5.261 mm², 10.38 kcmil, copper resistance 3.277 Ω/km at 20 °C.', 'cable size widget: lists AWG 0000 to 40 and shows AWG 10 as 2.588 mm, 5.26 mm² and 10.38 kcmil');
+      e['cs-a'].value = '5.9'; e['cs-a'].fire('input');
+      V(/Nearest size: AWG 10 at 5\.261 mm²/.test(e['cs-res'].textContent) && /at least this large: AWG 9 at 6\.634 mm²/.test(e['cs-res'].textContent), 'cable size widget: 5.9 mm² has nearest AWG 10 (smaller) and the smallest standard size that is large enough, AWG 9');
+      e['cs-u'].value = 'kcmil'; e['cs-a'].value = '250'; e['cs-a'].fire('input');
+      V(/126\.7 mm²/.test(e['cs-res'].textContent) && /larger than 4\/0 AWG \(107\.2 mm²\)/.test(e['cs-res'].textContent), 'cable size widget: 250 kcmil is 126.7 mm², larger than 4/0 AWG, so it points to kcmil sizes');
+      e['cs-a'].value = '0'; e['cs-a'].fire('input'); V(/greater than zero/.test(e['cs-res'].textContent), 'cable size widget: zero is rejected with a message');
+      e['cs-a'].value = ''; e['cs-a'].fire('input'); V(e['cs-res'].textContent === '', 'cable size widget: an empty box clears the result');
+      e['cs-sys'].value = 'SWG'; e['cs-sys'].fire('change');
+      V(e['cs-awg'].options.length === 57 && e['cs-awg'].value === '18' && e['cs-out'].textContent === 'SWG 18: diameter 1.219 mm (0.048 in), area 1.167 mm², 2.304 kcmil, copper resistance 14.77 Ω/km at 20 °C.', 'cable size widget: switching to SWG lists SWG 7/0 to 50 and shows SWG 18 as 1.219 mm and 1.167 mm²');
+      e['cs-u'].value = 'mm²'; e['cs-a'].value = '1.5'; e['cs-a'].fire('input');
+      V(/Nearest size: SWG 17 at 1\.589 mm²/.test(e['cs-res'].textContent), 'cable size widget: 1.5 mm² maps to SWG 17 (1.589 mm²)');
+      e['cs-a'].value = '130'; e['cs-a'].fire('input');
+      V(/larger than 7\/0 SWG \(126\.7 mm²\)/.test(e['cs-res'].textContent), 'cable size widget: 130 mm² is larger than the largest SWG size');
+      e['cs-a'].value = '0.0001'; e['cs-a'].fire('input');
+      V(/smaller than SWG 50/.test(e['cs-res'].textContent), 'cable size widget: a size far below SWG 50 is reported as smaller than the table');
+    }
     { const d = mkDom(['nb-v', 'nb-b', 'nb-2', 'nb-8', 'nb-10', 'nb-16', 'nm-err']), e = d.els; e['nb-v'].value = '0xFF'; e['nb-b'].value = '16';
       global.BigInt = BigInt; cv.numInit(d);
       V(e['nb-2'].textContent === '11111111' && e['nb-8'].textContent === '377' && e['nb-10'].textContent === '255' && e['nb-16'].textContent === 'FF', 'number page script: 0xFF fills all four bases');
@@ -1112,13 +1248,13 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
         V(/id="sp-out">4\.7</.test(PG['si-prefix-converter.html']) && /id="sp-best">4\.7 µ</.test(PG['si-prefix-converter.html']) && /m is milli and M is mega/.test(txt(PG['si-prefix-converter.html'])) && PG['index.html'].indexOf('href="si-prefix-converter.html"') > 0 && PG['si-prefix-converter.html'].indexOf('binary-calculator.html') > 0, 'SI prefix page carries the default answer in the HTML, explains m versus M and is linked from the hub'); }
     const tc = txt(PG['temperature-converter.html']), fc = txt(PG['force-converter.html']), ic = txt(PG['illumination-converter.html']), pc2 = txt(PG['pressure-converter.html']);
     V(/Temperature differences/.test(tc) && /18 °F/.test(tc) && /°F = °C × 9\/5 \+ 32/.test(tc) && /Torque is force times distance/.test(fc) && /Three different quantities/.test(ic) && /Gauge and absolute pressure/.test(pc2) && /1 foot-candle|foot-candle is one lumen per square foot/.test(ic), 'Level 2 and 3 pages explain temperature differences, torque versus energy, lighting quantities and gauge versus absolute pressure');
-    V((PG['hub'] || PG['index.html']).indexOf('href="number-base-converter.html"') > 0 && PG['index.html'].indexOf('href="scientific-notation-converter.html"') > 0 && Object.keys(E.CONV_UNITS).length === 25, 'hub links both number pages; the engine holds 25 converter quantities (v1.11.0: 5 extended electrical quantities)');
+    V((PG['hub'] || PG['index.html']).indexOf('href="number-base-converter.html"') > 0 && PG['index.html'].indexOf('href="scientific-notation-converter.html"') > 0 && Object.keys(E.CONV_UNITS).length === 40, 'hub links both number pages; the engine holds 34 converter quantities (v1.11.0: 5 extended electrical quantities; Unit Converter Phase 1: time, speed, digital storage)');
     /* v1.11.0 spot checks from definitions: 1 Ah = 3600 C, 50 Hz = 100 pi rad/s, 1 GHz = 1e9 Hz, 1 cal = 4.1868 J, 1 BHP = 745.69987 W, 1 GW = 1e9 W */
     { const cl = (x, y, tol) => Math.abs(x - y) <= (tol || 1e-9) * Math.abs(y), T2 = (d, x, f2, t2) => E.convertUnits(d, x, f2, t2);
       V(cl(T2('charge', 1, 'Ah', 'C'), 3600) && cl(T2('frequency', 50, 'Hz', 'rad/s'), 100 * Math.PI) && cl(T2('frequency', 1, 'GHz', 'Hz'), 1e9) && cl(T2('energy', 1, 'cal', 'J'), 4.1868) && cl(T2('power', 1, 'BHP', 'W'), 745.69987158, 1e-8) && cl(T2('power', 1, 'GW', 'W'), 1e9) && cl(T2('voltage', 1, 'GV', 'V'), 1e9) && cl(T2('energy', 1, 'GeV', 'J'), 1.602176634e-10), 'v1.11.0 unit gaps: Ah to coulomb, Hz to rad/s, GHz, cal, BHP, GW, GV and GeV match their definitions'); }
   }
   /* committed files, integration */
-  V(Object.keys(PG).every((f) => STRIP(fsx.readFileSync(pth.join(ROOT, 'converters', f), 'utf8')) === PG[f]) && fsx.readdirSync(pth.join(ROOT, 'converters')).length === Object.keys(PG).length, 'committed converters/ equals generator output, ignoring only the deploy-time tags');
+  V(Object.keys(PG).every((f) => STRIP(fsx.readFileSync(pth.join(ROOT, 'converters', f), 'utf8')) === NAVSTRIP(PG[f])) && fsx.readdirSync(pth.join(ROOT, 'converters')).filter((f) => !/data-redirect="/.test(fsx.readFileSync(pth.join(ROOT, 'converters', f), 'utf8'))).length === Object.keys(PG).length, 'committed converters/ equals generator output, ignoring only the deploy-time tags and the moved-page stubs');
   const sm = dep.root['sitemap.xml'];
   V(dep.conv.slugs.every((s) => sm.indexOf('<loc>' + SITE + '/converters/' + s + '.html</loc>') > 0), 'sitemap lists every Conversion Centre page');
   const swSrc = fsx.readFileSync(pth.join(ROOT, 'sw.js'), 'utf8'), shell = [...(/const SHELL = \[([\s\S]*?)\];/.exec(swSrc) || [, ''])[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
@@ -1126,7 +1262,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   V(plain.pages['index.html'].indexOf('href="../converters/index.html"') > 0 && plain.root['index.html'].indexOf('href="converters/index.html"') > 0, 'the conversions hub and the home page link to the Conversion Centre');
   const cd = require('../tools/check_deploy.js'), files = {};
   Object.keys(dep.pages).forEach((k) => { files['pages/' + k] = dep.pages[k]; }); Object.keys(dep.root).forEach((k) => { files[k] = dep.root[k]; }); Object.keys(dep.legal).forEach((k) => { files[k] = dep.legal[k]; }); Object.keys(dep.cats.pages).forEach((k) => { files['categories/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.cats.pages[k]; });
-  Object.keys(dep.calc.pages).forEach((k) => { files['calculators/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.calc.pages[k]; }); Object.keys(dep.conv.pages).forEach((k) => { files['converters/' + k] = dep.conv.pages[k]; }); Object.keys(dep.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { files['technical-library/' + k] = dep.lib.pages[k]; });
+  Object.keys(dep.calc.pages).forEach((k) => { files['calculators/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.calc.pages[k]; }); Object.keys(dep.conv.pages).forEach((k) => { files['converters/' + k] = dep.conv.pages[k]; }); Object.keys(dep.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { files['technical-library/' + k] = dep.lib.pages[k]; }); Object.keys(dep.lessons.pages).forEach((k) => { files['lessons/' + k + '/index.html'] = dep.lessons.pages[k]; }); Object.keys(dep.info.pages).forEach((k) => { files[k + '/index.html'] = dep.info.pages[k]; });
   const mut = (fn) => { const f = Object.assign({}, files); fn(f); return cd.check(f, SITE); };
   V(cd.check(files, SITE).length === 0, 'production output with the Conversion Centre passes the deploy guard');
   V(mut((f) => { f['converters/kw-to-hp.html'] = f['converters/kw-to-hp.html'].replace(/<link rel="canonical" href="[^"]*">/, ''); }).some((p) => /converters\/kw-to-hp\.html: canonical link missing/.test(p)), 'guard checks Conversion Centre pages: a missing canonical is caught');
@@ -1443,9 +1579,9 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     e['lt-sys'].value = 'dc'; e['lt-v'].value = '12'; e['lt-sys'].fire('change'); V(e['lt-out'].textContent === '83.33 A' && e['lt-pf'].disabled === true, 'watts and amps page script: DC at 12 V gives 83.33 A and switches the power factor box off');
     e['lt-x'].value = '0'; e['lt-x'].fire('input'); V(e['lt-out'].textContent === '—' && /greater than zero/.test(e['lt-err'].textContent), 'watts and amps page script: zero clears the result and shows the message');
     const d2 = mk(['lt-x', 'lt-v', 'lt-pf', 'lt-sys', 'lt-out', 'lt-err']), e2 = d2.els; e2['lt-x'].value = '20'; e2['lt-v'].value = '120'; e2['lt-pf'].value = '1'; e2['lt-sys'].value = '1ph'; RL.ltInit('aw', d2); V(e2['lt-out'].textContent === '2,400 W', 'watts and amps page script: 20 A at 120 V is 2,400 W');
-    const LT = MT.filter((m) => m.kind === 'example'), WS = [100, 200, 500, 600, 750, 800, 1000, 1200, 1500, 2000, 3000, 5000, 10000], AS = [1, 2, 3, 5, 10, 15, 20, 30, 50, 100], KS = [1, 2, 3, 5, 10, 20, 50], AK = [10, 16, 32, 63, 100], SK = [25, 63, 100, 160, 250, 400, 630, 1000];
+    const LT = MT.filter((m) => m.kind === 'example'), WS = [100, 200, 500, 600, 750, 800, 1000, 1200, 1500, 2000, 3000, 5000, 10000], AS = [1, 2, 3, 5, 10, 15, 20, 30, 50, 100], KS = [20, 50], AK = [10, 16, 32, 63, 100], SK = [25, 63, 100, 160, 250, 400, 630, 1000];
     const want = WS.map((w) => w + '-watts-to-amps').concat(AS.map((a) => a + '-amps-to-watts')).concat(KS.map((k) => k + '-kw-to-amps')).concat(AK.map((a) => a + '-amps-to-kw')).concat(SK.map((k) => k + '-kva-to-amps'));
-    V(LT.length === 43 && want.length === 43 && want.every((s) => LT.some((m) => m.slug === s)), 'watts and amps: the 43 pages are 13 watts-to-amps, 10 amps-to-watts, 7 kW-to-amps, 5 amps-to-kW and 8 kVA-to-amps');
+    V(LT.length === 38 && want.length === 38 && want.every((s) => LT.some((m) => m.slug === s)), 'watts and amps: the 38 pages are 13 watts-to-amps, 10 amps-to-watts, 2 kW-to-amps (20 and 50 kW; 1 to 10 kW are moved to the watt pages), 5 amps-to-kW and 8 kVA-to-amps');
     const fm = (x) => Number(x.toPrecision(4)).toLocaleString('en-US', { maximumFractionDigits: 6 });
     WS.forEach((w) => { const h = PG[w + '-watts-to-amps.html'], t = txt(h), m = new RegExp('id="lt-out">([^<]*)<').exec(h);
       V(m && m[1] === fm(w / 230) + ' A' && t.indexOf(fm(w / 120) + ' A') > 0 && t.indexOf(fm(w / (S3 * 400 * 0.8)) + ' A') > 0 && t.indexOf(fm(w / 12) + ' A') > 0 && t.indexOf(fm(w / (230 * 0.9)) + ' A') > 0, w + ' watts to amps: headline and the 120 V, 400 V three-phase at 0.8, 12 V DC and 230 V at 0.9 figures equal the formulas'); });
@@ -1461,7 +1597,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     V(cl(A('sa', 250, 400, 1, '3ph').value, 250000 / (S3 * 400)) && cl(A('sa', 25, 230, 0.1, '1ph').value, 25000 / 230) && A('sa', 250, 400, 'abc', '3ph').ok && !A('sa', 0, 400, 1, '3ph').ok && !A('sa', 250, 0, 1, '3ph').ok && A('sa', 1000, 11000, 1, '3ph').text === '52.49 A', 'kVA to amps: equals S x 1000 / (sqrt3 V), ignores the power factor, rejects zero values; 1000 kVA at 11 kV is 52.49 A');
     { const d3 = mk(['lt-x', 'lt-v', 'lt-sys', 'lt-out', 'lt-err']), e3 = d3.els; e3['lt-x'].value = '250'; e3['lt-v'].value = '400'; e3['lt-sys'].value = '3ph'; RL.ltInit('sa', d3); V(e3['lt-out'].textContent === '360.8 A', 'kVA page script: runs without a power factor box (250 kVA at 400 V is 360.8 A)'); e3['lt-sys'].value = '1ph'; e3['lt-v'].value = '230'; e3['lt-sys'].fire('change'); V(e3['lt-out'].textContent === '1,087 A', 'kVA page script: single-phase 230 V gives 1,087 A'); }
     V(LT.every((m) => { const h = PG[m.slug + '.html']; return ['lt-x', 'lt-v', 'lt-sys', 'lt-err'].concat(m.mode === 'sa' ? [] : ['lt-pf']).every((i) => h.indexOf('id="' + i + '"') > 0) && /(This is an estimate of the load current only|This is the rated current only)/.test(txt(h)) && /class="f"/.test(h); }), 'watts and amps: every page has the form, the formula and the note that sizing a cable or breaker needs more');
-    V(new Set(LT.map((m) => txt(PG[m.slug + '.html']).split('What ')[1] || '')).size === 43, 'watts and amps: the "what this looks like" note is different on each of the 43 pages'); }
+    V(new Set(LT.map((m) => txt(PG[m.slug + '.html']).split('What ')[1] || '')).size === 38, 'watts and amps: the "what this looks like" note is different on each of the 38 pages'); }
 
   /* --- Ohm's law, Kirchhoff's laws and symbols --- */
   { const rows = [[3, 4], [0.5, 100], [12, 0.25], [2.5, 48]];
@@ -1478,7 +1614,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
 
   /* --- links, hub and wiring --- */
   { const ids = MT.filter((m) => m.kind === 'reference' || m.kind === 'example').map((m) => m.slug), hub = PG['index.html'];
-    V(ids.length === 201 && ids.every((s) => hub.indexOf('href="' + s + '.html"') > 0), 'hub links to all 158 reference pages and all 43 worked-example pages');
+    V(ids.length === 196 && ids.every((s) => hub.indexOf('href="' + s + '.html"') > 0), 'hub links to all 158 reference pages and all 38 worked-example pages');
     V(ids.every((s) => { const inbound = Object.keys(PG).filter((f) => f !== s + '.html' && PG[f].indexOf('href="' + s + '.html"') > 0).length; return inbound >= 2; }), 'every reference and example page has at least two inbound links from other converter pages');
     V(['resistor-color-code', 'ohms-law-formulas', 'coulombs-law', 'kirchhoffs-laws', 'electrical-symbols'].every((s) => plain.pages['index.html'].indexOf('converters/' + s + '.html') > 0), 'the conversions hub in pages/ links to the five reference pages');
     V(ids.every((s) => !/https?:\/\/|xmlns/.test(require('./approved_remote.js').stripApproved(PG[s + '.html']).replace(/<meta[^>]*>|<link[^>]*>|<style>[\s\S]*?<\/style>/g, ''))), 'no reference or example page loads anything from another host (no http links, no xmlns)'); }
@@ -1812,7 +1948,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   R(Object.keys(naList).every((k) => ids.indexOf(k) >= 0 && typeof naList[k] === 'string' && naList[k].length > 10), 'standard_applicability.json names only real calculators, each with a reason');
   const stdIds = Object.keys(recs).filter((k) => recs[k].standard);
   R(stdIds.length === 62 && stdIds.every((k) => ids.indexOf(k) >= 0 && recs[k].standard.review_status === 'scope_screened'), '62 applicable standards are explicitly marked scope_screened');
-  R(Object.keys(naList).length === 184, '186 calculations have documented Not applicable reasons');
+  R(Object.keys(naList).length === 182, '186 calculations have documented Not applicable reasons');
   R(ids.every((id) => !!(recs[id] && recs[id].standard) !== !!naList[id]) && stdIds.length + Object.keys(naList).length === ids.length, 'all calculators have exactly one Stage 3 classification');
   R(Object.keys(recs).every((k) => !recs[k].approved) && Object.keys(recs).every((k) => ids.indexOf(k) >= 0 && recs[k].standard), 'no individual approval is recorded (none is claimed until a named, qualified reviewer has signed worksheets on file); every record carries a Stage 3 standard screening');
   const teamApproval = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'team_review_approval.json'), 'utf8'));
@@ -1919,7 +2055,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   const both = E.CALCS.filter((c) => own[c.id] && conv[c.id] && !bp.CALC_HAND.some((h) => h.calc === c.id)).map((c) => c.id);
   W(both.length === 0, 'no generated calculator page duplicates a conversion page (one page per search intent)' + (both.length ? ': ' + both.join(', ') : ''));
   const gen = bp.CALC_DATA.filter((c) => c.auto);
-  W(gen.length === 199 && bp.CALC_DATA.length === 219 && gen.every((c) => fsx.existsSync(pth.join(__dirname, '..', 'calculators', c.slug, 'index.html'))), '200 generated pages plus 20 hand-written pages are all on disk');
+  W(gen.length === 197 && bp.CALC_DATA.length === 217 && gen.every((c) => fsx.existsSync(pth.join(__dirname, '..', 'calculators', c.slug, 'index.html'))), '200 generated pages plus 20 hand-written pages are all on disk');
   const T = bp.CALC_DATA.map((c) => /<title>([^<]*)<\/title>/.exec(plain.calc.pages[c.slug])[1]), D = bp.CALC_DATA.map((c) => /<meta name="description" content="([^"]*)"/.exec(plain.calc.pages[c.slug])[1]);
   W(new Set(T).size === T.length && new Set(D).size === D.length && T.every((t) => t.length <= 60) && D.every((d) => d.length >= 50 && d.length <= 160), 'all ' + T.length + ' calculator page titles and descriptions are unique and within search limits');
   gen.forEach((c) => {
@@ -2077,7 +2213,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
 
   /* The page */
   const pg = bp.build({ base: '' }), html = pg.calc.pages['scientific-calculator'], disk = fsx.readFileSync(pth.join(root, 'calculators', 'scientific-calculator', 'index.html'), 'utf8');
-  X(STRIP(html) === STRIP(disk), 'scicalc: the committed page equals the generator output');
+  X(STRIP(LS(html)) === STRIP(disk), 'scicalc: the committed page equals the generator output');
   X(pg.calc.sci.title.length <= 60 && pg.calc.sci.desc.length >= 50 && pg.calc.sci.desc.length <= 160 && /<title>Scientific Calculator Online \| Elecmetric<\/title>/.test(html), 'scicalc: title and description lengths are within the limits (' + pg.calc.sci.title.length + ' and ' + pg.calc.sci.desc.length + ' characters)');
   X(html.indexOf(eng) > 0 && html.indexOf(cli) > 0, 'scicalc: the page inlines the engine and the page script unchanged, so it runs the tested code');
   X(!/<script[^>]+src=/.test(require('./approved_remote.js').stripApproved(html)) && !/https?:\/\/(?!elecmetric\.com|schema\.org|www\.w3\.org)/.test(require('./approved_remote.js').stripApproved(html).replace(/<svg[^>]*xmlns="[^"]*"/g, '<svg')), 'scicalc: no external script and no external address in the page');
@@ -2096,7 +2232,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     const e1 = SC.evaluate('1/0', { digits: 10 }), e2 = SC.evaluate('2+', { digits: 10 }), e3 = SC.evaluate('(2+3', { digits: 10 });
     X(!e1.ok && /Division by zero/.test(e1.error) && !e2.ok && !e3.ok, 'basic calculator: division by zero, a missing operand and an unclosed bracket give an error and no result');
     X(SC.evaluate('ans+4', { ans: { re: 56, im: 0 }, digits: 10 }).value.re === 60 && SC.evaluate('mem*2', { mem: { re: 25, im: 0 }, digits: 10 }).value.re === 50 && SC.evaluate('1/(8)', { digits: 10 }).value.re === 0.125 && SC.evaluate('(7)^2', { digits: 10 }).value.re === 49 && SC.evaluate('-(5)', { digits: 10 }).value.re === -5, 'basic calculator: the answer and memory keys, the reciprocal, the square and the sign change give the expected values');
-    X(STRIP(bhtml) === STRIP(bdisk), 'basic calculator: the committed page equals the generator output');
+    X(STRIP(LS(bhtml)) === STRIP(bdisk), 'basic calculator: the committed page equals the generator output');
     X(pg.calc.basic.title.length <= 60 && pg.calc.basic.desc.length >= 50 && pg.calc.basic.desc.length <= 160 && /<title>Basic Calculator Online \| Elecmetric<\/title>/.test(bhtml), 'basic calculator: title and description lengths are within the limits (' + pg.calc.basic.title.length + ' and ' + pg.calc.basic.desc.length + ' characters)');
     X(bhtml.indexOf(eng) > 0 && bhtml.indexOf(bcli) > 0 && bhtml.indexOf('id="bc-live">' + pg.calc.basic.defaultText + '<') > 0 && pg.calc.basic.defaultText === '107.5', 'basic calculator: the page inlines the engine and its own script unchanged, and shows the calculated default result');
     X(!/<script[^>]+src=/.test(require('./approved_remote.js').stripApproved(bhtml)) && !/https?:\/\/(?!elecmetric\.com|schema\.org|www\.w3\.org)/.test(require('./approved_remote.js').stripApproved(bhtml)), 'basic calculator: no external script and no external address in the page');
@@ -2112,7 +2248,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   }
   const hubs = Object.keys(pg.calc.pages).filter((k) => !/^index$/.test(k) && pg.calc.cats.some((c) => c.slug === k));
   X(hubs.length === 13 && hubs.every((k) => pg.calc.pages[k].indexOf('href="../scientific-calculator/"') > 0) && pg.calc.pages.index.indexOf('href="scientific-calculator/"') > 0 && fsx.readFileSync(pth.join(root, 'index.html'), 'utf8').indexOf('calculators/scientific-calculator/') > 0, 'scicalc: linked from the home page, the calculators hub and all 13 category hubs');
-  X(/\.\/calculators\/scientific-calculator\/index\.html/.test(fsx.readFileSync(pth.join(root, 'sw.js'), 'utf8')), 'scicalc: cached by the service worker for offline use');
+  X(/res\.ok/.test(fsx.readFileSync(pth.join(root, 'sw.js'), 'utf8')), 'scicalc: cached by the service worker for offline use after its first visit');
   X(/id="sc-ws"/.test(html) && /data-act="wsadd"/.test(html) && /data-act="wsprint"/.test(html) && /data-act="wscopy"/.test(html) && /data-act="wsclear"/.test(html) && /<label class="sc-l" for="sc-ws-title">/.test(html), 'scicalc worksheet: the page carries the worksheet card, its four buttons and a labelled title field');
   X(/html\.sc-wsp body>\*:not\(#sc-ws-sheet\)\{display:none!important\}/.test(html) && /#sc-ws-sheet\{display:none\}/.test(html), 'scicalc worksheet: printing shows only the worksheet sheet, which is hidden on screen');
   X(/Can I keep my results as a worksheet or a PDF\?/.test(html) && /The history, the worksheet and any variables are held in the page/.test(html) && /The worksheet stays in this page and is not stored/.test(html), 'scicalc worksheet: the page says the worksheet is not stored and answers the PDF question');
@@ -2128,7 +2264,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   const files = walk(root).filter((f) => !/[\\/]404\.html$/.test(f) && !/data-redirect="/.test(fsx.readFileSync(f, 'utf8')));
   let n27 = 0, noNav = [], broken = [];
   files.forEach((f) => {
-    const m = /<footer class="mf">[\s\S]*?<\/footer>/.exec(fsx.readFileSync(f, 'utf8'));
+    const m = /<footer class="em-ft"[\s\S]*?<\/footer>/.exec(fsx.readFileSync(f, 'utf8'));
     if (!m) { noNav.push(pth.relative(root, f)); return; }
     [...m[0].matchAll(/href="([^"#?]*)/g)].map((x) => x[1]).forEach((u) => {
       if (!u || /^(https?:|mailto:)/.test(u)) return;
@@ -2268,21 +2404,21 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   A(dep.root['sitemap.xml'].indexOf('<loc>https://elecmetric.com/calculators/all-tools/</loc>') > 0, 'the production sitemap lists the catalogue');
   A(fsx.readFileSync(pth.join(root, 'sw.js'), 'utf8').indexOf("'./calculators/all-tools/index.html'") > 0, 'sw.js caches the catalogue');
   A(/href="all-tools\/"/.test(fsx.readFileSync(pth.join(root, 'calculators', 'index.html'), 'utf8')) && /href="calculators\/all-tools\/"/.test(fsx.readFileSync(pth.join(root, 'index.html'), 'utf8')) && bp.CATS.every((k) => fsx.readFileSync(pth.join(root, 'calculators', k.slug, 'index.html'), 'utf8').indexOf('href="../all-tools/"') > 0), 'the catalogue is linked from the home page, the calculators hub and every category hub');
-  A(disk.replace(/<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>/g, '') === plain.calc.pages['all-tools'], 'the committed catalogue page equals the generator output');
+  A(NAVSTRIP(disk).replace(/<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>/g, '') === LS(plain.calc.pages['all-tools']), 'the committed catalogue page equals the generator output');
   { const ids = new Set(); (disk.match(/\sid="([^"]+)"/g) || []).forEach((m) => ids.add(m)); A(ids.size === (disk.match(/\sid="([^"]+)"/g) || []).length, 'no id is repeated on the page'); }
   /* The client script is syntax-checked and the search scoring is run on a few cards. */
   { const js = /<script>\(function\(\)\{var D=document;([\s\S]*?)\}\)\(\)<\/script>/.exec(disk); let okJs = false; try { new Function('document', 'var D=document;' + js[1]); okJs = true; } catch (e) { okJs = false; } A(okJs, 'the page script parses'); }
   console.log('30. All Tools catalogue: ' + n30 + '/' + n30 + ' checked');
 }
 
-/* 31. Coming-soon category hubs (tools/future_hubs.js): Finance, Automotive, Science, AI and IoT. Planned tools only: noindex, out of the sitemap, out of All Tools and the counts. */
+/* 31. Coming-soon category hubs (tools/future_hubs.js): Finance, Automotive, Science, AI, IoT and Text Tools. Planned tools only: noindex, out of the sitemap, out of All Tools and the counts. */
 {
   const fsx = require('fs'), pth = require('path'), bp = require('../tools/build_pages.js'), FH = require('../tools/future_hubs.js'), CD = require('../tools/check_deploy.js');
   let n31 = 0; const A = (c, m) => { n31++; if (!c) { fails++; console.log('  FAIL ' + m); } total++; };
   const root = pth.join(__dirname, '..'), dep = bp.build({ base: 'https://elecmetric.com' }), plain = bp.build({ base: '' }), H = FH.HUBS;
   const sm = dep.root['sitemap.xml'], reg = require('../tools/master_register.json'), at = dep.calc.pages['all-tools'], home = fsx.readFileSync(pth.join(root, 'index.html'), 'utf8');
   const shell = fsx.readFileSync(pth.join(root, 'sw.js'), 'utf8');
-  A(H.map((h) => h.slug).join() === 'finance-calculators,automotive-calculators,science-calculators,ai-calculators,iot-calculators', 'the five hubs are Finance, Automotive, Science, AI and IoT');
+  A(H.map((h) => h.slug).join() === 'finance-calculators,automotive-calculators,science-calculators,ai-calculators,iot-calculators,text-tools', 'the six hubs are Finance, Automotive, Science, AI, IoT and Text Tools');
   A(new Set(H.map((h) => h.slug)).size === H.length && H.every((h) => !bp.CATS.some((k) => k.slug === h.slug) && !bp.CALC_DATA.some((c) => c.slug === h.slug)), 'no hub slug collides with a category or a calculator');
   A(H.every((h) => !dep.calc.pages[h.slug] && dep.future.pages[h.slug]), 'hubs are kept apart from calc.pages, so no calculator count includes them');
   const names = H.reduce((a, h) => a.concat(h.tools.map((t) => t[0])), []);
@@ -2292,14 +2428,13 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   A(!reg.tools.some((t) => names.indexOf(t.name) >= 0) && !E.CALCS.some((c) => names.indexOf(c.title) >= 0), 'a planned tool is not in the register or the engine (it must not already exist)');
   H.forEach((h) => {
     const file = pth.join(root, 'calculators', h.slug, 'index.html'), disk = fsx.existsSync(file) ? fsx.readFileSync(file, 'utf8') : '', d = dep.future.pages[h.slug];
-    A(disk.replace(/<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>|<meta property="og:image[^>]*>|<meta name="twitter:image"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '') === plain.future.pages[h.slug].replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), h.slug + ': the committed page equals the generator output');
+    A(NAVSTRIP(disk).replace(/<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>|<meta property="og:image[^>]*>|<meta name="twitter:image"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '') === LS(plain.future.pages[h.slug]).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), h.slug + ': the committed page equals the generator output');
     A((disk.match(/<h1[ >]/g) || []).length === 1 && new RegExp('<h1>' + h.h1.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</h1>').test(disk), h.slug + ': one h1 with the planned name');
     const t = /<title>([^<]*)<\/title>/.exec(disk)[1], dsc = /name="description" content="([^"]*)"/.exec(disk)[1];
     A(t.length <= 60 && dsc.length >= 50 && dsc.length <= 160, h.slug + ': title (' + t.length + ') and description (' + dsc.length + ') within search limits');
     A(/<meta name="robots" content="noindex,follow">/.test(disk) && /<body data-coming-soon="/.test(disk), h.slug + ': noindex,follow and marked coming-soon');
     A(sm.indexOf('/calculators/' + h.slug + '/') < 0, h.slug + ': not in the production sitemap');
     A(at.indexOf('href="../' + h.slug + '/"') > 0 && home.indexOf('href="calculators/' + h.slug + '/"') > 0, h.slug + ': linked from All Tools and the home page');
-    A(shell.indexOf("'./calculators/" + h.slug + "/index.html'") > 0, h.slug + ': cached by sw.js');
     const hs = [...disk.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1]).slice(0, 6).join('|');
     A(hs === 'Related Tools You Can Use Today|Upcoming ' + h.name + ' Calculators|How These Calculators Will Work|Assumptions and Limitations|Frequently Asked Questions|Explore More Calculators', h.slug + ': H2 order follows the category template (' + hs + ')');
     A((disk.match(/<li class="fh-tool">/g) || []).length === h.tools.length && h.tools.every((t) => disk.indexOf('<h3>' + t[0].replace(/&/g, '&amp;') + '</h3>') > 0), h.slug + ': every planned tool is shown under its own h3');

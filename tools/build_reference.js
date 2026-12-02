@@ -319,12 +319,9 @@ function build(ctx) {
     50: 'a common rating for an electric range circuit in North America, at 240 V.',
     100: 'a common size for the supply to a small house or for a sub-board feeder.'
   };
+  /* v1.99.145: 1, 2, 3, 5 and 10 kW to amps were exact twins of 1,000, 2,000, 3,000, 5,000 and 10,000 W to amps (same engine, same answers). Their addresses now lead to the watt pages, see MOVED below. */
+  const MOVED = { '1-kw-to-amps': '1000-watts-to-amps', '2-kw-to-amps': '2000-watts-to-amps', '3-kw-to-amps': '3000-watts-to-amps', '5-kw-to-amps': '5000-watts-to-amps', '10-kw-to-amps': '10000-watts-to-amps' };
   const NOTE_K = {
-    1: 'about the load of a small room heater or a toaster.',
-    2: 'about the load of an electric kettle or a large hair dryer.',
-    3: 'about the element of a domestic water heater, or a small portable generator at full output.',
-    5: 'a larger water heater, a small electric oven or a mid-size inverter.',
-    10: 'a large electric shower, a small commercial oven or a 10 kW inverter or generator.',
     20: 'a motor of roughly 25 to 30 horsepower, or the load of a small workshop.',
     50: 'a fast DC electric vehicle charger, or the load of a small shop or workshop.'
   };
@@ -371,7 +368,7 @@ function build(ctx) {
     const tail = '<script>' + fns(L.ltCalc, L.ltInit) + '\nltInit(' + JSON.stringify(p.mode) + ', document);</script>';
     const rel = kw ? (wa ? [['../pages/kw-to-amps.html', 'kW to Amps Calculator'], ['../pages/kva-to-amps.html', 'kVA to Amps']] : [['../pages/amps-to-kw.html', 'Amps to kW Calculator'], ['../pages/kw-to-kva.html', 'kW to kVA']]) : wa ? [['../pages/watts-to-amps.html', 'Watts to Amps Calculator'], ['../pages/kw-to-amps.html', 'kW to Amps']] : [['../pages/amps-to-watts.html', 'Amps to Watts Calculator'], ['../pages/amps-to-kw.html', 'Amps to kW']];
     const same = lt.filter((o) => o.mode === p.mode), idx = same.findIndex((o) => o.slug === p.slug), nb = (o) => [o.slug + '.html', convNum(o.x) + (wa ? ' ' + U + ' to A' : ' A to ' + U)];
-    const near = [same[(idx + same.length - 1) % same.length], same[(idx + 1) % same.length], same[(idx + 2) % same.length]].map(nb);
+    const near = [same[(idx + same.length - 1) % same.length], same[(idx + 1) % same.length], same[(idx + 2) % same.length]].filter((o, i, a) => o.slug !== p.slug && a.indexOf(o) === i).map(nb);
     finish(p.slug, h1, desc, wrap(h1, desc, inner, faq, rel.concat(near, [[wa ? 'power-converter.html' : 'current-converter.html', wa ? 'Power Converter' : 'Current Converter']])), faq, tail, 'example');
     meta[meta.length - 1].mode = p.mode; meta[meta.length - 1].x = p.x;
   });
@@ -424,7 +421,7 @@ function build(ctx) {
     meta[meta.length - 1].article = true;
   });
 
-  return { pages, meta, lt };
+  return { pages, meta, lt, moved: MOVED };
 }
 
 module.exports = { build, SYMBOLS, QUANTITIES, OHM, g4 };

@@ -5,7 +5,7 @@ const SECTIONS = [
   { h2: 'Basic Mathematics Calculators', ids: ['basic-calculator', 'percentage-calculator', 'fraction-arithmetic', 'ratio-calculator', 'rounding-calculator', 'gcf-calculator', 'lcm-calculator'] },
   { h2: 'Algebra and Equation Calculators', ids: ['quadratic-solver', 'discriminant-calculator', 'exact-roots', 'simultaneous-equations', 'log-solver'] },
   { h2: 'Exponents, Powers and Roots', ids: ['exponent-calculator', 'exponent-laws-calculator', 'exponent-solver', 'square-root-calculator', 'nth-root-calculator', 'logarithm'] },
-  { h2: 'Probability and Statistics Calculators', ids: ['probability-calculator', 'permutations-combinations', 'binomial-distribution', 'mean-median-mode', 'standard-deviation', 'linear-regression'] }
+  { h2: 'Probability and Statistics Calculators', ids: ['probability-calculator', 'permutations-combinations', 'binomial-distribution', 'mean-median-mode', 'standard-deviation-calculator', 'linear-regression'] }
 ];
 const FORMULAS = [
   ['percentage-ratio-rounding-formulas.html', 'Percentage, Ratio and Rounding Formulas'],

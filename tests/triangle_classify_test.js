@@ -1,0 +1,54 @@
+/* Tests for solveClassify, classifyDetail and sidesTable in tools/triangle_engine.js (Triangle Calculator, Mode 06 Triangle Classification & Special Triangles)
+   against tests/classify_vectors.json (independent: gen_classify_vectors.py decides from exact integers and fractions, or 50-digit arithmetic for the tolerance rows),
+   the fixed cases in the Triangle Calculator CEO decision note, the documented tolerances, and the built page calculators/triangle-classification-calculator/index.html. */
+const T = require('../tools/triangle_engine.js'), V = require('./classify_vectors.json'), fs = require('fs'), path = require('path');
+let fail = 0, n = 0; const bad = (m) => { fail++; if (fail < 25) console.log('FAIL ' + m); };
+const ok = (c, m) => { n++; if (!c) bad(m); };
+const eq = (a, b, m) => { n++; if (String(a) !== String(b)) bad(m + ': got ' + a + ', expected ' + b); };
+const near = (a, b, m, rel) => { n++; rel = rel || 1e-9; if (!(Math.abs(a - b) <= rel * Math.abs(b) + 1e-300)) bad(m + ': got ' + a + ', expected ' + b); };
+const ids = (c) => c.special.map((s) => s.id).sort().join(',');
+// ---- 1. vectors ----
+V.sides.forEach((e, i) => { const tag = '[sides #' + i + ' ' + JSON.stringify(e.inp) + ']', r = T.solveClassify(Object.assign({ method: 'sides' }, e.inp)); if (!r.ok) { bad(tag + ' rejected ' + r.error); return; } const c = r.items[0].cls;
+  eq(c.side, e.side, 'side class ' + tag); eq(c.angle, e.angle, 'angle class ' + tag); eq(c.equalSidePairs.join(','), e.pairs.join(','), 'equal pairs ' + tag); eq(c.atLeastTwoEqual, e.two, 'at least two equal ' + tag); eq(ids(c), e.special.join(','), 'special ' + tag); eq(c.text, e.side + ' ' + e.angle.toLowerCase(), 'combined text ' + tag); });
+V.angles.forEach((e, i) => { const tag = '[angles #' + i + ' ' + JSON.stringify(e.inp) + ']', r = T.solveClassify(Object.assign({ method: 'angles', angleUnit: 'deg' }, e.inp)); if (!r.ok) { bad(tag + ' rejected ' + r.error); return; } const c = r.items[0].cls;
+  eq(c.side, e.side, 'side class from angles ' + tag); eq(c.angle, e.angle, 'angle class ' + tag); eq(c.equalAnglePairs.join(','), e.pairs.join(','), 'equal angle pairs ' + tag); eq(ids(c), e.special.join(','), 'special ' + tag); eq(c.hasSides, false, 'no sides known ' + tag); });
+V.coords.forEach((e, i) => { const tag = '[coords #' + i + ' ' + JSON.stringify(e.inp) + ']', r = T.solveClassify(Object.assign({ method: 'coords' }, e.inp)); if (!r.ok) { bad(tag + ' rejected ' + r.error); return; } const c = r.items[0].cls;
+  eq(c.side, e.side, 'side class ' + tag); eq(c.angle, e.angle, 'angle class ' + tag); eq(c.equalSidePairs.join(','), e.pairs.join(','), 'equal pairs ' + tag); eq(c.atLeastTwoEqual, e.two, 'at least two equal ' + tag); });
+V.tol.forEach((e, i) => { const tag = '[tol #' + i + ' ' + JSON.stringify(e.inp) + ' side ' + e.sideTol + ' angle ' + e.angTolDeg + ' deg]', r = T.solveClassify(Object.assign({ method: 'sides', sideTol: e.sideTol, angTol: e.angTolDeg * T.DEG }, e.inp)); if (!r.ok) { bad(tag + ' rejected ' + r.error); return; } const c = r.items[0].cls;
+  eq(c.side, e.side, 'side class ' + tag); eq(c.angle, e.angle, 'angle class ' + tag); eq(c.equalSidePairs.join(','), e.pairs.join(','), 'equal pairs ' + tag); });
+V.ineq.forEach((e) => { const tb = T.sidesTable(e.inp[0], e.inp[1], e.inp[2]), tag = '[ineq ' + e.inp + ']'; eq(tb.ok, e.ok, 'valid ' + tag); eq(tb.degenerate, e.degenerate, 'degenerate ' + tag); tb.rows.forEach((r, k) => { eq(r.pass, e.passes[k], 'row ' + k + ' pass ' + tag); eq(r.flat, e.flats[k], 'row ' + k + ' flat ' + tag); near(r.margin, e.margins[k], 'row ' + k + ' margin ' + tag, 1e-6); }); });
+// ---- 2. the CEO note ----
+const S = (o) => T.solveClassify(o), C = (o) => S(o).items[0].cls;
+eq(C({ method: 'sides', a: 5, b: 5, c: 5 }).text, 'Equilateral acute', 'equilateral is acute'); ok(C({ method: 'sides', a: 5, b: 5, c: 5 }).equiangular, 'equilateral is also equiangular'); ok(C({ method: 'sides', a: 5, b: 5, c: 5 }).atLeastTwoEqual, 'equilateral has at least two equal sides');
+eq(C({ method: 'sides', a: 5, b: 5, c: 8 }).text, 'Isosceles obtuse', 'isosceles obtuse 5-5-8'); eq(C({ method: 'sides', a: 5, b: 5, c: 6 }).text, 'Isosceles acute', 'isosceles acute 5-5-6'); eq(C({ method: 'sides', a: 2, b: 3, c: 4 }).text, 'Scalene obtuse', 'scalene obtuse'); eq(C({ method: 'sides', a: 4, b: 5, c: 6 }).text, 'Scalene acute', 'scalene acute');
+eq(C({ method: 'sides', a: 3, b: 4, c: 5 }).text, 'Scalene right', 'scalene right'); eq(C({ method: 'sides', a: 1, b: 1, c: Math.SQRT2 }).text, 'Isosceles right', 'isosceles right'); ok(ids(C({ method: 'sides', a: 1, b: 1, c: Math.SQRT2 })) === '45-45-90', 'isosceles right is the 45-45-90 shape');
+ok(ids(C({ method: 'sides', a: 1, b: Math.sqrt(3), c: 2 })) === '30-60-90', '1 : sqrt3 : 2 is the 30-60-90 shape'); eq(C({ method: 'sides', a: 1, b: Math.sqrt(3), c: 2 }).text, 'Scalene right', '30-60-90 is scalene right');
+let r = S({ method: 'sides', a: 1, b: 2, c: 3 }); eq(r.ok, false, '1 2 3 is not a triangle'); ok(/Degenerate/.test(r.error), 'degenerate message'); eq(r.ineq.degenerate, true, 'flagged degenerate'); eq(r.ineq.rows[0].pass, false, 'a + b > c fails'); eq(r.ineq.rows[1].pass, true, 'a + c > b passes');
+r = S({ method: 'sides', a: 1, b: 2, c: 4 }); ok(/Not a triangle/.test(r.error) && !r.ineq.degenerate, 'violation, not flat'); near(r.ineq.rows[0].margin, -1, 'margin -1');
+const kp = C({ method: 'sides', a: 6, b: 8, c: 10 }); ok(kp.special.some((s) => s.id === 'triple' && s.scale === 2), '6-8-10 is 2 x the 3-4-5 family'); eq(kp.triple.primitive, false, '6-8-10 not primitive'); ok(C({ method: 'sides', a: 0.3, b: 0.4, c: 0.5 }).special.some((s) => s.id === 'triple'), '0.3-0.4-0.5 is in the 3-4-5 family');
+ok(C({ method: 'sides', a: 13, b: 14, c: 15 }).special.some((s) => s.id === 'heronian'), '13-14-15 Heronian'); ok(!C({ method: 'sides', a: 4, b: 5, c: 6 }).special.some((s) => s.id === 'heronian'), '4-5-6 is not Heronian');
+// golden triangles
+ok(ids(C({ method: 'angles', A: 36, B: 72, angleUnit: 'deg' })) === 'golden', 'golden triangle'); ok(ids(C({ method: 'angles', A: 36, B: 36, angleUnit: 'deg' })) === 'gnomon', 'golden gnomon'); eq(C({ method: 'angles', A: 36, B: 36, angleUnit: 'deg' }).text, 'Isosceles obtuse', 'gnomon is isosceles obtuse');
+const phi = (1 + Math.sqrt(5)) / 2; ok(ids(C({ method: 'sides', a: 1, b: phi, c: phi })) === 'golden', 'sides 1, phi, phi form the golden triangle'); ok(ids(C({ method: 'sides', a: 1, b: Math.sqrt(phi), c: phi })).split(',').includes('kepler'), 'Kepler triangle 1 : sqrt(phi) : phi');
+// angles only
+r = S({ method: 'angles', A: 60, B: 60, C: 60, angleUnit: 'deg' }); eq(r.items[0].cls.text, 'Equilateral acute', 'three equal angles'); r = S({ method: 'angles', A: 30, B: 60, angleUnit: 'deg' }); eq(r.items[0].cls.text, 'Scalene right', 'two angles give the third'); ok(r.notes.some((m) => /Angle C = 180/.test(m)), 'third angle noted');
+r = S({ method: 'angles', A: 50, B: 60, C: 60, angleUnit: 'deg' }); eq(r.ok, false, 'total 170 refused'); ok(/must total 180/.test(r.error), 'total message'); r = S({ method: 'angles', A: 100, B: 80, angleUnit: 'deg' }); ok(!r.ok && /less than 180/.test(r.error), 'two angles total 180 refused'); r = S({ method: 'angles', A: 40, angleUnit: 'deg' }); ok(!r.ok && /at least two angles/.test(r.error), 'one angle refused');
+r = S({ method: 'angles', A: Math.PI / 2, B: Math.PI / 4, angleUnit: 'rad' }); eq(r.items[0].cls.text, 'Isosceles right', 'radians');
+// ---- 3. documented tolerances ----
+const near345 = { method: 'sides', a: 3, b: 4, c: 5.0005 }; eq(S(near345).items[0].cls.angle, 'Obtuse', 'exact tolerance: 3-4-5.0005 is obtuse'); r = S(Object.assign({ angTol: 0.1 * T.DEG }, near345)); eq(r.items[0].cls.angle, 'Right', 'angle tolerance 0.1 degree: right'); ok(r.items[0].differs, 'result differs from the exact classification'); eq(r.items[0].exact.angle, 'Obtuse', 'the exact class is kept alongside');
+r = S({ method: 'sides', a: 5, b: 5.004, c: 7, sideTol: 1e-3 }); eq(r.items[0].cls.side, 'Isosceles', 'side tolerance 0.1 %: 5 and 5.004 equal'); eq(S({ method: 'sides', a: 5, b: 5.004, c: 7 }).items[0].cls.side, 'Scalene', 'exact: 5 and 5.004 differ');
+near(C({ method: 'sides', a: 3, b: 4, c: 5 }).largest.angle, Math.PI / 2, 'largest angle of 3-4-5', 1e-14); eq(C({ method: 'sides', a: 3, b: 4, c: 5 }).largest.label, 'C', 'the right angle is C'); ok(Math.abs(C({ method: 'sides', a: 3, b: 4, c: 5 }).pyth.residual) < 1e-15, 'Pythagorean residual is zero for 3-4-5');
+eq(C({ method: 'sides', a: 3, b: 4, c: 5 }).angTol, 1e-9, 'default angle tolerance is 1e-9 radian'); eq(C({ method: 'sides', a: 3, b: 4, c: 5 }).sideTol, 1e-9, 'default side tolerance is 1e-9');
+eq(S({ method: 'sides', a: 3, b: 4, c: 5, angTol: 0.9 }).ok, false, 'absurd tolerance refused'); eq(S({ method: 'sides', a: 3, b: 4, c: 5, sideTol: -1 }).ok, false, 'negative tolerance refused');
+// SSA and the two-triangle case classify each triangle
+r = S({ method: 'any', a: 10, b: 12, A: 30, angleUnit: 'deg' }); eq(r.items.length, 2, 'SSA gives two triangles'); ok(r.items.every((x) => x.cls.angle === 'Obtuse'), 'both obtuse'); r = S({ method: 'any', a: 7, b: 9, C: 60, angleUnit: 'deg' }); eq(r.kind, 'SAS', 'case detected'); eq(r.items[0].cls.text, 'Scalene acute', 'SAS 7 9 60');
+r = S({ method: 'coords', x1: 0, y1: 0, x2: 4, y2: 0, x3: 0, y3: 3 }); eq(r.items[0].cls.text, 'Scalene right', 'points 3-4-5'); r = S({ method: 'coords', x1: 0, y1: 0, x2: 1, y2: 1, x3: 2, y3: 2 }); eq(r.ok, false, 'collinear points refused');
+// validation
+const refuse = (o, re, m) => { const z = S(o); eq(z.ok, false, 'refused: ' + m); ok(re.test(z.error || ''), 'message for ' + m + ': ' + z.error); };
+refuse({ method: 'sides', a: -1, b: 2, c: 2 }, /greater than zero/, 'negative'); refuse({ method: 'sides', a: 3, b: 4 }, /all three sides/, 'missing side'); refuse({ method: 'sides', a: 'x', b: 2, c: 2 }, /finite/, 'not a number'); refuse({ method: 'sides', a: 1e61, b: 1e61, c: 1e61 }, /supported range/, 'range'); refuse({ method: 'zzz' }, /Unknown method/, 'unknown');
+const page = path.join(__dirname, '..', 'calculators', 'triangle-classification-calculator', 'index.html');
+if (fs.existsSync(page)) { const h = fs.readFileSync(page, 'utf8');
+  ok(/<h1>Triangle Classification Calculator<\/h1>/.test(h) && (h.match(/<h1/g) || []).length === 1, 'one h1'); ok(/Content-Security-Policy/.test(h), 'CSP kept');
+  ok(h.indexOf(fs.readFileSync(path.join(__dirname, '..', 'tools', 'triangle_engine.js'), 'utf8').slice(0, 200)) > 0, 'engine inlined unchanged');
+  ok(!/https?:\/\/(?!www\.googletagmanager|www\.google-analytics|www\.w3\.org|region1|analytics\.google)/.test(h.replace(/<a [^>]*href="https?:[^"]*"/g, '')), 'no remote resources'); }
+console.log((fail ? 'FAILED ' + fail + ' of ' : 'ok: ') + n + ' classification checks'); process.exit(fail ? 1 : 0);

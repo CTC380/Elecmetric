@@ -1,7 +1,7 @@
 /* Shared mode strip for the Elecmetric Log Calculator (Modes 01 to 05).
    lm('universal') returns the HTML with that mode marked current. Only built modes are links: a link to a page that does not exist would fail the deploy guard.
    Modes still to build are shown as plain text, so a visitor can see the plan without a dead link. */
-const LIST = [['universal', 'logarithm', '01', 'Universal Log Calculator', true], ['antilog', 'antilog-calculator', '02', 'Antilog Calculator', true], ['solver', 'log-solver', '03', 'Missing Value Solver', true], ['rules', 'log-rules', '04', 'Logarithm Rules', true], ['engineering', 'engineering-logarithm', '05', 'Engineering Logarithmic', false]];
+const LIST = [['universal', 'logarithm', '01', 'Universal Log Calculator', true], ['antilog', 'antilog-calculator', '02', 'Antilog Calculator', true], ['solver', 'log-solver', '03', 'Missing Value Solver', true], ['rules', 'log-rules', '04', 'Logarithm Rules', true], ['engineering', 'engineering-logarithm', '05', 'Engineering Logarithmic', true]];
 const amp = (t) => t.replace(/&/g, '&amp;');
 module.exports = function (cur) {
   return '<nav class="fmodes" aria-label="Log Calculator modes"><span class="ns-l">Log Calculator</span>' + LIST.map((m) => m[4]

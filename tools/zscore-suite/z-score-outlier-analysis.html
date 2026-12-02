@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z-Score Outlier Analysis | Dataset Z-Scores, Histogram & Export</title>
+<meta name="description" content="Paste a dataset to get the mean, population or sample standard deviation, a z-score for every value, potential outliers at a threshold you choose, robust cross-checks, a histogram, a standardised distribution graph and CSV export.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find outliers with z-scores?","acceptedAnswer":{"@type":"Answer","text":"Standardise every value with z = (x − mean) / sd and flag the values whose |z| is greater than a threshold. Common thresholds are 2, 2.5 and 3. This page calculates the mean, the standard deviation and every z-score, and flags values beyond the threshold you set."}},{"@type":"Question","name":"Should I use the population or the sample standard deviation?","acceptedAnswer":{"@type":"Answer","text":"Use the population version (divide by n) when your data are the whole group you care about, and the sample version (divide by n − 1) when the data are a sample from a larger group. The z-scores differ slightly; the difference matters most for small datasets."}},{"@type":"Question","name":"Why did a value that looks extreme not get flagged?","acceptedAnswer":{"@type":"Answer","text":"A large outlier inflates the mean and the standard deviation, which shrinks its own z-score (masking). With n values the largest possible population z-score is √(n − 1), so a threshold of 3 cannot flag anything in fewer than 11 values. Compare the Tukey-fence and modified z-score columns, which are not distorted in the same way."}},{"@type":"Question","name":"What are the Tukey fences and the modified z-score?","acceptedAnswer":{"@type":"Answer","text":"Tukey fences flag values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR. The modified z-score is 0.6745 (x − median) / MAD and is flagged above 3.5. Both use the middle of the data instead of the mean, so one extreme value does not distort them much."}},{"@type":"Question","name":"Is a flagged value an error that I should delete?","acceptedAnswer":{"@type":"Answer","text":"Not automatically. A flag means the value is unusual compared with the rest. Check the measurement, the units and the source first. A real extreme value can be the most important observation in the data. The z-score rule also assumes roughly normal data, so look at the histogram."}}]},{"@type":"WebApplication","name":"Z-Score Outlier Analysis","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Dataset z-scores, outlier flags, robust cross-checks, histogram and export."}]}</script>
+<meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:relative}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style><style>:root{--curve:#043B79;--area:rgba(0,98,222,.28);--sh:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--cyan:#4DA3FF;--num:#FFB066;--curve:#8FC2FF;--area:rgba(77,163,255,.32);--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--ring:0 0 0 3px rgba(77,163,255,.34)}}
+:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--cyan:#4DA3FF;--num:#FFB066;--curve:#8FC2FF;--area:rgba(77,163,255,.32);--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--ring:0 0 0 3px rgba(77,163,255,.34)}
+html{-webkit-text-size-adjust:100%}
+.hero{background:linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);color:#fff;padding:26px 16px 30px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero .wrap{padding:0}
+.eyebrow{font:600 13px var(--display);letter-spacing:.09em;text-transform:uppercase;color:#FFB066;margin:0 0 6px}
+.hero p{margin:0;max-width:64ch;color:#DCE5F5}
+.grid>*{min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+label,.lab{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+.hint{font-weight:400;color:var(--muted)}
+input[type=text],select{width:100%;font:17px var(--mono);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);min-height:46px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+input[aria-invalid=true]{border-color:var(--err)}
+.field{margin:0 0 14px}
+.err{color:var(--err);font-size:14px;margin:4px 0 0;min-height:0}
+.seg{position:relative;display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0;pointer-events:none}
+.seg label{flex:1;margin:0;padding:10px 8px;text-align:center;cursor:pointer;font-weight:600;background:var(--field);border-right:1px solid var(--line)}
+.seg label:last-of-type{border-right:0}
+.seg input:checked+label{background:var(--navy);color:var(--on-navy)}
+.seg input:focus-visible+label{box-shadow:inset var(--ring)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:600 15px var(--body);padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px}
+button.primary{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+button:hover{border-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font-size:13px;padding:6px 12px;min-height:34px;border-radius:999px;color:var(--cyan)}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 18px;padding:16px;border-radius:12px;background:var(--gold-fill);border:1px solid var(--line);margin:0 0 14px}
+.big .k{font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.big .v{font:700 clamp(34px,7vw,52px)/1 var(--mono);color:var(--num);word-break:break-all}
+.big .s{flex:1 1 260px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+td.kv{font-family:var(--mono);text-align:right;overflow-wrap:anywhere}
+th.n{text-align:right}
+.tw{overflow-x:auto}
+ol.steps{padding-left:22px;margin:0}
+ol.steps li{margin:0 0 6px}
+.pill{display:inline-block;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);margin-left:8px;vertical-align:middle}
+svg.curve{width:100%;height:auto;display:block}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.empty{color:var(--muted);padding:26px 4px;text-align:center}
+.sr{position:absolute;left:-9999px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--field)}
+.mini .k{font:600 12px var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.mini .v{font:700 20px/1.2 var(--mono);color:var(--num);overflow-wrap:anywhere}
+.mini .s{font:14px var(--mono);color:var(--muted)}
+.mini.on{border-color:var(--cyan);box-shadow:var(--ring)}
+.ztab{border-collapse:collapse;font:13px var(--mono);width:100%;min-width:640px}
+.ztab th,.ztab td{padding:5px 6px;text-align:right;border:1px solid var(--line)}
+.ztab thead th{position:sticky;top:0;background:var(--navy);color:var(--on-navy);font:600 12px var(--mono);letter-spacing:0;text-transform:none;z-index:1}
+.ztab tbody th{background:var(--field);color:var(--ink);font:600 13px var(--mono);text-transform:none;letter-spacing:0;position:sticky;left:0}
+.ztab td{cursor:pointer}
+.ztab td:hover{background:var(--gold-fill)}
+.ztab td.hl{background:var(--orange);color:#04122B;font-weight:700}
+.ztab tr.rowhl th{background:var(--gold-fill)}
+.ztab thead th.colhl{background:var(--orange);color:#04122B}
+.zscroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:0 0 12px}
+.five .mini .v{font-size:15px}
+.five .mini.on{border-color:var(--cyan);box-shadow:var(--ring)}
+.pr{display:none}
+@media print{#ttitle,.hero,.card:not(.print-ok),.noprint,footer,.btns,.chips{display:none!important}
+.pr{display:block}
+.zscroll{max-height:none;overflow:visible;border:0}
+.ztab{font-size:10px;min-width:0}
+.ztab thead th{position:static;border-bottom:2px solid #000}
+.ztab td.hl,.ztab thead th.colhl{background:#fff;font-weight:400}
+.ztab tbody th{position:static}}
+textarea{width:100%;min-height:150px;font:15px/1.5 var(--mono);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+textarea[aria-invalid=true]{border-color:var(--err)}
+.ztab tr.flag td,.ztab tr.flag th{background:var(--gold-fill);font-weight:700}
+.ztab td{cursor:default}
+.ztab td.t{text-align:left}
+.six{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.six .mini .v{font-size:17px}
+.filebtn{display:inline-block}
+.filebtn input{position:absolute;left:-9999px}
+.filebtn span{display:inline-block;font:600 15px var(--body);padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;min-height:44px;line-height:22px}
+.filebtn input:focus-visible+span{box-shadow:var(--ring)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:4px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}</style>
+<style>.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{max-width:1060px}.wrap{max-width:none;margin:0;padding:0}.eyebrow{color:var(--gold)}.pill{color:var(--muted)!important;border-color:var(--line)!important}@media print{.fmodes{display:none}}</style></head>
+<body>
+<header><div class="w"><a class="brand" href="../../"><img src="../../logo.png" alt="Elecmetric" width="160" height="40"></a><nav><a href="../">Calculators</a><a href="../all-tools/">All Tools</a><a href="../../converters/index.html">Conversion Centre</a><a href="../../pages/index.html">Conversions</a><a href="../../technical-library/">Technical Library</a><a href="../../index.html#verification">How it is verified</a></nav></div></header>
+<main class="w"><div class="wrap"><p class="eyebrow">Statistics &middot; Z-Score &amp; Normal Distribution Analyzer <span class="pill" style="color:#DCE5F5;border-color:rgba(255,255,255,.35)">Mode 07 of 07</span></p><h1>Z-Score Outlier Analysis</h1><p class="lede">Paste a dataset and get the mean, standard deviation, a z-score for every value and the potential outliers at the threshold you choose, with robust cross-checks, a histogram, a standardised graph and export.</p><nav class="fmodes noprint" aria-label="Z-score modes"><span class="ns-l">Z-Score &amp; Normal</span><a class="chip" href="../z-score-calculator/">01 Raw to Z</a><a class="chip" href="../z-score-to-probability/">02 Z to Probability</a><a class="chip" href="../probability-to-z-score/">03 Probability to Z</a><a class="chip" href="../probability-between-two-values/">04 Between Two Values</a><a class="chip" href="../reverse-z-score-calculator/">05 Reverse Z</a><a class="chip" href="../z-table-calculator/">06 Z-Table</a><a class="chip on" href="../z-score-outlier-analysis/" aria-current="page">07 Outlier Analysis</a></nav>
+<section class="card noprint" aria-labelledby="in-h">
+<h2 id="in-h">Dataset</h2>
+<div class="grid"><div>
+<div class="field"><label for="data">Values <span class="hint">(commas, spaces, semicolons or new lines)</span></label><textarea id="data" spellcheck="false" aria-describedby="data-e">42, 45, 48, 50, 52, 54, 58, 90</textarea><p class="err" id="data-e" role="alert"></p></div>
+<div class="field"><span class="lab" id="kind-l">Standard deviation</span><div class="seg" role="radiogroup" aria-labelledby="kind-l"><input type="radio" name="kind" id="k-pop" value="population" checked><label for="k-pop">Population (&divide; n)</label><input type="radio" name="kind" id="k-smp" value="sample"><label for="k-smp">Sample (&divide; n &minus; 1)</label></div></div>
+<div class="row2"><div class="field"><label for="th">Outlier threshold, |z| &gt;</label><input type="text" id="th" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="th-e" value="2"><p class="err" id="th-e" role="alert"></p></div>
+<div class="field"><label for="dec">Decimal places</label><select id="dec"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></div></div>
+<div class="chips" aria-label="Thresholds"><button type="button" data-th="1.5">1.5</button><button type="button" data-th="2">2</button><button type="button" data-th="2.5">2.5</button><button type="button" data-th="3">3</button><button type="button" data-th="3.5">3.5</button></div>
+<div class="btns"><label class="filebtn"><input type="file" id="file" accept=".csv,.txt,.tsv,text/plain,text/csv"><span>Load a .csv / .txt file</span></label><button type="button" id="ex">Example with an outlier</button><button type="button" id="clear">Clear</button></div>
+<p class="note">Your data stay in this page; nothing is sent anywhere. Values can be decimals, fractions (3/2) or scientific notation (1.2e3). A comma separates values, so write 1250 rather than 1,250.</p>
+</div><div id="out" aria-live="polite"><p class="empty">Enter your data.</p></div></div>
+</section>
+
+<section class="card print-ok" id="stats" hidden>
+<h2>Summary statistics</h2>
+<p class="pr" id="prhead">Elecmetric Z-Score Outlier Analysis</p>
+<div class="tw"><table><thead><tr><th>Statistic</th><th class="n">Value</th></tr></thead><tbody id="stab"></tbody></table></div>
+<div id="notes"></div>
+</section>
+
+<section class="card print-ok" id="graphs" hidden>
+<h2>Graphs</h2>
+<div class="row2 noprint"><div class="field"><label for="bins">Histogram bins</label><select id="bins"><option value="auto" selected>Automatic (Sturges)</option><option>4</option><option>5</option><option>8</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div></div>
+<h3>Histogram with the normal curve</h3><div id="hist"></div>
+<div class="legend"><span><i style="background:var(--area)"></i>observed count</span><span><i style="background:none;border:2px solid var(--curve)"></i>normal curve expected from the mean and standard deviation</span><span><i style="background:var(--orange)"></i>threshold</span></div>
+<h3>Standardised distribution</h3><div id="std"></div>
+<div class="legend"><span><i style="background:var(--curve)"></i>within the threshold</span><span><i style="background:var(--orange)"></i>beyond the threshold</span><span><i style="background:var(--area)"></i>tail area beyond &plusmn;threshold</span></div>
+</section>
+
+<section class="card print-ok" id="tabcard" hidden>
+<h2>Z-score table</h2>
+<div class="row2 noprint"><div class="field"><label for="sort">Order</label><select id="sort"><option value="original" selected>Original order</option><option value="zAsc">z ascending</option><option value="zDesc">z descending</option><option value="absDesc">|z| largest first</option></select></div></div>
+<div class="btns noprint"><button type="button" class="primary" id="dl">Download CSV</button><button type="button" id="cpt">Copy table</button><button type="button" id="cps">Copy summary</button><button type="button" id="print">Print</button></div>
+<div class="zscroll" tabindex="0" role="region" aria-label="z-scores"><table class="ztab" id="ztab"></table></div>
+<p class="note" id="tnote"></p>
+</section>
+
+<section class="card noprint">
+<h2>How the outliers are flagged</h2>
+<p class="f">z = (x &minus; mean) / sd&nbsp;&nbsp;&nbsp; flag when |z| &gt; threshold<br>Tukey fences: below Q1 &minus; 1.5&middot;IQR or above Q3 + 1.5&middot;IQR<br>Modified z = 0.6745 (x &minus; median) / MAD, flag when |modified z| &gt; 3.5</p>
+<p>The z-score rule is the one you set. The two robust checks sit beside it as a cross-check: a single extreme value inflates the mean and the standard deviation, so it can hide itself from the z-score rule (<em>masking</em>). With n values no population z-score can exceed &radic;(n &minus; 1), which is why a threshold of 3 flags nothing in a dataset of fewer than 11 values.</p>
+<p><b>Important distinction.</b> A flagged value is a candidate to investigate, not proof of an error. The z-score rule assumes roughly normal data; check the histogram and the skewness before relying on it.</p>
+</section>
+<section class="card noprint"><h2>Frequently asked questions</h2>
+<details><summary>How do I find outliers with z-scores?</summary><p>Standardise every value with z = (x − mean) / sd and flag the values whose |z| is greater than a threshold. Common thresholds are 2, 2.5 and 3. This page calculates the mean, the standard deviation and every z-score, and flags values beyond the threshold you set.</p></details>
+<details><summary>Should I use the population or the sample standard deviation?</summary><p>Use the population version (divide by n) when your data are the whole group you care about, and the sample version (divide by n − 1) when the data are a sample from a larger group. The z-scores differ slightly; the difference matters most for small datasets.</p></details>
+<details><summary>Why did a value that looks extreme not get flagged?</summary><p>A large outlier inflates the mean and the standard deviation, which shrinks its own z-score (masking). With n values the largest possible population z-score is √(n − 1), so a threshold of 3 cannot flag anything in fewer than 11 values. Compare the Tukey-fence and modified z-score columns, which are not distorted in the same way.</p></details>
+<details><summary>What are the Tukey fences and the modified z-score?</summary><p>Tukey fences flag values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR. The modified z-score is 0.6745 (x − median) / MAD and is flagged above 3.5. Both use the middle of the data instead of the mean, so one extreme value does not distort them much.</p></details>
+<details><summary>Is a flagged value an error that I should delete?</summary><p>Not automatically. A flag means the value is unusual compared with the rest. Check the measurement, the units and the source first. A real extreme value can be the most important observation in the data. The z-score rule also assumes roughly normal data, so look at the histogram.</p></details>
+</section>
+</div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><footer class="mf"><div class="mf-w"><div class="mf-grid" role="navigation" aria-label="Site map"><div class="mf-col"><p class="mf-h"><a href="../../calculators/">Calculators</a></p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li></ul></div><div class="mf-col"><p class="mf-h"><a href="../../calculators/">Popular calculators</a></p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="mf-col"><p class="mf-h"><a href="../../converters/index.html">Conversions</a></p><ul><li><a href="../../pages/index.html">Electrical conversions</a></li><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li></ul></div><div class="mf-col"><p class="mf-h"><a href="../../converters/index.html">Formulas</a></p><ul><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li></ul></div><div class="mf-col"><p class="mf-h">Elecmetric</p><ul><li><a href="../../calculators/basic-calculator/">Basic Calculator</a></li><li><a href="../../calculators/scientific-calculator/">Scientific Calculator</a></li><li><a href="../../index.html#verification">How it is verified</a></li><li><a href="../../privacy.html">Privacy</a></li><li><a href="../../terms.html">Terms</a></li><li><a href="../../technical-library/">Technical Library</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="mf-legal">Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>Developed by Elecmetric. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><script>(function(){if(location.protocol!=="file:")return;document.addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;var m=/^([^?#]*)(.*)$/.exec(a.getAttribute("href"));if(!m[1]||/^[a-z][a-z0-9+.-]*:/i.test(m[1])||!/[/]$/.test(m[1]))return;e.preventDefault();location.href=m[1]+"index.html"+m[2]})})();</script><button type="button" class="totop" id="totop" aria-label="Back to top" tabindex="-1">↑ Top</button><script>(function(){var b=document.getElementById("totop");if(!b)return;var t=0;function u(){t=0;var on=(window.pageYOffset||document.documentElement.scrollTop)>400,bar=document.getElementById("bar"),h=bar&&bar.offsetHeight?bar.offsetHeight:0;b.classList.toggle("on",on);b.tabIndex=on?0:-1;b.style.bottom=h?"calc("+(h+16)+"px + env(safe-area-inset-bottom,0px))":"";}function q(){if(!t)t=requestAnimationFrame(u)}window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);b.addEventListener("click",function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})});u()})();</script></footer>
+<script>
+/* Elecmetric Normal Distribution Engine (shared by every Z-Score & Normal Distribution mode).
+   Standard normal: pdf, cdf (left tail), sf (right tail), central and two-tailed areas, area between two points, and the inverse cdf (quantile).
+   No hardcoded z-table. erfc is computed two ways that meet at |x| = 1.5:
+     |x| < 1.5   the all-positive series  erf(x) = 2/sqrt(pi) * exp(-x^2) * sum_{n>=0} 2^n x^(2n+1) / (1*3*5*...*(2n+1))   (no cancellation)
+     |x| >= 1.5  the continued fraction   erfc(x) = exp(-x^2)/sqrt(pi) * 1/(x + (1/2)/(x + 1/(x + (3/2)/(x + 2/(x + ...)))))   (evaluated by the modified Lentz method)
+   Tails are computed directly (never as 1 - cdf), so Phi(-8) = 6.2209605742717841e-16 keeps full relative accuracy, down to the double-precision limit (about z = -37.5).
+   logTail10(z) returns log10 of the one-sided tail beyond |z| and stays finite for any z (used when the tail underflows to 0).
+   invCdf(p): Acklam's rational approximation (relative error about 1e-9) followed by Halley refinement against the accurate tail functions, which gives full double precision
+   for 1e-300 < p < 1 - 1e-16.  invSf(p) is invCdf(1 - p) computed without cancellation.
+   Works in Node (module.exports) and in the browser (global NORM). */
+(function (root) {
+  'use strict';
+  var SQRT2 = Math.SQRT2, SQRT2PI = Math.sqrt(2 * Math.PI), SQRTPI = Math.sqrt(Math.PI), LN10 = Math.LN10;
+
+  /* ---- erf / erfc ---- */
+  function erfSeries(x) { /* |x| < 1.5 */
+    var term = x, sum = x, n = 0, x2 = x * x;
+    while (Math.abs(term) > 1e-18 * Math.abs(sum) && n < 200) { n++; term *= 2 * x2 / (2 * n + 1); sum += term; }
+    return 2 / SQRTPI * Math.exp(-x2) * sum;
+  }
+  /* continued fraction K = 1/(x + (1/2)/(x + 1/(x + (3/2)/(x + ...)))), x >= 1.5; returns the fraction part (without exp(-x^2)/sqrt(pi)) */
+  function erfcCF(x) {
+    var tiny = 1e-300, f = x, C = x, D = 0, k, a, delta;
+    if (f === 0) f = tiny;
+    for (k = 1; k < 2000; k++) {
+      a = k / 2;
+      D = x + a * D; if (D === 0) D = tiny;
+      C = x + a / C; if (C === 0) C = tiny;
+      D = 1 / D; delta = C * D; f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return 1 / f;
+  }
+  /* exp(-x^2) without the rounding error of forming x*x: split x = xh + (x - xh) with xh a multiple of 1/16 (so xh*xh is exact) */
+  function expNegSq(x) { var xh = Math.trunc(x * 16) / 16, d = (x - xh) * (x + xh); return Math.exp(-xh * xh) * Math.exp(-d); }
+  function erfc(x) {
+    if (x !== x) return NaN;
+    if (x === Infinity) return 0; if (x === -Infinity) return 2;
+    var ax = Math.abs(x), r;
+    if (ax < 1.5) { r = 1 - erfSeries(x); return r; }
+    if (ax > 27.3) r = 0; else r = expNegSq(ax) / SQRTPI * erfcCF(ax);
+    return x > 0 ? r : 2 - r;
+  }
+  function erf(x) { var ax = Math.abs(x); if (ax < 1.5) return erfSeries(x); var r = 1 - erfc(ax); return x < 0 ? -r : r; }
+
+  /* ---- standard normal ---- */
+  /* exp(-z^2/2) without the rounding error of forming z*z: z = zh + (z - zh) with zh a multiple of 1/16, so zh*zh is exact */
+  function expNegHalfSq(z) { var a = Math.abs(z), h = Math.trunc(a * 16) / 16, d = (a - h) * (a + h); return Math.exp(-h * h / 2) * Math.exp(-d / 2); }
+  var T = 2.1;  /* below T the erf series is used, from T up the Mills-ratio continued fraction */
+  /* Mills ratio continued fraction: Q(z) = phi(z) / (z + 1/(z + 2/(z + 3/(z + ...)))), z >= T. Returns 1/(z + 1/(z + ...)) by modified Lentz. */
+  function mills(z) {
+    var tiny = 1e-300, f = z, C = z, D = 0, k, delta;
+    for (k = 1; k < 3000; k++) {
+      D = z + k * D; if (D === 0) D = tiny;
+      C = z + k / C; if (C === 0) C = tiny;
+      D = 1 / D; delta = C * D; f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return 1 / f;
+  }
+  function pdf(z) { return expNegHalfSq(z) / SQRT2PI; }
+  function upper(a) { return expNegHalfSq(a) / SQRT2PI * mills(a); } /* Q(a) for a >= T */
+  function cdf(z) { /* P(Z <= z) */
+    if (z <= -T) return upper(-z);
+    if (z >= T) return 1 - upper(z);
+    return 0.5 * erfc(-z / SQRT2);
+  }
+  function sf(z) { /* P(Z >= z) */
+    if (z >= T) return upper(z);
+    if (z <= -T) return 1 - upper(-z);
+    return 0.5 * erfc(z / SQRT2);
+  }
+  function central(z) { var a = Math.abs(z); return a >= T ? 1 - 2 * upper(a) : erf(a / SQRT2); }      /* P(-|z| <= Z <= |z|) */
+  function twoTail(z) { var a = Math.abs(z); return a >= T ? 2 * upper(a) : erfc(a / SQRT2); }          /* P(|Z| >= |z|) */
+  /* area from 0 to |z|: P(0 <= Z <= |z|) */
+  function areaZeroTo(z) { var a = Math.abs(z); return a >= T ? 0.5 - upper(a) : 0.5 * erf(a / SQRT2); }
+  /* P(a < Z < b), a <= b, computed from whichever tails avoid cancellation */
+  function between(a, b) {
+    if (a > b) { var t = a; a = b; b = t; }
+    if (a >= 0) return sf(a) - sf(b);
+    if (b <= 0) return cdf(b) - cdf(a);
+    return 1 - cdf(a) - sf(b);
+  }
+  /* log10 of the one-sided tail P(Z >= |z|); finite for every z */
+  function logTail10(z) {
+    var a = Math.abs(z);
+    if (a < T) return Math.log(0.5 * erfc(a / SQRT2)) / LN10;
+    return (-a * a / 2 - Math.log(SQRT2PI) + Math.log(mills(a))) / LN10;
+  }
+
+  /* ---- inverse ---- */
+  var A = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  var B = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  var C = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  var D = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  function acklam(p) {
+    var q, r;
+    if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); return (((((C[0] * q + C[1]) * q + C[2]) * q + C[3]) * q + C[4]) * q + C[5]) / ((((D[0] * q + D[1]) * q + D[2]) * q + D[3]) * q + 1); }
+    if (p > 1 - 0.02425) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((C[0] * q + C[1]) * q + C[2]) * q + C[3]) * q + C[4]) * q + C[5]) / ((((D[0] * q + D[1]) * q + D[2]) * q + D[3]) * q + 1); }
+    q = p - 0.5; r = q * q;
+    return (((((A[0] * r + A[1]) * r + A[2]) * r + A[3]) * r + A[4]) * r + A[5]) * q / (((((B[0] * r + B[1]) * r + B[2]) * r + B[3]) * r + B[4]) * r + 1);
+  }
+  /* z such that P(Z <= z) = p, 0 < p < 1.  Works on the smaller tail so that p near 1 does not lose digits. */
+  function invCdf(p) {
+    if (!(p > 0 && p < 1)) { if (p === 0) return -Infinity; if (p === 1) return Infinity; return NaN; }
+    if (p === 0.5) return 0;
+    if (p > 0.5) return -invCdf(1 - p); /* 1 - p is exact for p >= 0.5 in binary floating point */
+    var z = acklam(p), i, e, u;
+    for (i = 0; i < 4; i++) { /* Halley step on f(z) = cdf(z) - p, z <= 0 so cdf is the accurate tail */
+      e = cdf(z) - p; u = e * SQRT2PI * Math.exp(z * z / 2);
+      var dz = u / (1 + z * u / 2);
+      z -= dz; if (Math.abs(dz) < 1e-16 * Math.max(1, Math.abs(z))) break;
+    }
+    return z;
+  }
+  /* z >= 0 such that P(0 <= Z <= z) = d, 0 < d < 1/2. Solves the area from the mean directly (Newton on 0.5 erf(z / sqrt 2), which is accurate for small z),
+     so d near 0 (or a left-tail probability near 1/2, a central probability near 0, a two-tailed probability near 1) keeps full relative accuracy instead of losing digits to 0.5 - d.
+     The area from the mean is concave and increasing, so Newton started at sqrt(2 pi) d (a lower bound) climbs monotonically to the root. */
+  function invZeroTo(d) {
+    if (!(d > 0 && d < 0.5)) return d === 0 ? 0 : NaN;
+    var z = SQRT2PI * d, i, dz, g;
+    for (i = 0; i < 60; i++) { g = 0.5 * erf(z / SQRT2); dz = (d - g) * SQRT2PI * Math.exp(z * z / 2); z += dz; if (Math.abs(dz) <= 1e-16 * z) break; }
+    return z;
+  }
+  /* z such that P(Z >= z) = p (right-tail probability) */
+  function invSf(p) { if (!(p > 0 && p < 1)) { if (p === 0) return Infinity; if (p === 1) return -Infinity; return NaN; } return -invCdf(p); }
+
+  root.NORM = {
+    erf: erf, erfc: erfc, pdf: pdf, cdf: cdf, sf: sf, central: central, twoTail: twoTail, areaZeroTo: areaZeroTo, between: between,
+    logTail10: logTail10, invCdf: invCdf, invSf: invSf, invZeroTo: invZeroTo
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.NORM;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+
+/* Elecmetric Z-Score Calculator: engine for Mode 01 (Raw Score to Z-Score).
+   z = (x - mean) / sd, with the mean and standard deviation read as population parameters (mu, sigma) or as sample statistics (x-bar, s).
+   Inputs are exact: decimals ("12.5", ".5", "1e-3"), fractions ("3/4", "-7/2"), mixed numbers ("1 1/2") and digit-grouped numbers ("1,250.5", "1,00,000") are read as rational numbers (BigInt),
+   so (0.3 - 0.1) / 0.1 is exactly 2, not 1.9999999999999998. z is rounded once, at the end, half away from zero, to the requested number of decimals.
+   The standard deviation must be strictly greater than zero. Probabilities and the percentile use the standard normal model (tools/normal_engine.js) and are labelled as such:
+   a z-score is a standardised distance and can be calculated for any data, but reading it as a percentile needs an approximately normal distribution.
+   Works in Node (module.exports, requires ./normal_engine.js) and in the browser (global ZS, after the global NORM). */
+(function (root) {
+  'use strict';
+  var N = (typeof require === 'function' && typeof module !== 'undefined' && module.exports) ? require('./normal_engine.js') : root.NORM;
+  var MAX_DIGITS = 300, MAX_EXP = 300, MIN_DEC = 0, MAX_DEC = 12;
+  var MINUS = /[\u2212\u2013\u2014\u2012]/g;
+
+  function fail(msg, field) { return { ok: false, error: msg, field: field || null }; }
+  function hint(msg) { return { ok: false, empty: true, error: msg, hint: msg }; }
+  function babs(a) { return a < 0n ? -a : a; }
+  function gcd(a, b) { a = babs(a); b = babs(b); while (b !== 0n) { var t = a % b; a = b; b = t; } return a; }
+  function norm(n, d) { if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d); if (g > 1n) { n /= g; d /= g; } return { n: n, d: d }; }
+  function pow10(k) { return 10n ** BigInt(k); }
+
+  /* Parse one number into a rational {n, d} (d > 0). Returns {ok:true, n, d, text} or an error object. */
+  function parseNumber(text, label) {
+    var s = String(text === undefined || text === null ? '' : text).replace(MINUS, '-').replace(/\u00a0/g, ' ').trim(), m;
+    if (s === '') return { ok: false, empty: true };
+    /* mixed number: 1 1/2, -2 3/4 */
+    if ((m = /^([+-]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(s))) {
+      if (BigInt(m[4]) === 0n) return fail('The denominator of a fraction cannot be zero (' + s + ').', label);
+      var wn = BigInt(m[2]) * BigInt(m[4]) + BigInt(m[3]); var r1 = norm(m[1] === '-' ? -wn : wn, BigInt(m[4]));
+      return { ok: true, n: r1.n, d: r1.d, text: s };
+    }
+    if ((m = /^([+-]?\d+)\s*\/\s*(\d+)$/.exec(s))) {
+      if (BigInt(m[2]) === 0n) return fail('The denominator of a fraction cannot be zero (' + s + ').', label);
+      var r2 = norm(BigInt(m[1]), BigInt(m[2])); return { ok: true, n: r2.n, d: r2.d, text: s };
+    }
+    /* digit grouping: 1,250.5 or 1,00,000 */
+    if (/^[+-]?\d{1,3}(,\d{2,3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
+    if ((m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(s)) && (m[2] !== '' || (m[3] !== undefined && m[3] !== ''))) {
+      var ip = m[2] || '', fp = m[3] || '', ex = m[4] ? parseInt(m[4], 10) : 0;
+      if (Math.abs(ex) > MAX_EXP) return fail('The exponent in \u201c' + s.slice(0, 30) + '\u201d is too large (limit \u00b1' + MAX_EXP + ').', label);
+      var digs = (ip + fp).replace(/^0+(?=\d)/, '');
+      if (digs.length > MAX_DIGITS) return fail('A number can have at most ' + MAX_DIGITS + ' digits.', label);
+      var num = BigInt(ip + fp === '' ? '0' : ip + fp), e10 = ex - fp.length, den = 1n;
+      if (e10 >= 0) num *= pow10(e10); else den = pow10(-e10);
+      if (m[1] === '-') num = -num;
+      var r3 = norm(num, den); return { ok: true, n: r3.n, d: r3.d, text: s };
+    }
+    if (/,/.test(s) && !/\//.test(s)) return fail('\u201c' + s.slice(0, 30) + '\u201d: use a point for the decimal mark, and commas only to group digits (1,250.5). Separate nothing else with commas.', label);
+    return fail('\u201c' + s.slice(0, 30) + '\u201d is not a number. Enter a decimal (12.5), a fraction (3/4) or a mixed number (1 1/2).', label);
+  }
+
+  /* rational -> double: both parts converted to the nearest double and divided (error about 1e-16 relative, and tiny values such as 1e-250 survive);
+     falls back to a 25-decimal expansion only when a part is too large for a double */
+  function ratToDouble(r) { var a = Number(r.n), b = Number(r.d); if (isFinite(a) && isFinite(b)) return a / b; return parseFloat(ratToFixed(r, 25, true)); }
+  /* Round the rational to `dec` decimals, half away from zero. With `raw` the sign is kept even when the result is zero. Returns a string. */
+  function ratToFixed(r, dec, raw) {
+    var neg = r.n < 0n, n = babs(r.n), scale = pow10(dec), q = (n * scale * 2n + r.d) / (2n * r.d); /* floor((2 n s + d) / 2d) = round half up */
+    var s = q.toString(); if (dec > 0) { while (s.length <= dec) s = '0' + s; s = s.slice(0, s.length - dec) + '.' + s.slice(s.length - dec); }
+    return (neg && (raw || q !== 0n) ? '-' : '') + s;
+  }
+  function ratText(r) { return r.d === 1n ? r.n.toString() : r.n + '/' + r.d; }
+  function plain(r) { /* a short readable form of an input rational */
+    if (r.d === 1n) return r.n.toString();
+    var d = r.d, t = 0, f = 0; while (d % 2n === 0n) { d /= 2n; t++; } while (d % 5n === 0n) { d /= 5n; f++; }
+    if (d === 1n) return ratToFixed(r, Math.max(t, f), true);
+    return ratText(r);
+  }
+  function sg(v) { return v > 0 ? '+' : v < 0 ? '\u2212' : ''; }
+  function ordinal(x) { var i = Math.floor(Math.abs(x)), t = i % 100, u = i % 10; return (t >= 11 && t <= 13) ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th'; }
+
+  /* Format a probability p (0..1) as a decimal and a percentage with `dec` decimals; very small values go to scientific notation. log10 is the optional log10 of p for values that underflow. */
+  function fmtProb(p, dec, log10) {
+    var decText, pctText, small = (p < 1e-6);
+    if (p === 0 && log10 !== undefined && isFinite(log10)) { /* the tail underflows a double: report it as mantissa x 10^exponent */
+      var e = Math.floor(log10), mant = Math.pow(10, log10 - e), m = mant.toFixed(Math.min(dec, 6));
+      if (m === '10.' + '0'.repeat(Math.min(dec, 6)) || m === '10') { m = (1).toFixed(Math.min(dec, 6)); e += 1; }
+      return { value: 0, dec: '\u2248 ' + m + ' \u00d7 10^' + e, pct: '\u2248 ' + m + ' \u00d7 10^' + (e + 2) + '%', log10: log10 };
+    }
+    if (small) { decText = p === 0 ? '0' : p.toExponential(Math.min(dec, 10)); pctText = p === 0 ? '0%' : (p * 100).toExponential(Math.min(dec, 10)) + '%'; }
+    else { decText = p.toFixed(Math.min(dec + 2, 14)); pctText = (p * 100 < 1e-4 ? (p * 100).toExponential(Math.min(dec, 10)) : (p * 100).toFixed(dec)) + '%'; }
+    return { value: p, dec: decText, pct: pctText, log10: p > 0 ? Math.log10(p) : -Infinity };
+  }
+
+  function band(a) {
+    if (a === 0) return 'exactly at the mean';
+    if (a < 0.5) return 'very close to the mean';
+    if (a < 1) return 'within one standard deviation of the mean (typical)';
+    if (a < 2) return 'between one and two standard deviations from the mean (moderately away)';
+    if (a < 3) return 'between two and three standard deviations from the mean (unusual)';
+    return 'more than three standard deviations from the mean (very unusual if the data are normal; a screening heuristic, not a rule)';
+  }
+
+  /* opts: { x, mean, sd (strings or numbers), kind: 'population' | 'sample', decimals: 0..12 } */
+  function solve(opts) {
+    opts = opts || {};
+    var kind = opts.kind === 'sample' ? 'sample' : 'population';
+    var dec = (opts.decimals === undefined || opts.decimals === null || opts.decimals === '') ? 4 : Math.floor(Number(opts.decimals));
+    if (!isFinite(dec) || dec < MIN_DEC || dec > MAX_DEC) return fail('Decimal places must be a whole number from ' + MIN_DEC + ' to ' + MAX_DEC + '.', 'decimals');
+    var sym = kind === 'sample' ? { x: 'x', m: 'x\u0304', s: 's', mName: 'Sample mean (x\u0304)', sName: 'Sample standard deviation (s)' } : { x: 'x', m: '\u03bc', s: '\u03c3', mName: 'Population mean (\u03bc)', sName: 'Population standard deviation (\u03c3)' };
+    var px = parseNumber(opts.x, 'x'), pm = parseNumber(opts.mean, 'mean'), ps = parseNumber(opts.sd, 'sd');
+    var miss = [];
+    if (px.empty) miss.push('the raw score (x)'); if (pm.empty) miss.push('the mean (' + sym.m + ')'); if (ps.empty) miss.push('the standard deviation (' + sym.s + ')');
+    if (px.ok === false && !px.empty) return px; if (pm.ok === false && !pm.empty) return pm; if (ps.ok === false && !ps.empty) return ps;
+    if (miss.length) return hint('Enter ' + miss.join(', ') + '.');
+    if (ps.n === 0n) return fail('The standard deviation cannot be zero: a zero spread leaves z undefined (division by zero). Enter a value greater than zero.', 'sd');
+    if (ps.n < 0n) return fail('The standard deviation must be greater than zero. A spread cannot be negative; check the sign of ' + sym.s + '.', 'sd');
+
+    var diff = norm(px.n * pm.d - pm.n * px.d, px.d * pm.d);
+    var zr = norm(diff.n * ps.d, diff.d * ps.n);
+    var z = ratToDouble(zr), zText = ratToFixed(zr, dec, false), zExact = zr.n === 0n ? 0 : (z === 0 ? (zr.n > 0n ? Number.MIN_VALUE : -Number.MIN_VALUE) : z);
+    var a = Math.abs(z), relation = zr.n > 0n ? 'above' : zr.n < 0n ? 'below' : 'at';
+    var finite = isFinite(z) && a < 1e150;
+
+    var P = null;
+    if (finite) {
+      var left = N.cdf(z), right = N.sf(z), within = N.central(z), outside = N.twoTail(z), zeroTo = N.areaZeroTo(z);
+      var lt = a > 37 ? N.logTail10(z) : undefined;
+      P = {
+        left: fmtProb(left, dec, z < 0 ? lt : undefined), right: fmtProb(right, dec, z > 0 ? lt : undefined),
+        zeroTo: fmtProb(zeroTo, dec), within: fmtProb(within, dec), outside: fmtProb(outside, dec, lt !== undefined ? lt + Math.log10(2) : undefined), twoTail: null
+      };
+      P.twoTail = P.outside;
+      var lp = left * 100;
+      P.percentile = { value: lp, text: lp >= 1e-4 ? lp.toFixed(dec) + ordinal(lp) + ' percentile' : 'percentile \u2248 ' + P.left.pct.replace('%', '').replace('\u2248 ', '') };
+      P.pdf = N.pdf(z);
+    }
+
+    var xs = plain(px), ms = plain(pm), ss = plain(ps), ds = plain(diff);
+    var steps = [];
+    steps.push('Write the formula: z = (x \u2212 ' + sym.m + ') / ' + sym.s + '.');
+    steps.push('Substitute: z = (' + xs + ' \u2212 ' + (pm.n < 0n ? '(' + ms + ')' : ms) + ') / ' + ss + '.');
+    steps.push('Subtract: x \u2212 ' + sym.m + ' = ' + ds + (diff.n === 0n ? ' (the value equals the mean).' : ' (' + (diff.n > 0n ? 'above' : 'below') + ' the mean by ' + plain({ n: babs(diff.n), d: diff.d }) + ').'));
+    steps.push('Divide by the standard deviation: z = ' + ds + ' / ' + ss + ' = ' + (zr.d === 1n ? zr.n.toString() : ratText(zr) + ' \u2248 ' + ratToFixed(zr, Math.max(dec, 6), false)) + '.');
+    steps.push('Round to ' + dec + ' decimal place' + (dec === 1 ? '' : 's') + ': z = ' + (/[1-9]/.test(zText) && zr.n > 0n ? '+' : '') + zText + (zr.n !== 0n && !/[1-9]/.test(zText) ? ' (not exactly zero; it rounds to zero at this precision)' : '') + '.');
+    steps.push(zr.n === 0n ? 'z = 0, so the value is exactly at the mean.' : 'The value is ' + (a >= 10 ? a.toPrecision(4) : ratToFixed({ n: babs(zr.n), d: zr.d }, Math.max(dec, 2), false)) + ' standard deviation' + (a === 1 ? '' : 's') + ' ' + relation + ' the mean.');
+    if (P) steps.push('If the data follow a normal distribution, the percentile is \u03a6(z) = ' + P.left.pct + ' (area to the left), and the right-tail area is ' + P.right.pct + '.');
+
+    var notes = [];
+    notes.push('A z-score is a standardised distance from the mean and can be calculated for any data. Reading it as a percentile or probability needs an approximately normal distribution; a z-score alone does not show that the data are normal.');
+    if (kind === 'sample') notes.push('With a sample mean and sample standard deviation this is a descriptive standardisation of an observation within the sample. It is not an inferential z-test statistic; when the population standard deviation is unknown, tests about a mean use the t-distribution.');
+    else notes.push('This uses the population mean and standard deviation as known values. If they were estimated from a sample, treat the z-score as descriptive.');
+
+    return {
+      ok: true, kind: kind, decimals: dec, symbols: sym,
+      inputs: { x: xs, mean: ms, sd: ss, xValue: ratToDouble(px), meanValue: ratToDouble(pm), sdValue: ratToDouble(ps) },
+      difference: ds, differenceValue: ratToDouble(diff),
+      z: z, zText: zText, zSigned: (/[1-9]/.test(zText) ? (zr.n > 0n ? '+' : '\u2212') : '') + zText.replace(/^-/, ''), roundsToZero: zr.n !== 0n && !/[1-9]/.test(zText), zFraction: zr.d === 1n ? null : ratText(zr), zIsInteger: zr.d === 1n,
+      absZ: a, relation: relation, position: band(a), probabilities: P, finite: finite, steps: steps, notes: notes, exactRational: { n: zr.n.toString(), d: zr.d.toString() }
+    };
+  }
+
+  root.ZS = { solve: solve, parseNumber: parseNumber, fmtProb: fmtProb, ratToDouble: ratToDouble, ratToFixed: ratToFixed, plain: plain, ordinal: ordinal };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.ZS;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+
+/* Elecmetric Z-Score Calculator: engine for Mode 07 (Z-Score Data & Outlier Analysis).
+   Reads a whole dataset, standardises every observation, and flags potential outliers.
+   Input: values separated by commas, semicolons, spaces, tabs or new lines. Each value is read exactly (decimals, fractions such as 3/2, scientific notation) through ZS.parseNumber;
+   an entry that is not a number stops the analysis with a message naming it (nothing is dropped silently). Mixed numbers (1 1/2) and digit grouping (1,250) are not available in a list because the space and the comma separate values.
+   Statistics (exact when the data are decimals or fractions with a manageable common denominator, using BigInt integers; otherwise a two-pass floating-point computation):
+     mean = sum / n,   population variance = SS / n,   sample variance = SS / (n - 1),   SS = sum of squared deviations = (n S2 - S1^2) / (n D^2)  with S1, S2 the sums of the scaled integers.
+   z-score of each observation: z = (x - mean) / sd, with sd the population (divide by n) or sample (divide by n - 1) standard deviation. All-equal data (sd = 0) cannot be standardised and are refused; the sample version needs n >= 2.
+   Outlier rule: an observation is a potential outlier when |z| is greater than the threshold (default 3; any value above 0 up to 20). A z-score flag is a screening aid, not proof of an error:
+     it assumes roughly normal data and is itself pulled by the outlier (a large value inflates the mean and the standard deviation, which can mask it).
+   So two robust cross-checks are reported next to it, never mixed into the z flag:
+     Tukey fences: below Q1 - 1.5 IQR or above Q3 + 1.5 IQR, quartiles by linear interpolation (the Excel QUARTILE.INC / R type-7 method);
+     modified z-score: 0.6745 (x - median) / MAD, flagged above 3.5 (Iglewicz and Hoaglin); not defined when MAD = 0.
+   Also: median, min, max, range, both standard deviations, skewness and excess kurtosis (population moments), a check that the z-scores have mean 0 and standard deviation 1,
+   a histogram (histogram()), and CSV / tab-separated export (toCSV(), toTSV()).
+   Works in Node (module.exports, requires ./normal_engine.js and ./zscore_engine.js) and in the browser (global ZD, after NORM and ZS). */
+(function (root) {
+  'use strict';
+  var isNode = (typeof require === 'function' && typeof module !== 'undefined' && module.exports);
+  var N = isNode ? require('./normal_engine.js') : root.NORM, Z = isNode ? require('./zscore_engine.js') : root.ZS;
+  var MAX_VALUES = 20000, MAX_D_DIGITS = 80;
+  function babs(a) { return a < 0n ? -a : a; }
+  function gcd(a, b) { a = babs(a); b = babs(b); while (b !== 0n) { var t = a % b; a = b; b = t; } return a; }
+  function fail(msg, field) { return { ok: false, error: msg, field: field || null }; }
+
+  /* readable text for an exact rational: the decimal when it terminates, otherwise a 12-significant-digit approximation (the fraction is reported separately) */
+  function shown(r, v) { var d = r.d; while (d % 2n === 0n) d /= 2n; while (d % 5n === 0n) d /= 5n; return d === 1n ? Z.plain(r) : String(+v.toPrecision(12)); }
+  /* ---- parsing ---- */
+  function parseDataset(text) {
+    var s = String(text === undefined || text === null ? '' : text).replace(/[\u2212\u2013\u2014\u2012]/g, '-').trim();
+    if (s === '') return { ok: false, empty: true, error: 'Enter your data.', hint: 'Enter numbers separated by commas, spaces or new lines, for example 42, 45, 48, 50.' };
+    var tok = s.split(/[\s,;]+/).filter(function (t) { return t !== ''; });
+    if (tok.length > MAX_VALUES) return fail('That is ' + tok.length + ' values; the limit is ' + MAX_VALUES + '.', 'data');
+    var vals = [], bad = [], i, p;
+    for (i = 0; i < tok.length; i++) { p = Z.parseNumber(tok[i], 'data'); if (p.ok) vals.push({ n: p.n, d: p.d, text: Z.plain({ n: p.n, d: p.d }), pos: i + 1 }); else bad.push('entry ' + (i + 1) + ' \u201c' + tok[i].slice(0, 24) + '\u201d'); }
+    if (bad.length) return fail((bad.length === 1 ? 'This entry is not a number: ' : bad.length + ' entries are not numbers: ') + bad.slice(0, 5).join(', ') + (bad.length > 5 ? ', \u2026' : '') + '. Use digits, a decimal point, a fraction such as 3/2, or scientific notation such as 1.2e3.', 'data');
+    return { ok: true, values: vals };
+  }
+
+  /* ---- order statistics (linear interpolation, type 7) ---- */
+  function quantile(sorted, q) { var n = sorted.length; if (n === 1) return sorted[0]; var h = (n - 1) * q, lo = Math.floor(h), hi = Math.ceil(h); return sorted[lo] + (h - lo) * (sorted[hi] - sorted[lo]); }
+  function median(sorted) { return quantile(sorted, 0.5); }
+
+  /* opts: { data (text), kind: 'population'|'sample', threshold (default 3), decimals (default 4) } */
+  function analyse(opts) {
+    opts = opts || {};
+    var kind = opts.kind === 'sample' ? 'sample' : 'population';
+    var dec = (opts.decimals === undefined || opts.decimals === null || opts.decimals === '') ? 4 : Math.floor(Number(opts.decimals));
+    if (!isFinite(dec) || dec < 0 || dec > 12) return fail('Decimal places must be a whole number from 0 to 12.', 'decimals');
+    var th = (opts.threshold === undefined || opts.threshold === null || String(opts.threshold).trim() === '') ? { ok: true, n: 3n, d: 1n } : Z.parseNumber(opts.threshold, 'threshold');
+    if (!th.ok) return th.empty ? fail('Enter a z-score threshold, for example 3.', 'threshold') : th;
+    var T = Z.ratToDouble(th); if (!(T > 0) || T > 20) return fail('The z-score threshold must be greater than 0 and at most 20 (for example 2, 2.5 or 3).', 'threshold');
+    var pd = parseDataset(opts.data); if (!pd.ok) return pd;
+    var V = pd.values, n = V.length;
+    if (n < 2) return fail('At least 2 values are needed to measure spread. ' + (kind === 'sample' ? 'The sample standard deviation divides by n \u2212 1.' : 'A single value has a standard deviation of 0.'), 'data');
+    /* exact path: common denominator D */
+    var D = 1n, i, exact = true;
+    for (i = 0; i < n; i++) { D = D / gcd(D, V[i].d) * V[i].d; if (D.toString().length > MAX_D_DIGITS) { exact = false; break; } }
+    var x = V.map(function (v) { return Z.ratToDouble({ n: v.n, d: v.d }); });
+    var Xs = null, mean, sdPop, sdSamp, meanText, meanExact = null, sumText, devs = new Array(n), varPop, varSamp, sumVal;
+    var nB = BigInt(n);
+    if (exact) {
+      var X = V.map(function (v) { return v.n * (D / v.d); }), S1 = 0n, S2 = 0n;
+      for (i = 0; i < n; i++) { S1 += X[i]; S2 += X[i] * X[i]; }
+      var SSn = nB * S2 - S1 * S1, den = nB * D * D; /* SS = SSn / den */
+      var vp = Z.ratToDouble({ n: SSn, d: den * nB }), vs = Z.ratToDouble({ n: SSn, d: den * (nB - 1n) });
+      if (SSn === 0n) return fail('All ' + n + ' values are equal, so the standard deviation is 0 and z-scores are undefined (division by zero). Enter data with some spread.', 'data');
+      if (!isFinite(vp) || !isFinite(vs) || vp === 0) exact = false;
+      else {
+        varPop = vp; varSamp = vs; sdPop = Math.sqrt(vp); sdSamp = Math.sqrt(vs);
+        var mr = { n: S1, d: nB * D }, g = gcd(mr.n, mr.d); if (g > 1n) { mr.n /= g; mr.d /= g; }
+        mean = Z.ratToDouble(mr); meanExact = mr.d === 1n ? null : mr.n + '/' + mr.d; meanText = shown(mr, mean);
+        var sr = { n: S1, d: D }, g2 = gcd(sr.n, sr.d); if (g2 > 1n) { sr.n /= g2; sr.d /= g2; } sumVal = Z.ratToDouble(sr); sumText = shown(sr, sumVal);
+        var scale = Number(nB * D); for (i = 0; i < n; i++) devs[i] = Number(nB * X[i] - S1) / scale;
+        if (!isFinite(scale) || devs.some(function (d) { return !isFinite(d); })) exact = false; else Xs = X;
+      }
+    }
+    if (!exact) { /* two-pass floating point */
+      var s = 0; for (i = 0; i < n; i++) s += x[i]; mean = s / n; var c = 0, ss = 0; for (i = 0; i < n; i++) { devs[i] = x[i] - mean; c += devs[i]; } for (i = 0; i < n; i++) { var d2 = devs[i] - c / n; ss += d2 * d2; }
+      if (!isFinite(ss) || !isFinite(mean)) return fail('These values are too large to square in floating point (squares above about 10^308). Rescale the data, for example divide every value by 10^100.', 'data');
+      if (ss === 0) return fail('All ' + n + ' values are equal, so the standard deviation is 0 and z-scores are undefined (division by zero). Enter data with some spread.', 'data');
+      varPop = ss / n; varSamp = ss / (n - 1); sdPop = Math.sqrt(varPop); sdSamp = Math.sqrt(varSamp); meanText = String(+mean.toPrecision(15)); sumVal = s; sumText = String(+s.toPrecision(15));
+    }
+    var sd = kind === 'sample' ? sdSamp : sdPop;
+    /* median, quartiles, MAD, fences and the robust flags: exact (BigInt) when the data are exact, otherwise on sorted doubles */
+    var med, q1, q3, iqr, lo, hi, mad, fiArr = new Array(n), mzArr = new Array(n), sortedX = x.slice().sort(function (a, b) { return a - b; });
+    if (Xs) {
+      var cmpB = function (a, b) { return a < b ? -1 : a > b ? 1 : 0; }, srt = Xs.slice().sort(cmpB);
+      var qn = function (arr, a, b) { var hn = BigInt(arr.length - 1) * BigInt(a), bb = BigInt(b), l = hn / bb, rem = hn % bb, h = rem === 0n ? l : l + 1n; return arr[Number(l)] * bb + rem * (arr[Number(h)] - arr[Number(l)]); };
+      var N2 = qn(srt, 1, 2), Q1N = qn(srt, 1, 4), Q3N = qn(srt, 3, 4); /* medians over 2D, quartiles over 4D */
+      var dv = Xs.map(function (v) { var d = 2n * v - N2; return d < 0n ? -d : d; }).sort(cmpB), MADn = qn(dv, 1, 2); /* MAD over 4D */
+      med = Number(N2) / Number(2n * D); q1 = Number(Q1N) / Number(4n * D); q3 = Number(Q3N) / Number(4n * D); iqr = q3 - q1; mad = Number(MADn) / Number(4n * D);
+      lo = Number(5n * Q1N - 3n * Q3N) / Number(8n * D); hi = Number(5n * Q3N - 3n * Q1N) / Number(8n * D);
+      for (i = 0; i < n; i++) { fiArr[i] = 8n * Xs[i] < 5n * Q1N - 3n * Q3N || 8n * Xs[i] > 5n * Q3N - 3n * Q1N; mzArr[i] = MADn === 0n ? null : 0.6745 * 2 * Number(2n * Xs[i] - N2) / Number(MADn); }
+    } else {
+      var sd2 = devs.slice().sort(function (a, b) { return a - b; });
+      med = median(sortedX); q1 = quantile(sortedX, 0.25); q3 = quantile(sortedX, 0.75); iqr = q3 - q1; lo = q1 - 1.5 * iqr; hi = q3 + 1.5 * iqr;
+      var medD = median(sd2), q1d = quantile(sd2, 0.25), q3d = quantile(sd2, 0.75), iqrD = q3d - q1d, loD = q1d - 1.5 * iqrD, hiD = q3d + 1.5 * iqrD;
+      mad = median(devs.map(function (d) { return Math.abs(d - medD); }).sort(function (a, b) { return a - b; }));
+      for (i = 0; i < n; i++) { fiArr[i] = devs[i] < loD || devs[i] > hiD; mzArr[i] = mad > 0 ? 0.6745 * (devs[i] - medD) / mad : null; }
+    }
+    var rows = [], m2 = 0, m3 = 0, m4 = 0, sz = 0, sz2 = 0, flagged = [], iqrFlag = [], modFlag = [];
+    for (i = 0; i < n; i++) {
+      var z = devs[i] / sd, az = Math.abs(z), fz = az > T, fi = fiArr[i], mz = mzArr[i], fm = mz !== null && Math.abs(mz) > 3.5;
+      rows.push({ index: i + 1, text: V[i].text, x: x[i], z: z, absZ: az, percentile: N.cdf(z) * 100, flagZ: fz, flagIQR: fi, modZ: mz, flagMod: fm });
+      if (fz) flagged.push(i + 1); if (fi) iqrFlag.push(i + 1); if (fm) modFlag.push(i + 1);
+      sz += z; sz2 += z * z; m2 += devs[i] * devs[i]; m3 += devs[i] * devs[i] * devs[i]; m4 += Math.pow(devs[i], 4);
+    }
+    m2 /= n; m3 /= n; m4 /= n;
+    var skew = m3 / Math.pow(m2, 1.5), kurt = m4 / (m2 * m2) - 3, maxAz = 0, maxI = 0; rows.forEach(function (r, k) { if (r.absZ > maxAz) { maxAz = r.absZ; maxI = k; } });
+    var notes = ['A z-score outlier flag is a screening aid. It assumes roughly normal data, and a large outlier inflates the mean and standard deviation, which can hide it (masking). A flagged value is a candidate to investigate, not proof of an error.'];
+    if (kind === 'sample') notes.push('Sample standard deviation (divide by n \u2212 1) was used. Use population (divide by n) when the data are the whole group of interest.');
+    if (!flagged.length && (iqrFlag.length || modFlag.length)) notes.push('No observation exceeds |z| > ' + th.n + (th.d === 1n ? '' : '/' + th.d) + ', but the robust checks flag ' + (iqrFlag.length ? 'Tukey fences at entry ' + iqrFlag.join(', ') : '') + (iqrFlag.length && modFlag.length ? ' and ' : '') + (modFlag.length ? 'the modified z-score at entry ' + modFlag.join(', ') : '') + '. This is the masking effect: the outlier itself inflates the standard deviation. Try a lower threshold or compare the robust columns.');
+    var maxZ = kind === 'sample' ? (n - 1) / Math.sqrt(n) : Math.sqrt(n - 1);
+    if (T >= maxZ) notes.push('With n = ' + n + ' values, no |z| can exceed ' + maxZ.toFixed(3) + ' (' + (kind === 'sample' ? '(n \u2212 1) / \u221an for the sample standard deviation' : '\u221a(n \u2212 1) for the population standard deviation') + ') however extreme a value is, so a threshold of ' + th.n + (th.d === 1n ? '' : '/' + th.d) + ' can never flag anything in a dataset this small. Lower the threshold or add data.');
+    var out = {
+      ok: true, kind: kind, decimals: dec, n: n, exact: exact, threshold: T, thresholdText: Z.plain(th),
+      sum: { value: sumVal, text: sumText }, mean: { value: mean, text: meanText, exact: meanExact }, median: med, min: sortedX[0], max: sortedX[n - 1], range: sortedX[n - 1] - sortedX[0],
+      sd: { used: sd, population: sdPop, sample: sdSamp, kind: kind }, variance: { population: varPop, sample: varSamp },
+      quartiles: { q1: q1, q3: q3, iqr: iqr, lower: lo, upper: hi }, mad: mad, skewness: skew, excessKurtosis: kurt,
+      rows: rows, flagged: flagged, flaggedIQR: iqrFlag, flaggedMod: modFlag, maxAbsZ: maxAz, maxAbsZIndex: maxI + 1, check: { sumZ: sz, sdZ: Math.sqrt(sz2 / (kind === 'sample' ? n - 1 : n)), meanZ: sz / n },
+      maxPossibleZ: maxZ, notes: notes
+    };
+    return out;
+  }
+
+  /* ---- histogram: equal-width bins from min to max, the last bin includes the maximum; 'auto' = Sturges, clamped to 4..30 ---- */
+  function histogram(res, bins) {
+    var n = res.n, k = (bins === undefined || bins === null || bins === 'auto' || bins === '') ? Math.min(30, Math.max(4, Math.ceil(Math.log2(n)) + 1)) : Math.floor(Number(bins));
+    if (!isFinite(k) || k < 2 || k > 100) return fail('The number of bins must be a whole number from 2 to 100.', 'bins');
+    var lo = res.min, hi = res.max, w = (hi - lo) / k, counts = new Array(k).fill(0), edges = [], i;
+    for (i = 0; i <= k; i++) edges.push(i === k ? hi : lo + i * w);
+    res.rows.forEach(function (r) { var b = Math.min(k - 1, Math.floor((r.x - lo) / w)); counts[b]++; });
+    var mu = res.mean.value, sd = res.sd.used, exp = counts.map(function (c, j) { return n * (N.cdf((edges[j + 1] - mu) / sd) - N.cdf((edges[j] - mu) / sd)); });
+    return { ok: true, bins: k, width: w, edges: edges, counts: counts, expected: exp, total: counts.reduce(function (a, b) { return a + b; }, 0) };
+  }
+
+  /* ---- export ---- */
+  function fx(v, d) { return v.toFixed(d); }
+  function sorted(res, order) {
+    var r = res.rows.slice();
+    if (order === 'zAsc') r.sort(function (a, b) { return a.z - b.z || a.index - b.index; });
+    else if (order === 'zDesc') r.sort(function (a, b) { return b.z - a.z || a.index - b.index; });
+    else if (order === 'absDesc') r.sort(function (a, b) { return b.absZ - a.absZ || a.index - b.index; });
+    return r;
+  }
+  function toCSV(res, order) {
+    var d = res.decimals, lines = ['entry,value,z_score,abs_z,normal_percentile,z_flag_' + res.thresholdText + ',tukey_fence_flag,modified_z,modified_z_flag'];
+    sorted(res, order).forEach(function (r) { lines.push([r.index, r.text, fx(r.z, d), fx(r.absZ, d), fx(r.percentile, Math.min(d, 8)), r.flagZ ? 'outlier' : '', r.flagIQR ? 'outlier' : '', r.modZ === null ? '' : fx(r.modZ, d), r.flagMod ? 'outlier' : ''].join(',')); });
+    return lines.join('\r\n') + '\r\n';
+  }
+  function toTSV(res, order) { return toCSV(res, order).replace(/,/g, '\t'); }
+  function summaryText(res) {
+    var d = res.decimals;
+    return ['Z-score data analysis (' + res.kind + ' standard deviation)', 'n = ' + res.n + ', mean = ' + res.mean.text + (res.mean.exact ? ' (' + res.mean.exact + ')' : ''), 'standard deviation = ' + fx(res.sd.used, Math.max(d, 4)) + ' (population ' + fx(res.sd.population, Math.max(d, 4)) + ', sample ' + fx(res.sd.sample, Math.max(d, 4)) + ')', 'threshold |z| > ' + res.thresholdText + ': ' + (res.flagged.length ? res.flagged.length + ' potential outlier(s) at entry ' + res.flagged.join(', ') : 'none'), 'Tukey fences: ' + (res.flaggedIQR.length ? 'entry ' + res.flaggedIQR.join(', ') : 'none'), 'modified z-score: ' + (res.flaggedMod.length ? 'entry ' + res.flaggedMod.join(', ') : 'none')].join('\n');
+  }
+  root.ZD = { analyse: analyse, parseDataset: parseDataset, histogram: histogram, toCSV: toCSV, toTSV: toTSV, summaryText: summaryText, sorted: sorted, quantile: quantile };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.ZD;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, last = null, hist = null, CAP = 500;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function kind() { return $('k-smp').checked ? 'sample' : 'population'; }
+  function g(v, d) { return Math.abs(v) >= 1e9 || (v !== 0 && Math.abs(v) < 1e-4) ? v.toExponential(Math.min(d, 6)) : String(+v.toFixed(Math.max(d, 4))).replace(/(\.\d*?)0+$/, '$1'); }
+  /* ---- graphs ---- */
+  function histSVG(r, h) {
+    var W = 640, H = 270, L = 40, Rm = 16, T = 18, B = 48, pw = W - L - Rm, ph = H - T - B, lo = r.min, hi = r.max, mu = r.mean.value, sd = r.sd.used, th = r.threshold;
+    var xmin = Math.min(lo, mu - th * sd), xmax = Math.max(hi, mu + th * sd); if (xmax === xmin) { xmax += 1; xmin -= 1; } var pad = (xmax - xmin) * 0.03; xmin -= pad; xmax += pad;
+    var ymax = Math.max.apply(null, h.counts.concat(h.expected)) * 1.12 || 1; function X(v) { return L + (v - xmin) / (xmax - xmin) * pw; } function Y(c) { return T + ph - c / ymax * ph; }
+    var s = '<svg class="curve" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Histogram of the data with the matching normal curve and the outlier threshold lines">', i;
+    for (i = 0; i < 5; i++) { var yv = ymax * i / 4; s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + Y(yv) + '" y2="' + Y(yv) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (Y(yv) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + (yv >= 10 ? Math.round(yv) : +yv.toFixed(1)) + '</text>'; }
+    h.counts.forEach(function (c, j) { if (!c) return; s += '<rect x="' + (X(h.edges[j]) + 1).toFixed(1) + '" y="' + Y(c).toFixed(1) + '" width="' + Math.max(1, X(h.edges[j + 1]) - X(h.edges[j]) - 2).toFixed(1) + '" height="' + (Y(0) - Y(c)).toFixed(1) + '" fill="var(--area)" stroke="var(--curve)" stroke-width="1"/>'; });
+    var d = '', k, m = 200; for (k = 0; k <= m; k++) { var xv = xmin + (xmax - xmin) * k / m, dens = (h.total * h.width) * NORM.pdf((xv - mu) / sd) / sd; d += (k ? 'L' : 'M') + X(xv).toFixed(1) + ' ' + Y(dens).toFixed(1); } s += '<path d="' + d + '" fill="none" stroke="var(--curve)" stroke-width="2.2"/>';
+    [mu - th * sd, mu + th * sd].forEach(function (v) { s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + (T - 4) + '" y2="' + Y(0) + '" stroke="var(--orange)" stroke-width="2" stroke-dasharray="5 4"/>'; });
+    s += '<line x1="' + X(mu) + '" x2="' + X(mu) + '" y1="' + T + '" y2="' + Y(0) + '" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 3"/><line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--muted)"/>';
+    var ticks = 6; for (i = 0; i <= ticks; i++) { var tv = xmin + (xmax - xmin) * i / ticks; s += '<text x="' + X(tv) + '" y="' + (Y(0) + 17) + '" text-anchor="middle" font-size="11" fill="var(--ink)">' + g(tv, 2) + '</text>'; }
+    s += '<text x="' + X(mu - th * sd) + '" y="' + (Y(0) + 36) + '" text-anchor="middle" font-size="11" fill="var(--num)">mean \u2212 ' + g(th, 2) + ' sd</text><text x="' + X(mu + th * sd) + '" y="' + (Y(0) + 36) + '" text-anchor="middle" font-size="11" fill="var(--num)">mean + ' + g(th, 2) + ' sd</text>';
+    return s + '</svg>';
+  }
+  function stdSVG(r) {
+    var W = 640, H = 250, L = 20, Rm = 20, T = 16, B = 40, pw = W - L - Rm, ph = H - T - B, mx = Math.max(4, Math.ceil(r.maxAbsZ + 0.5), Math.ceil(r.threshold + 0.5)), lim = Math.min(10, mx), top = 0.42;
+    function X(v) { return L + (v + lim) / (2 * lim) * pw; } function Y(p) { return T + ph - p / top * ph; }
+    var s = '<svg class="curve" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Standard normal curve with the z-score of every observation marked and the tails beyond the threshold shaded">', i, v, th = Math.min(r.threshold, lim);
+    [[-lim, -th], [th, lim]].forEach(function (iv) { if (iv[1] <= iv[0]) return; var a = 'M' + X(iv[0]).toFixed(1) + ' ' + Y(0), k, m = 80; for (k = 0; k <= m; k++) { v = iv[0] + (iv[1] - iv[0]) * k / m; a += 'L' + X(v).toFixed(1) + ' ' + Y(NORM.pdf(v)).toFixed(1); } s += '<path d="' + a + 'L' + X(iv[1]).toFixed(1) + ' ' + Y(0) + 'Z" fill="var(--area)"/>'; });
+    var d = ''; for (i = 0; i <= 240; i++) { v = -lim + 2 * lim * i / 240; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(NORM.pdf(v)).toFixed(1); } s += '<path d="' + d + '" fill="none" stroke="var(--curve)" stroke-width="2.2"/><line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--muted)"/>';
+    for (var t = -lim; t <= lim; t++) { if (lim > 6 && t % 2) continue; s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + Y(0) + '" y2="' + (Y(0) + 5) + '" stroke="var(--muted)"/><text x="' + X(t) + '" y="' + (Y(0) + 20) + '" text-anchor="middle" font-size="12" fill="var(--ink)">' + t + '</text>'; }
+    [-r.threshold, r.threshold].forEach(function (v) { var c = Math.max(-lim, Math.min(lim, v)); s += '<line x1="' + X(c) + '" x2="' + X(c) + '" y1="' + T + '" y2="' + Y(0) + '" stroke="var(--orange)" stroke-width="2" stroke-dasharray="5 4"/>'; });
+    var stack = {}, all = r.rows.length <= 1500, drawn = 0, rad = r.rows.length > 300 ? 2.5 : 4;
+    r.rows.forEach(function (row) { if (!all && !row.flagZ) return; var zc = Math.max(-lim, Math.min(lim, row.z)), key = Math.round(zc * 10), h = stack[key] = (stack[key] || 0) + 1; if (h > 40) return; s += '<circle cx="' + X(zc).toFixed(1) + '" cy="' + (Y(0) - 3 - rad - (h - 1) * (rad * 2 + 1)).toFixed(1) + '" r="' + rad + '" fill="' + (row.flagZ ? 'var(--orange)' : 'var(--curve)') + '" fill-opacity="' + (row.flagZ ? 1 : 0.8) + '"><title>entry ' + row.index + ': ' + row.text + ', z = ' + row.z.toFixed(3) + '</title></circle>'; drawn++; });
+    if (!all) s += '<text x="' + (W - Rm) + '" y="' + (T + 10) + '" text-anchor="end" font-size="11" fill="var(--muted)">only flagged values are drawn (n &gt; 1500)</text>';
+    return s + '</svg>';
+  }
+  /* ---- table ---- */
+  function renderTable() {
+    if (!last) return; var rows = ZD.sorted(last, $('sort').value), tb = $('ztab'), d = last.decimals; tb.textContent = '';
+    var th = el('thead'), tr = el('tr'); ['Entry', 'Value', 'z-score', '|z|', 'Normal percentile', 'z flag |z| > ' + last.thresholdText, 'Tukey fences', 'Modified z', 'Modified z flag'].forEach(function (h, i) { var c = el('th', '', h); tr.appendChild(c); }); th.appendChild(tr); tb.appendChild(th);
+    var body = el('tbody'); rows.slice(0, CAP).forEach(function (r) { var q = el('tr'); if (r.flagZ) q.className = 'flag'; q.appendChild(el('th', '', String(r.index))); [r.text, (r.z < 0 ? '\u2212' : '') + Math.abs(r.z).toFixed(d), r.absZ.toFixed(d), r.percentile.toFixed(Math.min(d, 4)) + '%', r.flagZ ? 'outlier' : '', r.flagIQR ? 'outlier' : '', r.modZ === null ? 'n/a' : (r.modZ < 0 ? '\u2212' : '') + Math.abs(r.modZ).toFixed(d), r.flagMod ? 'outlier' : ''].forEach(function (v) { q.appendChild(el('td', '', v)); }); body.appendChild(q); }); tb.appendChild(body);
+    $('tnote').textContent = (last.n > CAP ? 'Showing the first ' + CAP + ' of ' + last.n + ' rows; the CSV download has all of them. ' : '') + 'Percentiles assume a normal model. Shaded rows exceed the z-score threshold; the Tukey and modified-z columns are independent cross-checks.';
+  }
+  function statRows(r) {
+    var d = r.decimals, fm = function (v) { return g(v, d); }, out = [];
+    out.push(['Number of values, n', String(r.n)]); out.push(['Sum', r.sum.text]); out.push(['Mean', r.mean.text + (r.mean.exact ? '  (' + r.mean.exact + ')' : '')]);
+    out.push(['Standard deviation used (' + r.kind + ')', fm(r.sd.used)]); out.push(['Population standard deviation (\u00f7 n)', fm(r.sd.population)]); out.push(['Sample standard deviation (\u00f7 n \u2212 1)', fm(r.sd.sample)]);
+    out.push(['Variance (population / sample)', fm(r.variance.population) + ' / ' + fm(r.variance.sample)]); out.push(['Median', fm(r.median)]); out.push(['Minimum / maximum', fm(r.min) + ' / ' + fm(r.max)]); out.push(['Range', fm(r.range)]);
+    out.push(['Quartiles Q1 / Q3, IQR', fm(r.quartiles.q1) + ' / ' + fm(r.quartiles.q3) + ', ' + fm(r.quartiles.iqr)]); out.push(['Tukey fences (lower / upper)', fm(r.quartiles.lower) + ' / ' + fm(r.quartiles.upper)]); out.push(['Median absolute deviation (MAD)', fm(r.mad)]);
+    out.push(['Skewness / excess kurtosis', r.skewness.toFixed(3) + ' / ' + r.excessKurtosis.toFixed(3)]); out.push(['Largest |z|', r.maxAbsZ.toFixed(d) + ' at entry ' + r.maxAbsZIndex + ' (the most any |z| can reach here is ' + r.maxPossibleZ.toFixed(3) + ')']);
+    out.push(['Check: mean of z / sd of z', (Math.abs(r.check.meanZ) < 1e-12 ? '0' : r.check.meanZ.toExponential(1)) + ' / ' + r.check.sdZ.toFixed(6)]); out.push(['Arithmetic', r.exact ? 'exact (integer arithmetic)' : 'floating point (two-pass)']);
+    return out;
+  }
+  function render(r) {
+    var out = $('out'); out.textContent = ''; $('data-e').textContent = ''; $('th-e').textContent = ''; $('data').removeAttribute('aria-invalid'); $('th').removeAttribute('aria-invalid');
+    ['stats', 'graphs', 'tabcard'].forEach(function (id) { $(id).hidden = true; }); last = null;
+    if (!r.ok) { if (r.empty) { out.appendChild(el('p', 'empty', r.hint)); return; } var f = r.field === 'threshold' ? 'th' : 'data'; if (r.field === 'data' || r.field === 'threshold') { $(f + '-e').textContent = r.error; $(f).setAttribute('aria-invalid', 'true'); } out.appendChild(el('p', 'empty', r.error)); return; }
+    last = r; var big = el('div', 'big'), nf = r.flagged.length; big.appendChild(el('span', 'k', 'Potential outliers (|z| > ' + r.thresholdText + ')')); big.appendChild(el('span', 'v', String(nf)));
+    var s = el('span', 's'); s.appendChild(el('b', '', nf ? 'Entry ' + r.flagged.slice(0, 8).join(', ') + (nf > 8 ? ', \u2026' : '') + ': ' + r.flagged.slice(0, 4).map(function (i) { return r.rows[i - 1].text + ' (z = ' + r.rows[i - 1].z.toFixed(2) + ')'; }).join('; ') + '. ' : 'No value is beyond the threshold. ')); s.appendChild(document.createTextNode('Largest |z| is ' + r.maxAbsZ.toFixed(2) + ' (entry ' + r.maxAbsZIndex + ').')); big.appendChild(s); out.appendChild(big);
+    var six = el('div', 'six'); [['n', String(r.n)], ['Mean', g(r.mean.value, r.decimals)], ['SD (' + (r.kind === 'sample' ? 'sample' : 'population') + ')', g(r.sd.used, r.decimals)], ['Median', g(r.median, r.decimals)], ['Tukey', r.flaggedIQR.length ? 'entry ' + r.flaggedIQR.slice(0, 6).join(', ') : 'none'], ['Modified z', r.flaggedMod.length ? 'entry ' + r.flaggedMod.slice(0, 6).join(', ') : 'none']].forEach(function (a) { var m = el('div', 'mini'); m.appendChild(el('div', 'k', a[0])); m.appendChild(el('div', 'v', a[1])); six.appendChild(m); }); out.appendChild(six);
+    var warn = r.notes.filter(function (t, i) { return i > 0 && !/^Sample standard deviation/.test(t); }); warn.forEach(function (t) { out.appendChild(el('p', 'note', t)); });
+    $('stats').hidden = false; $('graphs').hidden = false; $('tabcard').hidden = false; var st = $('stab'); st.textContent = ''; statRows(r).forEach(function (a) { var q = el('tr'); q.appendChild(el('td', '', a[0])); q.appendChild(el('td', 'kv', a[1])); st.appendChild(q); });
+    var nt = $('notes'); nt.textContent = ''; [r.notes[0]].forEach(function (t) { nt.appendChild(el('p', 'note', t)); }); if (r.kind === 'sample') nt.appendChild(el('p', 'note', 'Sample standard deviation (divide by n \u2212 1) was used. Use population (divide by n) when the data are the whole group of interest.'));
+    graphs(); renderTable();
+  }
+  function graphs() { if (!last) return; var h = ZD.histogram(last, $('bins').value); hist = h; $('hist').innerHTML = h.ok ? histSVG(last, h) : ''; $('std').innerHTML = stdSVG(last); }
+  function run() { render(ZD.analyse({ data: $('data').value, kind: kind(), threshold: $('th').value, decimals: $('dec').value })); }
+  ['data', 'th'].forEach(function (k) { $(k).addEventListener('input', run); }); $('dec').addEventListener('change', run); $('k-pop').addEventListener('change', run); $('k-smp').addEventListener('change', run); $('bins').addEventListener('change', graphs); $('sort').addEventListener('change', renderTable);
+  document.querySelectorAll('[data-th]').forEach(function (b) { b.addEventListener('click', function () { $('th').value = b.getAttribute('data-th'); run(); }); });
+  $('ex').addEventListener('click', function () { $('data').value = '42, 45, 48, 50, 52, 54, 58, 90'; $('th').value = '2'; run(); }); $('clear').addEventListener('click', function () { $('data').value = ''; run(); $('data').focus(); });
+  $('file').addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { $('data').value = String(rd.result).slice(0, 400000); run(); }; rd.readAsText(f); this.value = ''; });
+  function copy(text, btn, label) { function done() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1400); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { }); else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } document.body.removeChild(ta); } }
+  $('cpt').addEventListener('click', function () { if (last) copy(ZD.toTSV(last, $('sort').value), $('cpt')); }); $('cps').addEventListener('click', function () { if (last) copy(ZD.summaryText(last), $('cps')); });
+  $('dl').addEventListener('click', function () { if (!last) return; try { var blob = new Blob([ZD.toCSV(last, $('sort').value)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'z-score-analysis.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 500); } catch (e) { window.open('data:text/csv;charset=utf-8,' + encodeURIComponent(ZD.toCSV(last, $('sort').value))); } });
+  $('print').addEventListener('click', function () { window.print(); });
+  run();
+})();
+</script>
+</body>
+</html>

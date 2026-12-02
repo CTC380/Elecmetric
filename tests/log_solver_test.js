@@ -84,7 +84,7 @@ eq(S.run({ b: '', x: '5', y: '1/0' }).ok, false, 'fraction with zero denominator
 const pg = path.join(__dirname, '..', 'calculators', 'log-solver', 'index.html');
 if (fs.existsSync(pg)) {
   const html = fs.readFileSync(pg, 'utf8');
-  ['<h1>Log Solver', 'id="nu-b"', 'id="nu-x"', 'id="nu-y"', 'Mode 03', 'aria-current="page"', 'Log Calculator modes', 'href="../logarithm/"', 'href="../antilog-calculator/"', 'href="../log-rules/"', 'Engineering Logarithmic (coming)'].forEach((s) => ok(html.indexOf(s) >= 0, 'page has ' + s));
+  ['<h1>Log Solver', 'id="nu-b"', 'id="nu-x"', 'id="nu-y"', 'Mode 03', 'aria-current="page"', 'Log Calculator modes', 'href="../logarithm/"', 'href="../antilog-calculator/"', 'href="../log-rules/"', 'href="../engineering-logarithm/"'].forEach((s) => ok(html.indexOf(s) >= 0, 'page has ' + s));
   ok(/<title>[^<]{20,70}<\/title>/.test(html), 'title length'); ok(html.indexOf('Missing Value Solver (coming)') < 0, 'page does not call itself coming');
   const m1 = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'logarithm', 'index.html'), 'utf8'), m2 = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'antilog-calculator', 'index.html'), 'utf8');
   ok(m1.indexOf('href="../log-solver/"') >= 0 && m2.indexOf('href="../log-solver/"') >= 0, 'Modes 01 and 02 link to Mode 03'); ok(m1.indexOf('Missing Value Solver (coming)') < 0 && m2.indexOf('Missing Value Solver (coming)') < 0, 'Modes 01 and 02 no longer show Mode 03 as coming');

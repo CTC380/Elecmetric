@@ -30,7 +30,7 @@ const L1 = [
   ['finance-money', 'Finance & Money', 250, { 'Loan and EMI Calculators': '', 'Interest Calculators': '', 'Mortgage Calculators': '', 'Investment and Returns': '', 'Compound Interest and Savings': '', 'Tax Calculators': '', 'Salary and Payroll': '', 'Retirement Planning': '', 'Budget and Expenses': '', 'Credit and Debt': '', 'Insurance Calculations': '', 'Inflation Calculators': '' }],
   ['unit-conversion-measurement', 'Unit Conversion & Measurement', 200, { 'Length': '', 'Area': '', 'Volume': '', 'Mass': '', 'Temperature': '', 'Pressure': '', 'Energy': '', 'Power': '', 'Data': '', 'SI Prefixes': '', 'Electrical Units': 'Power Conversion; Current and Apparent Power; Energy and Capacity; Wire Gauge (added: named in strategy section 5)' }],
   ['physics-applied-science', 'Physics & Applied Science', 160, { 'Mechanics': '', 'Optics': '', 'Waves': '', 'Thermodynamics': '', 'Electricity': '', 'Acoustics': '' }],
-  ['computer-science-it', 'Computer Science & IT', 160, { 'Programming': '', 'Algorithms': '', 'Networking': '', 'Data Storage': '', 'Web Development': '', 'Databases': '' }],
+  ['computer-science-it', 'Computer Science & IT', 160, { 'Programming': '', 'Algorithms': '', 'Networking': '', 'Data Storage': '', 'Web Development': '', 'Databases': '', 'Text Analysis & Productivity Tools': 'Word Counter; Character Counter; Keyword Density; Reading and Speaking Time; Text Statistics; Multilingual Word Counter; Document Text Analyzer; SEO Content Analysis (added: Word Counter CEO decision, not in the strategy list)' }],
   ['business-economics', 'Business & Economics', 150, { 'Profit': '', 'Margin': '', 'Pricing': '', 'Marketing': '', 'Inventory': '', 'Project Management': '', 'Economics': '' }],
   ['construction-architecture', 'Construction & Architecture', 140, { 'Materials': '', 'Flooring': '', 'Roofing': '', 'Concrete': '', 'Quantity Estimation': '', 'Building Costs': '' }],
   ['statistics-data-analysis', 'Statistics & Data Analysis', 130, { 'Probability': '', 'Distributions': '', 'Regression': '', 'Sampling': '', 'Hypothesis Testing': '', 'Data Analysis': '' }],
@@ -55,22 +55,25 @@ const CAT_DEFAULT = { C01: ELEC, C02: ELEC, C03: ELEC, C04: ELEC, C05: ELEC, C06
 const SUB_DEFAULT = { 'C11-S04': ['energy-environment', 'Wind'], 'C15-S01': ELN, 'C24-S01': ['mathematics', 'Algebra'], 'C24-S02': ['mathematics', 'Calculus'], 'C24-S03': ['mathematics', 'Geometry'],
   'C24-S04': ['statistics-data-analysis', 'Data Analysis'], 'C24-S05': ['statistics-data-analysis', 'Probability'], 'C24-S06': ['mathematics', 'Linear Algebra and Matrices'],
   'C24-S07': ['mathematics', 'Arithmetic and Number Calculations'], 'C24-S08': ['unit-conversion-measurement', 'Length'] };
+const TAX = ['finance-money', 'Tax Calculators'];
 const M = (l2) => ['mathematics', l2], S = (l2) => ['statistics-data-analysis', l2], EU = ['unit-conversion-measurement', 'Electrical Units'];
 const TOOL_OVERRIDE = {
   'first-order-ode': M('Differential Equations'), 'laplace-transform': M('Differential Equations'), 'trig-functions': M('Trigonometry'), 'complex-number': M('Complex Numbers'),
   'quadratic-solver': M('Equations and Inequalities'), 'simultaneous-equations': M('Equations and Inequalities'), 'discriminant-calculator': M('Equations and Inequalities'),
   'engineering-quadratic': M('Equations and Inequalities'), 'parabola-graph': M('Equations and Inequalities'),
-  'percentage-calculator': M('Percentages and Ratios'), 'ratio-calculator': M('Percentages and Ratios'), 'proportion-calculator': M('Percentages and Ratios'), 'equivalent-ratio-calculator': M('Percentages and Ratios'),
+  'percentage-calculator': M('Percentages and Ratios'), 'ratio-calculator': M('Percentages and Ratios'), 'proportion-calculator': M('Percentages and Ratios'), 'equivalent-ratio-calculator': M('Percentages and Ratios'), 'ratio-distribution-calculator': M('Percentages and Ratios'), 'engineering-ratio-analysis': M('Percentages and Ratios'),
   'basic-percentage-calculator': M('Percentages and Ratios'), 'percentage-increase-decrease-calculator': M('Percentages and Ratios'), 'percentage-difference-calculator': M('Percentages and Ratios'),
   'engineering-percentage-calculator': M('Percentages and Ratios'), 'sequential-discount-markup-calculator': M('Percentages and Ratios'),
   'fraction-arithmetic': M('Fractions and Decimals'), 'fraction-simplifier': M('Fractions and Decimals'), 'mixed-number-calculator': M('Fractions and Decimals'), 'fraction-ratio-tools': M('Fractions and Decimals'), 'decimal-fraction-converter': M('Fractions and Decimals'),
   'linear-interpolation': M('Numerical Methods'), 'permutations-combinations': M('Discrete Mathematics'), 'matrix-calculator': M('Linear Algebra and Matrices'), 'vector-calculator': M('Linear Algebra and Matrices'),
-  'mean-median-mode': S('Data Analysis'), 'standard-deviation': S('Data Analysis'), 'linear-regression': S('Regression'), 'binomial-distribution': S('Distributions'), 'probability-calculator': S('Probability'), 'random-number-generator': S('Probability'),
+  'mean-median-mode': S('Data Analysis'), 'standard-deviation-calculator': S('Data Analysis'), 'linear-regression': S('Regression'), 'binomial-distribution': S('Distributions'), 'probability-calculator': S('Probability'), 'random-number-generator': S('Probability'),
   'standard-deviation-calculator': S('Data Analysis'), 'descriptive-statistics-calculator': S('Data Analysis'), 'frequency-grouped-data-calculator': S('Data Analysis'), 'number-sequence-pattern-finder': M('Algebra'),
   'bmi-calculator': ['health-fitness', 'BMI'], 'bmi-indian-regional-calculator': ['health-fitness', 'BMI'],
   'bmr-calculator': ['health-fitness', 'Nutrition'], 'tdee-calculator': ['health-fitness', 'Nutrition'], 'calorie-calculator': ['health-fitness', 'Nutrition'], 'weight-loss-gain-calculator': ['health-fitness', 'Nutrition'], 'amortization-calculator': ['finance-money', 'Loan and EMI Calculators'], 'floating-rate-simulator': ['finance-money', 'Loan and EMI Calculators'], 'home-loan-affordability-calculator': ['finance-money', 'Loan and EMI Calculators'], 'home-loan-amortization-calculator': ['finance-money', 'Loan and EMI Calculators'], 'home-loan-balance-transfer-calculator': ['finance-money', 'Loan and EMI Calculators'], 'home-loan-emi-calculator': ['finance-money', 'Loan and EMI Calculators'], 'home-loan-prepayment-calculator': ['finance-money', 'Loan and EMI Calculators'], 'home-purchase-cost-calculator': ['finance-money', 'Loan and EMI Calculators'], 'under-construction-pre-emi-calculator': ['finance-money', 'Loan and EMI Calculators'], 'date-calculator': ['everyday-life-home', 'Date'], 'add-subtract-date-calculator': ['everyday-life-home', 'Date'],
   'concrete-volume-calculator': ['construction-architecture', 'Concrete'], 'concrete-wastage-calculator': ['construction-architecture', 'Concrete'], 'concrete-bag-calculator': ['construction-architecture', 'Concrete'], 'rmc-calculator': ['construction-architecture', 'Concrete'], 'cement-sand-aggregate-calculator': ['construction-architecture', 'Concrete'], 'concrete-cost-estimator': ['construction-architecture', 'Concrete'],
-  'derivative-integral': M('Calculus'), 'fractional-inch-converter': ['unit-conversion-measurement', 'Length'],
+  /* GST pages: Indian tax tools, filed under Finance & Money > Tax Calculators (not Mathematics, even though the arithmetic is percentage work) */
+  'gst-calculator-india': TAX, 'gst-inclusive-exclusive-calculator': TAX, 'cgst-sgst-calculator': TAX, 'reverse-gst-calculator': TAX, 'gst-invoice-calculator': TAX, 'gst-discount-calculator': TAX, 'hsn-sac-code-finder': TAX,
+  'word-counter': ['computer-science-it', 'Text Analysis & Productivity Tools'], 'character-counter': ['computer-science-it', 'Text Analysis & Productivity Tools'], 'derivative-integral': M('Calculus'), 'fractional-inch-converter': ['unit-conversion-measurement', 'Length'],
   /* electrical-unit converters: strategy section 5 (kW to Amps Converter belongs to Unit Conversion, tool type Converter) */
   'three-phase-current': EU, 'kva-to-amps': EU, 'kw-to-kva': EU, 'kwh-to-kw': EU, 'battery-mah-wh': EU, 'watts-to-amps': EU, 'amps-to-watts': EU, 'amps-to-kw': EU, 'amps-to-kva': EU, 'kva-to-kw': EU,
   'wire-gauge-conversion': EU, 'swg-wire': EU, 'hp-kw-converter': EU, 'power-converter': EU, 'energy-converter': EU };
@@ -107,7 +110,7 @@ tools.forEach((t) => {
   if (!pl) throw new Error('no Level 1/2 mapping for ' + t.id + ' (' + t.cat + ')');
   const c = l1by[pl[0]]; if (!c || !(pl[1] in c.l2)) throw new Error('unknown Level 2 "' + pl[1] + '" for ' + t.id);
   const l2key = c.slug + '|' + pl[1], l3key = l2key + '|' + t.sub;
-  if (!l3[l3key]) l3[l3key] = { l1: c, l2: pl[1], l2id: l2id[l2key], legacy: t.sub, name: subName[t.sub], count: 0 };
+  if (!l3[l3key]) l3[l3key] = { l1: c, l2: pl[1], l2id: l2id[l2key], legacy: t.sub, name: (pl === TAX ? 'GST and Indirect Tax' : subName[t.sub]), count: 0 };
   l3[l3key].count++;
   rows.push({ t, c, l2: pl[1], l2id: l2id[l2key], l3key });
 });
@@ -148,8 +151,8 @@ const out = {
 
 /* ---------- Review queue: who must review what, in what order. Reviewer fields stay blank until a named, qualified person signs; nothing here approves a tool. ---------- */
 const P1 = new Set(['C03', 'C05', 'C06', 'C07', 'C08', 'C09', 'C17', 'C23']);
-const DISC = { 'Electrical Engineering': 'Electrical power engineer', 'Electronics Engineering': 'Electronics / control engineer', 'Airport and Aviation Engineering': 'AGL / airfield lighting specialist', 'Mathematics': 'Mathematician or numerical-methods reviewer', 'Statistics & Data Analysis': 'Statistician', 'Unit Conversion & Measurement': 'Metrology / units reviewer', 'Energy & Environment': 'Renewable energy engineer', 'Automotive & Transportation': 'EV / traction engineer' };
-const prio = (t) => (P1.has(t.cat) ? 'P1 safety or protection critical' : /^C24$/.test(t.cat) ? 'P3 general mathematics' : 'P2 engineering');
+const DISC = { 'Electrical Engineering': 'Electrical power engineer', 'Electronics Engineering': 'Electronics / control engineer', 'Airport and Aviation Engineering': 'AGL / airfield lighting specialist', 'Tax Calculators': 'Chartered accountant or GST practitioner', 'Mathematics': 'Mathematician or numerical-methods reviewer', 'Statistics & Data Analysis': 'Statistician', 'Unit Conversion & Measurement': 'Metrology / units reviewer', 'Energy & Environment': 'Renewable energy engineer', 'Automotive & Transportation': 'EV / traction engineer' };
+const prio = (t) => (P1.has(t.cat) ? 'P1 safety or protection critical' : (TOOL_OVERRIDE[t.id] === TAX) ? 'P3 general finance and tax' : /^C24$/.test(t.cat) ? 'P3 general mathematics' : 'P2 engineering');
 const REVIEW_HEAD = ['Priority', 'Tool ID', 'Tool name', 'URL', 'Level 1', 'Level 2', 'Reviewer discipline needed', 'Review stage', 'Reviewer name', 'Reviewer qualification', 'Review date', 'Worksheet / evidence reference', 'Outcome', 'Next review due'];
 const reviewRows = rows.map((r) => [prio(r.t), r.t.toolId, r.t.name, r.t.url, r.c.name, r.l2, DISC[r.l2] || DISC[r.c.name], 'Not reviewed', '', '', '', '', '', '']).sort((a, b) => (a[0] + a[1] < b[0] + b[1] ? -1 : 1));
 
@@ -186,7 +189,7 @@ One figure per question, so a published count always means the same thing. Regen
 | Folders in \`calculators/\` | ${dirs.length} | Every folder, including hubs and redirects. Not a calculator count |
 | Category hubs | ${kinds.hub} | 13 subject hubs |
 | All Tools catalogue | ${kinds.allTools} | Directory page |
-| Coming-soon hubs | ${kinds.comingSoon} | Finance, Automotive, Science, AI, IoT (noindex, not in sitemap, not counted as tools) |
+| Coming-soon hubs | ${kinds.comingSoon} | Finance, Automotive, Science, AI, IoT, Text Tools (noindex, not in sitemap, not counted as tools) |
 | Redirect folders | ${kinds.redirect} | Old URLs that forward to a live page |
 | Standalone calculator folders | ${kinds.standalone} | Same ${SITE.length} standalone tools |
 | Engine calculators with their own folder | ${kinds.engineOwn} | One URL per calculator |

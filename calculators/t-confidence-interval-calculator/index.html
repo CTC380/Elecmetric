@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Confidence Interval for a Mean (T) | Elecmetric</title>
+<meta name="description" content="Confidence interval for a population mean using the sample standard deviation and Student's t-distribution. Degrees of freedom, critical t-value, standard error, margin of error, lower and upper limits, one-sided bounds and step-by-step working."><meta property="og:title" content="Confidence Interval for a Mean (T) | Elecmetric"><meta property="og:description" content="Confidence interval for a population mean using the sample standard deviation and Student's t-distribution. Degrees of freedom, critical t-value, standard error, margin of error, lower and upper limits, one-sided bounds and step-by-step working."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Confidence Interval for a Mean (T) | Elecmetric"><meta name="twitter:description" content="Confidence interval for a population mean using the sample standard deviation and Student's t-distribution. Degrees of freedom, critical t-value, standard error, margin of error, lower and upper limits, one-sided bounds and step-by-step working.">
+
+<meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:relative}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style><style>:root{--ok:#1f7a45}
+@media(prefers-color-scheme:dark){:root{--ok:#6fd49a}}
+[hidden]{display:none!important}
+header .tag{font-size:13px;color:#DCE5F5}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
+.mode{display:inline-block;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}
+h3+p{margin:0;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:0 20px;align-items:start}
+.grid>.out{position:sticky;top:12px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}
+.grid>.out{position:static}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 16px;align-items:start}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+input,select{width:100%;font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}
+input[aria-invalid="true"]{border-color:var(--err)}
+.hint{color:var(--muted);font-size:12px;margin-top:3px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px;margin:14px 0 0}
+.chk input{width:auto;min-height:0}
+.btn{display:inline-block;background:var(--gold-grad);color:#0A2347;padding:9px 16px;border-radius:10px;border:0;font:700 14px var(--body);cursor:pointer;box-shadow:var(--sh-1)}
+.btn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ans{border-left:5px solid var(--orange);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);box-shadow:var(--sh-2)}
+.ans .k{font:600 13px var(--body);color:var(--muted)}
+.big{font:700 30px/1.15 var(--display);color:var(--num);overflow-wrap:anywhere}
+.big small{font:500 13px var(--body);color:var(--muted);display:block}
+.kv{width:100%;border-collapse:collapse;margin-top:10px}
+.kv td{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv td:last-child{text-align:right;font-family:var(--mono);font-weight:600}
+.kv tr:last-child td{border-bottom:0}
+.errbox{color:var(--err);font-weight:600}
+.errbox ul{margin:4px 0 0;padding-left:20px}
+.warn{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--orange);background:var(--gold-fill);border-radius:6px;font-size:13px}
+ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}
+ol.steps li{margin:5px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%}
+.t th,.t td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left}
+.t th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--field)}
+.t td{font-family:var(--mono);font-size:13px}
+.t tr:last-child td{border-bottom:0}
+.t tr.me td{background:var(--gold-fill)}
+.t td.pass{color:var(--ok);font-weight:700}
+.t td.fail{color:var(--err);font-weight:700}
+details.more>summary h2{margin:14px 0}
+details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}
+details.more[open]>summary h2::after{content:"\2212"}
+svg{display:block;width:100%;height:auto;font:12px var(--body)}
+.chart text{fill:var(--ink)}
+.chart .m{fill:var(--muted)}
+@media print{header,.row,.hint{display:none}
+.card,.ans{box-shadow:none}
+.grid{display:block}
+.grid>.out{position:static}}</style>
+<style>.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{max-width:1120px}@media print{.fmodes{display:none}}</style><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../nav.js" data-em></script></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w" id="top"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#data-analysis">Data Analysis</a></li><li><span aria-current="page">Confidence Interval for a Mean (T)</span></li></ol></nav>
+<p class="crumbs">Home &rsaquo; Statistics &rsaquo; Confidence Interval Calculator &rsaquo; Mean (T)</p>
+<span class="mode">Mode 02 of 08</span>
+<h1>Confidence Interval for a Mean (T)</h1>
+<p class="lede">Use this when the population standard deviation is unknown and you estimate it with the sample standard deviation s. It uses Student's t-distribution with n &minus; 1 degrees of freedom. Enter the sample mean, s, the sample size and a confidence level; the working is shown.</p><nav class="fmodes noprint" aria-label="Confidence interval modes"><span class="ns-l">Confidence Interval</span><a class="chip" href="../confidence-interval-calculator/">01 Mean (Z)</a><a class="chip on" href="../t-confidence-interval-calculator/" aria-current="page">02 Mean (t)</a><a class="chip" href="../proportion-confidence-interval-calculator/">03 Proportion</a><a class="chip" href="../margin-of-error-calculator/">04 Margin of Error</a><a class="chip" href="../two-means-confidence-interval-calculator/">05 Two Means</a><a class="chip" href="../paired-data-confidence-interval-calculator/">06 Paired Data</a><a class="chip" href="../two-proportions-confidence-interval-calculator/">07 Two Proportions</a><a class="chip" href="../raw-data-confidence-interval-calculator/">08 Raw Data</a></nav>
+
+<div class="grid">
+  <div>
+    <form id="f" class="card" autocomplete="off" novalidate>
+      <div class="tgrid">
+        <div><label for="mean">Sample mean (x&#772;)</label><input id="mean" inputmode="decimal" value="100"></div>
+        <div><label for="sigma">Sample standard deviation (s)</label><input id="sigma" inputmode="decimal" value="15"><div class="hint">The n &minus; 1 (sample) standard deviation of your readings. If &sigma; is genuinely known use Mode 01 (z).</div></div>
+        <div><label for="n">Sample size (n)</label><input id="n" inputmode="numeric" value="25"></div>
+        <div><label for="conf">Confidence level</label>
+          <select id="conf">
+            <option value="80">80%</option><option value="90">90%</option><option value="95" selected>95%</option><option value="98">98%</option><option value="99">99%</option><option value="99.9">99.9%</option><option value="custom">Custom&hellip;</option>
+          </select></div>
+        <div id="customWrap" hidden><label for="custom">Custom confidence level (%)</label><input id="custom" inputmode="decimal" value="97.5"><div class="hint">Between 50 and 99.9999.</div></div>
+        <div><label for="type">Interval type</label>
+          <select id="type">
+            <option value="two" selected>Two-sided interval</option>
+            <option value="lower">Lower confidence bound (one-sided)</option>
+            <option value="upper">Upper confidence bound (one-sided)</option>
+          </select></div>
+        <div><label for="dp">Decimal places</label>
+          <select id="dp"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></div>
+        <div><label for="unit">Unit (optional)</label><input id="unit" maxlength="8" placeholder="e.g. A, V, mm"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="fpcOn"> Apply finite population correction (sampling without replacement)</label>
+      <div id="fpcWrap" hidden style="margin-top:10px;max-width:260px"><label for="N">Population size (N)</label><input id="N" inputmode="numeric" value="500"><div class="hint">Use only when you sample a small, countable population without replacement.</div></div>
+      <div class="row">
+        <button type="button" class="btn alt" id="ex1">Textbook example</button>
+        <button type="button" class="btn alt" id="ex2">Engineering example</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="out">
+    <div id="res" class="card ans" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn" id="copy">Copy result</button><button type="button" class="btn alt" id="print">Print</button><span class="note" id="msg"></span></div>
+  </div>
+</div>
+
+<h2>Interval chart</h2>
+<div class="card"><div id="chart" class="chart"></div></div>
+
+<h2>Step-by-step working</h2>
+<div class="card"><ol class="steps" id="steps"></ol></div>
+
+<h2>Confidence level comparison</h2>
+<p class="note">Same data, different confidence levels. A higher confidence level needs a wider interval when everything else is held constant.</p>
+<div class="tw"><table class="t" id="cmp"></table></div>
+
+<h2>Confidence Interval for a Mean (T) Formula</h2>
+<div class="f">Two-sided:   CI = x&#772; &plusmn; t(&alpha;/2, n&minus;1) &times; s / &radic;n
+One-sided:   lower bound = x&#772; &minus; t(&alpha;, n&minus;1) &times; s / &radic;n      upper bound = x&#772; + t(&alpha;, n&minus;1) &times; s / &radic;n
+Degrees of freedom:   df = n &minus; 1
+Finite population (optional):   SE = (s / &radic;n) &times; &radic;((N &minus; n) / (N &minus; 1))
+where  &alpha; = 1 &minus; confidence level,  s = sample standard deviation (n &minus; 1 divisor)</div>
+
+<h2>Confidence Interval for a Mean (T) Worked Example</h2>
+<p>Sample mean 100, s = 15, n = 25, 95% confidence.</p>
+<ol class="steps">
+<li>df = 25 &minus; 1 = 24, &alpha;/2 = 0.025, so t(0.025, 24) = 2.063899</li>
+<li>SE = 15 / &radic;25 = 3</li>
+<li>ME = 2.063899 &times; 3 = 6.1917</li>
+<li>CI = 100 &plusmn; 6.1917 = <strong>93.8083 to 106.1917</strong></li>
+</ol>
+
+<h2>Why t and not z</h2>
+<ul>
+<li>When &sigma; is estimated by s, the ratio (x&#772; &minus; &mu;) / (s/&radic;n) follows a t-distribution, which has heavier tails than the normal. The t critical value is larger than z, so the interval is wider, honestly reflecting the extra uncertainty from estimating the spread.</li>
+<li><strong>n &gt; 30 does not make s a known &sigma;.</strong> For large n the t and z values become very close, but the correct method when &sigma; is unknown is still the t-interval.</li>
+<li>Use Mode 01 (z) only when &sigma; comes from outside the sample, such as a calibration certificate or a long, stable process history.</li>
+</ul>
+
+<h2>Assumptions and cautions</h2>
+<ul>
+<li>The observations should be a random sample, independent of each other (repeated readings that drift or are correlated break this).</li>
+<li>The population should be close to normal, or n large enough that the sample mean is approximately normal. Very small samples from strongly skewed data give unreliable intervals.</li>
+<li>The confidence level describes the method in repeated sampling. It is not a 95% probability that this one calculated interval contains the true mean.</li>
+<li>This is an interval for the <em>population mean</em>, not a range for an individual future measurement. A prediction interval is wider.</li>
+<li>Confidence level is not significance level (95% corresponds to &alpha; = 0.05). One-sided and two-sided intervals use different critical values.</li>
+<li>Apply the finite population correction only when sampling without replacement from a small, countable population.</li>
+<li>A confidence interval for a mean is not a complete measurement uncertainty budget. It does not replace applicable ICAO, FAA, DGCA or contractual testing and acceptance requirements.</li>
+</ul>
+
+<details class="more"><summary><h2>Critical t-values (two-sided)</h2></summary>
+<div class="tw"><table class="t" id="ztab"></table></div>
+<p class="note">Calculated from the t-distribution at full double precision, not read from a rounded table. As df grows, t approaches z.</p>
+</details>
+
+<details class="more" id="verif"><summary><h2>Reference cases checked in your browser</h2></summary>
+<p class="note">Each row runs the calculator code on a fixed case and compares it with an independently computed reference value (to the 4 decimal places shown). Reference values were calculated separately with SciPy's normal distribution.</p>
+<div class="tw"><table class="t" id="vtab"></table></div>
+<p class="note" id="vsum"></p>
+</details>
+
+<section id="faq"><h2>Frequently Asked Questions</h2><h3>What do I need to enter?</h3><p>The sample mean, the sample standard deviation s (calculated with n &minus; 1), the number of observations n and a confidence level. If you only have raw readings, Mode 08 will calculate the summary for you.</p><h3>Which standard deviation do I use?</h3><p>The sample standard deviation with the n &minus; 1 divisor, the default in most spreadsheets (STDEV.S). The population form (divide by n) gives an interval that is too narrow for a sample.</p><h3>Why is n = 1 refused?</h3><p>With one observation there are zero degrees of freedom and no estimate of spread, so no t-interval exists.</p><h3>What happens when s is zero?</h3><p>All readings are identical, the standard error is zero and the interval collapses to the mean. It is allowed and flagged, because identical readings often mean limited instrument resolution.</p></section>
+
+
+<section id="related"><h2>Related Calculators and Tools</h2><p><a class="chip" href="../confidence-interval-calculator/">Confidence Interval Calculator (Mode 01)</a><a class="chip" href="../proportion-confidence-interval-calculator/">Proportion Confidence Interval Calculator (Mode 03)</a><a class="chip" href="../margin-of-error-calculator/">Margin of Error and Sample Size Calculator (Mode 04)</a><a class="chip" href="../two-means-confidence-interval-calculator/">Two Means Confidence Interval Calculator (Mode 05)</a><a class="chip" href="../paired-data-confidence-interval-calculator/">Paired Data Confidence Interval Calculator (Mode 06)</a><a class="chip" href="../two-proportions-confidence-interval-calculator/">Two Proportions Confidence Interval Calculator (Mode 07)</a><a class="chip" href="../raw-data-confidence-interval-calculator/">Raw Data Confidence Interval Analyzer (Mode 08)</a><a class="chip" href="../standard-deviation-calculator/">Standard Deviation Calculator (Sample, Population and Variance, Mode 01)</a><a class="chip" href="../descriptive-statistics-calculator/">Descriptive Statistics Calculator (Mode 02)</a></p></section></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../index.html#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a class="em-planned" href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a class="em-planned" href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>Developed by Elecmetric. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script>
+(function(){
+'use strict';
+
+/* ================= ELECMETRIC STATISTICS ENGINE (shared block) =================
+   Normal distribution: erfc by series / continued fraction, quantile by
+   Acklam start + Halley refinement. Accurate to about 1e-14 in the range used. */
+var E={};
+E.erfc=function erfc(x){
+  if(x<0)return 2-erfc(-x);
+  var x2=x*x;
+  if(x<2){
+    var sum=x,term=x,n=0;
+    do{n++;term*=2*x2/(2*n+1);sum+=term;}while(term>1e-17*sum&&n<1000);
+    return 1-2/Math.sqrt(Math.PI)*Math.exp(-x2)*sum;
+  }
+  var t=x;
+  for(var k=80;k>=1;k--)t=x+(k/2)/t;
+  return Math.exp(-x2)/Math.sqrt(Math.PI)/t;
+};
+E.pnorm=function(z){return 0.5*E.erfc(-z/Math.SQRT2);};
+E.dnorm=function(z){return Math.exp(-0.5*z*z)/Math.sqrt(2*Math.PI);};
+E.qnorm=function(p){ /* lower-tail quantile, 0<p<1 */
+  if(p<=0||p>=1)return NaN;
+  if(p===0.5)return 0;
+  var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+      b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+      c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+      d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  var x,q,r,pl=0.02425;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));x=(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  else if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));x=-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  else{q=p-0.5;r=q*q;x=(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+  for(var i=0;i<3;i++){var u=(E.pnorm(x)-p)/E.dnorm(x);x=x-u/(1+x*u/2);}
+  return x;
+};
+/* z such that the upper-tail area is "tail" (0<tail<=0.5) */
+E.zUpper=function(tail){return tail===0.5?0:-E.qnorm(tail);};
+
+/* Student's t: log-gamma (Lanczos), regularised incomplete beta (Lentz), upper tail and quantile */
+E.lgamma=function(x){
+  var g=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-E.lgamma(1-x);
+  x-=1;var a=0.99999999999980993,t=x+7.5;
+  for(var i=0;i<8;i++)a+=g[i]/(x+i+1);
+  return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);
+};
+E.betacf=function(a,b,x){
+  var tiny=1e-300,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;
+  if(Math.abs(d)<tiny)d=tiny;d=1/d;var h=d;
+  for(var m=1;m<=1000;m++){
+    var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;
+    var del=d*c;h*=del;if(Math.abs(del-1)<1e-16)break;
+  }
+  return h;
+};
+E.ibeta=function(x,a,b){
+  if(x<=0)return 0;if(x>=1)return 1;
+  var bt=Math.exp(E.lgamma(a+b)-E.lgamma(a)-E.lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  if(x<(a+1)/(a+b+2))return bt*E.betacf(a,b,x)/a;
+  return 1-bt*E.betacf(b,a,1-x)/b;
+};
+E.tTail=function(t,df){return 0.5*E.ibeta(df/(df+t*t),df/2,0.5);}; /* P(T>t), t>=0 */
+E.dt=function(t,df){return Math.exp(E.lgamma((df+1)/2)-E.lgamma(df/2))/Math.sqrt(df*Math.PI)*Math.pow(1+t*t/df,-(df+1)/2);};
+E.tUpper=function(tail,df){ /* t with upper-tail area "tail", 0<tail<=0.5 */
+  if(tail===0.5)return 0;
+  var z=E.zUpper(tail),t=z+(z*z*z+z)/(4*df);
+  var lo=0,hi=Math.max(t,1);
+  while(E.tTail(hi,df)>tail&&hi<1e300)hi*=2;
+  if(!(t>lo&&t<hi))t=(lo+hi)/2;
+  for(var i=0;i<200;i++){
+    var f=E.tTail(t,df)-tail;
+    if(f>0)lo=t;else hi=t;
+    var nt=t+f/E.dt(t,df);
+    if(!(nt>lo&&nt<hi))nt=(lo+hi)/2;
+    if(Math.abs(nt-t)<=1e-15*Math.abs(nt)){t=nt;break;}
+    t=nt;
+  }
+  return t;
+};
+/* ================= end shared block ================= */
+
+/* ---------- Mode 02 calculation ---------- */
+function ciMeanT(o){
+  var err=[];
+  if(!isFinite(o.mean))err.push('Enter the sample mean as a number.');
+  if(!isFinite(o.sigma)||o.sigma<0)err.push('Sample standard deviation must be a number of zero or more.');
+  if(!isFinite(o.n)||Math.floor(o.n)!==o.n||o.n>1e12)err.push('Sample size must be a whole number.');
+  else if(o.n<2)err.push('A t-interval needs at least 2 observations (n = 1 leaves no degrees of freedom).');
+  if(!isFinite(o.conf)||o.conf<50||o.conf>99.9999)err.push('Confidence level must be between 50% and 99.9999%.');
+  if(o.useN){
+    if(!isFinite(o.N)||Math.floor(o.N)!==o.N||o.N<2)err.push('Population size must be a whole number of at least 2.');
+    else if(isFinite(o.n)&&o.n>o.N)err.push('Sample size cannot be larger than the population size.');
+  }
+  if(err.length)return{err:err};
+  var alpha=(100-o.conf)/100,tail=o.type==='two'?alpha/2:alpha,df=o.n-1;
+  var t=E.tUpper(tail,df),z=E.zUpper(tail);
+  var se0=o.sigma/Math.sqrt(o.n);
+  var fpc=o.useN?Math.sqrt((o.N-o.n)/(o.N-1)):1;
+  var se=se0*fpc,me=t*se,lo,hi,width;
+  if(o.type==='two'){lo=o.mean-me;hi=o.mean+me;width=2*me;}
+  else if(o.type==='lower'){lo=o.mean-me;hi=Infinity;width=Infinity;}
+  else{lo=-Infinity;hi=o.mean+me;width=Infinity;}
+  return{alpha:alpha,tail:tail,df:df,t:t,z:z,se0:se0,fpc:fpc,se:se,me:me,lo:lo,hi:hi,width:width,o:o};
+}
+
+/* ---------- formatting ---------- */
+function fmt(x,dp){
+  if(x===Infinity)return '\u221E';
+  if(x===-Infinity)return '-\u221E';
+  if(!isFinite(x))return '\u2013';
+  var s=x.toFixed(dp);
+  if(/^-0\.?0*$/.test(s))s=s.slice(1);
+  return s;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(id){var v=document.getElementById(id).value.trim();return v===''?NaN:Number(v);}
+function $(id){return document.getElementById(id);}
+function typeLabel(t){return t==='two'?'two-sided':t==='lower'?'lower one-sided bound':'upper one-sided bound';}
+
+/* ---------- read inputs ---------- */
+function readInputs(){
+  var c=$('conf').value;
+  return{
+    mean:num('mean'),sigma:num('sigma'),n:num('n'),
+    conf:c==='custom'?num('custom'):Number(c),
+    type:$('type').value,
+    useN:$('fpcOn').checked,N:num('N')
+  };
+}
+
+/* ---------- render ---------- */
+var last=null,lastText='';
+function render(){
+  $('customWrap').hidden=$('conf').value!=='custom';
+  $('fpcWrap').hidden=!$('fpcOn').checked;
+  var dp=Number($('dp').value),unit=$('unit').value.trim(),u=unit?' '+esc(unit):'';
+  var o=readInputs(),r=ciMeanT(o),res=$('res');
+  ['mean','sigma','n','custom','N'].forEach(function(id){$(id).removeAttribute('aria-invalid');});
+  if(r.err){
+    last=null;lastText='';
+    res.innerHTML='<div class="errbox">Check your inputs<ul>'+r.err.map(function(e){return'<li>'+esc(e)+'</li>';}).join('')+'</ul></div>';
+    $('chart').innerHTML='<p class="note">Enter valid inputs to see the chart.</p>';
+    $('steps').innerHTML='';$('cmp').innerHTML='';
+    if(!isFinite(o.mean))$('mean').setAttribute('aria-invalid','true');
+    if(!isFinite(o.sigma)||o.sigma<0)$('sigma').setAttribute('aria-invalid','true');
+    if(!isFinite(o.n)||o.n<2||Math.floor(o.n)!==o.n)$('n').setAttribute('aria-invalid','true');
+    return;
+  }
+  last=r;
+  var head,main;
+  if(o.type==='two'){head=fmt(r.lo,dp)+' \u2013 '+fmt(r.hi,dp);}
+  else if(o.type==='lower'){head='\u2265 '+fmt(r.lo,dp);}
+  else{head='\u2264 '+fmt(r.hi,dp);}
+  var confTxt=String(+o.conf.toFixed(4))+'%';
+  var rows=[
+    ['Sample mean (x\u0304)',fmt(o.mean,dp)+u],
+    ['Degrees of freedom',String(r.df)],
+    ['Critical t-value',fmt(r.t,6)],
+    ['Standard error',fmt(r.se,dp)+u]
+  ];
+  if(o.useN)rows.push(['Finite population factor',fmt(r.fpc,6)]);
+  rows.push(['Margin of error',fmt(r.me,dp)+u]);
+  if(o.type==='two'){rows.push(['Lower limit',fmt(r.lo,dp)+u],['Upper limit',fmt(r.hi,dp)+u],['Total interval width',fmt(r.width,dp)+u]);}
+  else if(o.type==='lower'){rows.push(['Lower bound',fmt(r.lo,dp)+u],['Upper limit','none (open)']);}
+  else{rows.push(['Lower limit','none (open)'],['Upper bound',fmt(r.hi,dp)+u]);}
+  var warn='';
+  if(o.sigma===0)warn+='<div class="warn">s = 0: all readings are identical, so the standard error is zero and the interval collapses to the sample mean. A zero spread usually means limited instrument resolution, not a true zero standard deviation.</div>';
+  if(r.df<5)warn+='<div class="warn">Only '+o.n+' observations: the t-interval is wide because the standard deviation is poorly estimated. It also relies on the data being close to normal.</div>';
+  if(o.useN&&o.n===o.N)warn+='<div class="warn">n = N: the whole population was measured, so there is no sampling error and the interval has zero width.</div>';
+  if(o.useN&&o.n/o.N<0.05&&o.n<o.N)warn+='<div class="warn">n is under 5% of N, so the finite population correction changes the result very little.</div>';
+  res.innerHTML='<div class="k">'+confTxt+' confidence, '+typeLabel(o.type)+'</div><div class="big">'+head+u+'<small>t-interval for the population mean</small></div>'+
+    '<table class="kv">'+rows.map(function(x){return'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>';}).join('')+'</table>'+warn;
+  lastText='Confidence interval for a mean (t), '+confTxt+', '+typeLabel(o.type)+'\n'+
+    'Result: '+head+(unit?' '+unit:'')+'\n'+
+    rows.map(function(x){return x[0]+': '+x[1].replace(/&amp;/g,'&');}).join('\n')+
+    '\nInputs: mean '+o.mean+', s '+o.sigma+', n '+o.n+(o.useN?', N '+o.N:'')+
+    '\nMethod: Student t-interval, sample SD used. Elecmetric estimate only.';
+  drawChart(r,dp,unit);
+  drawSteps(r,dp,unit);
+  drawCompare(o,dp);
+}
+
+function drawSteps(r,dp,unit){
+  var o=r.o,u=unit?' '+esc(unit):'',s=[];
+  var ct=String(+o.conf.toFixed(4));
+  s.push('\u03B1 = 1 \u2212 '+ct+'/100 = '+fmt(r.alpha,6)+(o.type==='two'?', so \u03B1/2 = '+fmt(r.tail,7):', one-sided tail = \u03B1'));
+  s.push('Degrees of freedom df = n \u2212 1 = '+o.n+' \u2212 1 = '+r.df);
+  s.push('t = t('+fmt(r.tail,7)+', '+r.df+') = '+fmt(r.t,6)+'   (for comparison z = '+fmt(r.z,6)+')');
+  s.push('SE = s/\u221An = '+o.sigma+' / \u221A'+o.n+' = '+fmt(r.se0,6)+u);
+  if(o.useN)s.push('Finite population factor = \u221A((N \u2212 n)/(N \u2212 1)) = '+fmt(r.fpc,6)+'; adjusted SE = '+fmt(r.se,6)+u);
+  s.push('ME = t \u00D7 SE = '+fmt(r.t,6)+' \u00D7 '+fmt(r.se,6)+' = '+fmt(r.me,6)+u);
+  if(o.type==='two')s.push('CI = x\u0304 \u00B1 ME = '+o.mean+' \u00B1 '+fmt(r.me,6)+' = <strong>'+fmt(r.lo,dp)+' to '+fmt(r.hi,dp)+'</strong>'+u);
+  else if(o.type==='lower')s.push('Lower bound = x\u0304 \u2212 ME = '+o.mean+' \u2212 '+fmt(r.me,6)+' = <strong>'+fmt(r.lo,dp)+'</strong>'+u+'; the interval is ['+fmt(r.lo,dp)+', \u221E)');
+  else s.push('Upper bound = x\u0304 + ME = '+o.mean+' + '+fmt(r.me,6)+' = <strong>'+fmt(r.hi,dp)+'</strong>'+u+'; the interval is (\u2212\u221E, '+fmt(r.hi,dp)+']');
+  $('steps').innerHTML=s.map(function(x){return'<li>'+x+'</li>';}).join('');
+}
+
+function drawCompare(o,dp){
+  var levels=[90,95,98,99,99.9],two=o.type==='two';
+  var h='<thead><tr><th>Confidence</th><th>t</th><th>Margin of error</th>'+(two?'<th>Lower</th><th>Upper</th><th>Width</th>':'<th>'+(o.type==='lower'?'Lower bound':'Upper bound')+'</th>')+'</tr></thead><tbody>';
+  levels.forEach(function(c){
+    var r=ciMeanT({mean:o.mean,sigma:o.sigma,n:o.n,conf:c,type:o.type,useN:o.useN,N:o.N});
+    if(r.err)return;
+    h+='<tr'+(c===o.conf?' class="me"':'')+'><td>'+c+'%</td><td>'+fmt(r.t,6)+'</td><td>'+fmt(r.me,dp)+'</td>'+
+      (two?'<td>'+fmt(r.lo,dp)+'</td><td>'+fmt(r.hi,dp)+'</td><td>'+fmt(r.width,dp)+'</td>':'<td>'+fmt(o.type==='lower'?r.lo:r.hi,dp)+'</td>')+'</tr>';
+  });
+  $('cmp').innerHTML=h+'</tbody>';
+}
+
+function drawChart(r,dp,unit){
+  var o=r.o,W=640,H=150,pad=40,y=70;
+  var span=isFinite(r.me)&&r.me>0?r.me:Math.max(Math.abs(o.mean)*0.01,1);
+  var min=o.mean-span*1.8,max=o.mean+span*1.8;
+  function X(v){return pad+(v-min)/(max-min)*(W-2*pad);}
+  var lo=isFinite(r.lo)?r.lo:min,hi=isFinite(r.hi)?r.hi:max;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Confidence interval chart">';
+  s+='<line x1="'+pad+'" y1="'+(y+34)+'" x2="'+(W-pad)+'" y2="'+(y+34)+'" stroke="var(--line)" stroke-width="2"/>';
+  for(var i=0;i<=4;i++){var v=min+(max-min)*i/4,x=X(v);s+='<line x1="'+x+'" y1="'+(y+30)+'" x2="'+x+'" y2="'+(y+38)+'" stroke="var(--muted)"/><text class="m" x="'+x+'" y="'+(y+54)+'" text-anchor="middle">'+fmt(v,Math.min(dp,4))+'</text>';}
+  s+='<line x1="'+X(lo)+'" y1="'+y+'" x2="'+X(hi)+'" y2="'+y+'" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"/>';
+  if(isFinite(r.lo))s+='<line x1="'+X(lo)+'" y1="'+(y-14)+'" x2="'+X(lo)+'" y2="'+(y+14)+'" stroke="var(--orange)" stroke-width="3"/><text x="'+X(lo)+'" y="'+(y-22)+'" text-anchor="middle" font-weight="700">'+fmt(r.lo,dp)+'</text>';
+  else s+='<path d="M'+(X(lo)+10)+' '+(y-9)+' L'+X(lo)+' '+y+' L'+(X(lo)+10)+' '+(y+9)+'" fill="none" stroke="var(--orange)" stroke-width="3"/>';
+  if(isFinite(r.hi))s+='<line x1="'+X(hi)+'" y1="'+(y-14)+'" x2="'+X(hi)+'" y2="'+(y+14)+'" stroke="var(--orange)" stroke-width="3"/><text x="'+X(hi)+'" y="'+(y-22)+'" text-anchor="middle" font-weight="700">'+fmt(r.hi,dp)+'</text>';
+  else s+='<path d="M'+(X(hi)-10)+' '+(y-9)+' L'+X(hi)+' '+y+' L'+(X(hi)-10)+' '+(y+9)+'" fill="none" stroke="var(--orange)" stroke-width="3"/>';
+  s+='<circle cx="'+X(o.mean)+'" cy="'+y+'" r="7" fill="var(--navy)" stroke="var(--surface)" stroke-width="2"/><text class="m" x="'+X(o.mean)+'" y="'+(y+22)+'" text-anchor="middle">x\u0304 = '+fmt(o.mean,dp)+(unit?' '+esc(unit):'')+'</text>';
+  s+='</svg>';
+  $('chart').innerHTML=s;
+}
+
+/* ---------- critical t table ---------- */
+function drawZTable(){
+  var dfs=[1,2,3,4,5,10,15,20,24,30,60,120,1000],cs=[90,95,98,99,99.9];
+  var h='<thead><tr><th>df</th>'+cs.map(function(c){return'<th>'+c+'%</th>';}).join('')+'</tr></thead><tbody>';
+  dfs.forEach(function(d){h+='<tr><td>'+d+'</td>'+cs.map(function(c){return'<td>'+fmt(E.tUpper((100-c)/200,d),4)+'</td>';}).join('')+'</tr>';});
+  h+='<tr><td>z (&infin;)</td>'+cs.map(function(c){return'<td>'+fmt(E.zUpper((100-c)/200),4)+'</td>';}).join('')+'</tr>';
+  $('ztab').innerHTML=h+'</tbody>';
+}
+
+/* ---------- reference cases ---------- */
+function drawVerification(){
+  var cases=[
+    {n:'Mean 100, s 15, n 25, 95% two-sided',i:{mean:100,sigma:15,n:25,conf:95,type:'two'},e:[93.8083,106.1917]},
+    {n:'Mean 100, s 15, n 25, 99% two-sided',i:{mean:100,sigma:15,n:25,conf:99,type:'two'},e:[91.6092,108.3908]},
+    {n:'Mean 100, s 15, n 25, 95% lower bound',i:{mean:100,sigma:15,n:25,conf:95,type:'lower'},e:[94.8674,Infinity]},
+    {n:'Mean 100, s 15, n 25, N 100, 95% with FPC',i:{mean:100,sigma:15,n:25,conf:95,type:'two',useN:true,N:100},e:[94.6108,105.3892]},
+    {n:'Readings 12,15,13,14,16,15,13,17,14,15 (mean 14.4, s 1.505545), 95%',i:{mean:14.4,sigma:1.505545305418162,n:10,conf:95,type:'two'},e:[13.3230,15.4770]},
+    {n:'n = 2, df = 1, 95% (very heavy tails)',i:{mean:10,sigma:1,n:2,conf:95,type:'two'},e:[1.0154,18.9846]},
+    {n:'n = 1000, 95% (t close to z)',i:{mean:50,sigma:10,n:1000,conf:95,type:'two'},e:[49.3795,50.6205]},
+    {n:'Mean 6.602, s 0.0187, n 12, 95%',i:{mean:6.602,sigma:0.0187,n:12,conf:95,type:'two'},e:[6.5901,6.6139]},
+    {n:'s = 0 gives a zero-width interval',i:{mean:10,sigma:0,n:5,conf:95,type:'two'},e:[10,10]},
+    {n:'Sample size 1 is refused',i:{mean:1,sigma:1,n:1,conf:95,type:'two'},e:'err'},
+    {n:'Confidence 100% is refused',i:{mean:1,sigma:1,n:10,conf:100,type:'two'},e:'err'},
+    {n:'Negative s is refused',i:{mean:1,sigma:-1,n:10,conf:95,type:'two'},e:'err'},
+    {n:'n larger than N is refused',i:{mean:1,sigma:1,n:10,conf:95,type:'two',useN:true,N:5},e:'err'}
+  ];
+  
+var pass=0,h='<thead><tr><th>Case</th><th>Calculated</th><th>Reference</th><th>Result</th></tr></thead><tbody>';
+  cases.forEach(function(c){
+    var r=ciMeanT(c.i),ok,got,exp;
+    if(c.e==='err'){ok=!!r.err;got=r.err?'validation error':fmt(r.lo,4)+' to '+fmt(r.hi,4);exp='validation error';}
+    else{
+      got=r.err?'error':fmt(r.lo,4)+' to '+fmt(r.hi,4);
+      exp=fmt(c.e[0],4)+' to '+fmt(c.e[1],4);
+      ok=!r.err&&fmt(r.lo,4)===fmt(c.e[0],4)&&fmt(r.hi,4)===fmt(c.e[1],4);
+    }
+    if(ok)pass++;
+    h+='<tr><td>'+c.n+'</td><td>'+got+'</td><td>'+exp+'</td><td class="'+(ok?'pass':'fail')+'">'+(ok?'Pass':'FAIL')+'</td></tr>';
+  });
+  $('vtab').innerHTML=h+'</tbody>';
+  $('vsum').textContent=pass+' of '+cases.length+' reference cases agree. These checks were coded by the same author as the calculator and are not an independent review.';
+}
+
+/* ---------- events ---------- */
+['mean','sigma','n','custom','N','unit'].forEach(function(id){$(id).addEventListener('input',render);});
+['conf','type','dp','fpcOn'].forEach(function(id){$(id).addEventListener('change',render);});
+$('f').addEventListener('submit',function(e){e.preventDefault();});
+function setVals(v){$('mean').value=v[0];$('sigma').value=v[1];$('n').value=v[2];$('conf').value=v[3];$('unit').value=v[4]||'';$('type').value='two';$('fpcOn').checked=false;render();}
+$('ex1').addEventListener('click',function(){setVals([100,15,25,'95','']);});
+$('ex2').addEventListener('click',function(){setVals([6.602,0.0187,12,'95','A']);});
+$('print').addEventListener('click',function(){window.print();});
+$('copy').addEventListener('click',function(){
+  var m=$('msg');
+  if(!lastText){m.textContent='Nothing to copy yet.';return;}
+  function done(){m.textContent='Copied.';}
+  function fail(){m.textContent='Copy blocked by the browser. Select the result and copy it manually.';}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fail);}
+    else{var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();var ok=document.execCommand('copy');document.body.removeChild(t);ok?done():fail();}
+  }catch(e){fail();}
+});
+
+drawZTable();drawVerification();render();
+
+/* expose for automated testing only */
+window.__ciMode02={E:E,ciMeanT:ciMeanT};
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

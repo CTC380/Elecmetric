@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Number Theory Calculator | Divisors, GCF, LCM, Totient</title>
+<meta name="description" content="Free number theory calculator. Divisor count and sum, Euler totient, GCF and LCM from prime factors, extended Euclid and modular inverses. Exact up to 10^18."><meta property="og:title" content="Number Theory Calculator | Divisors, GCF, LCM, Totient"><meta property="og:description" content="Free number theory calculator. Divisor count and sum, Euler totient, GCF and LCM from prime factors, extended Euclid and modular inverses. Exact up to 10^18."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Number Theory Calculator | Divisors, GCF, LCM, Totient"><meta name="twitter:description" content="Free number theory calculator. Divisor count and sum, Euler totient, GCF and LCM from prime factors, extended Euclid and modular inverses. Exact up to 10^18.">
+<meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:relative}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style><style>:root{--ok:#1B7F4B}
+@media(prefers-color-scheme:dark){:root{--ok:#5FD08F}}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;background:var(--surface)}
+.chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}
+.chip.soon{opacity:.6}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 4px}
+input[type=text]{width:100%;font:500 20px var(--mono);padding:10px 12px;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+input[type=text]:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input.bad{border-color:var(--err)}
+.msg{min-height:1.4em;margin:8px 0 0;color:var(--err)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+button{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:38px;cursor:pointer}
+button:hover{background:var(--field)}
+button.try{border-radius:999px;min-height:32px;padding:5px 12px;font-weight:500}
+.big{font:700 30px/1.3 var(--mono);color:var(--num);overflow-wrap:anywhere}
+.sub{font:500 14px var(--mono);color:var(--muted);overflow-wrap:anywhere;margin:4px 0}
+ol.steps{font:14px/1.6 var(--mono);padding-left:28px;margin:6px 0}
+ul.tr{list-style:none;margin:2px 0 0;padding-left:18px;border-left:1px solid var(--line)}
+ul.tr.root{border:0;padding-left:0}
+.tr li{margin:3px 0}
+.tr summary{cursor:pointer;font:600 14px var(--mono);list-style-position:inside}
+.pn{display:inline-block;min-width:30px;text-align:center;font:700 14px var(--mono);color:#fff;background:var(--gold);border-radius:999px;padding:1px 9px}
+.ok{color:var(--ok)}
+.no{color:var(--err)}
+.checks li{margin:3px 0}
+.checks{padding-left:20px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media print{header,.modes,.row,.ctl,.note{display:none!important}}
+[hidden]{display:none!important}
+.sg{color:var(--muted)}
+.pairs td:nth-child(2){color:var(--num)}
+tr.eq td{background:var(--gold-fill)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:10px 0}
+.pc{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--field)}
+.pc.yes{border-color:var(--gold);background:var(--gold-fill)}
+.pc b{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.pc small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:2px}
+.tag{font:700 12px var(--mono)}
+.pc.yes .tag{color:var(--gold)}
+.pc.dim{opacity:.55}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0}
+.stat div{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat b{font:700 18px var(--mono);color:var(--num);overflow-wrap:anywhere}
+textarea{width:100%;font:500 18px/1.4 var(--mono);padding:10px 12px;min-height:72px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+textarea.bad{border-color:var(--err)}
+td.mn{background:var(--gold-fill);font-weight:700}
+td.mx{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.two>div{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--field)}
+.two span{display:block;color:var(--muted);font-size:12px}
+.two b{display:block;font:700 26px/1.3 var(--mono);color:var(--num);overflow-wrap:anywhere}
+.two small{display:block;font:500 13px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.links a{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;color:inherit;font-size:14px}
+.links a:hover{border-color:var(--gold)}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+td.wrap{word-break:break-all}</style>
+<style>.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}</style><style id="em-chips">a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}</style><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../nav.js" data-em></script></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/mathematics/">Mathematics</a></li><li><a href="../../categories/mathematics/#arithmetic-and-number-calculations">Arithmetic and Number Calculations</a></li><li><span aria-current="page">Advanced Number Theory Calculator</span></li></ol></nav>
+<h1>Advanced Number Theory Calculator</h1>
+<p class="lede">Enter one or more whole numbers. For each number the calculator gives the prime factorisation, the number of divisors, the sum of divisors and Euler’s totient. For two or more it also finds the GCF and LCM from the prime factorisations, the common factors, and for a pair the extended Euclidean algorithm, modular inverses, the reduced fraction and the simplified ratio. Exact for every number up to 10<sup>18</sup>.</p>
+
+<nav class="fmodes" aria-label="Factor Calculator modes"><span class="ns-l">Factor Calculator</span><a class="chip" href="../factor-calculator/">Mode 01 · All Factors Finder</a><a class="chip" href="../prime-factorisation-calculator/">Mode 02 · Prime Factorisation</a><a class="chip" href="../factor-pairs-calculator/">Mode 03 · Factor Pairs</a><a class="chip" href="../number-properties-calculator/">Mode 04 · Number Properties</a><a class="chip on" href="../number-theory-calculator/" aria-current="page">Mode 05 · Advanced Number Theory</a></nav>
+
+<section class="card ctl">
+<label for="in">Whole numbers (1 to 12)</label>
+<textarea id="in" rows="2" autocomplete="off" spellcheck="false" placeholder="360, 84" aria-describedby="err"></textarea>
+<p class="note">Separate numbers with commas, spaces or new lines. Each can be up to 10<sup>18</sup> (19 digits), positive or negative; signs are ignored for factors, GCF and LCM. A zero is allowed: GCF(0, n) = |n| and the LCM is 0. The result updates as you type.</p>
+<p class="msg" id="err" role="status" aria-live="polite"></p>
+<div class="row" id="tries"></div>
+<div class="row"><button type="button" id="reset">Reset</button><button type="button" id="clear">Clear all</button></div>
+</section>
+
+<section class="card" id="res" hidden aria-live="polite">
+<div class="sub" id="q"></div>
+<div class="two" id="two"></div>
+<div class="sub" id="gw"></div><div class="sub" id="lw"></div>
+<div class="row ctl"><button type="button" id="copy">Copy result</button><button type="button" id="txt">Save as .txt</button><button type="button" id="csv">Save as .csv</button><button type="button" id="print">Print</button></div>
+<p class="note" id="cnote" role="status"></p>
+<hr>
+<h2>Each number</h2>
+<div class="tw"><table><thead><tr><th>Number</th><th>Prime factorisation</th><th>Divisors τ</th><th>Sum of divisors σ</th><th>Totient φ</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section class="card" id="pc" hidden><h2>GCF and LCM from the prime factorisations</h2>
+<p class="note" style="margin:0 0 8px">The GCF takes the <b>lowest</b> power of each prime that every number has (shaded). The LCM takes the <b>highest</b> power of every prime (underlined).</p>
+<div class="tw"><table id="ptab"></table></div>
+<p class="sub" id="cf"></p></section>
+
+<section class="card" id="xc" hidden><h2>Pair tools</h2>
+<div id="pair"></div>
+<h3 style="font-size:15px;margin:14px 0 4px">Extended Euclidean algorithm</h3>
+<div class="tw"><table id="etab"></table></div></section>
+
+<section class="card" id="chkc" hidden><h2>Checks</h2><ul class="checks" id="checks"></ul></section>
+<section class="card"><h2>Related Calculators and Tools</h2><p class="links"><a href="../gcf-calculator/">GCF Calculator</a><a href="../lcm-calculator/">LCM Calculator</a><a href="../factor-calculator/">Factor Calculator</a><a href="../fraction-simplifier/">Fraction Simplifier</a><a href="../ratio-calculator/">Ratio Calculator</a></p></section>
+<section class="card"><h2>History</h2><div id="hist"><p class="note">No calculations yet.</p></div><div class="row ctl"><button type="button" id="hclear">Clear history</button></div></section>
+
+<section class="card">
+<h2>How it works</h2>
+<p>Write each number as a product of primes, n = p₁<sup>a₁</sup> p₂<sup>a₂</sup> … p<sub>k</sub><sup>a<sub>k</sub></sup>. Everything here follows from those exponents.</p>
+<p><b>Divisor count and sum.</b> τ(n) = (a₁+1)(a₂+1)…(a<sub>k</sub>+1) and σ(n) = Π (p<sup>a+1</sup> − 1)/(p − 1). For 360 = 2³ × 3² × 5: τ = 4 × 3 × 2 = 24 and σ = 15 × 13 × 6 = 1,170.</p>
+<p><b>Euler’s totient.</b> φ(n) = Π p<sup>a−1</sup>(p − 1) counts the numbers from 1 to n that share no factor with n. φ(360) = 4 × 6 × 4 = 96. The identity Σφ(d) = n over the divisors d of n is used as an independent check.</p>
+<p><b>GCF and LCM.</b> GCF = product of each common prime to its lowest exponent; LCM = product of every prime to its highest exponent. For 360 and 84 = 2² × 3 × 7: GCF = 2² × 3 = 12, LCM = 2³ × 3² × 5 × 7 = 2,520, and 12 × 2,520 = 360 × 84. The GCF is also checked against the Euclidean algorithm. The number of common factors is τ(GCF), because the common factors of the numbers are exactly the divisors of their GCF.</p>
+<p><b>Extended Euclid.</b> For a pair, the algorithm finds x and y with a·x + b·y = GCF (Bézout’s identity). When the GCF is 1, x mod b is the modular inverse of a modulo b, the number that multiplies a to 1 in arithmetic modulo b. Dividing both numbers by the GCF reduces the fraction a/b and the ratio a : b.</p>
+<p><b>Zero, signs and limits.</b> Signs are ignored for factors, GCF and LCM. A zero has no factorisation; GCF(0, n) = |n|, any list containing a zero has LCM 0, and GCF(0, 0) is undefined because every integer divides 0. Numbers are held as BigInt, so nothing is rounded, and the LCM is exact however many digits it has. Numbers above 10<sup>18</sup> are refused. Nothing is sent to a server.</p>
+</section>
+<section id="related"><h2>Related Calculators and Tools</h2><p><a class="chip" href="../factor-calculator/">Factor Calculator (All Factors Finder, Mode 01)</a><a class="chip" href="../prime-number-checker/">Prime Number Checker</a><a class="chip" href="../prime-factorisation-calculator/">Prime Factorisation Calculator</a><a class="chip" href="../factor-pairs-calculator/">Factor Pairs Calculator</a><a class="chip" href="../number-properties-calculator/">Number Properties Calculator</a><a class="chip" href="../gcf-calculator/">GCF Calculator (Multiple Number GCF, Mode 01)</a><a class="chip" href="../lcm-calculator/">LCM Calculator (Multiple Number LCM)</a><a class="chip" href="../fraction-simplifier/">Fraction Simplifier</a><a class="chip" href="../ratio-calculator/">Ratio Calculator</a></p></section></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../index.html#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a class="em-planned" href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a class="em-planned" href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>Developed by Elecmetric. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script>
+/* Elecmetric Factor Calculator: exact engine for Mode 02 (Prime Factorisation), tools/prime_factor_engine.js.
+   One nonzero integer up to 10^18 in size (BigInt, no rounding). Method: trial division by small primes, Miller-Rabin (deterministic for n < 3.3e24)
+   and Pollard-Brent rho. The primes are verified by product, by Miller-Rabin and, up to 10^12, by an independent trial division.
+   Conventions (CEO note): 0 has no prime factorisation; 1 is the empty product; a negative number has the same primes as its absolute value.
+   API: PF.solve(text) -> {ok, n, a, neg, list (primes with repeats, ascending), g ([[p,e],...]), prime, one, count, checks, allOk} | {ok:false, error} | {ok:true, zero:true}
+        PF.pe (list -> [[p,e],...]), PF.parse, PF.primeList, PF.isPrime, PF.plain, PF.nice, PF.written, PF.group (digit grouping), PF.brute.
+   Works in Node (module.exports) and in the browser (global PF). Shared by Mode 03 (factor_pairs_engine.js). */
+
+var PF=(function(){
+'use strict';
+var LIMIT=1000000000000000000n,BRUTE=1000000000000n,MIN=['\u2212','\u2013','\u2014','\u2012'];
+function abs(x){return x<0n?-x:x}
+function gcd(a,b){a=abs(a);b=abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function pw(b,e,m){var r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r}
+function isPrime(n){if(n<2n)return false;var sm=[2n,3n,5n,7n,11n,13n,17n,19n,23n,29n,31n,37n],i;
+ for(i=0;i<sm.length;i++){if(n===sm[i])return true;if(n%sm[i]===0n)return false}
+ var d=n-1n,s=0;while(!(d&1n)){d>>=1n;s++}
+ for(i=0;i<sm.length;i++){var x=pw(sm[i],d,n);if(x===1n||x===n-1n)continue;var c=false;
+  for(var r=1;r<s;r++){x=x*x%n;if(x===n-1n){c=true;break}}if(!c)return false}return true}
+function rho(n){if(!(n&1n))return 2n;
+ for(var c=1n;;c++){var y=2n,x=2n,q=1n,g=1n,r=1,m=128,ys=2n,i;
+  do{x=y;for(i=0;i<r;i++)y=(y*y+c)%n;var k=0;
+   do{ys=y;var lim=Math.min(m,r-k);for(i=0;i<lim;i++){y=(y*y+c)%n;q=q*abs(x-y)%n}g=gcd(q,n);k+=m}while(k<r&&g===1n);r*=2}while(g===1n);
+  if(g===n){do{ys=(ys*ys+c)%n;g=gcd(abs(x-ys),n)}while(g===1n)}
+  if(g!==n)return g}}
+function split(n,out){if(n===1n)return;if(isPrime(n)){out.push(n);return}var d=rho(n);split(d,out);split(n/d,out)}
+/* Ascending list of primes with repeats, e.g. 360 -> [2,2,2,3,3,5] */
+function primeList(n){var out=[],p=2n;n=abs(n);
+ while(p<1000n&&p*p<=n){while(n%p===0n){out.push(p);n/=p}p+=(p===2n?1n:2n)}
+ if(n>1n)split(n,out);out.sort(function(a,b){return a<b?-1:a>b?1:0});return out}
+function group(l){var g=[];l.forEach(function(p){var t=g[g.length-1];if(t&&t[0]===p)t[1]++;else g.push([p,1])});return g}
+function brute(a){var g=[],p=2n;while(p*p<=a){var e=0;while(a%p===0n){a/=p;e++}if(e)g.push([p,e]);p+=(p===2n?1n:2n)}if(a>1n)g.push([a,1]);return g}
+var SUP={'0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079'};
+function sup(e){return String(e).split('').map(function(c){return SUP[c]}).join('')}
+function plain(g){return g.length?g.map(function(x){return x[0]+(x[1]>1?'^'+x[1]:'')}).join(' \u00d7 '):'1'}
+function nice(g){return g.length?g.map(function(x){return x[0]+(x[1]>1?sup(x[1]):'')}).join(' \u00d7 '):'1'}
+function written(l){return l.length?l.join(' \u00d7 '):'1'}
+function groupDigits(s){s=String(s);var n=s[0]==='-';if(n)s=s.slice(1);return(n?'-':'')+s.replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function parse(text){var s=String(text==null?'':text);MIN.forEach(function(c){s=s.split(c).join('-')});s=s.replace(/\u00a0/g,' ').trim();
+ if(s==='')return{ok:false,empty:true,error:'Type a whole number, for example 360.'};
+ var t=s;if(/^[+-]?\d{1,3}(,\d{3})+$/.test(t))t=t.replace(/,/g,'');else if(/^[+-]?\d{1,3}( \d{3})+$/.test(t))t=t.replace(/ /g,'');else if(/^[+-]?\d+(_\d+)+$/.test(t))t=t.replace(/_/g,'');
+ if(/[,;\s]/.test(t)&&/\d/.test(t))return{ok:false,error:'Enter one whole number. To compare several numbers, use the GCF Calculator.'};
+ if(/^[+-]?\d+\.0*$/.test(t))t=t.replace(/\.0*$/,'');
+ if(!/^[+-]?\d+$/.test(t)){
+  if(/^[+-]?(\d+\.\d*|\.\d+)$/.test(t))return{ok:false,error:'\u201c'+s.slice(0,30)+'\u201d is not a whole number. Factors are defined for whole numbers only.'};
+  if(/^[+-]?\d+\/\d+$/.test(t))return{ok:false,error:'That is a fraction. Enter one whole number, or use the Fraction Simplifier.'};
+  if(/^[+-]?\d+(\.\d+)?e[+-]?\d+$/i.test(t))return{ok:false,error:'Scientific notation is not read here. Type all the digits.'};
+  return{ok:false,error:'\u201c'+s.slice(0,30)+'\u201d is not a whole number. Use digits only, with an optional + or \u2212 sign.'}}
+ var dg=t.replace(/^[+-]/,'').replace(/^0+(?=\d)/,'');
+ if(dg.length>19)return{ok:false,error:'This calculator handles numbers up to 10^18 (19 digits). Your number has '+dg.length+' digits.'};
+ var v=BigInt(t);if(abs(v)>LIMIT)return{ok:false,error:'This calculator handles numbers up to 10^18 in size. '+groupDigits(String(abs(v)))+' is larger.'};
+ return{ok:true,n:v}}
+function solve(text){var p=parse(text);if(!p.ok)return p;var n=p.n,a=abs(n);
+ if(n===0n)return{ok:true,n:n,zero:true};
+ var list=primeList(a),g=group(list),prod=1n;list.forEach(function(x){prod*=x});
+ var checks=[];
+ checks.push({t:'Product of the prime factors = '+groupDigits(String(a)),ok:prod===a});
+ checks.push({t:'Every factor is prime (Miller\u2013Rabin, exact below 3.3 \u00d7 10^24)',ok:list.every(isPrime)});
+ checks.push({t:'Factors are in ascending order and each prime is listed once in the table',ok:g.every(function(x,i){return i===0||g[i-1][0]<x[0]})});
+ if(a<=BRUTE)checks.push({t:'Independent trial division up to \u221an finds the same factorisation',ok:plain(brute(a))===plain(g)});
+ else checks.push({t:'Independent trial division skipped above 10^12 (Miller\u2013Rabin and the product check still run)',ok:true,skip:true});
+ var e=0;g.forEach(function(x){e+=x[1]});
+ return{ok:true,n:n,a:a,list:list,g:g,prime:g.length===1&&g[0][1]===1,one:a===1n,neg:n<0n,checks:checks,allOk:checks.every(function(c){return c.ok}),count:e}}
+return{solve:solve,pe:group,parse:parse,isPrime:isPrime,primeList:primeList,plain:plain,nice:nice,written:written,group:groupDigits,brute:brute}
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=PF;
+</script>
+<script>
+/* Elecmetric Factor Calculator: exact engine for Mode 05 (Advanced Number Theory), tools/number_theory_engine.js.
+   For 1 to 12 integers (each |n| up to 10^18): the prime factorisation of each, the divisor count tau(n), the divisor sum sigma(n), Euler's totient phi(n), and across the list the
+   GCF and LCM worked from the prime factorisations (lowest and highest power of each prime), the common factors, the extended Euclidean algorithm and modular inverses for a pair,
+   and the reduced fraction and ratio of a pair. Numbers are BigInt, so there is no floating-point loss; the LCM is exact however many digits it has.
+   Conventions (same as tools/gcf_engine.js and tools/lcm_engine.js, CEO note "Factor Calculator: CEO Product Decision"):
+   - Numbers are separated by commas, semicolons, spaces or line breaks. Signs are ignored for factors, GCF and LCM (GCF(-24, 36) = 12). 12.0 is read as 12.
+   - Zeros are allowed: GCF(0, n) = |n| and the LCM of a list containing 0 is 0. GCF(0, 0, ...) is undefined. Zero has no factorisation, tau, sigma or phi.
+   - tau = (e1+1)(e2+1)...; sigma = product of (p^(e+1) - 1)/(p - 1); phi = product of p^(e-1)(p - 1); phi(1) = 1.
+   - GCF = product of p^(lowest exponent among all the numbers) over primes common to all; LCM = product of p^(highest exponent). For two numbers GCF x LCM = |a x b|.
+   - Extended Euclid on |a|, |b| gives x, y with |a| x + |b| y = GCF; for signed inputs the result is re-signed so that a x + b y = GCF. If GCF = 1 and the other
+     number is above 1, x mod |b| is the modular inverse of |a| modulo |b|.
+   - Checks: each prime list multiplies back; sigma by formula = sum of the listed factors; the sum of phi(d) over the factors d of n equals n (an independent identity for phi);
+     the GCF divides every number and equals the Euclidean GCF; the LCM is a multiple of every number and equals the Euclidean LCM; GCF x LCM = |a x b|; the Bezout identity holds;
+     up to 10^12 an independent trial division finds the same tau and sigma.
+   API: NT.solve(text) -> {ok, nums, rows:[{n, a, zero, g, fz, tau, sigma, proper, phi, omega}], count, gcf (BigInt|null = undefined), lcm, gcfG, lcmG, table (primes x numbers),
+        coprime, pairwise, tauGcf, common (ascending BigInt list or null above 500), ext, frac, ratio, checks, allOk} | {ok:false, error, index} ; NT.toText(r), NT.toCsv(r).
+   Works in Node (module.exports, requires ./prime_factor_engine.js) and in the browser (global NT, after global PF). */
+(function (root) {
+  'use strict';
+  var P = (typeof require === 'function' && typeof module !== 'undefined' && module.exports) ? require('./prime_factor_engine.js') : root.PF;
+  var MAXN = 12, LIMIT = 1000000000000000000n, BRUTE = 1000000000000n, TH = ['\u2212', '\u2013', '\u2014', '\u2012'];
+  function abs(x) { return x < 0n ? -x : x; }
+  function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function gcd(a, b) { a = abs(a); b = abs(b); while (b !== 0n) { var t = a % b; a = b; b = t; } return a; }
+  function isqrt(n) { if (n < 2n) return n; var x = BigInt(Math.floor(Math.sqrt(Number(n)))); while (x * x > n) x--; while ((x + 1n) * (x + 1n) <= n) x++; return x; }
+  function mod(a, m) { var r = a % m; return r < 0n ? r + m : r; }
+  function fail(msg, i) { return { ok: false, error: msg, index: i === undefined ? -1 : i }; }
+  function G(x) { return P.group(String(x)); }
+  function cut(s) { s = String(s); return s.length > 40 ? s.slice(0, 18) + '\u2026' + s.slice(-18) + ' (' + s.length + ' digits)' : s; }
+
+  function parseList(text) {
+    var s = String(text === undefined || text === null ? '' : text);
+    TH.forEach(function (c) { s = s.split(c).join('-'); });
+    var tk = s.replace(/\u00a0/g, ' ').replace(/\band\b/gi, ' ').split(/[\s,;]+/).filter(function (t) { return t !== ''; });
+    if (!tk.length) return { ok: false, empty: true, error: 'Type one or more whole numbers, separated by spaces or commas, for example 360, 84.', index: -1 };
+    if (tk.length > MAXN) return fail('This calculator takes up to ' + MAXN + ' numbers. You entered ' + tk.length + '.');
+    var out = [];
+    for (var i = 0; i < tk.length; i++) {
+      var t = tk[i];
+      if (/^[+-]?\d+(_\d+)+$/.test(t)) t = t.replace(/_/g, '');
+      if (/^[+-]?\d+\.0*$/.test(t)) t = t.replace(/\.0*$/, '');
+      if (!/^[+-]?\d+$/.test(t)) {
+        if (/^[+-]?(\d+\.\d*|\.\d+)$/.test(t)) return fail('\u201c' + cut(tk[i]) + '\u201d is not a whole number. GCF, LCM and divisors are defined for integers.', i);
+        if (/^[+-]?\d+\/\d+$/.test(t)) return fail('\u201c' + cut(tk[i]) + '\u201d is a fraction. Enter whole numbers, or use the Fraction Simplifier.', i);
+        if (/e/i.test(t) && /\d/.test(t)) return fail('Scientific notation is not read here. Type all the digits of \u201c' + cut(tk[i]) + '\u201d.', i);
+        return fail('\u201c' + cut(tk[i]) + '\u201d is not a whole number. Use digits only, with an optional + or \u2212 sign. Commas separate numbers.', i);
+      }
+      var dg = t.replace(/^[+-]/, '').replace(/^0+(?=\d)/, '');
+      if (dg.length > 19) return fail('Each number can be up to 10^18 (19 digits). \u201c' + cut(tk[i]) + '\u201d has ' + dg.length + ' digits.', i);
+      var v = BigInt(t); if (abs(v) > LIMIT) return fail('Each number can be up to 10^18 in size. ' + G(abs(v)) + ' is larger.', i);
+      out.push(v);
+    }
+    return { ok: true, nums: out };
+  }
+
+  /* All divisors of a number with phi(d), from [[p,e],...]. */
+  function divPhi(g) {
+    var d = [[1n, 1n]];
+    g.forEach(function (x) { var p = x[0], cur = d.length, m = 1n, ph = 1n, out = d.slice();
+      for (var k = 1; k <= x[1]; k++) { ph = (k === 1) ? p - 1n : ph * p; m *= p; for (var i = 0; i < cur; i++) out.push([d[i][0] * m, d[i][1] * ph]); }
+      d = out; });
+    return d;
+  }
+  function sigmaOf(g) { var s = 1n; g.forEach(function (x) { var pe = 1n, sm = 1n; for (var i = 0; i < x[1]; i++) { pe *= x[0]; sm += pe; } s *= sm; }); return s; }
+  function brute(a) { var t = 0, s = 0n, r = isqrt(a), i; for (i = 1n; i <= r; i++) if (a % i === 0n) { var j = a / i; t += (i === j ? 1 : 2); s += (i === j ? i : i + j); } return { tau: t, sigma: s }; }
+  function prod(g) { var v = 1n; g.forEach(function (x) { for (var i = 0; i < x[1]; i++) v *= x[0]; }); return v; }
+  function sameG(a, b) { return JSON.stringify(a.map(function (x) { return [String(x[0]), x[1]]; })) === JSON.stringify(b.map(function (x) { return [String(x[0]), x[1]]; })); }
+
+  function extEuclid(A, B) { /* A, B >= 0, not both 0 */
+    var r0 = A, r1 = B, s0 = 1n, s1 = 0n, t0 = 0n, t1 = 1n, steps = [{ q: null, r: r0, s: s0, t: t0 }, { q: null, r: r1, s: s1, t: t1 }];
+    while (r1 !== 0n) { var q = r0 / r1, r2 = r0 - q * r1, s2 = s0 - q * s1, t2 = t0 - q * t1;
+      steps.push({ q: q, r: r2, s: s2, t: t2 }); r0 = r1; r1 = r2; s0 = s1; s1 = s2; t0 = t1; t1 = t2; }
+    return { g: r0, x: s0, y: t0, steps: steps };
+  }
+
+  function solve(text) {
+    var pl = parseList(text); if (!pl.ok) return pl;
+    var nums = pl.nums, rows = [], checks = [], i, j;
+    nums.forEach(function (n) {
+      var a = abs(n);
+      if (a === 0n) { rows.push({ n: n, a: a, zero: true }); return; }
+      var list = P.primeList(a), g = P.pe(list), tau = 1, om = g.length;
+      g.forEach(function (x) { tau *= x[1] + 1; });
+      var sigma = sigmaOf(g), phi = 1n; g.forEach(function (x) { phi *= (x[0] - 1n); for (var k = 1; k < x[1]; k++) phi *= x[0]; });
+      rows.push({ n: n, a: a, zero: false, g: g, fz: a === 1n ? '1' : P.nice(g), tau: tau, sigma: sigma, proper: sigma - a, phi: phi, omega: om });
+    });
+    var nz = rows.filter(function (r) { return !r.zero; });
+    /* per-number checks */
+    nz.forEach(function (r) {
+      var dp = divPhi(r.g), sd = 0n, sp = 0n; dp.forEach(function (q) { sd += q[0]; sp += q[1]; });
+      var ok = prod(r.g) === r.a && sd === r.sigma && dp.length === r.tau && sp === r.a;
+      r.ok = ok; r.factors = null;
+    });
+    if (nz.length) checks.push({ t: 'Each prime factorisation multiplies back to its number; \u03c3 by formula equals the sum of the listed factors; \u03c4 equals the number of factors; and \u03a3\u03c6(d) over the factors d of n equals n (an independent check on \u03c6)', ok: nz.every(function (r) { return r.ok; }) });
+    var bn = nz.filter(function (r) { return r.a <= BRUTE; });
+    if (bn.length) checks.push({ t: 'Independent trial division up to \u221an finds the same \u03c4 and \u03c3' + (bn.length < nz.length ? ' (numbers above 10^12 skipped)' : ''), ok: bn.every(function (r) { var b = brute(r.a); return b.tau === r.tau && b.sigma === r.sigma; }) });
+    var res = { ok: true, nums: nums, rows: rows, count: nums.length };
+    /* GCF and LCM */
+    var gE = 0n; nums.forEach(function (n) { gE = gcd(gE, n); });
+    var anyZero = rows.some(function (r) { return r.zero; });
+    if (gE === 0n) { res.gcf = null; res.lcm = 0n; res.undef = true; res.gcfG = null; res.lcmG = null; }
+    else {
+      var primes = {}, order = [];
+      nz.forEach(function (r) { r.g.forEach(function (x) { var k = String(x[0]); if (!primes[k]) { primes[k] = x[0]; order.push(x[0]); } }); });
+      order.sort(cmp);
+      var table = order.map(function (p) { return { p: p, e: nz.map(function (r) { var f = r.g.filter(function (x) { return x[0] === p; })[0]; return f ? f[1] : 0; }) }; });
+      var gG = [], lG = [];
+      table.forEach(function (t) { var mn = Math.min.apply(null, t.e), mx = Math.max.apply(null, t.e); t.min = mn; t.max = mx; if (mn > 0) gG.push([t.p, mn]); lG.push([t.p, mx]); });
+      var gcf = prod(gG), lcm = anyZero ? 0n : prod(lG);
+      var lE = 1n; nums.forEach(function (n) { var a = abs(n); lE = (a === 0n || lE === 0n) ? 0n : lE / gcd(lE, a) * a; });
+      res.gcf = gcf; res.lcm = lcm; res.gcfG = gG; res.lcmG = anyZero ? null : lG; res.table = table; res.zeros = anyZero;
+      res.coprime = gcf === 1n;
+      var pw = true; for (i = 0; i < nums.length; i++) for (j = i + 1; j < nums.length; j++) if (gcd(nums[i], nums[j]) !== 1n) pw = false;
+      res.pairwise = nums.length > 1 && pw;
+      var tg = 1; gG.forEach(function (x) { tg *= x[1] + 1; }); res.tauGcf = tg;
+      var cm = null; if (tg <= 500) { var dd = divPhi(gG).map(function (q) { return q[0]; }).sort(cmp); cm = dd; } res.common = cm;
+      checks.push({ t: 'GCF from the prime factorisations (' + G(gcf) + ') equals the Euclidean GCF and divides every number', ok: gcf === gE && nums.every(function (n) { return n % gcf === 0n; }) });
+      checks.push({ t: 'LCM from the prime factorisations (' + (lcm === 0n ? '0' : cut(G(lcm))) + ') equals the Euclidean LCM' + (anyZero ? ' (a zero in the list makes the LCM 0)' : ' and is a multiple of every number'), ok: lcm === lE && (anyZero || nums.every(function (n) { return lcm % abs(n) === 0n; })) });
+      if (nums.length === 2 && !anyZero) checks.push({ t: 'GCF \u00d7 LCM = |a \u00d7 b| (' + cut(G(gcf * lcm)) + ')', ok: gcf * lcm === abs(nums[0] * nums[1]) });
+    }
+    /* pair outputs */
+    if (nums.length === 2 && res.gcf !== null) {
+      var a0 = nums[0], b0 = nums[1], A = abs(a0), B = abs(b0);
+      if (A !== 0n && B !== 0n) {
+        var e = extEuclid(A, B), x = a0 < 0n ? -e.x : e.x, y = b0 < 0n ? -e.y : e.y;
+        var ext = { g: e.g, x: x, y: y, steps: e.steps, invA: null, invB: null };
+        if (e.g === 1n) { if (B > 1n) ext.invA = mod(e.x, B); if (A > 1n) ext.invB = mod(e.y, A); }
+        res.ext = ext;
+        var ok = a0 * x + b0 * y === e.g;
+        if (ext.invA !== null) ok = ok && (A * ext.invA) % B === 1n;
+        if (ext.invB !== null) ok = ok && (B * ext.invB) % A === 1n;
+        checks.push({ t: 'Extended Euclid: ' + G(a0) + ' \u00d7 (' + G(x) + ') + ' + G(b0) + ' \u00d7 (' + G(y) + ') = ' + G(e.g) + (e.g === 1n ? ', and each modular inverse multiplies to 1' : ''), ok: ok && e.g === res.gcf });
+      }
+      if (b0 !== 0n) { var g2 = res.gcf, sgn = b0 < 0n ? -1n : 1n; res.frac = { num: a0 * sgn / g2, den: abs(b0) / g2, g: g2 }; }
+      if (A !== 0n || B !== 0n) res.ratio = { a: A / res.gcf, b: B / res.gcf };
+    }
+    res.checks = checks; res.allOk = checks.every(function (c) { return c.ok; });
+    return res;
+  }
+
+  function toText(r) {
+    var L = ['Advanced number theory: ' + r.nums.map(String).join(', ')];
+    r.rows.forEach(function (w) { L.push(String(w.n) + ': ' + (w.zero ? 'no factorisation (zero)' : String(w.fz).replace(/\u00d7/g, 'x') + '; tau ' + w.tau + '; sigma ' + w.sigma + '; phi ' + w.phi)); });
+    if (r.gcf === null) L.push('GCF: undefined (every integer divides 0)'); else L.push('GCF: ' + r.gcf);
+    L.push('LCM: ' + (r.undef ? 'undefined' : r.lcm));
+    if (r.gcf !== null) L.push('Number of common factors: ' + r.tauGcf);
+    if (r.ext) L.push('Extended Euclid: ' + r.nums[0] + '*(' + r.ext.x + ') + ' + r.nums[1] + '*(' + r.ext.y + ') = ' + r.ext.g);
+    if (r.frac) L.push('Reduced fraction: ' + r.frac.num + '/' + r.frac.den);
+    if (r.ratio) L.push('Simplified ratio: ' + r.ratio.a + ':' + r.ratio.b);
+    return L.join('\n');
+  }
+  function toCsv(r) {
+    var L = ['number,prime_factorisation,factor_count,factor_sum,totient'];
+    r.rows.forEach(function (w) { L.push(w.zero ? String(w.n) + ',,,,' : [w.n, String(w.fz).replace(/\u00d7/g, 'x').replace(/[\u00b2\u00b3\u2070-\u2079\u00b9]+/g, function (m) { return '^' + m.split('').map(function (c) { return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'.indexOf(c); }).join(''); }), w.tau, w.sigma, w.phi].join(',')); });
+    L.push('', 'result,value', 'gcf,' + (r.gcf === null ? 'undefined' : r.gcf), 'lcm,' + (r.undef ? 'undefined' : r.lcm));
+    return L.join('\n') + '\n';
+  }
+  var api = { solve: solve, parseList: parseList, toText: toText, toCsv: toCsv, extEuclid: extEuclid };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NT = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+(function(){
+if(typeof document==='undefined')return;
+var $=function(i){return document.getElementById(i)},inp=$('in'),cur=null,H=[];
+['360, 84','12, 18, 30','1071, 462','17, 31','0, 12','-24, 36','1000000007, 998244353','897612484786617600, 360','360'].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='try';b.textContent=x.replace('-','\u2212');b.onclick=function(){inp.value=x;run(true)};$('tries').appendChild(b)});
+try{H=JSON.parse(localStorage.getItem('em-nt-hist')||'[]')}catch(e){H=[]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function g(x){var s=PF.group(String(x));return s[0]==='-'?'\u2212'+s.slice(1):s}
+function hide(){['res','pc','xc','chkc'].forEach(function(i){$(i).hidden=true})}
+function render(r){
+ hide();$('res').hidden=false;$('cnote').textContent='';
+ var list=r.nums.map(g).join(', ');$('q').textContent='Numbers: '+list;
+ var one=r.count===1;
+ if(one){$('two').innerHTML='<div><span>Divisors \u03c4(n)</span><b>'+(r.rows[0].zero?'\u2014':g(r.rows[0].tau))+'</b></div><div><span>Sum of divisors \u03c3(n)</span><b>'+(r.rows[0].zero?'\u2014':g(r.rows[0].sigma))+'</b></div>';$('gw').textContent='';$('lw').textContent=r.rows[0].zero?'0 has no factorisation, divisor count, divisor sum or totient: every nonzero integer divides 0.':'Euler\u2019s totient \u03c6(n) = '+g(r.rows[0].phi)+'. Add more numbers to get their GCF and LCM.'}
+ else{
+  var gtxt=r.gcf===null?'Undefined':g(r.gcf),ltxt=r.undef?'Undefined':g(r.lcm);
+  $('two').innerHTML='<div><span>GCF (greatest common factor)</span><b>'+gtxt+'</b><small>'+(r.gcf===null?'every integer divides 0':r.gcf===1n?'coprime: no prime in common':g(r.tauGcf)+' common factor'+(r.tauGcf===1?'':'s'))+'</small></div><div><span>LCM (least common multiple)</span><b>'+ltxt+'</b><small>'+(r.undef||r.lcm===0n?'a zero in the list makes the LCM 0':(String(r.lcm).length>20?String(r.lcm).length+' digits':'least number all of them divide'))+'</small></div>';
+  $('gw').textContent=r.gcf===null?'GCF(0, 0, \u2026) is undefined, because every integer divides 0, so there is no greatest common divisor.':'GCF = '+(r.gcfG.length?PF.nice(r.gcfG)+' = '+g(r.gcf):'1 (no prime is common to every number)');
+  $('lw').textContent=r.undef?'':(r.lcmG?'LCM = '+PF.nice(r.lcmG)+' = '+g(r.lcm):'LCM = 0, because the list contains 0.');
+  if(r.count>2&&r.gcf!==null)$('cnote').textContent=r.pairwise?'The numbers are pairwise coprime: every two of them share no prime.':(r.coprime?'The GCF is 1, but at least two of the numbers share a prime (not pairwise coprime).':'');
+  else if(r.gcf!==null&&r.count===2)$('cnote').textContent=r.coprime?'The two numbers are coprime.':'';
+ }
+ $('rows').innerHTML=r.rows.map(function(w){return w.zero?'<tr><td>'+g(w.n)+'</td><td colspan="4">0 has no prime factorisation, divisor count, divisor sum or totient</td></tr>':'<tr><td>'+g(w.n)+'</td><td class="wrap">'+w.fz+'</td><td>'+g(w.tau)+'</td><td class="wrap">'+g(w.sigma)+'</td><td class="wrap">'+g(w.phi)+'</td></tr>'}).join('');
+ if(r.gcf!==null&&!one){
+  $('pc').hidden=false;var nz=r.rows.filter(function(w){return !w.zero});
+  $('ptab').innerHTML='<thead><tr><th>Prime</th>'+nz.map(function(w){return '<th>'+g(w.a)+'</th>'}).join('')+'<th>Lowest</th><th>Highest</th></tr></thead><tbody>'+r.table.map(function(t){return '<tr><td>'+g(t.p)+'</td>'+t.e.map(function(e){return '<td class="'+(e===t.min&&t.min>0?'mn ':'')+(e===t.max?'mx':'')+'">'+e+'</td>'}).join('')+'<td>'+t.min+'</td><td>'+t.max+'</td></tr>'}).join('')+'</tbody>';
+  $('cf').textContent=r.common?'Common factors ('+r.tauGcf+'): '+r.common.map(g).join(', '):'Number of common factors: '+g(r.tauGcf)+' (too many to list; they are the divisors of the GCF).';
+  if(r.ext||r.frac||r.ratio){
+   $('xc').hidden=false;var p=[];
+   if(r.ext){var a=r.nums[0],b=r.nums[1];p.push('<p><b>Bézout identity:</b> '+g(a)+' \u00d7 ('+g(r.ext.x)+') + '+g(b)+' \u00d7 ('+g(r.ext.y)+') = '+g(r.ext.g)+'</p>');
+    if(r.ext.invA!==null)p.push('<p><b>Modular inverse:</b> '+g(a<0n?-a:a)+' \u00d7 '+g(r.ext.invA)+' \u2261 1 (mod '+g(b<0n?-b:b)+')</p>');
+    if(r.ext.invB!==null)p.push('<p><b>Modular inverse:</b> '+g(b<0n?-b:b)+' \u00d7 '+g(r.ext.invB)+' \u2261 1 (mod '+g(a<0n?-a:a)+')</p>');
+    if(r.ext.g!==1n)p.push('<p class="note">No modular inverse exists, because the GCF is '+g(r.ext.g)+', not 1.</p>')}
+   if(r.frac)p.push('<p><b>Reduced fraction:</b> '+g(r.nums[0])+'/'+g(r.nums[1])+' = '+g(r.frac.num)+'/'+g(r.frac.den)+(r.frac.g===1n?' (already in lowest terms)':' (divided by '+g(r.frac.g)+')')+'</p>');
+   if(r.ratio)p.push('<p><b>Simplified ratio:</b> '+g(r.ratio.a)+' : '+g(r.ratio.b)+'</p>');
+   $('pair').innerHTML=p.join('');
+   if(r.ext){$('etab').innerHTML='<thead><tr><th>Step</th><th>Quotient q</th><th>Remainder r</th><th>x</th><th>y</th></tr></thead><tbody>'+r.ext.steps.map(function(s,i){return '<tr><td>'+i+'</td><td>'+(s.q===null?'\u2014':g(s.q))+'</td><td>'+g(s.r)+'</td><td>'+g(s.s)+'</td><td>'+g(s.t)+'</td></tr>'}).join('')+'</tbody>';$('etab').parentNode.previousElementSibling.hidden=false;$('etab').parentNode.hidden=false}
+   else{$('etab').innerHTML='';$('etab').parentNode.previousElementSibling.hidden=true;$('etab').parentNode.hidden=true}
+  }
+ }
+ $('chkc').hidden=false;$('checks').innerHTML=r.checks.length?r.checks.map(function(c){return '<li class="'+(c.ok?'ok':'no')+'">'+(c.ok?'\u2713 ':'\u2717 ')+esc(c.t)+'</li>'}).join(''):'<li>No checks apply to a list of zeros.</li>';
+ cur={txt:NT.toText(r),csv:NT.toCsv(r)}}
+function pushHist(r){var k=r.nums.map(String).join(' '),t=r.nums.map(g).join(', ')+(r.gcf!==null&&r.count>1?' \u2192 GCF '+g(r.gcf):'');H=H.filter(function(h){return h.k!==k});H.unshift({k:k,t:t});H=H.slice(0,10);try{localStorage.setItem('em-nt-hist',JSON.stringify(H))}catch(e){}drawHist()}
+function drawHist(){var h=$('hist');if(!H.length){h.innerHTML='<p class="note">No calculations yet.</p>';return}
+ h.innerHTML='<ul style="list-style:none;padding:0;margin:0">'+H.map(function(x,i){return '<li><button type="button" class="try" data-i="'+i+'">'+esc(x.t)+'</button></li>'}).join('')+'</ul>';
+ h.querySelectorAll('button').forEach(function(b){b.onclick=function(){inp.value=H[+b.dataset.i].k;run(false)}})}
+function run(save){var r=NT.solve(inp.value);inp.classList.remove('bad');$('err').textContent='';
+ if(!r.ok){hide();cur=null;if(!r.empty){inp.classList.add('bad');$('err').textContent=r.error}return}
+ render(r);if(save)pushHist(r)}
+var tmr;inp.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(function(){run(false)},200)});
+inp.addEventListener('change',function(){run(true)});inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run(true)}});
+$('reset').onclick=function(){inp.value='360, 84';run(true)};$('clear').onclick=function(){inp.value='';run(false);inp.focus()};
+$('hclear').onclick=function(){H=[];try{localStorage.removeItem('em-nt-hist')}catch(e){}drawHist()};
+function save(name,type,text){var b=new Blob([text],{type:type+';charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},500)}
+$('copy').onclick=function(){if(!cur)return;var t=cur.txt,n=$('cnote');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){n.textContent='Copied.'},function(){n.textContent='Copy failed. Select the result and copy it by hand.'});
+ else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');n.textContent='Copied.'}catch(e){n.textContent='Copy failed.'}document.body.removeChild(ta)}};
+$('txt').onclick=function(){if(cur)save('number-theory.txt','text/plain',cur.txt+'\n')};$('csv').onclick=function(){if(cur)save('number-theory.csv','text/csv',cur.csv)};$('print').onclick=function(){window.print()};
+drawHist();inp.value='360, 84';run(false);
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

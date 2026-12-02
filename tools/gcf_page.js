@@ -67,3 +67,4 @@ out = out.slice(0, s0) + '<script>' + engine + '\n' + client + '</script>' + out
 out = out.split('bcd-converter/index.html').join(p.dir + '/index.html').split('bcd-converter/').join(p.dir + '/');
 const dir = path.join(root, 'calculators', p.dir); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), out);
 console.log('wrote calculators/' + p.dir + '/index.html (' + out.length + ' bytes); title ' + p.title.length + ', description ' + p.desc.length + ' characters');
+require('./gcf_report_install.js')(path.join(root, 'calculators/gcf-calculator/index.html'));

@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Confidence Interval for a Proportion | Elecmetric</title>
+<meta name="description" content="Confidence interval for a population proportion using the Wilson score, Wald and Clopper-Pearson exact methods. Enter successes and sample size, compare methods, see small-sample warnings and step-by-step working."><meta property="og:title" content="Confidence Interval for a Proportion | Elecmetric"><meta property="og:description" content="Confidence interval for a population proportion using the Wilson score, Wald and Clopper-Pearson exact methods. Enter successes and sample size, compare methods, see small-sample warnings and step-by-step working."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Confidence Interval for a Proportion | Elecmetric"><meta name="twitter:description" content="Confidence interval for a population proportion using the Wilson score, Wald and Clopper-Pearson exact methods. Enter successes and sample size, compare methods, see small-sample warnings and step-by-step working.">
+
+<meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:relative}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style><style>:root{--ok:#1f7a45}
+@media(prefers-color-scheme:dark){:root{--ok:#6fd49a}}
+[hidden]{display:none!important}
+header .tag{font-size:13px;color:#DCE5F5}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
+.mode{display:inline-block;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}
+h3+p{margin:0;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:0 20px;align-items:start}
+.grid>.out{position:sticky;top:12px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}
+.grid>.out{position:static}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 16px;align-items:start}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+input,select{width:100%;font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}
+input[aria-invalid="true"]{border-color:var(--err)}
+.hint{color:var(--muted);font-size:12px;margin-top:3px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px;margin:14px 0 0}
+.chk input{width:auto;min-height:0}
+.btn{display:inline-block;background:var(--gold-grad);color:#0A2347;padding:9px 16px;border-radius:10px;border:0;font:700 14px var(--body);cursor:pointer;box-shadow:var(--sh-1)}
+.btn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ans{border-left:5px solid var(--orange);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);box-shadow:var(--sh-2)}
+.ans .k{font:600 13px var(--body);color:var(--muted)}
+.big{font:700 30px/1.15 var(--display);color:var(--num);overflow-wrap:anywhere}
+.big small{font:500 13px var(--body);color:var(--muted);display:block}
+.kv{width:100%;border-collapse:collapse;margin-top:10px}
+.kv td{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv td:last-child{text-align:right;font-family:var(--mono);font-weight:600}
+.kv tr:last-child td{border-bottom:0}
+.errbox{color:var(--err);font-weight:600}
+.errbox ul{margin:4px 0 0;padding-left:20px}
+.warn{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--orange);background:var(--gold-fill);border-radius:6px;font-size:13px}
+ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}
+ol.steps li{margin:5px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%}
+.t th,.t td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left}
+.t th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--field)}
+.t td{font-family:var(--mono);font-size:13px}
+.t tr:last-child td{border-bottom:0}
+.t tr.me td{background:var(--gold-fill)}
+.t td.pass{color:var(--ok);font-weight:700}
+.t td.fail{color:var(--err);font-weight:700}
+details.more>summary h2{margin:14px 0}
+details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}
+details.more[open]>summary h2::after{content:"\2212"}
+svg{display:block;width:100%;height:auto;font:12px var(--body)}
+.chart text{fill:var(--ink)}
+.chart .m{fill:var(--muted)}
+@media print{header,.row,.hint{display:none}
+.card,.ans{box-shadow:none}
+.grid{display:block}
+.grid>.out{position:static}}</style>
+<style>.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{max-width:1120px}@media print{.fmodes{display:none}}</style><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../nav.js" data-em></script></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w" id="top"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#data-analysis">Data Analysis</a></li><li><span aria-current="page">Confidence Interval for a Proportion</span></li></ol></nav>
+<p class="crumbs">Home &rsaquo; Statistics &rsaquo; Confidence Interval Calculator &rsaquo; Proportion</p>
+<span class="mode">Mode 03 of 08</span>
+<h1>Confidence Interval for a Proportion</h1>
+<p class="lede">Estimate a population proportion, such as a defect rate, pass rate or survey share, from a sample. Choose the Wilson score interval (recommended), the Wald interval or the Clopper&ndash;Pearson exact interval, and compare all three on your data.</p><nav class="fmodes noprint" aria-label="Confidence interval modes"><span class="ns-l">Confidence Interval</span><a class="chip" href="../confidence-interval-calculator/">01 Mean (Z)</a><a class="chip" href="../t-confidence-interval-calculator/">02 Mean (t)</a><a class="chip on" href="../proportion-confidence-interval-calculator/" aria-current="page">03 Proportion</a><a class="chip" href="../margin-of-error-calculator/">04 Margin of Error</a><a class="chip" href="../two-means-confidence-interval-calculator/">05 Two Means</a><a class="chip" href="../paired-data-confidence-interval-calculator/">06 Paired Data</a><a class="chip" href="../two-proportions-confidence-interval-calculator/">07 Two Proportions</a><a class="chip" href="../raw-data-confidence-interval-calculator/">08 Raw Data</a></nav>
+
+<div class="grid">
+  <div>
+    <form id="f" class="card" autocomplete="off" novalidate>
+      <div class="tgrid">
+        <div><label for="inmode">Enter data as</label>
+          <select id="inmode"><option value="counts" selected>Successes and sample size</option><option value="prop">Proportion and sample size</option></select></div>
+        <div id="xWrap"><label for="x">Number of successes (x)</label><input id="x" inputmode="numeric" value="50"><div class="hint">The count of items with the characteristic you are estimating, e.g. defective units.</div></div>
+        <div id="pWrap" hidden><label for="pin">Observed proportion (%)</label><input id="pin" inputmode="decimal" value="50"><div class="hint">Between 0 and 100. Clopper&ndash;Pearson needs p &times; n to be a whole number.</div></div>
+        <div><label for="n">Total sample size (n)</label><input id="n" inputmode="numeric" value="100"></div>
+        <div><label for="conf">Confidence level</label>
+          <select id="conf">
+            <option value="80">80%</option><option value="90">90%</option><option value="95" selected>95%</option><option value="98">98%</option><option value="99">99%</option><option value="99.9">99.9%</option><option value="custom">Custom&hellip;</option>
+          </select></div>
+        <div id="customWrap" hidden><label for="custom">Custom confidence level (%)</label><input id="custom" inputmode="decimal" value="97.5"><div class="hint">Between 50 and 99.9999.</div></div>
+        <div><label for="method">Interval method</label>
+          <select id="method"><option value="wilson" selected>Wilson score (recommended)</option><option value="wald">Wald (normal approximation)</option><option value="exact">Clopper&ndash;Pearson (exact)</option></select></div>
+        <div><label for="type">Interval type</label>
+          <select id="type"><option value="two" selected>Two-sided interval</option><option value="lower">Lower confidence bound (one-sided)</option><option value="upper">Upper confidence bound (one-sided)</option></select></div>
+        <div><label for="dp">Decimal places (in %)</label>
+          <select id="dp"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn alt" id="ex1">50 of 100</button>
+        <button type="button" class="btn alt" id="ex2">Defect sample: 3 of 250</button>
+        <button type="button" class="btn alt" id="ex3">Small sample: 7 of 20</button>
+      </div>
+    </form>
+  </div>
+  <div class="out">
+    <div id="res" class="card ans" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn" id="copy">Copy result</button><button type="button" class="btn alt" id="print">Print</button><span class="note" id="msg"></span></div>
+  </div>
+</div>
+
+<h2>Method comparison graph</h2>
+<div class="card"><div id="chart" class="chart"></div></div>
+
+<h2>Comparison of methods</h2>
+<div class="tw"><table class="t" id="cmp"></table></div>
+<p class="note" id="cmpnote"></p>
+
+<h2>Step-by-step working</h2>
+<div class="card"><ol class="steps" id="steps"></ol></div>
+
+<h2>Formulas</h2>
+<div class="f">Observed proportion:   p&#770; = x / n
+
+Wilson score:   centre = (p&#770; + z&sup2;/2n) / (1 + z&sup2;/n)
+                half-width = z / (1 + z&sup2;/n) &times; &radic;( p&#770;(1 &minus; p&#770;)/n + z&sup2;/4n&sup2; )
+                interval = centre &plusmn; half-width
+
+Wald:           p&#770; &plusmn; z &times; &radic;( p&#770;(1 &minus; p&#770;) / n )
+
+Clopper&ndash;Pearson:   lower = Beta&sup;&minus;&sup1;(&alpha;/2; x, n &minus; x + 1)
+                upper = Beta&sup;&minus;&sup1;(1 &minus; &alpha;/2; x + 1, n &minus; x)
+                (lower = 0 when x = 0, upper = 1 when x = n)
+
+z = z(&alpha;/2) for two-sided, z(&alpha;) for one-sided;  &alpha; = 1 &minus; confidence level</div>
+
+<h2>Confidence Interval for a Proportion Worked Example</h2>
+<p>50 successes in 100 trials, 95% Wilson interval.</p>
+<ol class="steps">
+<li>p&#770; = 50 / 100 = 0.5, z = 1.959964</li>
+<li>z&sup2;/n = 3.841459 / 100 = 0.038415, so the divisor is 1.038415</li>
+<li>centre = (0.5 + 3.841459/200) / 1.038415 = 0.5</li>
+<li>half-width = 1.959964 / 1.038415 &times; &radic;(0.25/100 + 3.841459/40000) = 0.096170</li>
+<li>Interval = <strong>40.383% to 59.617%</strong></li>
+</ol>
+
+<h2>Which method should I use?</h2>
+<ul>
+<li><strong>Wilson score (default).</strong> Its actual coverage stays much closer to the stated confidence level than Wald for small samples and for proportions near 0% or 100%. It never leaves the 0&ndash;100% range and still gives a sensible interval when x = 0 or x = n.</li>
+<li><strong>Clopper&ndash;Pearson (exact).</strong> Based directly on the binomial distribution. It guarantees at least the stated coverage, so it is conservative: intervals are usually wider than necessary. Use it when a guarantee is wanted, for example in acceptance or regulatory reporting.</li>
+<li><strong>Wald.</strong> The textbook formula. It is included for comparison, but its coverage can fall well below the stated level for small n or proportions near 0% or 1. It gives a zero-width interval when x = 0 or x = n, and can extend below 0% or above 100%. Treat it as reliable only when both n&middot;p&#770; and n&middot;(1 &minus; p&#770;) are comfortably large (at least 10 is a common minimum).</li>
+</ul>
+
+<h2>Assumptions and cautions</h2>
+<ul>
+<li>Each observation is an independent yes/no outcome, and the chance of &ldquo;yes&rdquo; is the same for every observation. Clustered or batch-correlated defects break this.</li>
+<li>The sample must be random or representative of the population you want to describe. A confidence interval does not correct a biased sample.</li>
+<li>When sampling more than about 5% of a small finite population without replacement, these intervals are somewhat too wide.</li>
+<li>The confidence level describes the method in repeated sampling. It is not a 95% probability that this one calculated interval contains the true proportion.</li>
+<li>The interval estimates the population proportion, not a range for the next sample&rsquo;s result.</li>
+<li>These intervals are statistical estimates for engineering and quality analysis. They do not replace sampling plans, acceptance criteria or testing requirements set by an applicable standard or contract.</li>
+</ul>
+
+<details class="more" id="verif"><summary><h2>Reference cases checked in your browser</h2></summary>
+<p class="note">Each row runs the calculator code on a fixed case and compares it with an independently computed reference (to the 3 decimal places of a percentage shown). The references were calculated separately with SciPy&rsquo;s binomial and normal distributions.</p>
+<div class="tw"><table class="t" id="vtab"></table></div>
+<p class="note" id="vsum"></p>
+</details>
+
+<section id="faq"><h2>Frequently Asked Questions</h2><h3>What do I need to enter?</h3><p>The number of successes x and the total sample size n, or the observed proportion and n. Choose the confidence level and method. Wilson is the default.</p><h3>Why does the Wald interval look different from Wilson?</h3><p>Wald is symmetric around the observed proportion and ignores how skewed the binomial distribution becomes near 0% and 100%. Wilson shifts its centre toward 50% and its width adapts to n, which is why it behaves better with small samples.</p><h3>What if I observed zero successes?</h3><p>Wilson and Clopper&ndash;Pearson still give an upper limit, which is the useful result: you cannot rule out a true rate up to that value. Wald returns a zero-width interval of 0%, which is misleading.</p><h3>Can I use this for a difference between two proportions?</h3><p>No. Mode 07 covers the difference between two independent proportions.</p></section>
+
+
+<section id="related"><h2>Related Calculators and Tools</h2><p><a class="chip" href="../confidence-interval-calculator/">Confidence Interval Calculator (Mode 01)</a><a class="chip" href="../t-confidence-interval-calculator/">t Confidence Interval Calculator (Mode 02)</a><a class="chip" href="../margin-of-error-calculator/">Margin of Error and Sample Size Calculator (Mode 04)</a><a class="chip" href="../two-means-confidence-interval-calculator/">Two Means Confidence Interval Calculator (Mode 05)</a><a class="chip" href="../paired-data-confidence-interval-calculator/">Paired Data Confidence Interval Calculator (Mode 06)</a><a class="chip" href="../two-proportions-confidence-interval-calculator/">Two Proportions Confidence Interval Calculator (Mode 07)</a><a class="chip" href="../raw-data-confidence-interval-calculator/">Raw Data Confidence Interval Analyzer (Mode 08)</a><a class="chip" href="../standard-deviation-calculator/">Standard Deviation Calculator (Sample, Population and Variance, Mode 01)</a><a class="chip" href="../descriptive-statistics-calculator/">Descriptive Statistics Calculator (Mode 02)</a></p></section></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../index.html#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a class="em-planned" href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a class="em-planned" href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>Developed by Elecmetric. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script>
+(function(){
+'use strict';
+
+/* ================= ELECMETRIC STATISTICS ENGINE (shared block) =================
+   Normal distribution: erfc by series / continued fraction, quantile by
+   Acklam start + Halley refinement. Accurate to about 1e-14 in the range used. */
+var E={};
+E.erfc=function erfc(x){
+  if(x<0)return 2-erfc(-x);
+  var x2=x*x;
+  if(x<2){
+    var sum=x,term=x,n=0;
+    do{n++;term*=2*x2/(2*n+1);sum+=term;}while(term>1e-17*sum&&n<1000);
+    return 1-2/Math.sqrt(Math.PI)*Math.exp(-x2)*sum;
+  }
+  var t=x;
+  for(var k=80;k>=1;k--)t=x+(k/2)/t;
+  return Math.exp(-x2)/Math.sqrt(Math.PI)/t;
+};
+E.pnorm=function(z){return 0.5*E.erfc(-z/Math.SQRT2);};
+E.dnorm=function(z){return Math.exp(-0.5*z*z)/Math.sqrt(2*Math.PI);};
+E.qnorm=function(p){ /* lower-tail quantile, 0<p<1 */
+  if(p<=0||p>=1)return NaN;
+  if(p===0.5)return 0;
+  var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+      b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+      c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+      d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  var x,q,r,pl=0.02425;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));x=(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  else if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));x=-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  else{q=p-0.5;r=q*q;x=(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+  for(var i=0;i<3;i++){var u=(E.pnorm(x)-p)/E.dnorm(x);x=x-u/(1+x*u/2);}
+  return x;
+};
+/* z such that the upper-tail area is "tail" (0<tail<=0.5) */
+E.zUpper=function(tail){return tail===0.5?0:-E.qnorm(tail);};
+
+/* Student's t: log-gamma (Lanczos), regularised incomplete beta (Lentz), upper tail and quantile */
+E.lgamma=function(x){
+  var g=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-E.lgamma(1-x);
+  x-=1;var a=0.99999999999980993,t=x+7.5;
+  for(var i=0;i<8;i++)a+=g[i]/(x+i+1);
+  return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);
+};
+E.betacf=function(a,b,x){
+  var tiny=1e-300,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;
+  if(Math.abs(d)<tiny)d=tiny;d=1/d;var h=d;
+  for(var m=1;m<=1000;m++){
+    var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;
+    var del=d*c;h*=del;if(Math.abs(del-1)<1e-16)break;
+  }
+  return h;
+};
+E.ibeta=function(x,a,b){
+  if(x<=0)return 0;if(x>=1)return 1;
+  var bt=Math.exp(E.lgamma(a+b)-E.lgamma(a)-E.lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  if(x<(a+1)/(a+b+2))return bt*E.betacf(a,b,x)/a;
+  return 1-bt*E.betacf(b,a,1-x)/b;
+};
+E.tTail=function(t,df){return 0.5*E.ibeta(df/(df+t*t),df/2,0.5);}; /* P(T>t), t>=0 */
+E.dt=function(t,df){return Math.exp(E.lgamma((df+1)/2)-E.lgamma(df/2))/Math.sqrt(df*Math.PI)*Math.pow(1+t*t/df,-(df+1)/2);};
+E.tUpper=function(tail,df){ /* t with upper-tail area "tail", 0<tail<=0.5 */
+  if(tail===0.5)return 0;
+  var z=E.zUpper(tail),t=z+(z*z*z+z)/(4*df);
+  var lo=0,hi=Math.max(t,1);
+  while(E.tTail(hi,df)>tail&&hi<1e300)hi*=2;
+  if(!(t>lo&&t<hi))t=(lo+hi)/2;
+  for(var i=0;i<200;i++){
+    var f=E.tTail(t,df)-tail;
+    if(f>0)lo=t;else hi=t;
+    var nt=t+f/E.dt(t,df);
+    if(!(nt>lo&&nt<hi))nt=(lo+hi)/2;
+    if(Math.abs(nt-t)<=1e-15*Math.abs(nt)){t=nt;break;}
+    t=nt;
+  }
+  return t;
+};
+
+/* Beta quantile: x such that I_x(a,b)=p, bracketed Newton */
+E.qbeta=function(p,a,b){
+  if(p<=0)return 0;if(p>=1)return 1;
+  var lc=E.lgamma(a+b)-E.lgamma(a)-E.lgamma(b);
+  var lo=0,hi=1,x=a/(a+b);
+  for(var i=0;i<500;i++){
+    var f=E.ibeta(x,a,b)-p;
+    if(f>0)hi=x;else lo=x;
+    var pdf=Math.exp(lc+(a-1)*Math.log(x)+(b-1)*Math.log(1-x));
+    var nx=x-f/pdf;
+    if(!isFinite(nx)||!(nx>lo&&nx<hi))nx=(lo+hi)/2;
+    if(Math.abs(nx-x)<=1e-15*nx){x=nx;break;}
+    x=nx;
+  }
+  return x;
+};
+/* ================= end shared block ================= */
+
+/* ---------- Mode 03 calculation ---------- */
+function ciProportion(o){
+  var err=[];
+  var direct=o.inmode==='prop';
+  if(!isFinite(o.n)||Math.floor(o.n)!==o.n||o.n<1||o.n>1e12)err.push('Sample size must be a whole number of at least 1.');
+  var x=NaN,p=NaN;
+  if(direct){
+    if(!isFinite(o.pin)||o.pin<0||o.pin>100)err.push('Observed proportion must be between 0 and 100 percent.');
+    else{p=o.pin/100;x=p*o.n;}
+  }else{
+    if(!isFinite(o.x)||Math.floor(o.x)!==o.x||o.x<0)err.push('Number of successes must be a whole number of zero or more.');
+    else if(isFinite(o.n)&&o.x>o.n)err.push('Successes cannot be larger than the sample size.');
+    else{x=o.x;p=x/o.n;}
+  }
+  if(!isFinite(o.conf)||o.conf<50||o.conf>99.9999)err.push('Confidence level must be between 50% and 99.9999%.');
+  if(err.length)return{err:err};
+  var n=o.n,alpha=(100-o.conf)/100,tail=o.type==='two'?alpha/2:alpha,z=E.zUpper(tail);
+  var xInt=Math.abs(x-Math.round(x))<1e-9*Math.max(1,n);
+  var xr=Math.round(x);
+  var res={};
+  /* Wald */
+  var se=Math.sqrt(p*(1-p)/n),wlo=p-z*se,whi=p+z*se;
+  res.wald={lo:Math.max(0,wlo),hi:Math.min(1,whi),rawLo:wlo,rawHi:whi,se:se,me:z*se,clamped:(wlo<0||whi>1)};
+  /* Wilson */
+  var z2=z*z,den=1+z2/n,cen=(p+z2/(2*n))/den,half=z/den*Math.sqrt(p*(1-p)/n+z2/(4*n*n));
+  res.wilson={lo:Math.max(0,cen-half),hi:Math.min(1,cen+half),centre:cen,half:half,den:den};
+  /* Clopper-Pearson */
+  if(xInt){
+    var elo=xr===0?0:E.qbeta(tail,xr,n-xr+1);
+    var ehi=xr===n?1:1-E.qbeta(tail,n-xr,xr+1);
+    res.exact={lo:elo,hi:ehi};
+  }else res.exact=null;
+  /* one-sided */
+  Object.keys(res).forEach(function(k){
+    var r=res[k];if(!r)return;
+    if(o.type==='lower'){r.hi=1;}
+    else if(o.type==='upper'){r.lo=0;}
+  });
+  return{o:o,n:n,x:x,xInt:xInt,p:p,alpha:alpha,tail:tail,z:z,res:res};
+}
+
+/* ---------- formatting ---------- */
+function fmt(x,dp){
+  if(!isFinite(x))return '\u2013';
+  var s=x.toFixed(dp);
+  if(/^-0\.?0*$/.test(s))s=s.slice(1);
+  return s;
+}
+function pc(v,dp){return fmt(v*100,dp)+'%';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(id){var v=document.getElementById(id).value.trim();return v===''?NaN:Number(v);}
+function $(id){return document.getElementById(id);}
+var NAMES={wilson:'Wilson score',wald:'Wald',exact:'Clopper\u2013Pearson exact'};
+function typeLabel(t){return t==='two'?'two-sided':t==='lower'?'lower one-sided bound':'upper one-sided bound';}
+
+function readInputs(){
+  var c=$('conf').value;
+  return{inmode:$('inmode').value,x:num('x'),pin:num('pin'),n:num('n'),
+    conf:c==='custom'?num('custom'):Number(c),method:$('method').value,type:$('type').value};
+}
+
+/* ---------- render ---------- */
+var lastText='';
+function intervalText(r,dp,type){
+  if(!r)return 'not available';
+  if(type==='two')return pc(r.lo,dp)+' \u2013 '+pc(r.hi,dp);
+  if(type==='lower')return '\u2265 '+pc(r.lo,dp);
+  return '\u2264 '+pc(r.hi,dp);
+}
+function render(){
+  var direct=$('inmode').value==='prop';
+  $('xWrap').hidden=direct;$('pWrap').hidden=!direct;
+  $('customWrap').hidden=$('conf').value!=='custom';
+  var dp=Number($('dp').value),o=readInputs(),r=ciProportion(o),res=$('res');
+  ['x','pin','n','custom'].forEach(function(id){$(id).removeAttribute('aria-invalid');});
+  if(r.err){
+    lastText='';
+    res.innerHTML='<div class="errbox">Check your inputs<ul>'+r.err.map(function(e){return'<li>'+esc(e)+'</li>';}).join('')+'</ul></div>';
+    $('chart').innerHTML='<p class="note">Enter valid inputs to see the graph.</p>';
+    $('steps').innerHTML='';$('cmp').innerHTML='';$('cmpnote').textContent='';
+    if(direct){if(!isFinite(o.pin)||o.pin<0||o.pin>100)$('pin').setAttribute('aria-invalid','true');}
+    else if(!isFinite(o.x)||Math.floor(o.x)!==o.x||o.x<0||o.x>o.n)$('x').setAttribute('aria-invalid','true');
+    if(!isFinite(o.n)||Math.floor(o.n)!==o.n||o.n<1)$('n').setAttribute('aria-invalid','true');
+    return;
+  }
+  var sel=r.res[o.method],confTxt=String(+o.conf.toFixed(4))+'%';
+  if(!sel){
+    res.innerHTML='<div class="errbox">Clopper\u2013Pearson needs a whole number of successes</div><p>'+esc(fmt(r.p*100,6))+'% of '+r.n+' gives '+esc(fmt(r.x,4))+' successes. Enter a whole count, adjust n or the proportion, or choose Wilson or Wald.</p>';
+    lastText='';
+    $('steps').innerHTML='';
+    drawChart(r,dp);drawCompare(r,dp);return;
+  }
+  var head=intervalText(sel,dp,o.type);
+  var rows=[
+    ['Successes (x)',r.xInt?String(Math.round(r.x)):fmt(r.x,4)],
+    ['Sample size (n)',String(r.n)],
+    ['Observed proportion',pc(r.p,dp)],
+    ['Method',NAMES[o.method]]
+  ];
+  if(o.method!=='exact')rows.push(['Critical z-value',fmt(r.z,6)]);
+  if(o.type==='two'||o.type==='lower')rows.push([o.type==='two'?'Lower limit':'Lower bound',pc(sel.lo,dp)]);
+  else rows.push(['Lower limit','0% (open)']);
+  if(o.type==='two'||o.type==='upper')rows.push([o.type==='two'?'Upper limit':'Upper bound',pc(sel.hi,dp)]);
+  else rows.push(['Upper limit','100% (open)']);
+  if(o.type==='two')rows.push(['Interval width',pc(sel.hi-sel.lo,dp)]);
+  var warn='',np=r.n*r.p,nq=r.n*(1-r.p);
+  if(o.method==='wald'){
+    if(r.x===0||r.x===r.n)warn+='<div class="warn">Wald gives a zero-width interval when every or no observation is a success. That is not a real estimate: use Wilson or Clopper\u2013Pearson.</div>';
+    else if(np<10||nq<10)warn+='<div class="warn">Wald is unreliable here: n\u00B7p\u0302 = '+fmt(np,2)+' and n\u00B7(1 \u2212 p\u0302) = '+fmt(nq,2)+', and at least one is below 10. Its real coverage can be well under '+confTxt+'. Prefer Wilson.</div>';
+    else warn+='<div class="warn">Wald is shown for comparison. Wilson is the recommended default and keeps its coverage closer to '+confTxt+' across proportions and sample sizes.</div>';
+    if(sel.clamped)warn+='<div class="warn">The raw Wald limits ('+pc(sel.rawLo,dp)+' to '+pc(sel.rawHi,dp)+') ran outside 0% to 100% and were cut off at the boundary.</div>';
+  }
+  if(o.method==='exact')warn+='<div class="warn">Clopper\u2013Pearson is conservative: its coverage is at least '+confTxt+' but usually higher, so the interval is wider than a Wilson interval.</div>';
+  if(r.n<30)warn+='<div class="warn">Small sample (n = '+r.n+'): the interval is wide and method choice matters. Do not rely on Wald.</div>';
+  if(o.method!=='wald'&&(r.x===0||r.x===r.n))warn+='<div class="warn">'+(r.x===0?'No successes were observed: the upper limit is the useful result.':'Every observation was a success: the lower limit is the useful result.')+'</div>';
+  res.innerHTML='<div class="k">'+confTxt+' confidence, '+typeLabel(o.type)+'</div><div class="big">'+head+'<small>'+NAMES[o.method]+' interval for the population proportion</small></div>'+
+    '<table class="kv">'+rows.map(function(x){return'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>';}).join('')+'</table>'+warn;
+  lastText='Confidence interval for a proportion, '+confTxt+', '+typeLabel(o.type)+', '+NAMES[o.method]+'\n'+
+    'Result: '+head+'\n'+rows.map(function(x){return x[0]+': '+x[1];}).join('\n')+
+    '\nMethod comparison: Wilson '+intervalText(r.res.wilson,dp,o.type)+'; Wald '+intervalText(r.res.wald,dp,o.type)+'; Clopper-Pearson '+intervalText(r.res.exact,dp,o.type)+
+    '\nElecmetric estimate only.';
+  drawChart(r,dp);drawCompare(r,dp);drawSteps(r,dp);
+}
+
+function drawSteps(r,dp){
+  var o=r.o,m=o.method,s=[],sel=r.res[m],ct=String(+o.conf.toFixed(4));
+  s.push('p\u0302 = x / n = '+(r.xInt?Math.round(r.x):fmt(r.x,4))+' / '+r.n+' = '+fmt(r.p,6));
+  s.push('\u03B1 = 1 \u2212 '+ct+'/100 = '+fmt(r.alpha,6)+(o.type==='two'?', so each tail = \u03B1/2 = '+fmt(r.tail,7):', one-sided tail = \u03B1'));
+  if(m==='wilson'){
+    var w=sel;
+    s.push('z = z('+fmt(r.tail,7)+') = '+fmt(r.z,6)+'; z\u00B2/n = '+fmt(r.z*r.z/r.n,6)+', divisor = 1 + z\u00B2/n = '+fmt(w.den,6));
+    s.push('centre = (p\u0302 + z\u00B2/2n) / divisor = '+fmt(w.centre,6));
+    s.push('half-width = z / divisor \u00D7 \u221A(p\u0302(1 \u2212 p\u0302)/n + z\u00B2/4n\u00B2) = '+fmt(w.half,6));
+    s.push('Interval = centre \u00B1 half-width = <strong>'+fmt(w.centre-w.half,6)+' to '+fmt(w.centre+w.half,6)+'</strong>'+(o.type==='two'?'':' (use the relevant side for a one-sided bound)'));
+  }else if(m==='wald'){
+    var d=sel;
+    s.push('z = z('+fmt(r.tail,7)+') = '+fmt(r.z,6));
+    s.push('SE = \u221A(p\u0302(1 \u2212 p\u0302)/n) = '+fmt(d.se,6));
+    s.push('ME = z \u00D7 SE = '+fmt(r.z,6)+' \u00D7 '+fmt(d.se,6)+' = '+fmt(d.me,6));
+    s.push('Interval = p\u0302 \u00B1 ME = <strong>'+fmt(d.rawLo,6)+' to '+fmt(d.rawHi,6)+'</strong>'+(d.clamped?', limited to 0 and 1 gives '+fmt(Math.max(0,d.rawLo),6)+' to '+fmt(Math.min(1,d.rawHi),6):''));
+  }else{
+    var e=sel,xr=Math.round(r.x);
+    s.push('Each tail = '+fmt(r.tail,7)+'; the limits come from the Beta distribution');
+    s.push('Lower = Beta\u207B\u00B9('+fmt(r.tail,7)+'; '+xr+', '+(r.n-xr+1)+') = '+(xr===0?'0 (because x = 0)':fmt(res_lo(r),6)));
+    s.push('Upper = Beta\u207B\u00B9(1 \u2212 '+fmt(r.tail,7)+'; '+(xr+1)+', '+(r.n-xr)+') = '+(xr===r.n?'1 (because x = n)':fmt(res_hi(r),6)));
+    s.push('Interval = <strong>'+fmt(res_lo(r),6)+' to '+fmt(res_hi(r),6)+'</strong>');
+  }
+  if(o.type!=='two')s.push('Reported as a '+(o.type==='lower'?'lower':'upper')+' bound: '+(o.type==='lower'?'['+fmt(sel.lo,6)+', 1]':'[0, '+fmt(sel.hi,6)+']'));
+  $('steps').innerHTML=s.map(function(x){return'<li>'+x+'</li>';}).join('');
+}
+function res_lo(r){return r.o.type==='upper'?exactRaw(r).lo:r.res.exact.lo;}
+function res_hi(r){return r.o.type==='lower'?exactRaw(r).hi:r.res.exact.hi;}
+function exactRaw(r){
+  var xr=Math.round(r.x),n=r.n,t=r.tail;
+  return{lo:xr===0?0:E.qbeta(t,xr,n-xr+1),hi:xr===n?1:1-E.qbeta(t,n-xr,xr+1)};
+}
+
+function drawCompare(r,dp){
+  var o=r.o,two=o.type==='two';
+  var h='<thead><tr><th>Method</th><th>'+(two?'Lower':'Lower bound')+'</th><th>'+(two?'Upper':'Upper bound')+'</th><th>Width</th><th>Note</th></tr></thead><tbody>';
+  ['wilson','wald','exact'].forEach(function(k){
+    var v=r.res[k],note;
+    if(k==='wilson')note='Recommended default';
+    else if(k==='wald')note=v.clamped?'Cut at 0%/100%':(r.x===0||r.x===r.n?'Zero width':(r.n*r.p<10||r.n*(1-r.p)<10?'Unreliable here':'Comparison only'));
+    else note=v?'Conservative, guaranteed coverage':'Needs whole x';
+    h+='<tr'+(k===o.method?' class="me"':'')+'><td>'+NAMES[k]+'</td>';
+    if(!v){h+='<td>\u2013</td><td>\u2013</td><td>\u2013</td><td>'+note+'</td></tr>';return;}
+    h+='<td>'+(o.type==='upper'?'0% (open)':pc(v.lo,dp))+'</td><td>'+(o.type==='lower'?'100% (open)':pc(v.hi,dp))+'</td><td>'+(two?pc(v.hi-v.lo,dp):'\u2013')+'</td><td>'+note+'</td></tr>';
+  });
+  $('cmp').innerHTML=h+'</tbody>';
+  $('cmpnote').textContent='Wilson and Clopper\u2013Pearson stay inside 0%\u2013100% by construction. Wald does not, and its stated confidence level is only approximate.';
+}
+
+function drawChart(r,dp){
+  var o=r.o,W=640,pad=100,rowH=44,top=26,H=top+3*rowH+34;
+  var ks=['wilson','wald','exact'],los=[],his=[];
+  ks.forEach(function(k){var v=r.res[k];if(v){los.push(v.lo);his.push(v.hi);}});
+  var min=Math.min.apply(null,los.concat([r.p])),max=Math.max.apply(null,his.concat([r.p]));
+  var span=Math.max(max-min,0.02),mn=Math.max(0,min-span*0.15),mx=Math.min(1,max+span*0.15);
+  if(mx-mn<0.02){mx=Math.min(1,mn+0.02);}
+  function X(v){return pad+(v-mn)/(mx-mn)*(W-pad-20);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Confidence interval comparison by method">';
+  var ay=top+3*rowH+4;
+  s+='<line x1="'+pad+'" y1="'+ay+'" x2="'+(W-20)+'" y2="'+ay+'" stroke="var(--line)" stroke-width="2"/>';
+  for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,x=X(v);s+='<line x1="'+x+'" y1="'+ay+'" x2="'+x+'" y2="'+(ay+6)+'" stroke="var(--muted)"/><text class="m" x="'+x+'" y="'+(ay+20)+'" text-anchor="middle">'+fmt(v*100,Math.min(dp,2))+'%</text>';}
+  s+='<line x1="'+X(r.p)+'" y1="'+(top-8)+'" x2="'+X(r.p)+'" y2="'+ay+'" stroke="var(--navy)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  ks.forEach(function(k,i){
+    var v=r.res[k],y=top+i*rowH+16,on=k===o.method;
+    var col=on?'var(--orange)':'var(--cyan)';
+    s+='<text x="'+(pad-10)+'" y="'+(y+4)+'" text-anchor="end" font-weight="'+(on?'700':'500')+'">'+(k==='exact'?'Exact (C\u2013P)':NAMES[k])+'</text>';
+    if(!v){s+='<text class="m" x="'+(pad+8)+'" y="'+(y+4)+'">needs whole x</text>';return;}
+    var lo=o.type==='upper'?0:v.lo,hi=o.type==='lower'?1:v.hi;
+    s+='<line x1="'+X(lo)+'" y1="'+y+'" x2="'+X(hi)+'" y2="'+y+'" stroke="'+col+'" stroke-width="'+(on?7:5)+'" stroke-linecap="round" opacity="'+(on?1:.8)+'"/>';
+    if(o.type!=='upper')s+='<line x1="'+X(lo)+'" y1="'+(y-9)+'" x2="'+X(lo)+'" y2="'+(y+9)+'" stroke="'+col+'" stroke-width="3"/>';
+    if(o.type!=='lower')s+='<line x1="'+X(hi)+'" y1="'+(y-9)+'" x2="'+X(hi)+'" y2="'+(y+9)+'" stroke="'+col+'" stroke-width="3"/>';
+    s+='<circle cx="'+X(r.p)+'" cy="'+y+'" r="4" fill="var(--navy)" stroke="var(--surface)" stroke-width="1.5"/>';
+  });
+  s+='<text class="m" x="'+X(r.p)+'" y="'+(top-12)+'" text-anchor="middle">p\u0302 = '+fmt(r.p*100,Math.min(dp,3))+'%</text></svg>';
+  $('chart').innerHTML=s;
+}
+
+/* ---------- reference cases ---------- */
+function drawVerification(){
+  function C(n,i,k,e){return{n:n,i:i,k:k,e:e};}
+  function I(x,nn,conf,type,extra){var o={inmode:'counts',x:x,n:nn,conf:conf,type:type||'two',method:'wilson'};for(var k in (extra||{}))o[k]=extra[k];return o;}
+  var cases=[
+    C('50 of 100, 95%, Wilson',I(50,100,95),'wilson',[40.383,59.617]),
+    C('50 of 100, 95%, Wald',I(50,100,95),'wald',[40.200,59.800]),
+    C('50 of 100, 95%, Clopper\u2013Pearson',I(50,100,95),'exact',[39.832,60.168]),
+    C('7 of 20, 95%, Wilson',I(7,20,95),'wilson',[18.119,56.715]),
+    C('7 of 20, 95%, Wald',I(7,20,95),'wald',[14.096,55.904]),
+    C('7 of 20, 95%, Clopper\u2013Pearson',I(7,20,95),'exact',[15.391,59.219]),
+    C('0 of 20, 95%, Wilson',I(0,20,95),'wilson',[0.000,16.113]),
+    C('0 of 20, 95%, Clopper\u2013Pearson',I(0,20,95),'exact',[0.000,16.843]),
+    C('0 of 20, 95%, Wald (zero width)',I(0,20,95),'wald',[0.000,0.000]),
+    C('20 of 20, 95%, Wilson',I(20,20,95),'wilson',[83.887,100.000]),
+    C('20 of 20, 95%, Clopper\u2013Pearson',I(20,20,95),'exact',[83.157,100.000]),
+    C('5 of 50, 99%, Wilson',I(5,50,99),'wilson',[3.399,25.973]),
+    C('5 of 50, 99%, Clopper\u2013Pearson',I(5,50,99),'exact',[2.222,25.805]),
+    C('5 of 50, 99%, Wald (cut at 0%)',I(5,50,99),'wald',[0.000,20.928]),
+    C('3 of 1000, 95%, Wilson',I(3,1000,95),'wilson',[0.102,0.878]),
+    C('3 of 1000, 95%, Clopper\u2013Pearson',I(3,1000,95),'exact',[0.062,0.874]),
+    C('15 of 30, 90%, Wilson',I(15,30,90),'wilson',[35.619,64.381]),
+    C('7 of 20, 95% lower bound, Wilson',I(7,20,95,'lower'),'wilson',[20.226,100.000]),
+    C('7 of 20, 95% upper bound, Wilson',I(7,20,95,'upper'),'wilson',[0.000,53.349]),
+    C('7 of 20, 95% lower bound, Clopper\u2013Pearson',I(7,20,95,'lower'),'exact',[17.731,100.000]),
+    C('7 of 20, 95% upper bound, Clopper\u2013Pearson',I(7,20,95,'upper'),'exact',[0.000,55.803]),
+    C('Proportion entered as 35% of 20, Wilson',I(NaN,20,95,'two',{inmode:'prop',pin:35}),'wilson',[18.119,56.715]),
+    C('37.5% of 20: Clopper\u2013Pearson unavailable',I(NaN,20,95,'two',{inmode:'prop',pin:37.5}),'exact','na'),
+    C('Successes larger than n refused',I(11,10,95),'wilson','err'),
+    C('n = 0 refused',I(0,0,95),'wilson','err'),
+    C('Negative successes refused',I(-1,10,95),'wilson','err'),
+    C('Non-whole successes refused',I(2.5,10,95),'wilson','err'),
+    C('Confidence 100% refused',I(5,10,100),'wilson','err')
+  ];
+  var pass=0,h='<thead><tr><th>Case</th><th>Calculated</th><th>Reference</th><th>Result</th></tr></thead><tbody>';
+  cases.forEach(function(c){
+    var r=ciProportion(c.i),ok,got,exp;
+    if(c.e==='err'){ok=!!r.err;got=r.err?'validation error':'accepted';exp='validation error';}
+    else if(c.e==='na'){ok=!r.err&&r.res[c.k]===null;got=r.err?'error':(r.res[c.k]===null?'not available':'calculated');exp='not available';}
+    else{
+      var v=r.err?null:r.res[c.k];
+      got=v?fmt(v.lo*100,3)+' to '+fmt(v.hi*100,3):'error';
+      exp=fmt(c.e[0],3)+' to '+fmt(c.e[1],3);
+      ok=!!v&&fmt(v.lo*100,3)===fmt(c.e[0],3)&&fmt(v.hi*100,3)===fmt(c.e[1],3);
+    }
+    if(ok)pass++;
+    h+='<tr><td>'+c.n+'</td><td>'+got+'</td><td>'+exp+'</td><td class="'+(ok?'pass':'fail')+'">'+(ok?'Pass':'FAIL')+'</td></tr>';
+  });
+  $('vtab').innerHTML=h+'</tbody>';
+  $('vsum').textContent=pass+' of '+cases.length+' reference cases agree. These checks were coded by the same author as the calculator and are not an independent review.';
+}
+
+/* ---------- events ---------- */
+['x','pin','n','custom'].forEach(function(id){$(id).addEventListener('input',render);});
+['inmode','conf','method','type','dp'].forEach(function(id){$(id).addEventListener('change',render);});
+$('f').addEventListener('submit',function(e){e.preventDefault();});
+function setVals(x,n){$('inmode').value='counts';$('x').value=x;$('n').value=n;$('conf').value='95';$('type').value='two';render();}
+$('ex1').addEventListener('click',function(){setVals(50,100);});
+$('ex2').addEventListener('click',function(){setVals(3,250);});
+$('ex3').addEventListener('click',function(){setVals(7,20);});
+$('print').addEventListener('click',function(){window.print();});
+$('copy').addEventListener('click',function(){
+  var m=$('msg');
+  if(!lastText){m.textContent='Nothing to copy yet.';return;}
+  function done(){m.textContent='Copied.';}
+  function fail(){m.textContent='Copy blocked by the browser. Select the result and copy it manually.';}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fail);}
+    else{var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();var ok=document.execCommand('copy');document.body.removeChild(t);ok?done():fail();}
+  }catch(e){fail();}
+});
+
+drawVerification();render();
+
+/* expose for automated testing only */
+window.__ciMode03={E:E,ciProportion:ciProportion};
+
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

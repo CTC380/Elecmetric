@@ -1,0 +1,36 @@
+/* Tests for the HSN/SAC reference finder (Mode 07): the CSV importer and validator, the seed dataset, date-based record selection, code and text search, rate split, and agreement with the calculator rate list.
+   Run: node tests/gst_hsn_test.js */
+const fs = require('fs'), path = require('path'), I = require('../tools/gst_hsn_import.js'), E = require('../tools/gst_hsn_engine.js'), D = require('../tools/gst_hsn_data.js'), RT = require('../tools/gst_rates.js');
+let n = 0, fail = 0; const eq = (a, b, m) => { n++; if (String(a) !== String(b)) { fail++; if (fail < 15) console.log('FAIL ' + m + ': ' + a + ' vs ' + b); } };
+const S = (q, o) => E.search(D, Object.assign({ q, asOf: '2026-11-27' }, o || {})), ids = (r) => r.results.map((h) => h.r.id).join(',');
+// importer: seed builds, generated file matches a fresh build, CSV quoting works
+const csv = fs.readFileSync(path.join(__dirname, '..', 'data', 'gst_hsn_seed.csv'), 'utf8'), built = I.build(csv); eq(built.errors.join(' | '), '', 'seed validates'); eq(built.records.length, D.records.length, 'generated data has every seed row');
+eq(I.render(built.records), fs.readFileSync(path.join(__dirname, '..', 'tools', 'gst_hsn_data.js'), 'utf8'), 'tools/gst_hsn_data.js is up to date with the CSV');
+eq(I.parseCsv('a,"b,c","d ""q"""\r\n1,2,3\n').map((r) => r.join('|')).join('/'), 'a|b,c|d "q"/1|2|3', 'csv quoting');
+// validation refuses bad rows
+const head = I.COLS.join(','), row = (o) => { const base = { id: 'x1', series: 'x1', type: 'goods', code: '8544', description: 'd', keywords: 'k', rate: '18', entry: 'Sch II 1', notification: '9/2025', notification_date: '2025-09-17', effective_from: '2025-09-22', effective_to: '', check: 'notification text', note: '', notice_url: '', source_url: 'https://example.org/a', verified_on: '2026-11-27' }; return I.COLS.map((c) => (o[c] !== undefined ? o[c] : base[c])).join(','); };
+const bad = (o, m) => eq(I.build(head + '\n' + row(o)).errors.length > 0, true, 'refuses ' + m); eq(I.build(head + '\n' + row({})).errors.length, 0, 'baseline row valid');
+bad({ type: 'both' }, 'bad type'); bad({ code: '854' }, '3-digit code'); bad({ code: 'abcd' }, 'letters in code'); bad({ rate: '101' }, 'rate over 100'); bad({ rate: 'eighteen' }, 'text rate'); bad({ notification_date: '17/09/2025' }, 'date format'); bad({ effective_from: '2025-02-30' }, 'impossible date');
+bad({ effective_to: '2025-01-01' }, 'end before start'); bad({ check: 'trust me' }, 'bad check'); bad({ source_url: 'http://example.org' }, 'non-https source'); bad({ notice_url: 'ftp://x' }, 'bad notice url'); bad({ id: 'X 1' }, 'bad id'); bad({ entry: '' }, 'missing entry'); bad({ description: '' }, 'missing description');
+eq(I.build(head + '\n' + row({}) + '\n' + row({})).errors.some((e) => /duplicate id/.test(e)), true, 'refuses duplicate id');
+eq(I.build(head + '\n' + row({ id: 'a', series: 's' }) + '\n' + row({ id: 'b', series: 's', effective_from: '2026-01-01' })).errors.some((e) => /overlaps/.test(e)), true, 'refuses overlapping series');
+eq(I.build(head + '\n' + row({ id: 'a', series: 's', effective_to: '2025-12-31' }) + '\n' + row({ id: 'b', series: 's', effective_from: '2026-01-01' })).errors.length, 0, 'accepts a clean supersession');
+eq(I.build(head + '\n' + row({ id: 'a', series: 's' }) + '\n' + row({ id: 'b', series: 's', code: '8545', effective_from: '2026-01-01' })).errors.some((e) => /share one code/.test(e)), true, 'refuses mixed codes in a series'); eq(I.build('id,series\n1,2').errors.length > 0, true, 'refuses wrong header');
+// dataset integrity
+D.records.forEach((r) => { eq(r.verified_on <= '2026-11-30', true, 'verified date not in the future ' + r.id); if (r.rate !== 'varies') eq(RT.presets.some((p) => p.rate === String(Number(r.rate))), true, 'rate ' + r.rate + ' of ' + r.id + ' is selectable in the calculators'); eq(r.keywords.length > 0, true, 'has search keywords ' + r.id); });
+// dates: the 4012 series switches on 1 November 2026
+eq(S('4012', { asOf: '2026-10-31' }).results.map((h) => h.r.rate).join(), '18', '4012 on 31 Oct 2026'); eq(S('4012', { asOf: '2026-11-01' }).results.map((h) => h.r.rate).join(), '5', '4012 on 1 Nov 2026'); eq(S('4012', { asOf: '2025-09-21' }).results.length, 0, '4012 before GST 2.0'); eq(S('4012', { asOf: '2025-09-21' }).otherDates.length, 2, 'other dates are reported');
+eq(S('12119013', { asOf: '2026-10-31' }).results.length, 0, 'psyllium record not in force before 1 Nov 2026'); eq(S('1211 90 13').results.map((h) => h.r.rate).join(), '0', 'psyllium nil, spaces in code allowed');
+// code search
+eq(ids(S('8544')), 'g-8544', 'exact code'); eq(S('8544').results[0].kind, 'exact', 'exact kind'); eq(ids(S('85444920')), 'g-8544', '8-digit code is covered by its heading'); eq(S('85444920').results[0].kind, 'covers', 'covers kind');
+eq(ids(S('85')), 'g-8504-evcharger,g-8504-transformers,g-8505,g-8535-switching-over-1kv,g-8536-switching-up-to-1kv,g-8537-control-panels,g-8538-switchgear-parts,g-renewable-437,g-8543-electrical-machines,g-8544,g-8545', 'prefix lists narrower records, sorted by code then id'); eq(S('85').results.every((h) => h.kind === 'narrower'), true, 'narrower kind'); eq(ids(S('8504')), 'g-8504-evcharger,g-8504-transformers', 'two entries share a heading');
+eq(S('9999').results.length, 0, 'unknown code'); eq(S('9').ok, false, 'one digit refused'); eq(S('123456789').ok, false, 'nine digits refused'); eq(ids(S('9954')), 's-9954', 'services code'); eq(S('9954').results[0].r.rate, 'varies', 'varies rate kept');
+// text search
+eq(ids(S('transformer')), 'g-2710-petroleum-oils,g-8504-transformers', 'text (the 2710 record carries the keyword transformer oil)'); eq(ids(S('TRANSFORMER')), 'g-2710-petroleum-oils,g-8504-transformers', 'case-insensitive'); eq(ids(S('cable wire')), 'g-8544', 'every word must match'); eq(S('cable zebra').results.length, 0, 'unmatched word excludes'); eq(ids(S('amc')), 's-9987', 'keyword'); eq(ids(S('o&m')), 's-9987', 'ampersand keyword');
+eq(S('light').results.some((h) => h.r.id === 'g-9405-luminaires'), true, 'light finds luminaires'); eq(ids(S('tyre')), 'g-4012-after', 'text search respects the date'); eq(S('!!!').ok, false, 'punctuation only refused');
+// type filter and browse
+eq(S('', { type: 'services' }).results.every((h) => h.r.type === 'services'), true, 'services filter'); eq(S('', { type: 'goods' }).results.every((h) => h.r.type === 'goods'), true, 'goods filter'); eq(S('9987', { type: 'goods' }).results.length, 0, 'type filter excludes'); eq(S('').results.length, D.records.filter((r) => E.active(r, '2026-11-27')).length, 'browse lists every record in force');
+eq(S('8544', { asOf: 'yesterday' }).ok, false, 'bad date refused'); eq(S('8544', { asOf: undefined }).ok, true, 'default date works');
+// rate split
+const rp = (r) => { const p = E.rateParts(r); return p ? p.total + '|' + p.half + '|' + p.igst : 'null'; }; eq(rp('18'), '18|9|18', '18 splits 9/9'); eq(rp('5'), '5|2.5|5', '5 splits 2.5/2.5'); eq(rp('0.25'), '0.25|0.125|0.25', '0.25 splits 0.125'); eq(rp('3'), '3|1.5|3', '3'); eq(rp('40'), '40|20|40', '40'); eq(rp('0'), '0|0|0', 'nil'); eq(rp('1.5'), '1.5|0.75|1.5', '1.5'); eq(rp('varies'), 'null', 'varies has no split');
+console.log(fail ? fail + ' FAILED of ' + n : 'GST Mode 07 reference finder: all ' + n + ' checks passed'); process.exit(fail ? 1 : 0);

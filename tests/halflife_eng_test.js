@@ -117,7 +117,9 @@ if (fs.existsSync(page)) {
   ok((html.match(/<h3>/g) || []).length >= 13, 'thirteen questions'); ['examples', 'formulas', 'ladder', 'applications', 'distinction', 'rules', 'faq', 'related'].forEach((s) => ok(new RegExp('id="' + s + '"').test(html), 'section ' + s));
   ok(/type="range"/.test(html) && /data-dl="svg"/.test(html) && /data-dl="png"/.test(html) && /data-dl="csv"/.test(html), 'probe slider and downloads');
   ['half-life-calculator', 'decay-constant-calculator', 'decay-percentage-calculator', 'decay-table-calculator'].forEach((d) => { const h = fs.readFileSync(path.join(base, d, 'index.html'), 'utf8'); ok(/href="\.\.\/engineering-exponential-decay-calculator\/"/.test(h), d + ' page links to Mode 05'); });
-  ['sw.js', 'sitemap.xml'].forEach((f) => ok(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').indexOf('engineering-exponential-decay-calculator') > 0, f + ' lists the page'));
+  ['sitemap.xml'].forEach((f) => ok(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').indexOf('engineering-exponential-decay-calculator') > 0, f + ' lists the page'));
+  /* v1.99.127: the service worker no longer precaches every page; it keeps a calculator page when it is first visited. */
+  ok(/res\.ok/.test(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8')), 'sw.js caches the page when it is first visited');
 } else console.log('(page not built yet: skipping page checks)');
 
 console.log(n + ' checks, ' + fail + ' failed');

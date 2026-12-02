@@ -1,7 +1,7 @@
 /* Shared mode strip for the Elecmetric Root Calculator (Modes 01 to 05).
    rtm('square') returns the HTML with that mode marked current. Only built modes are links: a link to a page that does not exist would fail the deploy guard.
    Modes still to build are shown as plain text, so a visitor can see the plan without a dead link. */
-const LIST = [['square', 'square-root-calculator', '01', 'Square Root Calculator', true], ['cube', 'cube-root-calculator', '02', 'Cube Root Calculator', true], ['nth', 'nth-root-calculator', '03', 'General nth Root Calculator', true], ['radical', 'radical-simplifier', '04', 'Root Simplification', false], ['engineering', 'engineering-root-calculator', '05', 'Engineering Root Calculator', false]];
+const LIST = [['square', 'square-root-calculator', '01', 'Square Root Calculator', true], ['cube', 'cube-root-calculator', '02', 'Cube Root Calculator', true], ['nth', 'nth-root-calculator', '03', 'General nth Root Calculator', true], ['radical', 'radical-simplifier', '04', 'Root Simplification', true], ['engineering', 'engineering-root-calculator', '05', 'Engineering Root Calculator', true], ['complex', 'complex-root-calculator', '06', 'Complex Root Calculator', true]];
 const amp = (t) => t.replace(/&/g, '&amp;');
 module.exports = function (cur) {
   return '<nav class="fmodes" aria-label="Root Calculator modes"><span class="ns-l">Root Calculator</span>' + LIST.map((m) => m[4]

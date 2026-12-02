@@ -51,7 +51,8 @@ K(/if \(ready\) window\.Elecmetric = E;/.test(idx), 'window.Elecmetric must be t
 }
 { const swSrc = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), wf = fs.readFileSync(path.join(root, '.github', 'workflows', 'pages.yml'), 'utf8'), dep = fs.readFileSync(path.join(root, 'DEPLOY.md'), 'utf8');
   const shell = [...(/const SHELL = \[([\s\S]*?)\];/.exec(swSrc) || [, ''])[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  ['./engine.js', './search-index.js', './home-data.js'].forEach((f) => K(shell.indexOf(f) >= 0, f + ' is not in the service worker offline cache list'));
+  ['./search-index.js', './home-data.js'].forEach((f) => K(shell.indexOf(f) >= 0, f + ' is not in the service worker offline cache list'));
+  K(shell.indexOf('./engine.js') < 0, 'engine.js (about 2 MB) is not precached: the fetch handler caches it when a calculator first needs it');
   K(/engine\.js search-index\.js home-data\.js sw\.js/.test(wf) && /engine\.js search-index\.js home-data\.js sw\.js/.test(dep), 'home-data.js is not in the deploy copy list or DEPLOY.md'); }
 { /* loader: with home-data.js the app boots at once and no engine is requested; without it the engine is loaded first, and a load error shows a message */
   const ld = idx.split('<script>').filter((x) => /The home page starts from home-data\.js/.test(x))[0].split('</script>')[0];

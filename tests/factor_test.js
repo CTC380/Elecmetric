@@ -48,7 +48,7 @@ const t0 = Date.now(); S('897612484786617600'); S('999999937' * 1 && String(9999
 /* built page */
 const root = path.join(__dirname, '..'), pg = fs.readFileSync(path.join(root, 'calculators/factor-calculator/index.html'), 'utf8'), g1 = fs.readFileSync(path.join(root, 'calculators/gcf-calculator/index.html'), 'utf8');
 ok(/<title>Factor Calculator Online/.test(pg), 'page title'); ok(pg.indexOf('id="ns-in"') > 0 && pg.indexOf('window.FACT') > 0 && pg.indexOf('FACT') > 0, 'page has the tool and the engine');
-ok(/Mode 01 \u00b7 All Factors Finder/.test(pg) && pg.indexOf('Mode 02 \u00b7 Prime Factorisation (coming)') > 0, 'mode strip');
+ok(/Mode 01 \u00b7 All Factors Finder/.test(pg) && /href="\.\.\/prime-factorisation-calculator\/">Mode 02 \u00b7 Prime Factorisation/.test(pg) && !/\(coming\)/.test(pg), 'mode strip');
 ok(pg.indexOf('36 \u00f7 5 = 7') > 0 && pg.indexOf('2<sup>3</sup> \u00d7 3<sup>2</sup> \u00d7 5') > 0 && pg.indexOf('1, 2, 3, 4, 6, 9, 12, 18, 36') > 0, 'worked examples are on the page');
-ok(!/href="\.\.\/(prime-factorization|factor-pairs|number-properties|advanced-number-theory)/.test(pg), 'no link to an unbuilt mode');
+ok(/href="\.\.\/factor-pairs-calculator\//.test(pg) && /href="\.\.\/number-properties-calculator\//.test(pg) && /href="\.\.\/number-theory-calculator\//.test(pg), 'every Factor mode is linked');
 console.log(n + ' checks, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

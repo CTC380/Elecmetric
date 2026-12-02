@@ -115,6 +115,7 @@ Object.keys(dep.calc.pages).forEach((k) => { files['calculators/' + (k === 'inde
 Object.keys(dep.future.pages).forEach((k) => { files['calculators/' + k + '/index.html'] = dep.future.pages[k]; });
 Object.keys(dep.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { files['technical-library/' + k] = dep.lib.pages[k]; });
 Object.keys(dep.cats.pages).forEach((k) => { files['categories/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.cats.pages[k]; });
+Object.keys(dep.lessons.pages).forEach((k) => { files['lessons/' + k + '/index.html'] = dep.lessons.pages[k]; }); Object.keys(dep.info.pages).forEach((k) => { files[k + '/index.html'] = dep.info.pages[k]; });
 ok(cd.check(files, BASE).length === 0, 'the deploy guard passes with the category pages: ' + cd.check(files, BASE).slice(0, 2).join('; '));
 { const f = Object.assign({}, files); f['categories/chemistry/index.html'] = f['categories/chemistry/index.html'].replace('<meta name="robots" content="noindex,follow">', ''); ok(cd.check(f, BASE).some((p) => /indexable category page must be in sitemap/.test(p)), 'the guard catches a thin category page made indexable without a sitemap entry'); }
 { const f = Object.assign({}, files); f['sitemap.xml'] = f['sitemap.xml'].replace('</urlset>', '<url><loc>' + BASE + '/categories/chemistry/</loc></url></urlset>'); ok(cd.check(f, BASE).some((p) => /noindex category page must not be in sitemap/.test(p)), 'the guard catches a noindex category page listed in the sitemap'); }

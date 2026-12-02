@@ -57,7 +57,7 @@ Result record: for each failure note page, steps to reproduce, assistive technol
 Give the lawyer `privacy.html`, `terms.html`, this section and the facts below. Both pages are marked as drafts. The governing law is currently set to India. Ask the lawyer to confirm that, and which privacy law applies to visitors from other countries. This is a list of questions, not legal advice.
 
 Facts about what the site does:
-- Calculations run in the visitor's browser. No accounts, analytics, advertising or tracking cookies, and no calls to other companies' servers (a content-security policy enforces this).
+- Calculations run in the visitor's browser and there are no accounts. Every page loads Google Tag Manager (container GTM-KSBHF53Z) from Google, and the content-security policy allows googletagmanager.com and google-analytics.com. The tags that container fires, the data they collect, whether cookies are set and what consent controls exist are configured in the Tag Manager account, not in this repository, and have not been verified. `privacy.html` says so. Give the lawyer an export of the live container before relying on this page.
 - Browser storage holds: theme, number grouping, simple or engineering mode, favourites, recently used calculators, and the calculation sheet details the visitor types (project, sheet or reference, prepared by, checked by, revision). These stay on the device.
 - A shared link carries input values in the web address.
 - The feedback box opens the visitor's own email app; there is no server. Emails reach the contact address.
@@ -74,6 +74,6 @@ Questions for the lawyer:
 - [ ] Trademark: search and advise on "Elecmetric" and the logo in India and the markets you target; advise on registration.
 - [ ] Copyright and ownership wording; open-source or licence position of the code and of user-generated calculation sheets.
 - [ ] Is a contact or legal-entity name required on the site? (The footer currently says "Developed by Elecmetric" and names no person or company.)
-- [ ] Anything needed before a future paid plan, accounts, a hosted API or analytics is added.
+- [ ] Anything needed before a future paid plan, accounts or a hosted API is added, or before analytics, advertising or other measurement tags are enabled in the Tag Manager container.
 
 After the review: update the text in `tools/build_pages.js`, change `legal_updated` in `tools/site_info.json`, run `node tools/build_pages.js` and both test commands, and remove the DRAFT comment only when the lawyer has signed off.

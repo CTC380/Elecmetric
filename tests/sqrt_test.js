@@ -71,8 +71,8 @@ const w12 = S('1/2').steps.join('\n'); eq(/Rationalise the denominator/.test(w12
 eq(S('144').summary.split('\n')[1], '√144 = 12', 'summary line'); eq(/Irrational: yes/.test(S('2').summary), true, 'summary says irrational'); eq(/Perfect square: yes/.test(S('144').summary), true, 'summary says perfect square');
 // the built page
 const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'square-root-calculator', 'index.html'), 'utf8');
-['<h1>Square Root Calculator</h1>', 'id="ns-r"', 'id="ns-pl"', 'Mode 01', 'href="../cube-root-calculator/"', 'href="../nth-root-calculator/"', 'Root Simplification (coming)', 'Engineering Root Calculator (coming)', 'aria-current="page"', 'Square Root Calculator | Exact Radical'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
-eq(/href="\.\.\/(radical|engineering)/.test(html), false, 'no link to a mode that is not built');
+['<h1>Square Root Calculator</h1>', 'id="ns-r"', 'id="ns-pl"', 'Mode 01', 'href="../cube-root-calculator/"', 'href="../nth-root-calculator/"', 'href="../radical-simplifier/"', 'href="../engineering-root-calculator/"', 'aria-current="page"', 'Square Root Calculator | Exact Radical'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
+eq(/\(coming\)/.test(html), false, 'every mode in the strip is built');
 eq(html.indexOf('6√2') >= 0 && html.indexOf('1.41421356') >= 0 && html.indexOf('8.48528137') >= 0 && html.indexOf('229.8097') >= 0, true, 'page examples computed by the engine');
 eq((html.match(/<h1/g) || []).length, 1, 'one h1');
 console.log('sqrt_test: ' + n + ' checks, ' + fail + ' failures'); process.exit(fail ? 1 : 0);

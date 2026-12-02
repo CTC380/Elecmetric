@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probability to Z-Score Calculator | Critical Z-Values</title>
+<meta name="description" content="Find the z-score from a probability, percentile or confidence level. Inverse normal calculator for left-tail, right-tail, central and two-tailed probabilities, with critical z-values and step-by-step working.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find a z-score from a probability?","acceptedAnswer":{"@type":"Answer","text":"Apply the inverse of the standard normal CDF, Φ⁻¹. For a left-tail probability p the z-score is Φ⁻¹(p). For a right-tail probability p it is Φ⁻¹(1 − p). For a central probability c the cut-offs are ±Φ⁻¹((1 + c) / 2), and for a two-tailed probability α they are ±Φ⁻¹(1 − α / 2)."}},{"@type":"Question","name":"Why is the 95% critical value sometimes 1.645 and sometimes 1.96?","acceptedAnswer":{"@type":"Answer","text":"A 95% one-sided value puts all 5% in one tail and is about 1.6449. A 95% two-sided (central) value splits the 5% between two tails, 2.5% each, and is about ±1.9600. Use the one that matches your hypothesis or interval."}},{"@type":"Question","name":"What is the z-score for the 97.5th percentile?","acceptedAnswer":{"@type":"Answer","text":"The 97.5th percentile has a left-tail probability of 0.975, so z = Φ⁻¹(0.975) = 1.959964."}},{"@type":"Question","name":"Why can I not enter 0% or 100%?","acceptedAnswer":{"@type":"Answer","text":"The normal distribution never reaches probability 0 or 1, so the matching z-score would be −∞ or +∞. Enter a value strictly between 0 and 1 (0% and 100%)."}},{"@type":"Question","name":"Can I use this z-value for a confidence interval for a mean?","acceptedAnswer":{"@type":"Answer","text":"Only when the population standard deviation is known and the sampling assumptions hold. When the standard deviation is estimated from the sample, a t critical value is normally used instead, and the interval also needs the standard error."}}]},{"@type":"WebApplication","name":"Probability to Z-Score Calculator","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Z-score and critical values from a probability, percentile or confidence level."}]}</script>
+<meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:relative}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style><style>:root{--curve:#043B79;--area:rgba(0,98,222,.28);--sh:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--cyan:#4DA3FF;--num:#FFB066;--curve:#8FC2FF;--area:rgba(77,163,255,.32);--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--ring:0 0 0 3px rgba(77,163,255,.34)}}
+:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--cyan:#4DA3FF;--num:#FFB066;--curve:#8FC2FF;--area:rgba(77,163,255,.32);--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--ring:0 0 0 3px rgba(77,163,255,.34)}
+html{-webkit-text-size-adjust:100%}
+.hero{background:linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);color:#fff;padding:26px 16px 30px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero .wrap{padding:0}
+.eyebrow{font:600 13px var(--display);letter-spacing:.09em;text-transform:uppercase;color:#FFB066;margin:0 0 6px}
+.hero p{margin:0;max-width:64ch;color:#DCE5F5}
+.grid>*{min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+label,.lab{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+.hint{font-weight:400;color:var(--muted)}
+input[type=text],select{width:100%;font:17px var(--mono);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);min-height:46px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+input[aria-invalid=true]{border-color:var(--err)}
+.field{margin:0 0 14px}
+.err{color:var(--err);font-size:14px;margin:4px 0 0;min-height:0}
+.seg{position:relative;display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0;pointer-events:none}
+.seg label{flex:1;margin:0;padding:10px 8px;text-align:center;cursor:pointer;font-weight:600;background:var(--field);border-right:1px solid var(--line)}
+.seg label:last-of-type{border-right:0}
+.seg input:checked+label{background:var(--navy);color:var(--on-navy)}
+.seg input:focus-visible+label{box-shadow:inset var(--ring)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:600 15px var(--body);padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px}
+button.primary{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+button:hover{border-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font-size:13px;padding:6px 12px;min-height:34px;border-radius:999px;color:var(--cyan)}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 18px;padding:16px;border-radius:12px;background:var(--gold-fill);border:1px solid var(--line);margin:0 0 14px}
+.big .k{font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.big .v{font:700 clamp(34px,7vw,52px)/1 var(--mono);color:var(--num);word-break:break-all}
+.big .s{flex:1 1 260px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+td.kv{font-family:var(--mono);text-align:right;overflow-wrap:anywhere}
+th.n{text-align:right}
+.tw{overflow-x:auto}
+ol.steps{padding-left:22px;margin:0}
+ol.steps li{margin:0 0 6px}
+.pill{display:inline-block;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);margin-left:8px;vertical-align:middle}
+svg.curve{width:100%;height:auto;display:block}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.empty{color:var(--muted);padding:26px 4px;text-align:center}
+.sr{position:absolute;left:-9999px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--field)}
+.mini .k{font:600 12px var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.mini .v{font:700 20px/1.2 var(--mono);color:var(--num);overflow-wrap:anywhere}
+.mini .s{font:14px var(--mono);color:var(--muted)}
+.mini.on{border-color:var(--cyan);box-shadow:var(--ring)}</style>
+<style>.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{max-width:1060px}.wrap{max-width:none;margin:0;padding:0}.eyebrow{color:var(--gold)}.pill{color:var(--muted)!important;border-color:var(--line)!important}@media print{.fmodes{display:none}}</style></head>
+<body>
+<header><div class="w"><a class="brand" href="../../"><img src="../../logo.png" alt="Elecmetric" width="160" height="40"></a><nav><a href="../">Calculators</a><a href="../all-tools/">All Tools</a><a href="../../converters/index.html">Conversion Centre</a><a href="../../pages/index.html">Conversions</a><a href="../../technical-library/">Technical Library</a><a href="../../index.html#verification">How it is verified</a></nav></div></header>
+<main class="w"><div class="wrap"><p class="eyebrow">Statistics &middot; Z-Score &amp; Normal Distribution Analyzer <span class="pill" style="color:#DCE5F5;border-color:rgba(255,255,255,.35)">Mode 03 of 07</span></p><h1>Probability to Z-Score Calculator</h1><p class="lede">Find the z-score, or critical value, for a probability, percentile or confidence level. It uses the inverse normal CDF and keeps one-sided and two-sided values apart.</p><nav class="fmodes noprint" aria-label="Z-score modes"><span class="ns-l">Z-Score &amp; Normal</span><a class="chip" href="../z-score-calculator/">01 Raw to Z</a><a class="chip" href="../z-score-to-probability/">02 Z to Probability</a><a class="chip on" href="../probability-to-z-score/" aria-current="page">03 Probability to Z</a><a class="chip" href="../probability-between-two-values/">04 Between Two Values</a><a class="chip" href="../reverse-z-score-calculator/">05 Reverse Z</a><a class="chip" href="../z-table-calculator/">06 Z-Table</a><a class="chip" href="../z-score-outlier-analysis/">07 Outlier Analysis</a></nav>
+<section class="card" aria-labelledby="calc-h">
+<h2 id="calc-h">Probability to Z-Score</h2>
+<div class="grid">
+<div>
+<div class="field"><label for="kind">I know the</label><select id="kind">
+<option value="left" selected>Left-tail probability, P(Z &le; z)</option><option value="right">Right-tail probability, P(Z &ge; z)</option><option value="central">Central probability, P(&minus;z &le; Z &le; z)</option><option value="twoTailed">Two-tailed probability, &alpha; = P(|Z| &ge; z)</option><option value="percentile">Percentile</option><option value="ci">Confidence level (two-sided)</option><option value="ci1">Confidence level (one-sided)</option></select></div>
+<div class="row2">
+<div class="field"><label for="p" id="p-l">Probability</label><input type="text" id="p" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="p-e" value="0.95"><p class="err" id="p-e" role="alert"></p></div>
+<div class="field"><label for="unit">Entered as</label><select id="unit"><option value="decimal" selected>Decimal</option><option value="percent">Percent</option></select></div>
+</div>
+<div class="field"><label for="dec">Decimal places</label><select id="dec"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select></div>
+<div class="btns"><button type="button" class="primary" id="go">Calculate</button><button type="button" id="clear">Clear</button><button type="button" id="copy">Copy result</button></div>
+<div class="chips" aria-label="Common cases"><button type="button" data-ex="ci|95|percent">95% two-sided</button><button type="button" data-ex="ci1|95|percent">95% one-sided</button><button type="button" data-ex="ci|99|percent">99% two-sided</button><button type="button" data-ex="twoTailed|0.05|decimal">&alpha; = 0.05, two-tailed</button><button type="button" data-ex="percentile|97.5|percent">97.5th percentile</button><button type="button" data-ex="left|0.025|decimal">Left tail 0.025</button></div>
+<p class="note">A % sign in the box also works (95%). The probability must be strictly between 0 and 1 (0% and 100%).</p>
+</div>
+<div id="out" aria-live="polite"><p class="empty">Enter a probability.</p></div>
+</div>
+</section>
+<section class="card" id="detail" hidden>
+<h2>Check and equivalent probabilities <span class="pill">standard normal</span></h2>
+<div class="tw"><table><thead><tr><th>Quantity at this z</th><th class="n">Value</th></tr></thead><tbody id="ptab"></tbody></table></div>
+<h3>Shaded normal curve</h3><div id="curve"></div>
+<h3>Step-by-step solution</h3><ol class="steps" id="steps"></ol>
+<div id="extra"></div><div id="notes"></div>
+</section>
+<section class="card">
+<h2>Common critical z-values</h2>
+<div class="tw"><table><thead><tr><th>Confidence level</th><th class="n">Tail area</th><th class="n">Two-sided &plusmn;z</th><th class="n">One-sided z</th></tr></thead><tbody id="crit"></tbody></table></div>
+<p class="note">Two-sided means the probability is shared between both tails; one-sided puts it all in one tail. A 95% one-sided critical value is about 1.6449, whereas a 95% two-sided interval uses about &plusmn;1.9600.</p>
+</section>
+<section class="card">
+<h2>The formulas</h2>
+<p class="f">Left tail&nbsp; z = &Phi;<sup>&minus;1</sup>(p)<br>Right tail&nbsp; z = &Phi;<sup>&minus;1</sup>(1 &minus; p)<br>Central&nbsp; z = &Phi;<sup>&minus;1</sup>((1 + c) / 2)<br>Two-tailed&nbsp; z = &Phi;<sup>&minus;1</sup>(1 &minus; &alpha; / 2)</p>
+<p>&Phi;<sup>&minus;1</sup> is the inverse of the standard normal cumulative distribution function (the quantile function). Example: for a 95% two-sided confidence level, (1 + 0.95) / 2 = 0.975 and &Phi;<sup>&minus;1</sup>(0.975) = 1.959964.</p>
+<p><b>Important distinction.</b> The result is a point on the standard normal distribution. It describes your data only if the data are approximately normal. A confidence interval for a mean also needs the right standard error, and a t critical value instead of z when the population standard deviation is estimated from the sample.</p>
+</section>
+<section class="card"><h2>Frequently asked questions</h2>
+<details><summary>How do I find a z-score from a probability?</summary><p>Apply the inverse of the standard normal CDF, Φ⁻¹. For a left-tail probability p the z-score is Φ⁻¹(p). For a right-tail probability p it is Φ⁻¹(1 − p). For a central probability c the cut-offs are ±Φ⁻¹((1 + c) / 2), and for a two-tailed probability α they are ±Φ⁻¹(1 − α / 2).</p></details>
+<details><summary>Why is the 95% critical value sometimes 1.645 and sometimes 1.96?</summary><p>A 95% one-sided value puts all 5% in one tail and is about 1.6449. A 95% two-sided (central) value splits the 5% between two tails, 2.5% each, and is about ±1.9600. Use the one that matches your hypothesis or interval.</p></details>
+<details><summary>What is the z-score for the 97.5th percentile?</summary><p>The 97.5th percentile has a left-tail probability of 0.975, so z = Φ⁻¹(0.975) = 1.959964.</p></details>
+<details><summary>Why can I not enter 0% or 100%?</summary><p>The normal distribution never reaches probability 0 or 1, so the matching z-score would be −∞ or +∞. Enter a value strictly between 0 and 1 (0% and 100%).</p></details>
+<details><summary>Can I use this z-value for a confidence interval for a mean?</summary><p>Only when the population standard deviation is known and the sampling assumptions hold. When the standard deviation is estimated from the sample, a t critical value is normally used instead, and the interval also needs the standard error.</p></details>
+</section>
+</div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><footer class="mf"><div class="mf-w"><div class="mf-grid" role="navigation" aria-label="Site map"><div class="mf-col"><p class="mf-h"><a href="../../calculators/">Calculators</a></p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li></ul></div><div class="mf-col"><p class="mf-h"><a href="../../calculators/">Popular calculators</a></p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="mf-col"><p class="mf-h"><a href="../../converters/index.html">Conversions</a></p><ul><li><a href="../../pages/index.html">Electrical conversions</a></li><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li></ul></div><div class="mf-col"><p class="mf-h"><a href="../../converters/index.html">Formulas</a></p><ul><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li></ul></div><div class="mf-col"><p class="mf-h">Elecmetric</p><ul><li><a href="../../calculators/basic-calculator/">Basic Calculator</a></li><li><a href="../../calculators/scientific-calculator/">Scientific Calculator</a></li><li><a href="../../index.html#verification">How it is verified</a></li><li><a href="../../privacy.html">Privacy</a></li><li><a href="../../terms.html">Terms</a></li><li><a href="../../technical-library/">Technical Library</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="mf-legal">Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>Developed by Elecmetric. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><script>(function(){if(location.protocol!=="file:")return;document.addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;var m=/^([^?#]*)(.*)$/.exec(a.getAttribute("href"));if(!m[1]||/^[a-z][a-z0-9+.-]*:/i.test(m[1])||!/[/]$/.test(m[1]))return;e.preventDefault();location.href=m[1]+"index.html"+m[2]})})();</script><button type="button" class="totop" id="totop" aria-label="Back to top" tabindex="-1">↑ Top</button><script>(function(){var b=document.getElementById("totop");if(!b)return;var t=0;function u(){t=0;var on=(window.pageYOffset||document.documentElement.scrollTop)>400,bar=document.getElementById("bar"),h=bar&&bar.offsetHeight?bar.offsetHeight:0;b.classList.toggle("on",on);b.tabIndex=on?0:-1;b.style.bottom=h?"calc("+(h+16)+"px + env(safe-area-inset-bottom,0px))":"";}function q(){if(!t)t=requestAnimationFrame(u)}window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);b.addEventListener("click",function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})});u()})();</script></footer>
+<script>
+/* Elecmetric Normal Distribution Engine (shared by every Z-Score & Normal Distribution mode).
+   Standard normal: pdf, cdf (left tail), sf (right tail), central and two-tailed areas, area between two points, and the inverse cdf (quantile).
+   No hardcoded z-table. erfc is computed two ways that meet at |x| = 1.5:
+     |x| < 1.5   the all-positive series  erf(x) = 2/sqrt(pi) * exp(-x^2) * sum_{n>=0} 2^n x^(2n+1) / (1*3*5*...*(2n+1))   (no cancellation)
+     |x| >= 1.5  the continued fraction   erfc(x) = exp(-x^2)/sqrt(pi) * 1/(x + (1/2)/(x + 1/(x + (3/2)/(x + 2/(x + ...)))))   (evaluated by the modified Lentz method)
+   Tails are computed directly (never as 1 - cdf), so Phi(-8) = 6.2209605742717841e-16 keeps full relative accuracy, down to the double-precision limit (about z = -37.5).
+   logTail10(z) returns log10 of the one-sided tail beyond |z| and stays finite for any z (used when the tail underflows to 0).
+   invCdf(p): Acklam's rational approximation (relative error about 1e-9) followed by Halley refinement against the accurate tail functions, which gives full double precision
+   for 1e-300 < p < 1 - 1e-16.  invSf(p) is invCdf(1 - p) computed without cancellation.
+   Works in Node (module.exports) and in the browser (global NORM). */
+(function (root) {
+  'use strict';
+  var SQRT2 = Math.SQRT2, SQRT2PI = Math.sqrt(2 * Math.PI), SQRTPI = Math.sqrt(Math.PI), LN10 = Math.LN10;
+
+  /* ---- erf / erfc ---- */
+  function erfSeries(x) { /* |x| < 1.5 */
+    var term = x, sum = x, n = 0, x2 = x * x;
+    while (Math.abs(term) > 1e-18 * Math.abs(sum) && n < 200) { n++; term *= 2 * x2 / (2 * n + 1); sum += term; }
+    return 2 / SQRTPI * Math.exp(-x2) * sum;
+  }
+  /* continued fraction K = 1/(x + (1/2)/(x + 1/(x + (3/2)/(x + ...)))), x >= 1.5; returns the fraction part (without exp(-x^2)/sqrt(pi)) */
+  function erfcCF(x) {
+    var tiny = 1e-300, f = x, C = x, D = 0, k, a, delta;
+    if (f === 0) f = tiny;
+    for (k = 1; k < 2000; k++) {
+      a = k / 2;
+      D = x + a * D; if (D === 0) D = tiny;
+      C = x + a / C; if (C === 0) C = tiny;
+      D = 1 / D; delta = C * D; f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return 1 / f;
+  }
+  /* exp(-x^2) without the rounding error of forming x*x: split x = xh + (x - xh) with xh a multiple of 1/16 (so xh*xh is exact) */
+  function expNegSq(x) { var xh = Math.trunc(x * 16) / 16, d = (x - xh) * (x + xh); return Math.exp(-xh * xh) * Math.exp(-d); }
+  function erfc(x) {
+    if (x !== x) return NaN;
+    if (x === Infinity) return 0; if (x === -Infinity) return 2;
+    var ax = Math.abs(x), r;
+    if (ax < 1.5) { r = 1 - erfSeries(x); return r; }
+    if (ax > 27.3) r = 0; else r = expNegSq(ax) / SQRTPI * erfcCF(ax);
+    return x > 0 ? r : 2 - r;
+  }
+  function erf(x) { var ax = Math.abs(x); if (ax < 1.5) return erfSeries(x); var r = 1 - erfc(ax); return x < 0 ? -r : r; }
+
+  /* ---- standard normal ---- */
+  /* exp(-z^2/2) without the rounding error of forming z*z: z = zh + (z - zh) with zh a multiple of 1/16, so zh*zh is exact */
+  function expNegHalfSq(z) { var a = Math.abs(z), h = Math.trunc(a * 16) / 16, d = (a - h) * (a + h); return Math.exp(-h * h / 2) * Math.exp(-d / 2); }
+  var T = 2.1;  /* below T the erf series is used, from T up the Mills-ratio continued fraction */
+  /* Mills ratio continued fraction: Q(z) = phi(z) / (z + 1/(z + 2/(z + 3/(z + ...)))), z >= T. Returns 1/(z + 1/(z + ...)) by modified Lentz. */
+  function mills(z) {
+    var tiny = 1e-300, f = z, C = z, D = 0, k, delta;
+    for (k = 1; k < 3000; k++) {
+      D = z + k * D; if (D === 0) D = tiny;
+      C = z + k / C; if (C === 0) C = tiny;
+      D = 1 / D; delta = C * D; f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return 1 / f;
+  }
+  function pdf(z) { return expNegHalfSq(z) / SQRT2PI; }
+  function upper(a) { return expNegHalfSq(a) / SQRT2PI * mills(a); } /* Q(a) for a >= T */
+  function cdf(z) { /* P(Z <= z) */
+    if (z <= -T) return upper(-z);
+    if (z >= T) return 1 - upper(z);
+    return 0.5 * erfc(-z / SQRT2);
+  }
+  function sf(z) { /* P(Z >= z) */
+    if (z >= T) return upper(z);
+    if (z <= -T) return 1 - upper(-z);
+    return 0.5 * erfc(z / SQRT2);
+  }
+  function central(z) { var a = Math.abs(z); return a >= T ? 1 - 2 * upper(a) : erf(a / SQRT2); }      /* P(-|z| <= Z <= |z|) */
+  function twoTail(z) { var a = Math.abs(z); return a >= T ? 2 * upper(a) : erfc(a / SQRT2); }          /* P(|Z| >= |z|) */
+  /* area from 0 to |z|: P(0 <= Z <= |z|) */
+  function areaZeroTo(z) { var a = Math.abs(z); return a >= T ? 0.5 - upper(a) : 0.5 * erf(a / SQRT2); }
+  /* P(a < Z < b), a <= b, computed from whichever tails avoid cancellation */
+  function between(a, b) {
+    if (a > b) { var t = a; a = b; b = t; }
+    if (a >= 0) return sf(a) - sf(b);
+    if (b <= 0) return cdf(b) - cdf(a);
+    return 1 - cdf(a) - sf(b);
+  }
+  /* log10 of the one-sided tail P(Z >= |z|); finite for every z */
+  function logTail10(z) {
+    var a = Math.abs(z);
+    if (a < T) return Math.log(0.5 * erfc(a / SQRT2)) / LN10;
+    return (-a * a / 2 - Math.log(SQRT2PI) + Math.log(mills(a))) / LN10;
+  }
+
+  /* ---- inverse ---- */
+  var A = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  var B = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  var C = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  var D = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  function acklam(p) {
+    var q, r;
+    if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); return (((((C[0] * q + C[1]) * q + C[2]) * q + C[3]) * q + C[4]) * q + C[5]) / ((((D[0] * q + D[1]) * q + D[2]) * q + D[3]) * q + 1); }
+    if (p > 1 - 0.02425) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((C[0] * q + C[1]) * q + C[2]) * q + C[3]) * q + C[4]) * q + C[5]) / ((((D[0] * q + D[1]) * q + D[2]) * q + D[3]) * q + 1); }
+    q = p - 0.5; r = q * q;
+    return (((((A[0] * r + A[1]) * r + A[2]) * r + A[3]) * r + A[4]) * r + A[5]) * q / (((((B[0] * r + B[1]) * r + B[2]) * r + B[3]) * r + B[4]) * r + 1);
+  }
+  /* z such that P(Z <= z) = p, 0 < p < 1.  Works on the smaller tail so that p near 1 does not lose digits. */
+  function invCdf(p) {
+    if (!(p > 0 && p < 1)) { if (p === 0) return -Infinity; if (p === 1) return Infinity; return NaN; }
+    if (p === 0.5) return 0;
+    if (p > 0.5) return -invCdf(1 - p); /* 1 - p is exact for p >= 0.5 in binary floating point */
+    var z = acklam(p), i, e, u;
+    for (i = 0; i < 4; i++) { /* Halley step on f(z) = cdf(z) - p, z <= 0 so cdf is the accurate tail */
+      e = cdf(z) - p; u = e * SQRT2PI * Math.exp(z * z / 2);
+      var dz = u / (1 + z * u / 2);
+      z -= dz; if (Math.abs(dz) < 1e-16 * Math.max(1, Math.abs(z))) break;
+    }
+    return z;
+  }
+  /* z >= 0 such that P(0 <= Z <= z) = d, 0 < d < 1/2. Solves the area from the mean directly (Newton on 0.5 erf(z / sqrt 2), which is accurate for small z),
+     so d near 0 (or a left-tail probability near 1/2, a central probability near 0, a two-tailed probability near 1) keeps full relative accuracy instead of losing digits to 0.5 - d.
+     The area from the mean is concave and increasing, so Newton started at sqrt(2 pi) d (a lower bound) climbs monotonically to the root. */
+  function invZeroTo(d) {
+    if (!(d > 0 && d < 0.5)) return d === 0 ? 0 : NaN;
+    var z = SQRT2PI * d, i, dz, g;
+    for (i = 0; i < 60; i++) { g = 0.5 * erf(z / SQRT2); dz = (d - g) * SQRT2PI * Math.exp(z * z / 2); z += dz; if (Math.abs(dz) <= 1e-16 * z) break; }
+    return z;
+  }
+  /* z such that P(Z >= z) = p (right-tail probability) */
+  function invSf(p) { if (!(p > 0 && p < 1)) { if (p === 0) return Infinity; if (p === 1) return -Infinity; return NaN; } return -invCdf(p); }
+
+  root.NORM = {
+    erf: erf, erfc: erfc, pdf: pdf, cdf: cdf, sf: sf, central: central, twoTail: twoTail, areaZeroTo: areaZeroTo, between: between,
+    logTail10: logTail10, invCdf: invCdf, invSf: invSf, invZeroTo: invZeroTo
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.NORM;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+
+/* Elecmetric Z-Score Calculator: engine for Mode 01 (Raw Score to Z-Score).
+   z = (x - mean) / sd, with the mean and standard deviation read as population parameters (mu, sigma) or as sample statistics (x-bar, s).
+   Inputs are exact: decimals ("12.5", ".5", "1e-3"), fractions ("3/4", "-7/2"), mixed numbers ("1 1/2") and digit-grouped numbers ("1,250.5", "1,00,000") are read as rational numbers (BigInt),
+   so (0.3 - 0.1) / 0.1 is exactly 2, not 1.9999999999999998. z is rounded once, at the end, half away from zero, to the requested number of decimals.
+   The standard deviation must be strictly greater than zero. Probabilities and the percentile use the standard normal model (tools/normal_engine.js) and are labelled as such:
+   a z-score is a standardised distance and can be calculated for any data, but reading it as a percentile needs an approximately normal distribution.
+   Works in Node (module.exports, requires ./normal_engine.js) and in the browser (global ZS, after the global NORM). */
+(function (root) {
+  'use strict';
+  var N = (typeof require === 'function' && typeof module !== 'undefined' && module.exports) ? require('./normal_engine.js') : root.NORM;
+  var MAX_DIGITS = 300, MAX_EXP = 300, MIN_DEC = 0, MAX_DEC = 12;
+  var MINUS = /[\u2212\u2013\u2014\u2012]/g;
+
+  function fail(msg, field) { return { ok: false, error: msg, field: field || null }; }
+  function hint(msg) { return { ok: false, empty: true, error: msg, hint: msg }; }
+  function babs(a) { return a < 0n ? -a : a; }
+  function gcd(a, b) { a = babs(a); b = babs(b); while (b !== 0n) { var t = a % b; a = b; b = t; } return a; }
+  function norm(n, d) { if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d); if (g > 1n) { n /= g; d /= g; } return { n: n, d: d }; }
+  function pow10(k) { return 10n ** BigInt(k); }
+
+  /* Parse one number into a rational {n, d} (d > 0). Returns {ok:true, n, d, text} or an error object. */
+  function parseNumber(text, label) {
+    var s = String(text === undefined || text === null ? '' : text).replace(MINUS, '-').replace(/\u00a0/g, ' ').trim(), m;
+    if (s === '') return { ok: false, empty: true };
+    /* mixed number: 1 1/2, -2 3/4 */
+    if ((m = /^([+-]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(s))) {
+      if (BigInt(m[4]) === 0n) return fail('The denominator of a fraction cannot be zero (' + s + ').', label);
+      var wn = BigInt(m[2]) * BigInt(m[4]) + BigInt(m[3]); var r1 = norm(m[1] === '-' ? -wn : wn, BigInt(m[4]));
+      return { ok: true, n: r1.n, d: r1.d, text: s };
+    }
+    if ((m = /^([+-]?\d+)\s*\/\s*(\d+)$/.exec(s))) {
+      if (BigInt(m[2]) === 0n) return fail('The denominator of a fraction cannot be zero (' + s + ').', label);
+      var r2 = norm(BigInt(m[1]), BigInt(m[2])); return { ok: true, n: r2.n, d: r2.d, text: s };
+    }
+    /* digit grouping: 1,250.5 or 1,00,000 */
+    if (/^[+-]?\d{1,3}(,\d{2,3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
+    if ((m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(s)) && (m[2] !== '' || (m[3] !== undefined && m[3] !== ''))) {
+      var ip = m[2] || '', fp = m[3] || '', ex = m[4] ? parseInt(m[4], 10) : 0;
+      if (Math.abs(ex) > MAX_EXP) return fail('The exponent in \u201c' + s.slice(0, 30) + '\u201d is too large (limit \u00b1' + MAX_EXP + ').', label);
+      var digs = (ip + fp).replace(/^0+(?=\d)/, '');
+      if (digs.length > MAX_DIGITS) return fail('A number can have at most ' + MAX_DIGITS + ' digits.', label);
+      var num = BigInt(ip + fp === '' ? '0' : ip + fp), e10 = ex - fp.length, den = 1n;
+      if (e10 >= 0) num *= pow10(e10); else den = pow10(-e10);
+      if (m[1] === '-') num = -num;
+      var r3 = norm(num, den); return { ok: true, n: r3.n, d: r3.d, text: s };
+    }
+    if (/,/.test(s) && !/\//.test(s)) return fail('\u201c' + s.slice(0, 30) + '\u201d: use a point for the decimal mark, and commas only to group digits (1,250.5). Separate nothing else with commas.', label);
+    return fail('\u201c' + s.slice(0, 30) + '\u201d is not a number. Enter a decimal (12.5), a fraction (3/4) or a mixed number (1 1/2).', label);
+  }
+
+  /* rational -> double: both parts converted to the nearest double and divided (error about 1e-16 relative, and tiny values such as 1e-250 survive);
+     falls back to a 25-decimal expansion only when a part is too large for a double */
+  function ratToDouble(r) { var a = Number(r.n), b = Number(r.d); if (isFinite(a) && isFinite(b)) return a / b; return parseFloat(ratToFixed(r, 25, true)); }
+  /* Round the rational to `dec` decimals, half away from zero. With `raw` the sign is kept even when the result is zero. Returns a string. */
+  function ratToFixed(r, dec, raw) {
+    var neg = r.n < 0n, n = babs(r.n), scale = pow10(dec), q = (n * scale * 2n + r.d) / (2n * r.d); /* floor((2 n s + d) / 2d) = round half up */
+    var s = q.toString(); if (dec > 0) { while (s.length <= dec) s = '0' + s; s = s.slice(0, s.length - dec) + '.' + s.slice(s.length - dec); }
+    return (neg && (raw || q !== 0n) ? '-' : '') + s;
+  }
+  function ratText(r) { return r.d === 1n ? r.n.toString() : r.n + '/' + r.d; }
+  function plain(r) { /* a short readable form of an input rational */
+    if (r.d === 1n) return r.n.toString();
+    var d = r.d, t = 0, f = 0; while (d % 2n === 0n) { d /= 2n; t++; } while (d % 5n === 0n) { d /= 5n; f++; }
+    if (d === 1n) return ratToFixed(r, Math.max(t, f), true);
+    return ratText(r);
+  }
+  function sg(v) { return v > 0 ? '+' : v < 0 ? '\u2212' : ''; }
+  function ordinal(x) { var i = Math.floor(Math.abs(x)), t = i % 100, u = i % 10; return (t >= 11 && t <= 13) ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th'; }
+
+  /* Format a probability p (0..1) as a decimal and a percentage with `dec` decimals; very small values go to scientific notation. log10 is the optional log10 of p for values that underflow. */
+  function fmtProb(p, dec, log10) {
+    var decText, pctText, small = (p < 1e-6);
+    if (p === 0 && log10 !== undefined && isFinite(log10)) { /* the tail underflows a double: report it as mantissa x 10^exponent */
+      var e = Math.floor(log10), mant = Math.pow(10, log10 - e), m = mant.toFixed(Math.min(dec, 6));
+      if (m === '10.' + '0'.repeat(Math.min(dec, 6)) || m === '10') { m = (1).toFixed(Math.min(dec, 6)); e += 1; }
+      return { value: 0, dec: '\u2248 ' + m + ' \u00d7 10^' + e, pct: '\u2248 ' + m + ' \u00d7 10^' + (e + 2) + '%', log10: log10 };
+    }
+    if (small) { decText = p === 0 ? '0' : p.toExponential(Math.min(dec, 10)); pctText = p === 0 ? '0%' : (p * 100).toExponential(Math.min(dec, 10)) + '%'; }
+    else { decText = p.toFixed(Math.min(dec + 2, 14)); pctText = (p * 100 < 1e-4 ? (p * 100).toExponential(Math.min(dec, 10)) : (p * 100).toFixed(dec)) + '%'; }
+    return { value: p, dec: decText, pct: pctText, log10: p > 0 ? Math.log10(p) : -Infinity };
+  }
+
+  function band(a) {
+    if (a === 0) return 'exactly at the mean';
+    if (a < 0.5) return 'very close to the mean';
+    if (a < 1) return 'within one standard deviation of the mean (typical)';
+    if (a < 2) return 'between one and two standard deviations from the mean (moderately away)';
+    if (a < 3) return 'between two and three standard deviations from the mean (unusual)';
+    return 'more than three standard deviations from the mean (very unusual if the data are normal; a screening heuristic, not a rule)';
+  }
+
+  /* opts: { x, mean, sd (strings or numbers), kind: 'population' | 'sample', decimals: 0..12 } */
+  function solve(opts) {
+    opts = opts || {};
+    var kind = opts.kind === 'sample' ? 'sample' : 'population';
+    var dec = (opts.decimals === undefined || opts.decimals === null || opts.decimals === '') ? 4 : Math.floor(Number(opts.decimals));
+    if (!isFinite(dec) || dec < MIN_DEC || dec > MAX_DEC) return fail('Decimal places must be a whole number from ' + MIN_DEC + ' to ' + MAX_DEC + '.', 'decimals');
+    var sym = kind === 'sample' ? { x: 'x', m: 'x\u0304', s: 's', mName: 'Sample mean (x\u0304)', sName: 'Sample standard deviation (s)' } : { x: 'x', m: '\u03bc', s: '\u03c3', mName: 'Population mean (\u03bc)', sName: 'Population standard deviation (\u03c3)' };
+    var px = parseNumber(opts.x, 'x'), pm = parseNumber(opts.mean, 'mean'), ps = parseNumber(opts.sd, 'sd');
+    var miss = [];
+    if (px.empty) miss.push('the raw score (x)'); if (pm.empty) miss.push('the mean (' + sym.m + ')'); if (ps.empty) miss.push('the standard deviation (' + sym.s + ')');
+    if (px.ok === false && !px.empty) return px; if (pm.ok === false && !pm.empty) return pm; if (ps.ok === false && !ps.empty) return ps;
+    if (miss.length) return hint('Enter ' + miss.join(', ') + '.');
+    if (ps.n === 0n) return fail('The standard deviation cannot be zero: a zero spread leaves z undefined (division by zero). Enter a value greater than zero.', 'sd');
+    if (ps.n < 0n) return fail('The standard deviation must be greater than zero. A spread cannot be negative; check the sign of ' + sym.s + '.', 'sd');
+
+    var diff = norm(px.n * pm.d - pm.n * px.d, px.d * pm.d);
+    var zr = norm(diff.n * ps.d, diff.d * ps.n);
+    var z = ratToDouble(zr), zText = ratToFixed(zr, dec, false), zExact = zr.n === 0n ? 0 : (z === 0 ? (zr.n > 0n ? Number.MIN_VALUE : -Number.MIN_VALUE) : z);
+    var a = Math.abs(z), relation = zr.n > 0n ? 'above' : zr.n < 0n ? 'below' : 'at';
+    var finite = isFinite(z) && a < 1e150;
+
+    var P = null;
+    if (finite) {
+      var left = N.cdf(z), right = N.sf(z), within = N.central(z), outside = N.twoTail(z), zeroTo = N.areaZeroTo(z);
+      var lt = a > 37 ? N.logTail10(z) : undefined;
+      P = {
+        left: fmtProb(left, dec, z < 0 ? lt : undefined), right: fmtProb(right, dec, z > 0 ? lt : undefined),
+        zeroTo: fmtProb(zeroTo, dec), within: fmtProb(within, dec), outside: fmtProb(outside, dec, lt !== undefined ? lt + Math.log10(2) : undefined), twoTail: null
+      };
+      P.twoTail = P.outside;
+      var lp = left * 100;
+      P.percentile = { value: lp, text: lp >= 1e-4 ? lp.toFixed(dec) + ordinal(lp) + ' percentile' : 'percentile \u2248 ' + P.left.pct.replace('%', '').replace('\u2248 ', '') };
+      P.pdf = N.pdf(z);
+    }
+
+    var xs = plain(px), ms = plain(pm), ss = plain(ps), ds = plain(diff);
+    var steps = [];
+    steps.push('Write the formula: z = (x \u2212 ' + sym.m + ') / ' + sym.s + '.');
+    steps.push('Substitute: z = (' + xs + ' \u2212 ' + (pm.n < 0n ? '(' + ms + ')' : ms) + ') / ' + ss + '.');
+    steps.push('Subtract: x \u2212 ' + sym.m + ' = ' + ds + (diff.n === 0n ? ' (the value equals the mean).' : ' (' + (diff.n > 0n ? 'above' : 'below') + ' the mean by ' + plain({ n: babs(diff.n), d: diff.d }) + ').'));
+    steps.push('Divide by the standard deviation: z = ' + ds + ' / ' + ss + ' = ' + (zr.d === 1n ? zr.n.toString() : ratText(zr) + ' \u2248 ' + ratToFixed(zr, Math.max(dec, 6), false)) + '.');
+    steps.push('Round to ' + dec + ' decimal place' + (dec === 1 ? '' : 's') + ': z = ' + (/[1-9]/.test(zText) && zr.n > 0n ? '+' : '') + zText + (zr.n !== 0n && !/[1-9]/.test(zText) ? ' (not exactly zero; it rounds to zero at this precision)' : '') + '.');
+    steps.push(zr.n === 0n ? 'z = 0, so the value is exactly at the mean.' : 'The value is ' + (a >= 10 ? a.toPrecision(4) : ratToFixed({ n: babs(zr.n), d: zr.d }, Math.max(dec, 2), false)) + ' standard deviation' + (a === 1 ? '' : 's') + ' ' + relation + ' the mean.');
+    if (P) steps.push('If the data follow a normal distribution, the percentile is \u03a6(z) = ' + P.left.pct + ' (area to the left), and the right-tail area is ' + P.right.pct + '.');
+
+    var notes = [];
+    notes.push('A z-score is a standardised distance from the mean and can be calculated for any data. Reading it as a percentile or probability needs an approximately normal distribution; a z-score alone does not show that the data are normal.');
+    if (kind === 'sample') notes.push('With a sample mean and sample standard deviation this is a descriptive standardisation of an observation within the sample. It is not an inferential z-test statistic; when the population standard deviation is unknown, tests about a mean use the t-distribution.');
+    else notes.push('This uses the population mean and standard deviation as known values. If they were estimated from a sample, treat the z-score as descriptive.');
+
+    return {
+      ok: true, kind: kind, decimals: dec, symbols: sym,
+      inputs: { x: xs, mean: ms, sd: ss, xValue: ratToDouble(px), meanValue: ratToDouble(pm), sdValue: ratToDouble(ps) },
+      difference: ds, differenceValue: ratToDouble(diff),
+      z: z, zText: zText, zSigned: (/[1-9]/.test(zText) ? (zr.n > 0n ? '+' : '\u2212') : '') + zText.replace(/^-/, ''), roundsToZero: zr.n !== 0n && !/[1-9]/.test(zText), zFraction: zr.d === 1n ? null : ratText(zr), zIsInteger: zr.d === 1n,
+      absZ: a, relation: relation, position: band(a), probabilities: P, finite: finite, steps: steps, notes: notes, exactRational: { n: zr.n.toString(), d: zr.d.toString() }
+    };
+  }
+
+  root.ZS = { solve: solve, parseNumber: parseNumber, fmtProb: fmtProb, ratToDouble: ratToDouble, ratToFixed: ratToFixed, plain: plain, ordinal: ordinal };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.ZS;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+
+/* Elecmetric Z-Score Calculator: engine for Mode 03 (Probability to Z-Score).
+   Finds the z-score (critical value) from a probability, percentile or confidence level with the inverse standard normal CDF (tools/normal_engine.js: invCdf / invSf).
+   Input kinds:
+     left        P(Z <= z) = p                 z = PhiInv(p)
+     right       P(Z >= z) = p                 z = -PhiInv(p)
+     central     P(-z <= Z <= z) = c           z = PhiInv((1 + c) / 2)           (returns +/- z)
+     twoTailed   P(|Z| >= z) = alpha           z = PhiInv(1 - alpha / 2)         (returns +/- z)
+     percentile  the pth percentile            same as left, with p in percent
+     ci          two-sided confidence level    same as central                   (also reports the one-sided value at the same level)
+     ci1         one-sided confidence level    z = PhiInv(c)
+   The probability is read exactly (decimal, fraction, mixed number, scientific notation, optional % sign) as a rational number, and the tail that goes into the inverse is formed
+   from that rational (1 - p, (1 - c) / 2, alpha / 2 ...), so 0.999999999 or 99.9999999% does not lose digits to subtraction in floating point.
+   p must be strictly between 0 and 1 (0% and 100%): z would be infinite. `unit` is 'decimal' (0 to 1) or 'percent' (0 to 100); a % sign in the text forces percent.
+   critical(): the common-confidence-level table (80, 90, 95, 98, 99, 99.9 %), two-sided and one-sided, computed with the same inverse (nothing hardcoded).
+   Works in Node (module.exports, requires ./normal_engine.js and ./zscore_engine.js) and in the browser (globals ZI, after NORM and ZS). */
+(function (root) {
+  'use strict';
+  var isNode = (typeof require === 'function' && typeof module !== 'undefined' && module.exports);
+  var N = isNode ? require('./normal_engine.js') : root.NORM, Z = isNode ? require('./zscore_engine.js') : root.ZS;
+  var KINDS = {
+    left: { name: 'Left-tail probability', sym: 'P(Z \u2264 z)', pct: false, sym2: false },
+    right: { name: 'Right-tail probability', sym: 'P(Z \u2265 z)', pct: false, sym2: false },
+    central: { name: 'Central probability', sym: 'P(\u2212z \u2264 Z \u2264 z)', pct: false, sym2: true },
+    twoTailed: { name: 'Two-tailed probability (\u03b1)', sym: 'P(|Z| \u2265 z)', pct: false, sym2: true },
+    percentile: { name: 'Percentile', sym: 'percentile of z', pct: true, sym2: false },
+    ci: { name: 'Confidence level, two-sided', sym: 'central probability', pct: true, sym2: true },
+    ci1: { name: 'Confidence level, one-sided', sym: 'P(Z \u2264 z)', pct: true, sym2: false }
+  };
+  function babs(a) { return a < 0n ? -a : a; }
+  function gcd(a, b) { a = babs(a); b = babs(b); while (b !== 0n) { var t = a % b; a = b; b = t; } return a; }
+  function rat(n, d) { if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d); if (g > 1n) { n /= g; d /= g; } return { n: n, d: d }; }
+  function sub(a, b) { return rat(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function mul(a, b) { return rat(a.n * b.n, a.d * b.d); }
+  var ONE = { n: 1n, d: 1n }, HALF = { n: 1n, d: 2n };
+  function dbl(r) { return Z.ratToDouble(r); }
+  function fixed(v, dec) { return (v === 0 ? 0 : v).toFixed(dec); }
+  function sgn(v, dec) { var t = fixed(v, dec); return /[1-9]/.test(t) ? (v > 0 ? '+' : '\u2212') + t.replace('-', '') : t.replace('-', ''); }
+
+  /* z for a tail: tailSmall is the exact probability (< 1/2 side) as a rational; returns the positive z with P(Z >= z) = tailSmall */
+  function zFromTail(t) { return N.invSf(dbl(t)); }
+  /* z >= 0 from an area from the mean d (exact rational, 0 < d < 1/2): solved directly when small, through the tail 1/2 - d otherwise */
+  var FIFTH = { n: 1n, d: 5n };
+  function zFromD(d) { return (d.n * FIFTH.d < FIFTH.n * d.d) ? N.invZeroTo(dbl(d)) : N.invSf(dbl(sub(HALF, d))); }
+  /* z for a left-tail probability p given as a rational: |p - 1/2| small is solved from the mean */
+  function zLeft(p) { var dd = sub(p, HALF), neg = dd.n < 0n; if (dd.n === 0n) return 0; var mag = neg ? rat(-dd.n, dd.d) : dd; if (mag.n * FIFTH.d < FIFTH.n * mag.d) return (neg ? -1 : 1) * N.invZeroTo(dbl(mag)); return neg ? -N.invSf(dbl(p)) : N.invSf(dbl(sub(ONE, p))); }
+
+  /* opts: { kind, p (string or number), unit: 'decimal'|'percent', decimals 0..12 } */
+  function solve(opts) {
+    opts = opts || {};
+    var kind = KINDS[opts.kind] ? opts.kind : 'left', K = KINDS[kind];
+    var dec = (opts.decimals === undefined || opts.decimals === null || opts.decimals === '') ? 4 : Math.floor(Number(opts.decimals));
+    if (!isFinite(dec) || dec < 0 || dec > 12) return { ok: false, error: 'Decimal places must be a whole number from 0 to 12.', field: 'decimals' };
+    var unit = opts.unit === 'percent' ? 'percent' : (opts.unit === 'decimal' ? 'decimal' : (K.pct ? 'percent' : 'decimal'));
+    var txt = String(opts.p === undefined || opts.p === null ? '' : opts.p).trim(), pctSign = false;
+    if (/%$/.test(txt)) { pctSign = true; txt = txt.replace(/\s*%$/, ''); }
+    var pr = Z.parseNumber(txt, 'p');
+    if (pr.empty) return { ok: false, empty: true, error: 'Enter a probability.', hint: 'Enter a probability, for example ' + (unit === 'percent' ? '95 or 97.5%' : '0.95') + '.' };
+    if (!pr.ok) return pr;
+    var usePct = pctSign || unit === 'percent', p = rat(pr.n, pr.d);
+    if (usePct) p = rat(p.n, p.d * 100n);
+    var shown = Z.plain(pr) + (usePct ? '%' : '');
+    if (p.n <= 0n || p.n >= p.d) {
+      var edge = p.n === 0n || p.n === p.d;
+      return { ok: false, field: 'p', error: edge ? 'A probability of exactly 0 or 1 (0% or 100%) corresponds to z = \u2212\u221e or +\u221e, so there is no finite z-score. Enter a value strictly between 0 and 1 (0% to 100%).' : 'A probability must be between 0 and 1 (0% and 100%). \u201c' + shown + '\u201d is outside that range.' };
+    }
+    var q = sub(ONE, p), zv, tail, steps = [], left, lText;
+    var pT = Z.ratToFixed(p, Math.min(12, Math.max(dec + 2, 6)), false);
+    switch (kind) {
+      case 'left': case 'percentile': case 'ci1':
+        zv = zLeft(p);
+        steps.push('The ' + K.name.toLowerCase() + ' is p = ' + pT + (kind === 'left' ? '' : ' (' + shown + ')') + ', and we need z with \u03a6(z) = p.');
+        steps.push('Apply the inverse standard normal CDF: z = \u03a6\u207b\u00b9(' + pT + ').');
+        break;
+      case 'right':
+        zv = -zLeft(p);
+        steps.push('The right-tail probability is p = ' + pT + ', so the left-tail probability is 1 \u2212 p = ' + Z.ratToFixed(q, Math.min(12, Math.max(dec + 2, 6)), false) + '.');
+        steps.push('Apply the inverse standard normal CDF: z = \u03a6\u207b\u00b9(1 \u2212 p).');
+        break;
+      case 'central': case 'ci':
+        tail = mul(q, HALF); zv = zFromD(sub(HALF, tail));
+        steps.push('The central probability is c = ' + pT + ', so each tail holds (1 \u2212 c) / 2 = ' + Z.ratToFixed(tail, Math.min(14, Math.max(dec + 3, 8)), false) + '.');
+        steps.push('The critical value is z = \u03a6\u207b\u00b9((1 + c) / 2) = \u03a6\u207b\u00b9(1 \u2212 ' + Z.ratToFixed(tail, Math.min(14, Math.max(dec + 3, 8)), false) + '); the interval is \u2212z to +z.');
+        break;
+      case 'twoTailed':
+        tail = mul(p, HALF); zv = zFromD(sub(HALF, tail));
+        steps.push('The two-tailed probability is \u03b1 = ' + pT + ', so each tail holds \u03b1 / 2 = ' + Z.ratToFixed(tail, Math.min(14, Math.max(dec + 3, 8)), false) + '.');
+        steps.push('The critical value is z = \u03a6\u207b\u00b9(1 \u2212 \u03b1 / 2); the two cut-offs are \u2212z and +z.');
+        break;
+    }
+    var az = Math.abs(zv), symmetric = K.sym2;
+    var zr = symmetric ? az : zv;
+    steps.push('Result: z = ' + (symmetric ? '\u00b1' + fixed(az, dec) : sgn(zv, dec)) + '.');
+    /* check by running the probability forward */
+    var chk = {};
+    chk.left = N.cdf(zr); chk.right = N.sf(zr); chk.central = N.central(zr); chk.twoTail = N.twoTail(zr);
+    var back = kind === 'left' || kind === 'percentile' || kind === 'ci1' ? chk.left : kind === 'right' ? chk.right : kind === 'central' || kind === 'ci' ? chk.central : chk.twoTail;
+    steps.push('Check: running z forward through the CDF gives ' + K.sym + ' = ' + back.toFixed(Math.min(14, Math.max(dec + 4, 8))) + (usePct ? ' (' + (back * 100).toFixed(Math.min(12, Math.max(dec + 2, 6))) + '%)' : '') + '.');
+    var extra = null;
+    if (kind === 'ci') { extra = { text: 'The one-sided critical value at the same confidence level is z = ' + fixed(N.invSf(dbl(sub(ONE, p))), dec) + ' (a one-sided ' + shown + ' bound), not \u00b1' + fixed(az, dec) + '.', oneSided: N.invSf(dbl(sub(ONE, p))) }; }
+    if (kind === 'ci1') { extra = { text: 'A two-sided interval at the same ' + shown + ' confidence level uses z = \u00b1' + fixed(zFromTail(mul(sub(ONE, p), HALF)), dec) + ' instead.', twoSided: zFromTail(mul(sub(ONE, p), HALF)) }; }
+    var notes = ['The inverse normal CDF gives the z-score for the stated probability under the standard normal distribution. For real data it applies only when the data are approximately normal.',
+      'One-sided and two-sided critical values differ: for 95%, the one-sided value is about 1.6449 and the two-sided (central) value is about 1.9600.'];
+    return {
+      ok: true, kind: kind, kindName: K.name, symbol: K.sym, symmetric: symmetric, decimals: dec, unit: usePct ? 'percent' : 'decimal', input: shown, probability: dbl(p),
+      z: zr, zText: symmetric ? '\u00b1' + fixed(az, dec) : sgn(zv, dec), zAbs: az, zNegative: symmetric ? -az : null,
+      forward: { left: chk.left, right: chk.right, central: chk.central, twoTail: chk.twoTail, backCheck: back },
+      steps: steps, extra: extra, notes: notes, shown: shown
+    };
+  }
+
+  var LEVELS = ['0.80', '0.90', '0.95', '0.98', '0.99', '0.999'];
+  function critical(dec) {
+    dec = dec === undefined ? 4 : dec;
+    return LEVELS.map(function (c) {
+      var pr = Z.parseNumber(c), cc = rat(pr.n, pr.d), al = sub(ONE, cc);
+      var two = zFromTail(mul(al, HALF)), one = zFromTail(al);
+      return { confidence: (parseFloat(c) * 100).toString().replace(/(\.\d*?)0+$/, '$1') + '%', alpha: Z.ratToFixed(al, 3, false).replace(/0+$/, '').replace(/\.$/, ''), twoSided: two, oneSided: one, twoText: '\u00b1' + two.toFixed(dec), oneText: one.toFixed(dec) };
+    });
+  }
+  root.ZI = { solve: solve, critical: critical, KINDS: KINDS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.ZI;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, last = null, pin = $('p');
+  var DEF = { left: 'decimal', right: 'decimal', central: 'decimal', twoTailed: 'decimal', percentile: 'percent', ci: 'percent', ci1: 'percent' };
+  var LAB = { left: 'Left-tail probability, p', right: 'Right-tail probability, p', central: 'Central probability, c', twoTailed: 'Two-tailed probability, \u03b1', percentile: 'Percentile (0 to 100)', ci: 'Confidence level, two-sided', ci1: 'Confidence level, one-sided' };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function intervals(k, z, a) { return (k === 'right') ? [[z, 99]] : (k === 'central' || k === 'ci') ? [[-a, a]] : k === 'twoTailed' ? [[-99, -a], [a, 99]] : [[-99, z]]; }
+  function curve(r) {
+    var z = r.z, a = r.zAbs, lim = Math.min(8, Math.max(4, Math.ceil(a + 0.5))), W = 640, H = 230, L = 20, Rm = 20, T = 26, B = 40, pw = W - L - Rm, ph = H - T - B, top = 0.4;
+    function X(v) { return L + (v + lim) / (2 * lim) * pw; } function Y(p) { return T + ph - p / top * ph; }
+    var d = '', i, v, n = 240; for (i = 0; i <= n; i++) { v = -lim + 2 * lim * i / n; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(NORM.pdf(v)).toFixed(1); }
+    var s = '<svg class="curve" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Standard normal curve with the area for the given probability shaded">';
+    intervals(r.kind, z, a).forEach(function (iv) { var lo = Math.max(-lim, iv[0]), hi = Math.min(lim, iv[1]); if (hi <= lo) return; var m = 120, ar = 'M' + X(lo).toFixed(1) + ' ' + Y(0).toFixed(1), k; for (k = 0; k <= m; k++) { v = lo + (hi - lo) * k / m; ar += 'L' + X(v).toFixed(1) + ' ' + Y(NORM.pdf(v)).toFixed(1); } s += '<path d="' + ar + 'L' + X(hi).toFixed(1) + ' ' + Y(0).toFixed(1) + 'Z" fill="var(--area)"/>'; });
+    s += '<path d="' + d + '" fill="none" stroke="var(--curve)" stroke-width="2.2"/><line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--line)" stroke-width="1.5"/>';
+    for (var t = -lim; t <= lim; t++) { if (lim > 5 && t % 2) continue; s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + Y(0) + '" y2="' + (Y(0) + 5) + '" stroke="var(--muted)"/><text x="' + X(t) + '" y="' + (Y(0) + 20) + '" text-anchor="middle" font-size="13" fill="var(--ink)">' + t + '</text>'; }
+    var edges = r.symmetric ? [-a, a] : [z], off = false;
+    edges.forEach(function (e) { var c = Math.max(-lim, Math.min(lim, e)); if (c !== e) off = true; s += '<line x1="' + X(c) + '" x2="' + X(c) + '" y1="' + (T - 4) + '" y2="' + Y(0) + '" stroke="var(--orange)" stroke-width="2.4" stroke-dasharray="5 4"/>'; });
+    var lx = Math.max(60, Math.min(W - 60, X(Math.max(-lim, Math.min(lim, r.symmetric ? 0 : z)))));
+    s += '<text x="' + lx + '" y="' + (T - 8) + '" text-anchor="middle" font-size="14" font-weight="700" fill="var(--num)">z = ' + r.zText + (off ? ' (off scale)' : '') + '</text></svg>';
+    return s;
+  }
+  function render(r) {
+    var out = $('out'), det = $('detail'); $('p-e').textContent = ''; pin.removeAttribute('aria-invalid'); out.textContent = '';
+    if (!r.ok) { det.hidden = true; last = null; if (r.empty) { out.appendChild(el('p', 'empty', r.hint)); return; } if (r.field === 'p') { $('p-e').textContent = r.error; pin.setAttribute('aria-invalid', 'true'); } out.appendChild(el('p', 'empty', r.error)); return; }
+    last = r; var big = el('div', 'big'); big.appendChild(el('span', 'k', r.symmetric ? 'Critical z-value' : 'Z-score')); big.appendChild(el('span', 'v', r.zText));
+    var sd = el('span', 's'); sd.appendChild(el('b', '', r.kindName + ' ' + r.shown + '. ')); sd.appendChild(document.createTextNode(r.symmetric ? 'The two cut-offs are \u2212' + r.zAbs.toFixed(r.decimals) + ' and +' + r.zAbs.toFixed(r.decimals) + '.' : 'z = \u03a6\u207b\u00b9 of the left-tail probability.')); big.appendChild(sd); out.appendChild(big);
+    if (r.extra) out.appendChild(el('p', 'note', r.extra.text));
+    det.hidden = false; var pt = $('ptab'); pt.textContent = ''; var F = r.forward, f = function (v) { return v.toFixed(Math.min(12, r.decimals + 4)) + ' (' + (v * 100).toFixed(Math.min(10, r.decimals + 2)) + '%)'; };
+    var zz = r.symmetric ? '\u00b1' + r.zAbs.toFixed(r.decimals) : r.zText;
+    [['Left tail at z = ' + zz.replace('\u00b1', '+'), F.left], ['Right tail at z = ' + zz.replace('\u00b1', '+'), F.right], ['Central, \u2212|z| to |z|', F.central], ['Two-tailed, beyond \u00b1|z|', F.twoTail]].forEach(function (a) { var q = el('tr'); q.appendChild(el('td', '', a[0])); q.appendChild(el('td', 'kv', f(a[1]))); pt.appendChild(q); });
+    $('curve').innerHTML = curve(r);
+    var st = $('steps'); st.textContent = ''; r.steps.forEach(function (s) { st.appendChild(el('li', '', s)); });
+    var nt = $('notes'); nt.textContent = ''; r.notes.forEach(function (s) { nt.appendChild(el('p', 'note', s)); });
+  }
+  function run() { render(ZI.solve({ kind: $('kind').value, p: pin.value, unit: $('unit').value, decimals: $('dec').value })); }
+  function crit() { var b = $('crit'); b.textContent = ''; ZI.critical(+$('dec').value > 6 ? 6 : +$('dec').value).forEach(function (c) { var q = el('tr'); q.appendChild(el('td', '', c.confidence)); q.appendChild(el('td', 'n', c.alpha)); q.appendChild(el('td', 'n', c.twoText)); q.appendChild(el('td', 'n', c.oneText)); b.appendChild(q); }); }
+  $('kind').addEventListener('change', function () { $('unit').value = DEF[$('kind').value]; $('p-l').textContent = LAB[$('kind').value]; run(); });
+  pin.addEventListener('input', run); ['unit', 'dec'].forEach(function (k) { $(k).addEventListener('change', function () { run(); crit(); }); }); $('go').addEventListener('click', run);
+  $('clear').addEventListener('click', function () { pin.value = ''; run(); pin.focus(); });
+  document.querySelectorAll('[data-ex]').forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-ex').split('|'); $('kind').value = p[0]; $('p-l').textContent = LAB[p[0]]; pin.value = p[1]; $('unit').value = p[2]; run(); }); });
+  $('copy').addEventListener('click', function () {
+    if (!last) return; var txt = ['Probability to z-score (standard normal)', last.kindName + ' = ' + last.shown, 'z = ' + last.zText].concat(last.extra ? [last.extra.text] : []).join('\n'), b = $('copy');
+    function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy result'; }, 1400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { }); else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } document.body.removeChild(ta); }
+  });
+  run(); crit();
+})();
+</script>
+</body>
+</html>

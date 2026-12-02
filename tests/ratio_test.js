@@ -1,3 +1,4 @@
+const LSx = (h) => require('../tools/layout_standard.js').standardise(h);
 /* Tests for tools/ratio_engine.js (Ratio Calculator, Mode 01, Ratio Simplifier) against tests/ratio_vectors.json (independent: gen_ratio_vectors.py, Python fractions.Fraction
    with a second, brute-force route to the simplest form) and the fixed cases from the Ratio Calculator CEO decision note. */
 const Rt = require('../tools/ratio_engine.js'), V = require('./ratio_vectors.json'), fs = require('fs'), path = require('path');
@@ -44,7 +45,7 @@ eq(S('7:7').ratioText, '1 : 1', 'equal terms'); eq(S('7:7').verify.every((x) => 
 eq(S('3:4').rows.find((x) => x[0] === 'Decimal A/B')[1], '0.75', 'auto: 3/4 = 0.75 exact'); eq(S('2:3').rows.find((x) => x[0] === 'Decimal A/B')[1], '\u2248 0.666667', 'auto: 2/3 rounded to six places');
 // the built page
 const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'ratio-calculator', 'index.html'), 'utf8');
-['<h1>Ratio Calculator</h1>', 'id="ns-r"', 'id="ns-pl"', 'Mode 01', 'href="../proportion-calculator/"', 'Ratio Distribution (coming)', 'Ratio Simplifier', 'href="../equivalent-ratio-calculator/"'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
+['<h1>Ratio Calculator</h1>', 'id="ns-r"', 'id="ns-pl"', 'Mode 01', 'href="../proportion-calculator/"', 'href="../ratio-distribution-calculator/"', 'href="../engineering-ratio-analysis/"', 'Ratio Simplifier', 'href="../equivalent-ratio-calculator/"'].forEach((s) => eq(html.indexOf(s) >= 0, true, 'page has ' + s));
 eq(html.indexOf('Verification register entry'), -1, 'old registry page replaced');
-eq(require('../tools/heading_standard.js').standardise('calculators/ratio-calculator/index.html', fs.readFileSync(path.join(__dirname, '..', 'tools', 'standalone', 'ratio-calculator.html'), 'utf8')) === require('../tools/breadcrumbs.js').strip(html), true, 'standalone source equals built page (the breadcrumb trail is added by tools/breadcrumbs.js)');
+eq(LSx(require('../tools/heading_standard.js').standardise('calculators/ratio-calculator/index.html', fs.readFileSync(path.join(__dirname, '..', 'tools', 'standalone', 'ratio-calculator.html'), 'utf8'))) === LSx(require('../tools/breadcrumbs.js').strip(html)), true, 'standalone source equals built page (the breadcrumb trail is added by tools/breadcrumbs.js)');
 console.log('ratio_test: ' + n + ' checks, ' + fail + ' failures'); process.exit(fail ? 1 : 0);

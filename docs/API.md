@@ -1,4 +1,4 @@
-# Elecmetric JavaScript API (v1.99.114)
+# Elecmetric JavaScript API (v1.99.127)
 
 Elecmetric is a client-side engine: `engine.js` has no dependencies and no DOM. It runs in a browser or in Node 18+. **There is no hosted REST API yet**; see "Hosted API" below.
 
@@ -28,7 +28,7 @@ Success:
   "ok": true,
   "id": "three-phase-current",
   "calculatorVersion": "1.0.0",
-  "engine": "1.99.114",
+  "engine": "1.99.127",
   "outputs": {
     "I": {
       "label": "Full-load current",
@@ -66,14 +66,14 @@ Every calculator is tested against separately generated reference vectors (`test
 
 Planned, not available. A hosted service would wrap this same `api()` function behind HTTPS (`POST /v1/calculate/<id>`), return the response above unchanged, version the path, and add authentication and rate limits. Until it exists, embed `engine.js` directly (it is a single file) or link to a calculator with pre-filled inputs: `/#three-phase-current?P=250:kW&V=415:V`.
 
-## Calculator reference (246)
+## Calculator reference (244)
 
 ### `ohms-law`: Ohm's Law
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 230 V |
-| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ | 46 Ω |
+| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 46 Ω |
 
 Outputs: `I` (Current, A); `P` (Power, W)
 
@@ -124,7 +124,7 @@ Outputs: `Qc` (Capacitor rating, kVAR)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Load current | µA, mA, A, kA, MA | 160.4 A |
+| `I` | Load current | µA, mA, A, kA, MA, nA | 160.4 A |
 | `L` | Route length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 120 m |
 | `R` | Cable resistance | Ω/km, mΩ/m, Ω/m | 0.246 Ω/km |
 | `X` | Cable reactance | Ω/km, mΩ/m, Ω/m | 0.08 Ω/km |
@@ -139,7 +139,7 @@ Outputs: `Vd` (Voltage drop, V); `pct` (Drop as % of system voltage)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Design current | µA, mA, A, kA, MA | 400.94 A |
+| `I` | Design current | µA, mA, A, kA, MA, nA | 400.94 A |
 | `m` | Margin factor |  | 1 |
 
 Outputs: `In` (Breaker rating, A)
@@ -209,7 +209,7 @@ Outputs: `total` (Total bill); `energy` (Energy charge); `taxAmt` (Tax); `avg` (
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 230 V |
-| `I` | Current | µA, mA, A, kA, MA | 5 A |
+| `I` | Current | µA, mA, A, kA, MA, nA | 5 A |
 
 Outputs: `P` (Power, W); `R` (Resistance, Ω)
 
@@ -219,9 +219,9 @@ Outputs: `P` (Power, W); `R` (Resistance, Ω)
 |---|---|---|---|
 | `V` | Voltage |V| | µV, mV, V, kV, MV, GV | 230 V |
 | `Vang` | Voltage angle (degrees) |  | 0 |
-| `I` | Current |I| | µA, mA, A, kA, MA |  A |
+| `I` | Current |I| | µA, mA, A, kA, MA, nA |  A |
 | `Iang` | Current angle (degrees) |  |  |
-| `Z` | Impedance |Z| | mΩ, Ω, kΩ, MΩ, GΩ | 46 Ω |
+| `Z` | Impedance |Z| | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 46 Ω |
 | `Zang` | Impedance angle (degrees) |  | 30 |
 
 Outputs: `V` (Voltage |V|, V); `Vang` (Voltage angle (degrees)); `I` (Current |I|, A); `Iang` (Current angle (degrees)); `Z` (Impedance |Z|, Ω); `Zang` (Impedance angle (degrees)); `S` (Apparent power |S|, VA); `P` (Real power P, W); `Q` (Reactive power Q (+ inductive), VAR); `pf` (Power factor)
@@ -231,8 +231,8 @@ Outputs: `V` (Voltage |V|, V); `Vang` (Voltage angle (degrees)); `I` (Current |I
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 230 V |
-| `I` | Current | µA, mA, A, kA, MA | 5 A |
-| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ |  Ω |
+| `I` | Current | µA, mA, A, kA, MA, nA | 5 A |
+| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ |  Ω |
 | `P` | Power | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP |  W |
 
 Outputs: `V` (Voltage, V); `I` (Current, A); `R` (Resistance, Ω); `P` (Power, W)
@@ -243,7 +243,7 @@ Outputs: `V` (Voltage, V); `I` (Current, A); `R` (Resistance, Ω); `P` (Power, W
 |---|---|---|---|
 | `P` | Real power | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP |  kW |
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 400 V |
-| `I` | Line current | µA, mA, A, kA, MA | 100 A |
+| `I` | Line current | µA, mA, A, kA, MA, nA | 100 A |
 | `pf` | Power factor |  | 0.9 |
 | `phase` | Current type | 3 = Three-phase AC; 1 = Single-phase AC; 0 = DC | 3 |
 | `vt` | Voltage type (three-phase only) | 0 = Line-to-line (L-L); 1 = Line-to-neutral (L-N) | 0 |
@@ -255,7 +255,7 @@ Outputs: `P` (Real power, kW); `V` (Line voltage, V); `I` (Line current, A)
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `E` | Energy | µJ, mJ, J, kJ, MJ, kcal, BTU, Wh, kWh, MWh, eV, keV, MeV, cal, GeV | 12 kWh |
-| `t` | Time | µs, ms, s, min, h | 4 h |
+| `t` | Time | µs, ms, s, min, h, d, wk | 4 h |
 
 Outputs: `P` (Average power, kW)
 
@@ -265,7 +265,7 @@ Outputs: `P` (Average power, kW)
 |---|---|---|---|
 | `P` | Power | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 100 W |
 | `E` | Energy | µJ, mJ, J, kJ, MJ, kcal, BTU, Wh, kWh, MWh, eV, keV, MeV, cal, GeV |  J |
-| `t` | Time | µs, ms, s, min, h | 10 s |
+| `t` | Time | µs, ms, s, min, h, d, wk | 10 s |
 
 Outputs: `P` (Power, W); `E` (Energy, J); `t` (Time, s)
 
@@ -293,9 +293,9 @@ Outputs: `Q` (Battery capacity, mAh); `V` (Nominal voltage, V); `E` (Energy, Wh)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R1` | Resistor 1 | mΩ, Ω, kΩ, MΩ, GΩ | 100 Ω |
-| `R2` | Resistor 2 | mΩ, Ω, kΩ, MΩ, GΩ | 220 Ω |
-| `R3` | Resistor 3 | mΩ, Ω, kΩ, MΩ, GΩ | 330 Ω |
+| `R1` | Resistor 1 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 100 Ω |
+| `R2` | Resistor 2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 220 Ω |
+| `R3` | Resistor 3 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 330 Ω |
 
 Outputs: `Rt` (Total resistance, Ω)
 
@@ -303,9 +303,9 @@ Outputs: `Rt` (Total resistance, Ω)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R1` | Resistor 1 | mΩ, Ω, kΩ, MΩ, GΩ | 100 Ω |
-| `R2` | Resistor 2 | mΩ, Ω, kΩ, MΩ, GΩ | 220 Ω |
-| `R3` | Resistor 3 | mΩ, Ω, kΩ, MΩ, GΩ | 330 Ω |
+| `R1` | Resistor 1 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 100 Ω |
+| `R2` | Resistor 2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 220 Ω |
+| `R3` | Resistor 3 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 330 Ω |
 
 Outputs: `Rt` (Equivalent resistance, Ω)
 
@@ -313,9 +313,9 @@ Outputs: `Rt` (Equivalent resistance, Ω)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `C1` | Capacitor 1 | pF, nF, µF, F | 10 µF |
-| `C2` | Capacitor 2 | pF, nF, µF, F | 22 µF |
-| `C3` | Capacitor 3 | pF, nF, µF, F | 47 µF |
+| `C1` | Capacitor 1 | pF, nF, µF, F, mF | 10 µF |
+| `C2` | Capacitor 2 | pF, nF, µF, F, mF | 22 µF |
+| `C3` | Capacitor 3 | pF, nF, µF, F, mF | 47 µF |
 
 Outputs: `Cp` (In parallel, µF); `Cs` (In series, µF)
 
@@ -323,9 +323,9 @@ Outputs: `Cp` (In parallel, µF); `Cs` (In series, µF)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `L1` | Inductor 1 | µH, mH, H | 10 mH |
-| `L2` | Inductor 2 | µH, mH, H | 22 mH |
-| `L3` | Inductor 3 | µH, mH, H | 47 mH |
+| `L1` | Inductor 1 | µH, mH, H, nH | 10 mH |
+| `L2` | Inductor 2 | µH, mH, H, nH | 22 mH |
+| `L3` | Inductor 3 | µH, mH, H, nH | 47 mH |
 
 Outputs: `Ls` (In series, mH); `Lp` (In parallel, mH)
 
@@ -334,8 +334,8 @@ Outputs: `Ls` (In series, mH); `Lp` (In parallel, mH)
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `f` | Frequency | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
-| `L` | Inductance | µH, mH, H | 100 mH |
-| `C` | Capacitance | pF, nF, µF, F | 100 µF |
+| `L` | Inductance | µH, mH, H, nH | 100 mH |
+| `C` | Capacitance | pF, nF, µF, F, mF | 100 µF |
 
 Outputs: `XL` (Inductive reactance XL, Ω); `XC` (Capacitive reactance XC, Ω)
 
@@ -343,9 +343,9 @@ Outputs: `XL` (Inductive reactance XL, Ω); `XC` (Capacitive reactance XC, Ω)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ | 10 Ω |
-| `L` | Inductance | µH, mH, H | 100 mH |
-| `C` | Capacitance | pF, nF, µF, F | 100 µF |
+| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 Ω |
+| `L` | Inductance | µH, mH, H, nH | 100 mH |
+| `C` | Capacitance | pF, nF, µF, F, mF | 100 µF |
 | `f` | Frequency | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
 
 Outputs: `Z` (Impedance |Z|, Ω); `phi` (Phase angle (degrees, + inductive)); `pf` (Power factor)
@@ -382,7 +382,7 @@ Outputs: `I` (Current, A)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Current | µA, mA, A, kA, MA | 10 A |
+| `I` | Current | µA, mA, A, kA, MA, nA | 10 A |
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 230 V |
 | `pf` | Power factor |  | 0.9 |
 | `phase` | Current type | 3 = Three-phase AC; 1 = Single-phase AC; 0 = DC | 1 |
@@ -394,7 +394,7 @@ Outputs: `P` (Real power, W)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Line current | µA, mA, A, kA, MA | 100 A |
+| `I` | Line current | µA, mA, A, kA, MA, nA | 100 A |
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 400 V |
 | `pf` | Power factor |  | 0.9 |
 | `phase` | Current type | 3 = Three-phase AC; 1 = Single-phase AC; 0 = DC | 3 |
@@ -407,7 +407,7 @@ Outputs: `P` (Real power, kW); `Pout` (Output power (P × η), kW)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Line current | µA, mA, A, kA, MA | 100 A |
+| `I` | Line current | µA, mA, A, kA, MA, nA | 100 A |
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 415 V |
 | `phase` | Current type | 3 = Three-phase AC; 1 = Single-phase AC; 0 = DC | 3 |
 | `vt` | Voltage type (three-phase only) | 0 = Line-to-line (L-L); 1 = Line-to-neutral (L-N) | 0 |
@@ -428,7 +428,7 @@ Outputs: `P` (Real power, kW); `Q` (Reactive power, kVAR)
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Line voltage (L-L) | µV, mV, V, kV, MV, GV | 400 V |
-| `I` | Line current | µA, mA, A, kA, MA | 100 A |
+| `I` | Line current | µA, mA, A, kA, MA, nA | 100 A |
 | `pf` | Power factor |  | 0.9 |
 
 Outputs: `P` (Real power, kW); `S` (Apparent power, kVA); `Q` (Reactive power, kVAR)
@@ -447,7 +447,7 @@ Outputs: `pf` (Power factor); `phi` (Phase angle (degrees))
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `L` | Length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 100 m |
-| `A` | Cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 16 mm² |
+| `A` | Cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 16 mm² |
 | `rho` | Resistivity at 20 °C (Ω·mm²/m) |  | 0.017241 |
 | `T` | Operating temperature (°C) |  | 20 |
 | `alpha` | Temperature coefficient (per °C) |  | 0.00393 |
@@ -466,7 +466,7 @@ Outputs: `d` (Diameter, mm); `A` (Cross-section, mm²)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Load current | µA, mA, A, kA, MA | 100 A |
+| `I` | Load current | µA, mA, A, kA, MA, nA | 100 A |
 | `V` | System voltage (L-L) | µV, mV, V, kV, MV, GV | 400 V |
 | `lim` | Allowed drop (%) |  | 3 |
 | `R` | Cable resistance | Ω/km, mΩ/m, Ω/m | 0.1 Ω/km |
@@ -481,9 +481,9 @@ Outputs: `L` (Maximum length, m)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Ib` | Design current | µA, mA, A, kA, MA | 160.4 A |
-| `In` | Protective device rating | µA, mA, A, kA, MA | 200 A |
-| `Itab` | Tabulated ampacity (data sheet, reference conditions) | µA, mA, A, kA, MA | 300 A |
+| `Ib` | Design current | µA, mA, A, kA, MA, nA | 160.4 A |
+| `In` | Protective device rating | µA, mA, A, kA, MA, nA | 200 A |
+| `Itab` | Tabulated ampacity (data sheet, reference conditions) | µA, mA, A, kA, MA, nA | 300 A |
 | `basis` | Calculation basis | 1 = General / IEC-style (70 / 90 °C, 30 °C table ambient); 4 = IS India (70 / 90 °C, 40 °C table ambient); 5 = BS 7671 UK (70 / 90 °C, 30 °C table ambient) - provisional, not checked against the 2026 amendment; 6 = AS/NZS 3008 ampacity basis (75 / 90 °C, 40 °C table ambient) - provisional, not checked against the 2025 edition; 2 = NEC-style (75 / 90 °C, 125% on continuous load); 3 = User-defined (set below in Engineering mode) | 1 |
 | `ins` | Insulation | 1 = PVC (70 °C; 75 °C under AS/NZS and NEC-style); 2 = XLPE / EPR (90 °C conductor) | 2 |
 | `Ta` | Ambient temperature (°C) |  | 40 |
@@ -499,7 +499,7 @@ Outputs: `kt` (Temperature factor (approx.)); `Iz` (Derated current capacity, A)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Load current | µA, mA, A, kA, MA | 400.94 A |
+| `I` | Load current | µA, mA, A, kA, MA, nA | 400.94 A |
 | `L` | Route length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 180 m |
 | `V` | System voltage (L-L) | µV, mV, V, kV, MV, GV | 400 V |
 | `lim` | Allowed drop (%) |  | 3 |
@@ -515,8 +515,8 @@ Outputs: `Amin` (Minimum cross-section, mm²); `Astd` (Standard size, mm²); `Vd
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Isc` | Fault current (rms) | µA, mA, A, kA, MA | 25 kA |
-| `t` | Clearing time | µs, ms, s, min, h | 1 s |
+| `Isc` | Fault current (rms) | µA, mA, A, kA, MA, nA | 25 kA |
+| `t` | Clearing time | µs, ms, s, min, h, d, wk | 1 s |
 | `mat` | Conductor and insulation | 1 = Copper / PVC (k = 115, 103 above 300 mm²); 2 = Copper / XLPE (k = 143); 3 = Aluminium / PVC (k = 76, 68 above 300 mm²); 4 = Aluminium / XLPE (k = 94) | 2 |
 
 Outputs: `Amin` (Minimum cross-section, mm²); `Astd` (Standard size, mm²); `k` (Material constant k)
@@ -525,11 +525,11 @@ Outputs: `Amin` (Minimum cross-section, mm²); `Astd` (Standard size, mm²); `k`
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Ief` | Earth fault current (rms) | µA, mA, A, kA, MA | 10 kA |
-| `t` | Disconnection time | µs, ms, s, min, h | 0.5 s |
+| `Ief` | Earth fault current (rms) | µA, mA, A, kA, MA, nA | 10 kA |
+| `t` | Disconnection time | µs, ms, s, min, h, d, wk | 0.5 s |
 | `mat` | Conductor material, insulation and installation | 1 = Copper, PVC, separate (30 to 160 °C, k = 143); 2 = Copper, PVC, in a cable or bundled (70 to 160 °C, k = 115; 103 above 300 mm²); 3 = Copper, XLPE / EPR, separate (30 to 250 °C, k = 176); 4 = Copper, XLPE / EPR, in a cable or bundled (90 to 250 °C, k = 143); 5 = Aluminium, PVC, separate (30 to 160 °C, k = 95); 6 = Aluminium, PVC, in a cable or bundled (70 to 160 °C, k = 76; 68 above 300 mm²); 7 = Aluminium, XLPE / EPR, separate (30 to 250 °C, k = 116); 8 = Aluminium, XLPE / EPR, in a cable or bundled (90 to 250 °C, k = 94); 9 = Copper, bare, visible or in restricted areas (30 to 500 °C, k = 228); 10 = Aluminium, bare, visible or in restricted areas (30 to 300 °C, k = 125); 11 = Steel, bare, visible or in restricted areas (30 to 500 °C, k = 82) | 1 |
 | `mech` | Mechanical minimum size | 1 = None (part of a cable or enclosure, fault size only); 2 = Separate conductor, mechanically protected (copper 2.5 mm², aluminium 16 mm²); 3 = Separate conductor, not mechanically protected (copper 4 mm², aluminium 16 mm²) | 3 |
-| `Sph` | Phase conductor cross-section (0 to skip the table comparison) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 150 mm² |
+| `Sph` | Phase conductor cross-section (0 to skip the table comparison) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 150 mm² |
 
 Outputs: `Sf` (Minimum cross-section for the fault, mm²); `Sm` (Mechanical minimum size, mm²); `Sstd` (Standard size to use, mm²); `k` (Material constant k); `J` (Fault current density at the standard size (A/mm²)); `I2t` (Fault let-through energy I²t (MA²s)); `St` (Size by the phase-conductor table rule, mm²); `Sts` (Standard size by the table rule, mm²)
 
@@ -556,7 +556,7 @@ Outputs: `Ns` (Synchronous speed, rpm); `slip` (Slip (%))
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `In` | Full-load current | µA, mA, A, kA, MA | 140 A |
+| `In` | Full-load current | µA, mA, A, kA, MA, nA | 140 A |
 | `k` | Locked-rotor current (× full-load) |  | 6.5 |
 | `meth` | Starting method | 1 = Direct on line; 2 = Star-delta; 3 = Auto-transformer | 1 |
 | `tap` | Auto-transformer tap |  | 0.65 |
@@ -658,7 +658,7 @@ Outputs: `Eb` (Energy into battery, kWh); `Eg` (Energy from grid, kWh); `T` (Cha
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `E` | Required illuminance (lux) |  | 500 |
-| `A` | Room area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 100 m² |
+| `A` | Room area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 100 m² |
 | `phi` | Lumens per luminaire |  | 4000 |
 | `uf` | Utilisation factor |  | 0.6 |
 | `mf` | Maintenance factor |  | 0.8 |
@@ -679,10 +679,10 @@ Outputs: `R` (Earth resistance, Ω)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I1` | Fundamental current | µA, mA, A, kA, MA | 100 A |
-| `I3` | 3rd harmonic | µA, mA, A, kA, MA | 20 A |
-| `I5` | 5th harmonic | µA, mA, A, kA, MA | 12 A |
-| `I7` | 7th harmonic | µA, mA, A, kA, MA | 8 A |
+| `I1` | Fundamental current | µA, mA, A, kA, MA, nA | 100 A |
+| `I3` | 3rd harmonic | µA, mA, A, kA, MA, nA | 20 A |
+| `I5` | 5th harmonic | µA, mA, A, kA, MA, nA | 12 A |
+| `I7` | 7th harmonic | µA, mA, A, kA, MA, nA | 8 A |
 
 Outputs: `thd` (THD (%)); `Irms` (Total RMS current, A)
 
@@ -701,7 +701,7 @@ Outputs: `C` (Capacitance per phase, µF); `I` (Bank line current, A)
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Line voltage (L-L) | µV, mV, V, kV, MV, GV | 415 V |
-| `I` | Fault current | µA, mA, A, kA, MA | 25 kA |
+| `I` | Fault current | µA, mA, A, kA, MA, nA | 25 kA |
 
 Outputs: `S` (Fault level, MVA)
 
@@ -710,8 +710,8 @@ Outputs: `S` (Fault level, MVA)
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `Vin` | Input voltage | µV, mV, V, kV, MV, GV | 12 V |
-| `R1` | Upper resistor R1 | mΩ, Ω, kΩ, MΩ, GΩ | 10 kΩ |
-| `R2` | Lower resistor R2 | mΩ, Ω, kΩ, MΩ, GΩ | 10 kΩ |
+| `R1` | Upper resistor R1 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 kΩ |
+| `R2` | Lower resistor R2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 kΩ |
 
 Outputs: `Vo` (Output voltage, V); `Id` (Divider current, mA)
 
@@ -721,7 +721,7 @@ Outputs: `Vo` (Output voltage, V); `Id` (Divider current, mA)
 |---|---|---|---|
 | `Vs` | Supply voltage | µV, mV, V, kV, MV, GV | 5 V |
 | `Vf` | LED forward voltage | µV, mV, V, kV, MV, GV | 2 V |
-| `If` | LED current | µA, mA, A, kA, MA | 20 mA |
+| `If` | LED current | µA, mA, A, kA, MA, nA | 20 mA |
 
 Outputs: `R` (Resistor value, Ω); `P` (Resistor dissipation, W)
 
@@ -729,8 +729,8 @@ Outputs: `R` (Resistor value, Ω); `P` (Resistor dissipation, W)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ | 10 kΩ |
-| `C` | Capacitance | pF, nF, µF, F | 0.1 µF |
+| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 kΩ |
+| `C` | Capacitance | pF, nF, µF, F, mF | 0.1 µF |
 
 Outputs: `tau` (Time constant τ, ms); `fc` (Cutoff frequency, Hz)
 
@@ -738,7 +738,7 @@ Outputs: `tau` (Time constant τ, ms); `fc` (Cutoff frequency, Hz)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Loop current | µA, mA, A, kA, MA | 12 mA |
+| `I` | Loop current | µA, mA, A, kA, MA, nA | 12 mA |
 | `lo` | Range at 4 mA |  | 0 |
 | `hi` | Range at 20 mA |  | 100 |
 
@@ -749,7 +749,7 @@ Outputs: `PV` (Process value); `pct` (Span (%))
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `P` | Load power | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 500 W |
-| `t` | Backup time | µs, ms, s, min, h | 4 h |
+| `t` | Backup time | µs, ms, s, min, h, d, wk | 4 h |
 | `V` | Battery bank voltage | µV, mV, V, kV, MV, GV | 48 V |
 | `dod` | Usable depth of discharge |  | 0.8 |
 | `eff` | Inverter efficiency |  | 0.9 |
@@ -760,7 +760,7 @@ Outputs: `Ah` (Required capacity, Ah); `E` (Energy from battery, kWh)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Load current | µA, mA, A, kA, MA | 100 A |
+| `I` | Load current | µA, mA, A, kA, MA, nA | 100 A |
 | `L` | Route length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 1000 m |
 | `R` | Conductor resistance | Ω/km, mΩ/m, Ω/m | 0.2 Ω/km |
 | `V` | System voltage (L-L) | µV, mV, V, kV, MV, GV | 400 V |
@@ -773,11 +773,11 @@ Outputs: `Pl` (Cable loss, W); `pct` (Loss as % of load power)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Load current | µA, mA, A, kA, MA | 50 A |
+| `I` | Load current | µA, mA, A, kA, MA, nA | 50 A |
 | `L` | One-way length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 50 m |
 | `mat` | Conductor material | 1 = Copper; 2 = Aluminium; 3 = Silver; 4 = Gold; 5 = Nickel; 6 = Nichrome; 7 = Custom (enter resistivity below) | 1 |
 | `sz` | Conductor size given as | 0 = Cross-section (area); 1 = AWG number; 2 = Wire diameter | 0 |
-| `A` | Conductor cross-section (used when size is given as area) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 10 mm² |
+| `A` | Conductor cross-section (used when size is given as area) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 10 mm² |
 | `awg` | AWG number (used when size is given as AWG; −1 = 00, −2 = 000, −3 = 0000) |  | 8 |
 | `D` | Wire diameter (used when size is given as diameter) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 3.264 mm |
 | `rhoC` | Custom resistivity at 20 °C (used when material is Custom) | Ω·m, Ω·cm | 1.7241e-8 Ω·m |
@@ -792,7 +792,7 @@ Outputs: `Vd` (Voltage drop, V); `pct` (Drop as % of system voltage); `R` (Condu
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R20` | Resistance at 20 °C | mΩ, Ω, kΩ, MΩ, GΩ | 1 Ω |
+| `R20` | Resistance at 20 °C | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 Ω |
 | `T` | Operating temperature (°C) |  | 70 |
 | `mat` | Conductor material | 1 = Copper; 2 = Aluminium | 1 |
 
@@ -802,7 +802,7 @@ Outputs: `RT` (Resistance at temperature, Ω); `chg` (Change from 20 °C (%))
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `A` | Copper cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 95 mm² |
+| `A` | Copper cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 95 mm² |
 | `L` | Length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 100 m |
 
 Outputs: `Rcu` (Copper resistance (20 °C), Ω); `Ral` (Aluminium resistance, same size, Ω); `Aeq` (Aluminium size for equal resistance, mm²); `wr` (Aluminium mass vs copper (equal resistance))
@@ -812,7 +812,7 @@ Outputs: `Rcu` (Copper resistance (20 °C), Ω); `Ral` (Aluminium resistance, sa
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Line voltage (L-L) | µV, mV, V, kV, MV, GV | 415 V |
-| `I` | Line current | µA, mA, A, kA, MA | 140 A |
+| `I` | Line current | µA, mA, A, kA, MA, nA | 140 A |
 | `pf` | Power factor |  | 0.88 |
 | `eff` | Efficiency |  | 0.93 |
 
@@ -842,7 +842,7 @@ Outputs: `Pout` (Shaft output at this load, kW); `Pin` (Electrical input, kW); `
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `In` | Motor full-load current | µA, mA, A, kA, MA | 140 A |
+| `In` | Motor full-load current | µA, mA, A, kA, MA, nA | 140 A |
 | `k` | Starting current (× full-load) |  | 6.5 |
 | `V` | Line voltage (L-L) | µV, mV, V, kV, MV, GV | 415 V |
 | `Ssc` | Fault level at the motor bus | VA, kVA, MVA | 10 MVA |
@@ -853,7 +853,7 @@ Outputs: `dip` (Voltage dip (%)); `Sst` (Starting apparent power, MVA); `Tq` (To
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Q` | Flow | L/s, m³/h, m³/s, CFM, L/min, m³/min, GPM | 100 m³/h |
+| `Q` | Flow | L/s, m³/h, m³/s, CFM, L/min, m³/min, GPM, GPMUK | 100 m³/h |
 | `H` | Total head | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 30 m |
 | `rho` | Liquid density (kg/m³) |  | 1000 |
 | `ep` | Pump efficiency |  | 0.7 |
@@ -878,7 +878,7 @@ Outputs: `Sr` (Required rating, kVA); `Ss` (Next standard size, kVA); `I` (Secon
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Secondary voltage (L-L) | µV, mV, V, kV, MV, GV | 415 V |
-| `I` | Measured line current | µA, mA, A, kA, MA | 900 A |
+| `I` | Measured line current | µA, mA, A, kA, MA, nA | 900 A |
 | `S` | Transformer rating | VA, kVA, MVA | 1000 kVA |
 
 Outputs: `Sl` (Present load, kVA); `pct` (Loading (%)); `sp` (Spare capacity, kVA)
@@ -888,7 +888,7 @@ Outputs: `Sl` (Present load, kVA); `pct` (Loading (%)); `sp` (Spare capacity, kV
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | System voltage (L-L) | µV, mV, V, kV, MV, GV | 415 V |
-| `Z1` | Positive-sequence impedance to the fault | mΩ, Ω, kΩ, MΩ, GΩ | 20 mΩ |
+| `Z1` | Positive-sequence impedance to the fault | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 20 mΩ |
 | `r0` | Zero-sequence ÷ positive-sequence impedance |  | 1 |
 
 Outputs: `I3` (Three-phase fault, kA); `Ill` (Line-to-line fault, kA); `Ie` (Line-to-earth fault, kA)
@@ -963,14 +963,14 @@ Outputs: `Pc` (Connected load, kW); `Sc` (Connected load, kVA); `D1` (Load 1 dem
 |---|---|---|---|
 | `phase` | Phase | 3 = Three-phase; 1 = Single-phase | 3 |
 | `V` | Voltmeter reading (line-to-line for three-phase) | µV, mV, V, kV, MV, GV | 415 V |
-| `I` | Ammeter reading (line current) | µA, mA, A, kA, MA | 10 A |
+| `I` | Ammeter reading (line current) | µA, mA, A, kA, MA, nA | 10 A |
 | `W` | Wattmeter reading | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 5 kW |
 | `wm` | What the wattmeter reads | 1 = The whole load (total power); 2 = One phase of a balanced three-phase load (total = 3 × reading) | 1 |
 | `kv` | Voltage transformer ratio (1 if connected directly) |  | 1 |
 | `kc` | Current transformer ratio (1 if connected directly) |  | 1 |
 | `E1` | Energy meter reading at the start (set both readings equal to skip the check) | µJ, mJ, J, kJ, MJ, kcal, BTU, Wh, kWh, MWh, eV, keV, MeV, cal, GeV | 1000 kWh |
 | `E2` | Energy meter reading at the end | µJ, mJ, J, kJ, MJ, kcal, BTU, Wh, kWh, MWh, eV, keV, MeV, cal, GeV | 1002.5 kWh |
-| `T` | Time between the two energy readings | µs, ms, s, min, h | 30 min |
+| `T` | Time between the two energy readings | µs, ms, s, min, h, d, wk | 30 min |
 | `mf` | Energy meter multiplying factor |  | 1 |
 
 Outputs: `Vp` (Primary voltage, V); `Ip` (Primary current, A); `S` (Apparent power, kVA); `P` (Real power, kW); `pf` (Power factor); `Q` (Reactive power, kVAR); `ang` (Phase angle (degrees)); `dE` (Energy used in the interval, kWh); `Pavg` (Average power from the energy meter, kW); `dP` (Energy meter average compared with the wattmeter (%))
@@ -997,9 +997,9 @@ Outputs: `K` (Rated ratio (primary ÷ secondary)); `Vp` (Primary voltage, V); `V
 | `mode` | Circuit | 1 = DC series circuit: diode and resistor from a DC source; 2 = Half-wave rectifier on a resistive load (one diode); 3 = Full-wave bridge rectifier on a resistive load (two diodes conduct); 4 = Diode clamp: series capacitor, diode to ground, light load | 1 |
 | `model` | Diode model (DC series circuit only) | 1 = Constant forward drop; 2 = Shockley exponential equation | 1 |
 | `Vs` | Source voltage (DC volts for the DC circuit; RMS volts for the three AC circuits) | µV, mV, V, kV, MV, GV | 5 V |
-| `R` | Resistor or load resistance | mΩ, Ω, kΩ, MΩ, GΩ | 330 Ω |
+| `R` | Resistor or load resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 330 Ω |
 | `Vf` | Forward voltage drop | µV, mV, V, kV, MV, GV | 0.7 V |
-| `Iref` | Current at which that drop applies (Shockley model) | µA, mA, A, kA, MA | 10 mA |
+| `Iref` | Current at which that drop applies (Shockley model) | µA, mA, A, kA, MA, nA | 10 mA |
 | `n` | Ideality factor n (Shockley model) |  | 1 |
 | `T` | Junction temperature in °C (Shockley model) |  | 25 |
 
@@ -1143,7 +1143,7 @@ Outputs: `Et` (Total energy (kWh)); `Kp` (Peak energy charge); `Ks` (Shoulder en
 | `phase` | Current type | 3 = Three-phase AC; 1 = Single-phase AC; 0 = DC | 3 |
 | `vt` | Voltage type (three-phase only) | 0 = Line-to-line (L-L); 1 = Line-to-neutral (L-N) | 0 |
 | `V` | Voltage | µV, mV, V, kV, MV, GV | 415 V |
-| `I` | Running current of one load | µA, mA, A, kA, MA | 10 A |
+| `I` | Running current of one load | µA, mA, A, kA, MA, nA | 10 A |
 | `pf` | Power factor |  | 0.8 |
 | `n` | Number of identical loads |  | 1 |
 | `lf` | Average load while running (% of the current entered) |  | 100 |
@@ -1603,9 +1603,9 @@ Outputs: `Es` (Energy saved per year, kWh); `cs` (Cost saved per year); `pb` (Si
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `L` | Inductance | µH, mH, H | 10 mH |
-| `C` | Capacitance | pF, nF, µF, F | 10 µF |
-| `R` | Series resistance | mΩ, Ω, kΩ, MΩ, GΩ | 5 Ω |
+| `L` | Inductance | µH, mH, H, nH | 10 mH |
+| `C` | Capacitance | pF, nF, µF, F, mF | 10 µF |
+| `R` | Series resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 5 Ω |
 
 Outputs: `f0` (Resonant frequency, Hz); `X0` (Reactance at resonance, Ω); `Q` (Quality factor Q); `bw` (Bandwidth, Hz)
 
@@ -1613,10 +1613,10 @@ Outputs: `f0` (Resonant frequency, Hz); `X0` (Reactance at resonance, Ω); `Q` (
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `C` | Capacitance | pF, nF, µF, F | 100 µF |
+| `C` | Capacitance | pF, nF, µF, F, mF | 100 µF |
 | `V` | Capacitor voltage | µV, mV, V, kV, MV, GV | 400 V |
-| `L` | Inductance | µH, mH, H | 50 mH |
-| `I` | Inductor current | µA, mA, A, kA, MA | 10 A |
+| `L` | Inductance | µH, mH, H, nH | 50 mH |
+| `I` | Inductor current | µA, mA, A, kA, MA, nA | 10 A |
 
 Outputs: `Ec` (Capacitor energy, J); `El` (Inductor energy, J)
 
@@ -1624,9 +1624,9 @@ Outputs: `Ec` (Capacitor energy, J); `El` (Inductor energy, J)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Rab` | Rab | mΩ, Ω, kΩ, MΩ, GΩ | 30 Ω |
-| `Rbc` | Rbc | mΩ, Ω, kΩ, MΩ, GΩ | 60 Ω |
-| `Rca` | Rca | mΩ, Ω, kΩ, MΩ, GΩ | 90 Ω |
+| `Rab` | Rab | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 30 Ω |
+| `Rbc` | Rbc | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 60 Ω |
+| `Rca` | Rca | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 90 Ω |
 
 Outputs: `Ra` (Ra (at node A), Ω); `Rb` (Rb (at node B), Ω); `Rc` (Rc (at node C), Ω)
 
@@ -1635,7 +1635,7 @@ Outputs: `Ra` (Ra (at node A), Ω); `Rb` (Rb (at node B), Ω); `Rc` (Rc (at node
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `VL` | Line voltage (L-L) | µV, mV, V, kV, MV, GV | 400 V |
-| `IL` | Line current | µA, mA, A, kA, MA | 10 A |
+| `IL` | Line current | µA, mA, A, kA, MA, nA | 10 A |
 | `con` | Connection | 1 = Star (wye); 2 = Delta | 1 |
 
 Outputs: `Vp` (Phase voltage, V); `Ip` (Phase current, A); `Zp` (Impedance per phase, Ω); `S` (Total apparent power, kVA)
@@ -1647,7 +1647,7 @@ Outputs: `Vp` (Phase voltage, V); `Ip` (Phase current, A); `Zp` (Impedance per p
 | `P` | Electrical load | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 400 kW |
 | `sfc` | Specific fuel consumption (g/kWh) |  | 230 |
 | `d` | Fuel density (kg/L) |  | 0.84 |
-| `Tk` | Tank volume | L, m³, gal, mL, cm³, in³, ft³, qt, galUK | 500 L |
+| `Tk` | Tank volume | L, m³, gal, mL, cm³, in³, ft³, qt, galUK, pt, ptUK, qtUK | 500 L |
 
 Outputs: `lph` (Fuel consumption (L/h)); `rt` (Runtime on one tank, h)
 
@@ -1667,8 +1667,8 @@ Outputs: `md` (Maximum demand, kW); `S` (Maximum demand, kVA)
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | System voltage (L-L) | µV, mV, V, kV, MV, GV | 11 kV |
-| `If` | Earth-fault current to allow | µA, mA, A, kA, MA | 400 A |
-| `t` | Fault duration | µs, ms, s, min, h | 10 s |
+| `If` | Earth-fault current to allow | µA, mA, A, kA, MA, nA | 400 A |
+| `t` | Fault duration | µs, ms, s, min, h, d, wk | 10 s |
 
 Outputs: `R` (Resistance, Ω); `P` (Power during fault, kW); `E` (Energy during fault, kWh)
 
@@ -1676,7 +1676,7 @@ Outputs: `R` (Resistance, Ω); `P` (Power during fault, kW); `E` (Energy during 
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R1` | Single rod resistance | mΩ, Ω, kΩ, MΩ, GΩ | 30 Ω |
+| `R1` | Single rod resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 30 Ω |
 | `n` | Number of rods |  | 4 |
 | `u` | Utilisation factor |  | 0.85 |
 
@@ -1687,7 +1687,7 @@ Outputs: `Rt` (Combined resistance, Ω)
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `rho` | Soil resistivity | Ω·m, Ω·cm | 100 Ω·m |
-| `A` | Area covered by the grid | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 900 m² |
+| `A` | Area covered by the grid | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 900 m² |
 | `LT` | Total buried conductor length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 600 m |
 
 Outputs: `Rg` (Grid resistance, Ω)
@@ -1696,8 +1696,8 @@ Outputs: `Rg` (Grid resistance, Ω)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Ib` | Design current | µA, mA, A, kA, MA | 1200 A |
-| `Iz` | Rated current of one cable | µA, mA, A, kA, MA | 400 A |
+| `Ib` | Design current | µA, mA, A, kA, MA, nA | 1200 A |
+| `Iz` | Rated current of one cable | µA, mA, A, kA, MA, nA | 400 A |
 | `kg` | Grouping and other derating factor |  | 0.8 |
 
 Outputs: `n` (Cables per phase); `Iu` (Derated current of one cable, A)
@@ -1749,8 +1749,8 @@ Outputs: `dv` (Voltage gain (dB)); `dp` (Power gain (dB))
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Rf` | Feedback resistor | mΩ, Ω, kΩ, MΩ, GΩ | 100 kΩ |
-| `Rin` | Input resistor | mΩ, Ω, kΩ, MΩ, GΩ | 10 kΩ |
+| `Rf` | Feedback resistor | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 100 kΩ |
+| `Rin` | Input resistor | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 kΩ |
 | `Vin` | Input voltage | µV, mV, V, kV, MV, GV | 0.5 V |
 | `cfg` | Configuration | 1 = Inverting; 2 = Non-inverting | 1 |
 
@@ -1760,9 +1760,9 @@ Outputs: `A` (Voltage gain); `Vo` (Output voltage, V)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `V` | Liquid volume | L, m³, gal, mL, cm³, in³, ft³, qt, galUK | 1000 L |
+| `V` | Liquid volume | L, m³, gal, mL, cm³, in³, ft³, qt, galUK, pt, ptUK, qtUK | 1000 L |
 | `dT` | Temperature rise (K) |  | 40 |
-| `t` | Heating time | µs, ms, s, min, h | 2 h |
+| `t` | Heating time | µs, ms, s, min, h, d, wk | 2 h |
 | `eff` | Heater and tank efficiency |  | 0.9 |
 | `c` | Specific heat (kJ/kg·K) |  | 4.186 |
 
@@ -1772,7 +1772,7 @@ Outputs: `E` (Heat energy needed, kWh); `P` (Heater rating, kW)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Rm` | Measured insulation resistance | mΩ, Ω, kΩ, MΩ, GΩ | 1000 MΩ |
+| `Rm` | Measured insulation resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1000 MΩ |
 | `T` | Winding or cable temperature (°C) |  | 20 |
 
 Outputs: `R40` (Corrected to 40 °C, MΩ); `kt` (Correction factor)
@@ -1781,9 +1781,9 @@ Outputs: `R40` (Corrected to 40 °C, MΩ); `kt` (Correction factor)
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R30` | Reading at 30 s | mΩ, Ω, kΩ, MΩ, GΩ | 1000 MΩ |
-| `R60` | Reading at 1 min | mΩ, Ω, kΩ, MΩ, GΩ | 1500 MΩ |
-| `R600` | Reading at 10 min | mΩ, Ω, kΩ, MΩ, GΩ | 4500 MΩ |
+| `R30` | Reading at 30 s | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1000 MΩ |
+| `R60` | Reading at 1 min | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1500 MΩ |
+| `R600` | Reading at 10 min | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 4500 MΩ |
 
 Outputs: `dar` (DAR (60 s ÷ 30 s)); `pi` (PI (10 min ÷ 1 min))
 
@@ -1794,7 +1794,7 @@ Outputs: `dar` (DAR (60 s ÷ 30 s)); `pi` (PI (10 min ÷ 1 min))
 | `n` | Fittings on the circuit |  | 60 |
 | `Pl` | Lamp power per fitting | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 45 W |
 | `et` | Isolating transformer efficiency |  | 0.85 |
-| `I` | Circuit current | µA, mA, A, kA, MA | 6.6 A |
+| `I` | Circuit current | µA, mA, A, kA, MA, nA | 6.6 A |
 | `L` | Series cable loop length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 4000 m |
 | `R` | Series cable resistance | Ω/km, mΩ/m, Ω/m | 3.08 Ω/km |
 | `ld` | Maximum CCR loading |  | 0.8 |
@@ -1808,7 +1808,7 @@ Outputs: `Pt` (Total circuit load, kW); `Vo` (CCR output voltage, V); `Pc` (Cabl
 | `Pr` | CCR rating | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 10 kW |
 | `Pl` | Lamp power per fitting | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 45 W |
 | `et` | Isolating transformer efficiency |  | 0.85 |
-| `I` | Circuit current | µA, mA, A, kA, MA | 6.6 A |
+| `I` | Circuit current | µA, mA, A, kA, MA, nA | 6.6 A |
 | `L` | Series cable loop length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 4000 m |
 | `R` | Series cable resistance | Ω/km, mΩ/m, Ω/m | 3.08 Ω/km |
 | `ld` | Maximum CCR loading |  | 0.8 |
@@ -1819,9 +1819,9 @@ Outputs: `nmax` (Maximum fittings); `Pt` (Circuit load at that number, kW); `Pc`
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Ip` | Circuit (primary) current | µA, mA, A, kA, MA | 6.6 A |
-| `Ipr` | Rated primary current | µA, mA, A, kA, MA | 6.6 A |
-| `Isr` | Rated secondary current | µA, mA, A, kA, MA | 6.6 A |
+| `Ip` | Circuit (primary) current | µA, mA, A, kA, MA, nA | 6.6 A |
+| `Ipr` | Rated primary current | µA, mA, A, kA, MA, nA | 6.6 A |
+| `Isr` | Rated secondary current | µA, mA, A, kA, MA, nA | 6.6 A |
 | `Pl` | Lamp power at that secondary current | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 45 W |
 | `Pt` | Transformer rating | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 100 W |
 | `et` | Transformer efficiency |  | 0.85 |
@@ -1859,11 +1859,11 @@ Outputs: `I` (Circuit current at this step, A); `pI` (Current as % of full curre
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I1` | First data point: current | µA, mA, A, kA, MA | 6.6 A |
-| `T1` | First data point: life | µs, ms, s, min, h | 1000 h |
-| `I2` | Second data point: current | µA, mA, A, kA, MA | 6.1 A |
-| `T2` | Second data point: life | µs, ms, s, min, h | 2000 h |
-| `I3` | Current to evaluate | µA, mA, A, kA, MA | 5.2 A |
+| `I1` | First data point: current | µA, mA, A, kA, MA, nA | 6.6 A |
+| `T1` | First data point: life | µs, ms, s, min, h, d, wk | 1000 h |
+| `I2` | Second data point: current | µA, mA, A, kA, MA, nA | 6.1 A |
+| `T2` | Second data point: life | µs, ms, s, min, h, d, wk | 2000 h |
+| `I3` | Current to evaluate | µA, mA, A, kA, MA, nA | 5.2 A |
 | `n` | Fittings on the circuit |  | 60 |
 | `H` | Hours of operation per year |  | 4380 |
 
@@ -1873,9 +1873,9 @@ Outputs: `m` (Life exponent m); `T3` (Life at the evaluated current, h); `rt` (L
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Circuit current | µA, mA, A, kA, MA | 6.6 A |
+| `I` | Circuit current | µA, mA, A, kA, MA, nA | 6.6 A |
 | `L` | Series cable loop length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 4000 m |
-| `A` | Cable cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 6 mm² |
+| `A` | Cable cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 6 mm² |
 | `mat` | Conductor material | 1 = Copper; 2 = Aluminium | 1 |
 | `T` | Conductor temperature (°C) |  | 20 |
 
@@ -1885,7 +1885,7 @@ Outputs: `Rl` (Loop resistance, Ω); `Rk` (Per unit length, Ω/km); `Vd` (Voltag
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Circuit current | µA, mA, A, kA, MA | 6.6 A |
+| `I` | Circuit current | µA, mA, A, kA, MA, nA | 6.6 A |
 | `L` | Series cable loop length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 4000 m |
 | `P` | Lamp load on the circuit | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 3.176 kW |
 | `lim` | Allowed cable loss (% of lamp load) |  | 15 |
@@ -1903,7 +1903,7 @@ Outputs: `Amin` (Minimum cross-section, mm²); `Astd` (Standard size, mm²); `Pc
 | `Pl` | Lamp power per fitting | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 45 W |
 | `et` | Isolating transformer efficiency |  | 0.85 |
 | `Pm` | Transformer input power with the secondary open | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 10 W |
-| `I` | Circuit current | µA, mA, A, kA, MA | 6.6 A |
+| `I` | Circuit current | µA, mA, A, kA, MA, nA | 6.6 A |
 | `L` | Series cable loop length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 4000 m |
 | `R` | Series cable resistance | Ω/km, mΩ/m, Ω/m | 3.08 Ω/km |
 
@@ -1914,9 +1914,9 @@ Outputs: `P0` (Circuit load, all lamps working, kW); `Pf` (Circuit load with fai
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `U0` | Nominal voltage to earth | µV, mV, V, kV, MV, GV | 230 V |
-| `Ze` | External loop impedance Ze | mΩ, Ω, kΩ, MΩ, GΩ | 0.35 Ω |
-| `Zi` | Circuit R1 + R2 | mΩ, Ω, kΩ, MΩ, GΩ | 0.55 Ω |
-| `Ia` | Protective device operating current | µA, mA, A, kA, MA | 160 A |
+| `Ze` | External loop impedance Ze | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.35 Ω |
+| `Zi` | Circuit R1 + R2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.55 Ω |
+| `Ia` | Protective device operating current | µA, mA, A, kA, MA, nA | 160 A |
 
 Outputs: `Zs` (Loop impedance Zs, Ω); `If` (Earth fault current, A); `Zmax` (Maximum Zs for this device, Ω); `ratio` (Margin (If / Ia))
 
@@ -1943,7 +1943,7 @@ Outputs: `btu` (Heat load (BTU/h)); `tons` (Cooling (US refrigeration tons)); `a
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `D` | Rotor diameter | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 90 m |
-| `v` | Wind speed | m/s, km/h, mph, kn | 10 m/s |
+| `v` | Wind speed | m/s, km/h, mph, kn, ft/s | 10 m/s |
 | `cp` | Power coefficient Cp |  | 0.4 |
 | `rho` | Air density (kg/m³) |  | 1.225 |
 | `eff` | Drive-train and generator efficiency |  | 0.95 |
@@ -1956,8 +1956,8 @@ Outputs: `A` (Swept area, m²); `Pw` (Power in the wind, kW); `Pe` (Electrical o
 |---|---|---|---|
 | `Vin` | Input voltage (minimum) | µV, mV, V, kV, MV, GV | 12 V |
 | `Vz` | Zener voltage | µV, mV, V, kV, MV, GV | 5.1 V |
-| `IL` | Maximum load current | µA, mA, A, kA, MA | 20 mA |
-| `Iz` | Minimum zener current | µA, mA, A, kA, MA | 5 mA |
+| `IL` | Maximum load current | µA, mA, A, kA, MA, nA | 20 mA |
+| `Iz` | Minimum zener current | µA, mA, A, kA, MA, nA | 5 mA |
 
 Outputs: `Rs` (Series resistor, Ω); `Rstd` (Next lower E24 value, Ω); `Pr` (Resistor power, W); `Pz` (Zener power with the load removed, W)
 
@@ -1967,7 +1967,7 @@ Outputs: `Rs` (Series resistor, Ω); `Rstd` (Next lower E24 value, Ω); `Pr` (Re
 |---|---|---|---|
 | `Vin` | Drive voltage | µV, mV, V, kV, MV, GV | 5 V |
 | `Vbe` | Base-emitter voltage | µV, mV, V, kV, MV, GV | 0.7 V |
-| `Ic` | Collector current | µA, mA, A, kA, MA | 100 mA |
+| `Ic` | Collector current | µA, mA, A, kA, MA, nA | 100 mA |
 | `hfe` | Minimum current gain hFE |  | 100 |
 | `k` | Overdrive factor |  | 2 |
 
@@ -1977,9 +1977,9 @@ Outputs: `Ib` (Base current, mA); `Rb` (Base resistor, Ω); `Rstd` (Next lower E
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R1` | R1 (VCC to discharge) | mΩ, Ω, kΩ, MΩ, GΩ | 10 kΩ |
-| `R2` | R2 (discharge to threshold) | mΩ, Ω, kΩ, MΩ, GΩ | 47 kΩ |
-| `C` | Timing capacitor C | pF, nF, µF, F | 10 µF |
+| `R1` | R1 (VCC to discharge) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 kΩ |
+| `R2` | R2 (discharge to threshold) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 47 kΩ |
+| `C` | Timing capacitor C | pF, nF, µF, F, mF | 10 µF |
 
 Outputs: `f` (Frequency, Hz); `T` (Period, s); `Th` (Output high time, s); `Tl` (Output low time, s); `duty` (Duty cycle (%))
 
@@ -1999,8 +1999,8 @@ Outputs: `tja` (Total allowed θja); `tsa` (Heatsink to ambient θsa, at most (�
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ | 1 kΩ |
-| `C` | Capacitance | pF, nF, µF, F | 100 nF |
+| `R` | Resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 kΩ |
+| `C` | Capacitance | pF, nF, µF, F, mF | 100 nF |
 | `f` | Frequency of interest | Hz, kHz, MHz, GHz, THz, rad/s | 1000 Hz |
 | `type` | Filter type | 1 = Low-pass; 2 = High-pass | 1 |
 
@@ -2010,7 +2010,7 @@ Outputs: `fc` (Cutoff frequency (−3 dB), Hz); `g` (Gain at the frequency of in
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `In` | Motor rated current | µA, mA, A, kA, MA | 100 A |
+| `In` | Motor rated current | µA, mA, A, kA, MA, nA | 100 A |
 | `k` | Locked-rotor current ratio (ILR / In) |  | 6 |
 | `Tn` | Motor rated torque | N·m, kN·m, mN·m, kgf·m, lbf·ft, lbf·in, ozf·in | 500 N·m |
 | `kt` | Locked-rotor torque ratio (TLR / Tn) |  | 1.5 |
@@ -2024,7 +2024,7 @@ Outputs: `Id` (DOL starting current, A); `Iy` (Star starting line current, A); `
 |---|---|---|---|
 | `Cap` | Battery capacity | mAh, Ah, kAh, C, mC, kC | 100 Ah |
 | `fr` | Fraction of capacity to restore |  | 0.5 |
-| `Ic` | Charger current | µA, mA, A, kA, MA | 20 A |
+| `Ic` | Charger current | µA, mA, A, kA, MA, nA | 20 A |
 | `eta` | Charge efficiency |  | 0.85 |
 
 Outputs: `t` (Charge time, h); `Qc` (Charge delivered by the charger, Ah)
@@ -2043,8 +2043,8 @@ Outputs: `Q` (Flow (% of original)); `H` (Head or pressure (% of original)); `P2
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `R` | Measured resistance | mΩ, Ω, kΩ, MΩ, GΩ | 138.51 Ω |
-| `R0` | Resistance at 0 °C | mΩ, Ω, kΩ, MΩ, GΩ | 100 Ω |
+| `R` | Measured resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 138.51 Ω |
+| `R0` | Resistance at 0 °C | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 100 Ω |
 
 Outputs: `T` (Temperature (°C)); `S` (Sensitivity at this point (Ω/°C))
 
@@ -2052,9 +2052,9 @@ Outputs: `T` (Temperature (°C)); `S` (Sensitivity at this point (Ω/°C))
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `Ia` | Phase A current | µA, mA, A, kA, MA | 100 A |
-| `Ib` | Phase B current | µA, mA, A, kA, MA | 80 A |
-| `Ic` | Phase C current | µA, mA, A, kA, MA | 60 A |
+| `Ia` | Phase A current | µA, mA, A, kA, MA, nA | 100 A |
+| `Ib` | Phase B current | µA, mA, A, kA, MA, nA | 80 A |
+| `Ic` | Phase C current | µA, mA, A, kA, MA, nA | 60 A |
 
 Outputs: `In` (Neutral current, A); `unb` (Current unbalance (%))
 
@@ -2072,11 +2072,11 @@ Outputs: `avg` (Average line voltage, V); `vur` (Voltage unbalance (%))
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `I` | Load current | µA, mA, A, kA, MA | 50 A |
+| `I` | Load current | µA, mA, A, kA, MA, nA | 50 A |
 | `L` | One-way length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 50 m |
 | `mat` | Conductor material | 1 = Copper; 2 = Aluminium; 3 = Silver; 4 = Gold; 5 = Nickel; 6 = Nichrome; 7 = Custom (enter resistivity below) | 1 |
 | `sz` | Conductor size given as | 0 = Cross-section (area); 1 = AWG number; 2 = Wire diameter | 0 |
-| `A` | Conductor cross-section (used when size is given as area) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 10 mm² |
+| `A` | Conductor cross-section (used when size is given as area) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 10 mm² |
 | `awg` | AWG number (used when size is given as AWG; −1 = 00, −2 = 000, −3 = 0000) |  | 8 |
 | `D` | Wire diameter (used when size is given as diameter) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 3.264 mm |
 | `rhoC` | Custom resistivity at 20 °C (used when material is Custom) | Ω·m, Ω·cm | 1.7241e-8 Ω·m |
@@ -2105,7 +2105,7 @@ Outputs: `d` (Diameter, mm); `din` (Diameter (inches), in); `A` (Cross-section, 
 |---|---|---|---|
 | `phi` | Luminous flux (lm) |  | 3000 |
 | `E` | Illuminance (lux) |  |  |
-| `A` | Area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 20 m² |
+| `A` | Area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 20 m² |
 | `u` | Fraction of lumens reaching the surface |  | 1 |
 
 Outputs: `phi` (Luminous flux (lm)); `E` (Illuminance (lux)); `A` (Area, m²); `fc` (Illuminance (footcandles))
@@ -2146,7 +2146,7 @@ Outputs: `phi` (Luminous flux (lm)); `P` (Electrical power, W); `eta` (Luminous 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `E` | Target illuminance (lux) |  | 300 |
-| `A` | Area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 50 m² |
+| `A` | Area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 50 m² |
 | `eta` | Luminous efficacy (lm/W) |  | 100 |
 | `uf` | Utilisation factor |  | 0.6 |
 | `mf` | Maintenance factor |  | 0.8 |
@@ -2169,7 +2169,7 @@ Outputs: `I` (Luminous intensity (mcd)); `phi` (Luminous flux (lm)); `om` (Solid
 |---|---|---|---|
 | `P` | Electrical power | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 100 W |
 | `eta` | Luminous efficacy (lm/W) |  | 100 |
-| `A` | Area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 20 m² |
+| `A` | Area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 20 m² |
 | `uf` | Utilisation factor |  | 0.6 |
 | `mf` | Maintenance factor |  | 0.8 |
 
@@ -2230,25 +2230,6 @@ Outputs: `mag` (Resultant magnitude); `ang` (Resultant angle (degrees)); `re` (R
 | `x12` | Reading 12 |  |  |
 
 Outputs: `mean` (Mean (average)); `median` (Median); `mode` (Mode (smallest, if several)); `n` (Number of readings); `sum` (Sum); `min` (Smallest reading); `max` (Largest reading); `range` (Range (largest − smallest))
-
-### `standard-deviation`: Standard Deviation and Variance
-
-| Input key | Meaning | Unit or options | Default |
-|---|---|---|---|
-| `x1` | Reading 1 |  | 230.1 |
-| `x2` | Reading 2 |  | 229.8 |
-| `x3` | Reading 3 |  | 230.4 |
-| `x4` | Reading 4 |  | 229.8 |
-| `x5` | Reading 5 |  | 231 |
-| `x6` | Reading 6 |  | 230.2 |
-| `x7` | Reading 7 |  |  |
-| `x8` | Reading 8 |  |  |
-| `x9` | Reading 9 |  |  |
-| `x10` | Reading 10 |  |  |
-| `x11` | Reading 11 |  |  |
-| `x12` | Reading 12 |  |  |
-
-Outputs: `ssd` (Sample standard deviation (s, n − 1)); `psd` (Population standard deviation (σ, n)); `svar` (Sample variance (s²)); `pvar` (Population variance (σ²)); `mean` (Mean); `n` (Number of readings); `sem` (Standard error of the mean (s / √n)); `cv` (Coefficient of variation (s / |mean|, %))
 
 ### `quadratic-solver`: Quadratic Equation Solver
 
@@ -2313,11 +2294,11 @@ Outputs: `rd` (Rounded to the nearest (decimal places)); `up` (Rounded up (towar
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V1` | Voltage source V₁ | µV, mV, V, kV, MV, GV | 12 V |
-| `R1` | Series resistance R₁ of source 1 | mΩ, Ω, kΩ, MΩ, GΩ | 2 Ω |
+| `R1` | Series resistance R₁ of source 1 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 2 Ω |
 | `V2` | Voltage source V₂ | µV, mV, V, kV, MV, GV | 6 V |
-| `R2` | Series resistance R₂ of source 2 | mΩ, Ω, kΩ, MΩ, GΩ | 3 Ω |
-| `Is` | Current source Is into node N | µA, mA, A, kA, MA | 1 A |
-| `R3` | Load resistance R₃ | mΩ, Ω, kΩ, MΩ, GΩ | 6 Ω |
+| `R2` | Series resistance R₂ of source 2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 3 Ω |
+| `Is` | Current source Is into node N | µA, mA, A, kA, MA, nA | 1 A |
+| `R3` | Load resistance R₃ | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 6 Ω |
 
 Outputs: `Vl1` (Load voltage from V₁ alone (V₂ shorted, Is open), V); `Vl2` (Load voltage from V₂ alone (V₁ shorted, Is open), V); `Vl3` (Load voltage from Is alone (both voltage sources shorted), V); `VL` (Total load voltage (sum of the three), V); `IL` (Total load current, A); `P` (Load power P = V² / R₃ (true value), W); `Psum` (Sum of the three separate powers (not valid), W); `I1` (Current delivered by V₁, A); `I2` (Current delivered by V₂, A); `chk` (Check: difference from the direct node-voltage solution, V)
 
@@ -2326,9 +2307,9 @@ Outputs: `Vl1` (Load voltage from V₁ alone (V₂ shorted, Is open), V); `Vl2` 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `N` | Coil turns N |  | 500 |
-| `I` | Coil current I | µA, mA, A, kA, MA | 2 A |
+| `I` | Coil current I | µA, mA, A, kA, MA, nA | 2 A |
 | `lc` | Core mean path length lc | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 30 cm |
-| `Ac` | Core cross-section area Ac | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 4 cm² |
+| `Ac` | Core cross-section area Ac | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 4 cm² |
 | `mur` | Core relative permeability μr |  | 2000 |
 | `lg` | Air gap length lg | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 1 mm |
 | `kf` | Gap area factor for fringing |  | 1 |
@@ -2342,10 +2323,10 @@ Outputs: `Rc` (Core reluctance (A/Wb)); `Rg` (Gap reluctance (A/Wb)); `Rt` (Tota
 | `typ` | Find B from | 1 = Flux and area (B = Φ / A); 2 = Field strength H and permeability (B = μ₀ μr H); 3 = Coil or solenoid turns, current and length; 4 = Long straight conductor, current and distance | 1 |
 | `mur` | Relative permeability μr of the medium |  | 1 |
 | `phi` | Flux Φ (Wb) (case 1) |  | 0.0004 |
-| `A` | Cross-section area A | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 4 cm² |
+| `A` | Cross-section area A | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 4 cm² |
 | `H` | Field strength H (A/m) (case 2) |  | 5000 |
 | `Nt` | Turns N (case 3) |  | 500 |
-| `I` | Current I (cases 3 and 4) | µA, mA, A, kA, MA | 2 A |
+| `I` | Current I (cases 3 and 4) | µA, mA, A, kA, MA, nA | 2 A |
 | `l` | Coil length l (case 3) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 30 cm |
 | `r` | Distance r from the conductor axis (case 4) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 10 cm |
 
@@ -2358,14 +2339,14 @@ Outputs: `B` (Flux density B (T)); `G` (Flux density B (gauss)); `Hf` (Field str
 | `mode` | Case to solve | 1 = Conductor moving in a field: e = B l v sin θ; 2 = Coil with changing flux: e = N ΔΦ / Δt; 3 = Coil rotating in a uniform field: Em = N B A ω | 1 |
 | `Bm` | Flux density B (conductor and rotating coil) |  | 0.5 |
 | `l` | Active conductor length l (first case) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 0.4 m |
-| `v` | Conductor speed v (first case) | m/s, km/h, mph, kn | 10 m/s |
+| `v` | Conductor speed v (first case) | m/s, km/h, mph, kn, ft/s | 10 m/s |
 | `th` | Angle θ between velocity and field (first case) |  | 90 |
-| `R` | Circuit resistance R (first case) | mΩ, Ω, kΩ, MΩ, GΩ | 2 Ω |
+| `R` | Circuit resistance R (first case) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 2 Ω |
 | `N` | Coil turns N (second and third case) |  | 100 |
 | `B1` | Initial flux density B1 (second case) |  | 0 |
 | `B2` | Final flux density B2 (second case) |  | 0.8 |
-| `A` | Coil area A (second and third case) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 50 cm² |
-| `dt` | Time interval Δt (second case) | µs, ms, s, min, h | 20 ms |
+| `A` | Coil area A (second and third case) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 50 cm² |
+| `dt` | Time interval Δt (second case) | µs, ms, s, min, h, d, wk | 20 ms |
 | `rpm` | Rotation speed (third case) | rpm | 1500 rpm |
 | `al` | Coil angle from the neutral plane (third case) |  | 90 |
 
@@ -2384,11 +2365,11 @@ Outputs: `e` (Induced EMF (V): moving conductor, average of the interval, or ins
 | `T` | Series turns per phase T (first choice) |  | 48 |
 | `conn` | Winding connection | 1 = Star (line voltage = √3 × phase); 2 = Delta (line voltage = phase) | 1 |
 | `VL` | Rated terminal line voltage (second choice) | µV, mV, V, kV, MV, GV | 6600 V |
-| `IL` | Load line current (second choice) | µA, mA, A, kA, MA | 100 A |
+| `IL` | Load line current (second choice) | µA, mA, A, kA, MA, nA | 100 A |
 | `pf` | Load power factor (second choice) |  | 0.8 |
 | `lead` | Load power factor type | 0 = Lagging (inductive); 1 = Leading (capacitive) | 0 |
-| `Ra` | Armature resistance Ra per phase (second choice) | mΩ, Ω, kΩ, MΩ, GΩ | 1 Ω |
-| `Xs` | Synchronous reactance Xs per phase (second choice) | mΩ, Ω, kΩ, MΩ, GΩ | 20 Ω |
+| `Ra` | Armature resistance Ra per phase (second choice) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 Ω |
+| `Xs` | Synchronous reactance Xs per phase (second choice) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 20 Ω |
 
 Outputs: `f` (Frequency f = poles × speed / 120, Hz); `Ns` (Total slots on the stator); `gam` (Slot angle γ (electrical degrees)); `al` (Short-pitch (chording) angle α (electrical degrees)); `Kp` (Pitch factor Kp = cos (α / 2)); `Kd` (Distribution factor Kd = sin (q γ / 2) / (q sin (γ / 2))); `Kw` (Winding factor Kp × Kd); `Ei` (EMF per phase with Kp = Kd = 1: 4.44 f Φ T, V); `Eph` (Generated EMF per phase E = 4.44 Kp Kd f Φ T, V); `El` (Generated EMF, line to line, V); `Vph` (Terminal voltage per phase, V); `Iph` (Armature current per phase, A); `dR` (Resistance drop Ia Ra per phase, V); `dX` (Reactance drop Ia Xs per phase, V); `E0` (No-load EMF per phase E0, V); `E0l` (No-load EMF, line to line, V); `reg` (Voltage regulation (E0 − V) / V (%)); `dl` (Angle of E0 ahead of the terminal voltage (degrees)); `S` (Output apparent power, kVA); `P` (Output real power, kW)
 
@@ -2402,8 +2383,8 @@ Outputs: `f` (Frequency f = poles × speed / 120, Hz); `Ns` (Total slots on the 
 | `ma` | Amplitude modulation index ma |  | 0.8 |
 | `fc` | Carrier (switching) frequency fc | Hz, kHz, MHz, GHz, THz, rad/s | 1950 Hz |
 | `f1` | Output (fundamental) frequency f1 | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
-| `R` | Load resistance per phase R | mΩ, Ω, kΩ, MΩ, GΩ | 5 Ω |
-| `L` | Load inductance per phase L | µH, mH, H | 10 mH |
+| `R` | Load resistance per phase R | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 5 Ω |
+| `L` | Load inductance per phase L | µH, mH, H, nH | 10 mH |
 
 Outputs: `mf` (Frequency modulation ratio mf = fc / f1); `lim` (Largest ma in the linear range); `V1pk` (Fundamental output voltage, peak (one phase to the load neutral for a three-phase bridge), V); `V1` (Fundamental output voltage, RMS (same voltage), V); `VLL` (Fundamental line-to-line voltage, RMS (three-phase bridge), V); `Vmax` (Fundamental RMS at the end of the linear range (line to line for a three-phase bridge), V); `h1` (Harmonic at mf, as % of the fundamental); `h2` (Harmonic at mf ± 2 (each of the two), as % of the fundamental); `h3` (Harmonic at 2mf ± 1 (each of the two), as % of the fundamental); `h4` (Harmonic at 2mf ± 3 (each of the two), as % of the fundamental); `h5` (Harmonic at 3mf, as % of the fundamental); `h6` (Harmonic at 3mf ± 2 (each of the two), as % of the fundamental); `thd` (Voltage distortion of the listed carrier groups, as % of the fundamental); `Z1` (Load impedance at the fundamental |R + j 2π f1 L|, Ω); `phi` (Load angle at the fundamental (degrees)); `I1` (Fundamental load current, RMS per phase, A); `Ih` (Load current of the listed carrier groups, RMS per phase, A); `It` (Total load current, RMS per phase (fundamental plus listed groups), A); `P` (Load power R I² (all phases) from the total current, W)
 
@@ -2416,7 +2397,7 @@ Outputs: `mf` (Frequency modulation ratio mf = fc / f1); `lim` (Largest ma in th
 | `wn` | Natural frequency ωn in rad/s (first choice) |  | 10 |
 | `K` | DC gain K (first choice) |  | 1 |
 | `OS` | Percent overshoot (second choice) |  | 16.3 |
-| `tp` | Peak time (second choice) | µs, ms, s, min, h | 0.363 s |
+| `tp` | Peak time (second choice) | µs, ms, s, min, h, d, wk | 0.363 s |
 | `a1` | Denominator coefficient a1 of s (third choice) |  | 10 |
 | `a0` | Denominator constant a0 (third choice) |  | 100 |
 | `b0` | Numerator b0 (third choice) |  | 100 |
@@ -2463,8 +2444,8 @@ Outputs: `M` (Motor contactor M (rung 1 output): 1 on, 0 off); `EN` (Timer rung 
 | `f` | Supply frequency | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
 | `pf` | Power factor |  | 0.9 |
 | `lead` | Power factor type | 1 = Leading (over-excited, supplies reactive power); 0 = Lagging (under-excited, takes reactive power) | 1 |
-| `Ra` | Armature resistance Ra per phase | mΩ, Ω, kΩ, MΩ, GΩ | 1 Ω |
-| `Xs` | Synchronous reactance Xs per phase | mΩ, Ω, kΩ, MΩ, GΩ | 25 Ω |
+| `Ra` | Armature resistance Ra per phase | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 Ω |
+| `Xs` | Synchronous reactance Xs per phase | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 25 Ω |
 
 Outputs: `Ns` (Synchronous speed Ns = 120 f / poles, rpm); `Vph` (Terminal voltage per phase, V); `Ia` (Line (armature) current, A); `S` (Apparent power taken, kVA); `Q` (Reactive power (positive taken, negative supplied), kVAR); `Eb` (Back EMF (excitation voltage) per phase, V); `Ebl` (Back EMF, line to line equivalent (√3 × per phase), V); `ratio` (Back EMF / terminal voltage); `dl` (Load angle δ (back EMF behind the terminal voltage, degrees)); `Pcu` (Armature copper loss, kW); `Pd` (Developed (air-gap) power, kW); `T` (Developed torque, N·m); `Pmax` (Pull-out (maximum developed) power at this excitation, kW); `dmax` (Load angle at pull-out (degrees)); `marg` (Pull-out power / present developed power)
 
@@ -2493,9 +2474,9 @@ Outputs: `dang` (Phase displacement difference between the units (°)); `dz` (Im
 | `S` | Transformer rating | VA, kVA, MVA | 1000 kVA |
 | `V` | Voltage of the winding being energised (L-L) | µV, mV, V, kV, MV, GV | 11000 V |
 | `k` | Inrush multiple of rated current (k) |  | 10 |
-| `tau` | Decay time constant | µs, ms, s, min, h | 0.5 s |
-| `t` | Time after energising to check | µs, ms, s, min, h | 1 s |
-| `Iset` | Instantaneous overcurrent setting on this winding | µA, mA, A, kA, MA | 600 A |
+| `tau` | Decay time constant | µs, ms, s, min, h, d, wk | 0.5 s |
+| `t` | Time after energising to check | µs, ms, s, min, h, d, wk | 1 s |
+| `Iset` | Instantaneous overcurrent setting on this winding | µA, mA, A, kA, MA, nA | 600 A |
 
 Outputs: `In` (Rated current of the winding, A); `Irp` (Rated peak current (rated current × √2), A); `Ipk` (Peak inrush current (k × rated current), A); `r` (Peak inrush as a multiple of the rated peak); `tr` (Time for the peak to fall to the rated peak, s); `Ipt` (Peak inrush remaining after the chosen time, A); `m` (Setting as a multiple of the peak inrush); `mn` (Setting as a multiple of rated current)
 
@@ -2521,9 +2502,9 @@ Outputs: `P` (Total real power, kW); `Q` (Reactive power (positive lagging, nega
 | `Vs` | Supply voltage, RMS | µV, mV, V, kV, MV, GV | 230 V |
 | `f` | Supply frequency | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
 | `alpha` | Firing angle α (degrees) |  | 30 |
-| `R` | Load resistance | mΩ, Ω, kΩ, MΩ, GΩ | 10 Ω |
+| `R` | Load resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 Ω |
 | `E` | Load counter-EMF, R-L-E circuits (V) | µV, mV, V, kV, MV, GV | 0 V |
-| `Ls` | Source inductance per phase, optional | µH, mH, H |  mH |
+| `Ls` | Source inductance per phase, optional | µH, mH, H, nH |  mH |
 
 Outputs: `Vd0` (Maximum average output (α = 0, no overlap), V); `Vdc` (Average output voltage, V); `rat` (Average output as a percentage of the maximum); `Vro` (RMS output voltage (ideal, no overlap), V); `fr` (Output ripple frequency, Hz); `Id` (Average load current, A); `Pw` (Real power at the converter (negative when returned to the supply), kW); `S` (Apparent power at the AC side, kVA); `Q1` (Fundamental reactive power (always lagging for a firing delay), kVAR); `PF` (Power factor P / S (negative when power returns to the supply)); `DPF` (Displacement power factor cos φ1); `Isrc` (RMS supply current per line (or phase), A); `I1` (Fundamental RMS supply current, A); `THD` (Supply current distortion, total including any DC component (%)); `mu` (Overlap angle μ (degrees)); `gamma` (Extinction angle γ = 180° − α − μ in inverter operation (degrees)); `dV` (Average voltage lost to overlap, V); `IavT` (Average current per thyristor, A); `PIV` (Peak reverse voltage per thyristor, V)
 
@@ -2534,16 +2515,16 @@ Outputs: `Vd0` (Maximum average output (α = 0, no overlap), V); `Vdc` (Average 
 | `tp` | Converter type | 0 = Buck (step-down); 1 = Boost (step-up); 2 = Buck-boost (inverting, output magnitude) | 0 |
 | `Vin` | Input voltage | µV, mV, V, kV, MV, GV | 48 V |
 | `Vout` | Output voltage, magnitude | µV, mV, V, kV, MV, GV | 12 V |
-| `Iout` | Output (load) current | µA, mA, A, kA, MA | 5 A |
+| `Iout` | Output (load) current | µA, mA, A, kA, MA, nA | 5 A |
 | `fsw` | Switching frequency | Hz, kHz, MHz, GHz, THz, rad/s | 100 kHz |
 | `rl` | Inductor ripple current, % of its average current |  | 30 |
-| `L` | Inductor you have, optional | µH, mH, H |  µH |
+| `L` | Inductor you have, optional | µH, mH, H, nH |  µH |
 | `dV` | Output voltage ripple target, % of output |  | 1 |
-| `C` | Output capacitor you have, optional | pF, nF, µF, F |  µF |
-| `ESR` | Output capacitor ESR | mΩ, Ω, kΩ, MΩ, GΩ | 0 mΩ |
-| `Rds` | Switch on-resistance | mΩ, Ω, kΩ, MΩ, GΩ | 0 mΩ |
+| `C` | Output capacitor you have, optional | pF, nF, µF, F, mF |  µF |
+| `ESR` | Output capacitor ESR | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0 mΩ |
+| `Rds` | Switch on-resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0 mΩ |
 | `Vf` | Diode forward drop (V) | µV, mV, V, kV, MV, GV | 0 V |
-| `DCR` | Inductor winding resistance | mΩ, Ω, kΩ, MΩ, GΩ | 0 mΩ |
+| `DCR` | Inductor winding resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0 mΩ |
 
 Outputs: `D` (Duty cycle D); `IL` (Average inductor current, A); `dI` (Inductor ripple current (peak to peak), A); `Ipk` (Peak inductor and switch current, A); `ILrms` (RMS inductor current, A); `L` (Inductance used, µH); `Lcrit` (Critical inductance (current just reaches zero), µH); `Cm` (Output capacitance needed for the ripple target (ESR not included), µF); `Vrip` (Output ripple, peak to peak (capacitance plus ESR), V); `Isw` (Average switch current, A); `Iswr` (RMS switch current, A); `Id` (Average diode current, A); `Vst` (Voltage across the switch and diode when off, V); `Psw` (Switch conduction loss, W); `Pd` (Diode conduction loss, W); `PL` (Inductor winding loss, W); `Pl` (Total of these three losses, W); `Iin` (Average input current, A); `eta` (Efficiency from these losses (%))
 
@@ -2552,19 +2533,19 @@ Outputs: `D` (Duty cycle D); `IL` (Average inductor current, A); `dI` (Inductor 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Switched (off-state) voltage | µV, mV, V, kV, MV, GV | 48 V |
-| `I` | On-state current | µA, mA, A, kA, MA | 10 A |
+| `I` | On-state current | µA, mA, A, kA, MA, nA | 10 A |
 | `D` | Duty cycle D (fraction of the period the switch is on) |  | 0.5 |
 | `fsw` | Switching frequency | Hz, kHz, MHz, GHz, THz, rad/s | 100 kHz |
 | `Vg` | Gate drive voltage | µV, mV, V, kV, MV, GV | 10 V |
-| `RdsA` | Device A: on-resistance Rds(on) | mΩ, Ω, kΩ, MΩ, GΩ | 10 mΩ |
+| `RdsA` | Device A: on-resistance Rds(on) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 mΩ |
 | `trA` | Device A: rise time tr (ns) |  | 20 |
 | `tfA` | Device A: fall time tf (ns) |  | 20 |
 | `QgA` | Device A: total gate charge Qg | nC, µC, mC, C, e | 50 nC |
-| `RdsB` | Device B: on-resistance Rds(on) | mΩ, Ω, kΩ, MΩ, GΩ | 4 mΩ |
+| `RdsB` | Device B: on-resistance Rds(on) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 4 mΩ |
 | `trB` | Device B: rise time tr (ns) |  | 35 |
 | `tfB` | Device B: fall time tf (ns) |  | 30 |
 | `QgB` | Device B: total gate charge Qg | nC, µC, mC, C, e | 140 nC |
-| `RdsC` | Device C (optional): on-resistance Rds(on) | mΩ, Ω, kΩ, MΩ, GΩ |  mΩ |
+| `RdsC` | Device C (optional): on-resistance Rds(on) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ |  mΩ |
 | `trC` | Device C (optional): rise time tr (ns) |  |  |
 | `tfC` | Device C (optional): fall time tf (ns) |  |  |
 | `QgC` | Device C (optional): total gate charge Qg | nC, µC, mC, C, e |  nC |
@@ -2579,7 +2560,7 @@ Outputs: `PcA` (Device A: conduction loss, W); `PswA` (Device A: switching loss,
 | `df` | Demand factor (used when no measured maximum demand is entered) |  | 0.7 |
 | `mdm` | Measured maximum demand (optional) | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP |  kW |
 | `E` | Energy used in the period | µJ, mJ, J, kJ, MJ, kcal, BTU, Wh, kWh, MWh, eV, keV, MeV, cal, GeV | 168000 kWh |
-| `T` | Length of the period | µs, ms, s, min, h | 720 h |
+| `T` | Length of the period | µs, ms, s, min, h, d, wk | 720 h |
 | `Ps` | Sum of the individual maximum demands (optional) | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 420 kW |
 
 Outputs: `md` (Maximum demand, kW); `dfo` (Demand factor (maximum demand / connected load)); `pavg` (Average demand (energy / hours), kW); `lf` (Load factor (average / maximum demand)); `lfp` (Load factor (%)); `gap` (Peak above the average (maximum − average demand), kW); `emax` (Energy at the maximum demand for the whole period, kWh); `unused` (Share of that energy not used (%)); `dvf` (Diversity factor (sum of individual maxima / group maximum))
@@ -2646,10 +2627,10 @@ Outputs: `a0` (DC (average) value a0); `rms` (RMS value); `acrms` (AC RMS value 
 | `V2` | Rated voltage, open-circuit (LV) side | µV, mV, V, kV, MV, GV | 433 V |
 | `ph` | Phases | 3 = Three-phase (line values, total power); 1 = Single-phase | 3 |
 | `V0` | Open-circuit test voltage V₀ | µV, mV, V, kV, MV, GV | 433 V |
-| `I0` | Open-circuit test current I₀ | µA, mA, A, kA, MA | 6.5 A |
+| `I0` | Open-circuit test current I₀ | µA, mA, A, kA, MA, nA | 6.5 A |
 | `P0` | Open-circuit test power P₀ | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 1100 W |
 | `Vsc` | Short-circuit test voltage Vsc | µV, mV, V, kV, MV, GV | 475 V |
-| `Isc` | Short-circuit test current Isc | µA, mA, A, kA, MA | 26.24 A |
+| `Isc` | Short-circuit test current Isc | µA, mA, A, kA, MA, nA | 26.24 A |
 | `Psc` | Short-circuit test power Psc | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 5200 W |
 | `xp` | Load for regulation and efficiency (% of rated) |  | 75 |
 | `pf` | Load power factor |  | 0.8 |
@@ -2697,12 +2678,12 @@ Outputs: `it` (Iterations to converge); `V2` (Bus 2 voltage |V2| (pu)); `a2` (Bu
 | `S2` | Negative-sequence magnitude |V2| |  | 12 |
 | `G2` | Negative-sequence angle (degrees) |  | -40 |
 | `Vll` | System line-to-line voltage at the fault (fault currents) | µV, mV, V, kV, MV, GV | 400 V |
-| `R1` | Positive-sequence resistance R1 | mΩ, Ω, kΩ, MΩ, GΩ | 0.02 Ω |
-| `X1` | Positive-sequence reactance X1 | mΩ, Ω, kΩ, MΩ, GΩ | 0.08 Ω |
-| `R2` | Negative-sequence resistance R2 | mΩ, Ω, kΩ, MΩ, GΩ | 0.02 Ω |
-| `X2` | Negative-sequence reactance X2 | mΩ, Ω, kΩ, MΩ, GΩ | 0.08 Ω |
-| `R0` | Zero-sequence resistance R0 | mΩ, Ω, kΩ, MΩ, GΩ | 0.06 Ω |
-| `X0` | Zero-sequence reactance X0 | mΩ, Ω, kΩ, MΩ, GΩ | 0.2 Ω |
+| `R1` | Positive-sequence resistance R1 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.02 Ω |
+| `X1` | Positive-sequence reactance X1 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.08 Ω |
+| `R2` | Negative-sequence resistance R2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.02 Ω |
+| `X2` | Negative-sequence reactance X2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.08 Ω |
+| `R0` | Zero-sequence resistance R0 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.06 Ω |
+| `X0` | Zero-sequence reactance X0 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.2 Ω |
 
 Outputs: `M0` (Zero-sequence |V0|); `A0` (Zero-sequence angle (degrees)); `M1` (Positive-sequence |V1|); `A1` (Positive-sequence angle (degrees)); `M2` (Negative-sequence |V2|); `A2` (Negative-sequence angle (degrees)); `u2` (Negative-sequence unbalance |V2| ÷ |V1| (%)); `u0` (Zero-sequence unbalance |V0| ÷ |V1| (%)); `Pma` (Phase a magnitude (rebuilt)); `Paa` (Phase a angle (degrees)); `Pmb` (Phase b magnitude (rebuilt)); `Pab` (Phase b angle (degrees)); `Pmc` (Phase c magnitude (rebuilt)); `Pac` (Phase c angle (degrees)); `err` (Round-trip check: largest phasor difference after rebuilding); `If3` (Three-phase fault current, kA); `Islg` (Single line-to-ground fault current (phase a), kA); `Ill` (Line-to-line fault current (phases b-c), kA); `Illgb` (Double line-to-ground fault, phase b current, kA); `Illgc` (Double line-to-ground fault, phase c current, kA); `Illgn` (Double line-to-ground fault, earth return current 3 I0, kA)
 
@@ -2712,12 +2693,12 @@ Outputs: `M0` (Zero-sequence |V0|); `A0` (Zero-sequence angle (degrees)); `M1` (
 |---|---|---|---|
 | `mode` | Circuit given as | 0 = A source, series R1, shunt R2 and series R3 (divider feeding the load); 1 = Measured open-circuit voltage and short-circuit current | 0 |
 | `Vs` | Source voltage Vs (divider circuit) | µV, mV, V, kV, MV, GV | 12 V |
-| `R1` | Series resistor R1 (from the source) | mΩ, Ω, kΩ, MΩ, GΩ | 4 Ω |
-| `R2` | Shunt resistor R2 (to the common line) | mΩ, Ω, kΩ, MΩ, GΩ | 12 Ω |
-| `R3` | Series resistor R3 (to the load terminals) | mΩ, Ω, kΩ, MΩ, GΩ | 2 Ω |
+| `R1` | Series resistor R1 (from the source) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 4 Ω |
+| `R2` | Shunt resistor R2 (to the common line) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 12 Ω |
+| `R3` | Series resistor R3 (to the load terminals) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 2 Ω |
 | `Voc` | Open-circuit voltage Voc (measured) | µV, mV, V, kV, MV, GV |  V |
-| `Isc` | Short-circuit current Isc (measured) | µA, mA, A, kA, MA |  A |
-| `RL` | Load resistance RL | mΩ, Ω, kΩ, MΩ, GΩ | 10 Ω |
+| `Isc` | Short-circuit current Isc (measured) | µA, mA, A, kA, MA, nA |  A |
+| `RL` | Load resistance RL | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 Ω |
 
 Outputs: `Vth` (Thevenin voltage Vth, V); `Rth` (Thevenin resistance Rth, Ω); `In` (Norton current IN, A); `IL` (Load current, A); `VL` (Load voltage, V); `PL` (Load power, W); `Pm` (Maximum power the terminals can deliver, W); `eta` (Share of the equivalent source power reaching the load (%))
 
@@ -2738,16 +2719,16 @@ Outputs: `a` (Line voltage ratio VH / VL); `n` (Turns ratio N1 / N2 (winding vol
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `curve` | Relay curve (IEC 60255-151) | 0 = Standard inverse (SI): k = 0.14, α = 0.02; 1 = Very inverse (VI): k = 13.5, α = 1; 2 = Extremely inverse (EI): k = 80, α = 2; 3 = Long-time inverse (LTI): k = 120, α = 1 | 0 |
-| `IL` | Maximum load current IL | µA, mA, A, kA, MA | 200 A |
-| `ctp` | CT primary rating | µA, mA, A, kA, MA | 300 A |
+| `IL` | Maximum load current IL | µA, mA, A, kA, MA, nA | 200 A |
+| `ctp` | CT primary rating | µA, mA, A, kA, MA, nA | 300 A |
 | `cts` | CT secondary rating | 1 = 1 A; 5 = 5 A | 1 |
 | `kpu` | Pick-up factor over load current |  | 1.3 |
-| `Ifmax` | Maximum fault current at the relay | µA, mA, A, kA, MA | 4000 A |
-| `Ifmin` | Minimum fault current at the end of the protected zone | µA, mA, A, kA, MA | 1200 A |
-| `tt` | Required operating time at the maximum fault | µs, ms, s, min, h | 0.4 s |
+| `Ifmax` | Maximum fault current at the relay | µA, mA, A, kA, MA, nA | 4000 A |
+| `Ifmin` | Minimum fault current at the end of the protected zone | µA, mA, A, kA, MA, nA | 1200 A |
+| `tt` | Required operating time at the maximum fault | µs, ms, s, min, h, d, wk | 0.4 s |
 | `tstep` | Relay TMS step (smallest increment) |  | 0.025 |
 | `tmax` | Relay maximum TMS |  | 1.5 |
-| `Ifd` | Fault current at the next device downstream (for the high-set) | µA, mA, A, kA, MA | 2500 A |
+| `Ifd` | Fault current at the next device downstream (for the high-set) | µA, mA, A, kA, MA, nA | 2500 A |
 | `ki` | High-set factor over the downstream fault |  | 1.3 |
 
 Outputs: `Is` (Pick-up current Is (primary), A); `Iss` (Pick-up at the relay (CT secondary), A); `plug` (Plug setting (% of CT rating)); `M` (Plug setting multiplier at the maximum fault, Ifmax / Is); `TMS` (Time multiplier setting needed (exact)); `TMSs` (TMS to set (rounded up to the relay step)); `tset` (Operating time at the maximum fault with that TMS, s); `tdiff` (Achieved time minus required time (negative = too fast), s); `Mmin` (Sensitivity at the minimum fault, Ifmin / Is); `tmin` (Operating time at the minimum fault, s); `Ihs` (High-set (instantaneous) pick-up (primary), A); `Ihss` (High-set pick-up at the relay (CT secondary), A)
@@ -2757,13 +2738,13 @@ Outputs: `Is` (Pick-up current Is (primary), A); `Iss` (Pick-up at the relay (CT
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `cd` | Downstream relay curve (IEC 60255-151) | 0 = Standard inverse (SI): k = 0.14, α = 0.02; 1 = Very inverse (VI): k = 13.5, α = 1; 2 = Extremely inverse (EI): k = 80, α = 2; 3 = Long-time inverse (LTI): k = 120, α = 1 | 0 |
-| `Isd` | Downstream relay pick-up Is | µA, mA, A, kA, MA | 200 A |
+| `Isd` | Downstream relay pick-up Is | µA, mA, A, kA, MA, nA | 200 A |
 | `TMSd` | Downstream relay TMS |  | 0.1 |
 | `cu` | Upstream relay curve (IEC 60255-151) | 0 = Standard inverse (SI): k = 0.14, α = 0.02; 1 = Very inverse (VI): k = 13.5, α = 1; 2 = Extremely inverse (EI): k = 80, α = 2; 3 = Long-time inverse (LTI): k = 120, α = 1 | 0 |
-| `Isu` | Upstream relay pick-up Is | µA, mA, A, kA, MA | 300 A |
-| `If` | Fault current through both relays (grading fault) | µA, mA, A, kA, MA | 4000 A |
-| `Ifl` | Lower fault current to check | µA, mA, A, kA, MA | 1000 A |
-| `tm` | Grading margin (coordination time interval) | µs, ms, s, min, h | 0.4 s |
+| `Isu` | Upstream relay pick-up Is | µA, mA, A, kA, MA, nA | 300 A |
+| `If` | Fault current through both relays (grading fault) | µA, mA, A, kA, MA, nA | 4000 A |
+| `Ifl` | Lower fault current to check | µA, mA, A, kA, MA, nA | 1000 A |
+| `tm` | Grading margin (coordination time interval) | µs, ms, s, min, h, d, wk | 0.4 s |
 
 Outputs: `Md` (Downstream plug setting multiplier, If / Isd); `td` (Downstream operating time at the grading fault, s); `treq` (Upstream time required (downstream time + margin), s); `Mu` (Upstream plug setting multiplier, If / Isu); `TMSu` (Upstream TMS needed (exact)); `TMSus` (Upstream TMS to set (next 0.025 above)); `tu` (Upstream operating time with that TMS, s); `marg` (Margin you get at the grading fault, s); `Mdl` (Downstream multiplier at the lower fault, Ifl / Isd); `tdl` (Downstream operating time at the lower fault, s); `Mul` (Upstream multiplier at the lower fault, Ifl / Isu); `tul` (Upstream operating time at the lower fault, s); `margl` (Margin you get at the lower fault, s)
 
@@ -2774,18 +2755,18 @@ Outputs: `Md` (Downstream plug setting multiplier, If / Isd); `td` (Downstream o
 | `Is` | CT rated secondary current | 1 = 1 A; 5 = 5 A | 5 |
 | `Sn` | CT rated burden Sn | VA, kVA, MVA | 30 VA |
 | `ALF` | Rated accuracy limit factor (ALF) |  | 20 |
-| `Rct` | CT secondary winding resistance Rct | mΩ, Ω, kΩ, MΩ, GΩ | 0.2 Ω |
+| `Rct` | CT secondary winding resistance Rct | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.2 Ω |
 | `L` | Lead cable length (one way) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 50 m |
-| `A` | Lead cable conductor cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 2.5 mm² |
+| `A` | Lead cable conductor cross-section | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 2.5 mm² |
 | `rho` | Resistivity at 20 °C (Ω·mm²/m) |  | 0.017241 |
 | `T` | Lead cable temperature (°C) |  | 20 |
 | `alpha` | Temperature coefficient (per °C) |  | 0.00393 |
 | `conn` | Lead connection | 2 = Out and back: single-phase, phase-to-phase or earth fault (2 × length); 1 = Balanced three-phase star fault with a common return (1 × length) | 2 |
 | `Srelay` | Relay burden at rated current | VA, kVA, MVA | 2 VA |
 | `Smeter` | Meter or other series burden at rated current | VA, kVA, MVA | 1 VA |
-| `Rc` | Contact and terminal resistance | mΩ, Ω, kΩ, MΩ, GΩ | 0.05 Ω |
-| `Ifmax` | Maximum fault current (primary) | µA, mA, A, kA, MA | 4000 A |
-| `Ip` | CT primary rating | µA, mA, A, kA, MA | 400 A |
+| `Rc` | Contact and terminal resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.05 Ω |
+| `Ifmax` | Maximum fault current (primary) | µA, mA, A, kA, MA, nA | 4000 A |
+| `Ip` | CT primary rating | µA, mA, A, kA, MA, nA | 400 A |
 
 Outputs: `RL` (Lead loop resistance, Ω); `Rr` (Relay burden as resistance, Ω); `Rm` (Meter burden as resistance, Ω); `Rt` (Total external burden (resistance), Ω); `S` (Total external burden, VA); `use` (Share of the rated burden used (%)); `Smar` (Margin to the rated burden, VA); `Sct` (CT internal burden, Is² × Rct, VA); `ALFa` (Actual accuracy limit factor at this burden); `ALFr` (Accuracy limit factor the fault needs, Ifmax / Ip); `ALFm` (Ratio of actual to needed (above 1 is a margin)); `Rmax` (Lead resistance left at the rated burden, Ω); `Lmax` (Longest lead cable (one way) at the rated burden, m)
 
@@ -2794,12 +2775,12 @@ Outputs: `RL` (Lead loop resistance, Ω); `Rr` (Relay burden as resistance, Ω);
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `mat` | Busbar material | 1 = Copper (ρ 0.017241 Ω·mm²/m, 8960 kg/m³); 2 = Aluminium (ρ 0.02826 Ω·mm²/m, 2700 kg/m³) | 1 |
-| `I` | Load current per phase | µA, mA, A, kA, MA | 2000 A |
+| `I` | Load current per phase | µA, mA, A, kA, MA, nA | 2000 A |
 | `J` | Design current density J (A/mm²) |  | 1.2 |
 | `w` | Bar width | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 100 mm |
 | `th` | Bar thickness | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 10 mm |
-| `Isc` | Fault current through the busbar | µA, mA, A, kA, MA | 40 kA |
-| `tsc` | Fault duration | µs, ms, s, min, h | 0.5 s |
+| `Isc` | Fault current through the busbar | µA, mA, A, kA, MA, nA | 40 kA |
+| `tsc` | Fault duration | µs, ms, s, min, h, d, wk | 0.5 s |
 | `k` | Material constant k (A·√s/mm²) |  | 115 |
 | `T` | Working temperature (°C) |  | 65 |
 
@@ -2812,7 +2793,7 @@ Outputs: `Areq` (Cross-section the load needs, I / J, mm²); `Ab` (Area of one b
 | `wave` | Waveform | 1 = Sine wave; 2 = Square wave (symmetrical, ± peak); 3 = Triangle wave (symmetrical, ± peak); 4 = Full-wave rectified sine; 5 = Half-wave rectified sine | 1 |
 | `given` | Value you know | 1 = Peak value; 2 = RMS value; 3 = Average value (mean of the absolute value) | 1 |
 | `X` | Voltage (or current) value | µV, mV, V, kV, MV, GV | 325 V |
-| `R` | Load resistance | mΩ, Ω, kΩ, MΩ, GΩ | 10 Ω |
+| `R` | Load resistance | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 Ω |
 
 Outputs: `Vp` (Peak value, V); `Vrms` (RMS value (the equivalent DC value), V); `Vavg` (Average value (mean of the absolute value), V); `ff` (Form factor (RMS / average)); `cf` (Crest factor (peak / RMS)); `Irms` (RMS load current, Vrms / R, A); `P` (Power in the load, Vrms² / R, W); `Ppk` (Power if the peak were taken as DC, Vp² / R, W); `pr` (That power divided by the true power (= crest factor squared)); `Vm` (Reading of an average-responding meter set for sine waves, V); `me` (Error of that meter against the true RMS (%))
 
@@ -2821,11 +2802,11 @@ Outputs: `Vp` (Peak value, V); `Vrms` (RMS value (the equivalent DC value), V); 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `E1` | Source E₁ in branch 1 | µV, mV, V, kV, MV, GV | 12 V |
-| `R1` | Resistance R₁ of branch 1 | mΩ, Ω, kΩ, MΩ, GΩ | 1 Ω |
+| `R1` | Resistance R₁ of branch 1 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 Ω |
 | `E2` | Source E₂ in branch 2 | µV, mV, V, kV, MV, GV | 9 V |
-| `R2` | Resistance R₂ of branch 2 | mΩ, Ω, kΩ, MΩ, GΩ | 1 Ω |
+| `R2` | Resistance R₂ of branch 2 | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 Ω |
 | `E3` | Source E₃ in branch 3 (usually none) | µV, mV, V, kV, MV, GV | 0 V |
-| `R3` | Resistance R₃ of branch 3 (the load) | mΩ, Ω, kΩ, MΩ, GΩ | 2 Ω |
+| `R3` | Resistance R₃ of branch 3 (the load) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 2 Ω |
 
 Outputs: `I1` (Current I₁ from source 1 into node A, A); `I2` (Current I₂ from source 2 into node A, A); `I3` (Current I₃ down through branch 3 (node A to B), A); `VA` (Voltage of node A above node B, V); `VR1` (Voltage across R₁ (I₁ R₁), V); `VR2` (Voltage across R₂ (I₂ R₂), V); `VR3` (Voltage across R₃ (I₃ R₃), V); `P1` (Power delivered by source 1 (negative = absorbed), W); `P2` (Power delivered by source 2 (negative = absorbed), W); `P3` (Power delivered by source 3 (negative = absorbed), W); `Pr` (Total power lost in the three resistors, W); `kcl` (Check: current sum at node A, I₁ + I₂ − I₃, A); `kvl` (Check: voltage round the outer loop (not used in the solution), V); `pb` (Check: source power minus resistor power, W)
 
@@ -2834,11 +2815,11 @@ Outputs: `I1` (Current I₁ from source 1 into node A, A); `I2` (Current I₂ fr
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `typ` | Circuit | 1 = Series RLC, voltage step (output: capacitor voltage); 2 = Parallel RLC, current step (output: inductor current) | 1 |
-| `R` | Resistance R | mΩ, Ω, kΩ, MΩ, GΩ | 20 Ω |
-| `L` | Inductance L | µH, mH, H | 10 mH |
-| `C` | Capacitance C | pF, nF, µF, F | 10 µF |
+| `R` | Resistance R | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 20 Ω |
+| `L` | Inductance L | µH, mH, H, nH | 10 mH |
+| `C` | Capacitance C | pF, nF, µF, F, mF | 10 µF |
 | `A` | Step size (V for series, A for parallel) |  | 10 |
-| `t` | Time at which to read the output | µs, ms, s, min, h | 2 ms |
+| `t` | Time at which to read the output | µs, ms, s, min, h, d, wk | 2 ms |
 
 Outputs: `alpha` (Damping coefficient α (1/s)); `w0` (Natural angular frequency ω₀ = 1/√(LC) (rad/s)); `zeta` (Damping ratio ζ = α / ω₀); `Q` (Quality factor Q = 1 / (2ζ)); `f0` (Natural frequency f₀, Hz); `fd` (Damped ringing frequency (underdamped only, else 0), Hz); `Rc` (Resistance that gives critical damping, Ω); `Mp` (Overshoot above the final value (underdamped only, else 0) (%)); `ts` (Settling time to 2% (about 4 / slowest decay rate), ms); `yt` (Output at the chosen time)
 
@@ -2847,12 +2828,12 @@ Outputs: `alpha` (Damping coefficient α (1/s)); `w0` (Natural angular frequency
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `typ` | Circuit and event | 1 = RC, capacitor charging from 0 V through R (output: capacitor voltage); 2 = RC, capacitor discharging through R from a starting voltage (output: capacitor voltage); 3 = RL, voltage step across R and L from zero current (output: inductor current); 4 = RL, inductor current decaying through R from a starting current (output: inductor current) | 1 |
-| `R` | Resistance R | mΩ, Ω, kΩ, MΩ, GΩ | 1 kΩ |
-| `C` | Capacitance C (RC cases) | pF, nF, µF, F | 1 µF |
-| `L` | Inductance L (RL cases) | µH, mH, H | 1 H |
+| `R` | Resistance R | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 kΩ |
+| `C` | Capacitance C (RC cases) | pF, nF, µF, F, mF | 1 µF |
+| `L` | Inductance L (RL cases) | µH, mH, H, nH | 1 H |
 | `V` | Source voltage, or starting capacitor voltage | µV, mV, V, kV, MV, GV | 10 V |
-| `I0` | Starting inductor current (RL decay case) | µA, mA, A, kA, MA | 0.01 A |
-| `t` | Time at which to read the output | µs, ms, s, min, h | 2 ms |
+| `I0` | Starting inductor current (RL decay case) | µA, mA, A, kA, MA, nA | 0.01 A |
+| `t` | Time at which to read the output | µs, ms, s, min, h, d, wk | 2 ms |
 | `pl` | Level to find the time for, as a percentage of the total change |  | 90 |
 
 Outputs: `tau` (Time constant τ (RC or L/R), ms); `fc` (Corner frequency 1 / (2πτ), Hz); `y0` (Starting value of the output (V for RC, A for RL)); `yfin` (Final value of the output (V for RC, A for RL)); `yt` (Output at the chosen time (V for RC, A for RL)); `pct` (Share of the change completed at that time (%)); `z` (Companion at that time: resistor current (A) for RC, inductor voltage (V) for RL, magnitude); `en` (Energy stored at that time (½CV² or ½LI²), mJ); `tlev` (Time to complete the chosen percentage of the change, ms); `thalf` (Half-time (50% of the change, 0.693 τ), ms); `t1090` (10 to 90% rise or fall time (2.197 τ), ms); `t99` (Time to complete 99% of the change (4.605 τ), ms)
@@ -2863,12 +2844,12 @@ Outputs: `tau` (Time constant τ (RC or L/R), ms); `fc` (Corner frequency 1 / (2
 |---|---|---|---|
 | `meth` | Method shown | 1 = Mesh analysis (mesh currents); 2 = Nodal analysis (node voltages) | 1 |
 | `E` | Source voltage E | µV, mV, V, kV, MV, GV | 24 V |
-| `Rs` | Source resistance Rs | mΩ, Ω, kΩ, MΩ, GΩ | 1 Ω |
-| `R1` | Resistor R₁ (A to B) | mΩ, Ω, kΩ, MΩ, GΩ | 10 Ω |
-| `R2` | Resistor R₂ (B to D) | mΩ, Ω, kΩ, MΩ, GΩ | 20 Ω |
-| `R3` | Resistor R₃ (A to C) | mΩ, Ω, kΩ, MΩ, GΩ | 30 Ω |
-| `R4` | Resistor R₄ (C to D) | mΩ, Ω, kΩ, MΩ, GΩ | 40 Ω |
-| `R5` | Bridge resistor R₅ (B to C) | mΩ, Ω, kΩ, MΩ, GΩ | 50 Ω |
+| `Rs` | Source resistance Rs | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 1 Ω |
+| `R1` | Resistor R₁ (A to B) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 Ω |
+| `R2` | Resistor R₂ (B to D) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 20 Ω |
+| `R3` | Resistor R₃ (A to C) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 30 Ω |
+| `R4` | Resistor R₄ (C to D) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 40 Ω |
+| `R5` | Bridge resistor R₅ (B to C) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 50 Ω |
 
 Outputs: `VA` (Voltage of node A above D (bridge input), V); `VB` (Voltage of node B above D, V); `VC` (Voltage of node C above D, V); `Vbc` (Voltage across R₅ (V_B − V_C), V); `Is` (Current drawn from the source, A); `I1` (Current in R₁ (A to B), A); `I2` (Current in R₂ (B to D), A); `I3` (Current in R₃ (A to C), A); `I4` (Current in R₄ (C to D), A); `I5` (Current in R₅ (B to C), A); `Req` (Resistance of the bridge seen at A and D, Ω); `Pin` (Power delivered by the source, W); `Pr` (Power lost in Rs and the five resistors, W); `dI` (Check: largest current difference between the mesh and nodal solutions, A); `kvl` (Check: voltage round the outer loop E, Rs, R₁, R₂, V); `pb` (Check: source power minus resistor power, W)
 
@@ -2883,7 +2864,7 @@ Outputs: `VA` (Voltage of node A above D (bridge input), V); `VB` (Voltage of no
 | `Vs` | Secondary rated voltage | µV, mV, V, kV, MV, GV | 415 V |
 | `S` | Rated apparent power | VA, kVA, MVA | 1000 kVA |
 | `Np` | Primary turns per phase |  | 2295 |
-| `ZL` | Load impedance across one secondary winding | mΩ, Ω, kΩ, MΩ, GΩ | 0.5 Ω |
+| `ZL` | Load impedance across one secondary winding | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.5 Ω |
 
 Outputs: `av` (Line voltage ratio Vp / Vs); `at` (Turns ratio per phase (winding voltage ratio)); `Ns` (Secondary turns per phase (exact)); `Nr` (Secondary turns to build (nearest whole turn)); `err` (Ratio error from rounding the turns (%)); `vt` (Volts per turn, V); `Ip` (Rated primary line current, A); `Is` (Rated secondary line current, A); `Ipw` (Primary winding current, A); `Isw` (Secondary winding current, A); `Zr` (Load impedance referred to one primary winding, Ω); `pb` (Check: primary kVA minus secondary kVA, kVA)
 
@@ -2924,8 +2905,8 @@ Outputs: `P1` (Group 1 demand, kW); `S1` (Group 1 apparent demand, kVA); `P2` (G
 | `rt` | Rectifier circuit | 0 = Single-phase half-wave; 1 = Single-phase full-wave bridge; 2 = Three-phase half-wave (3-pulse); 3 = Three-phase full bridge (6-pulse) | 1 |
 | `Vs` | AC supply voltage, RMS (rectifier) | µV, mV, V, kV, MV, GV | 230 V |
 | `f` | Supply frequency (rectifier) | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
-| `RL` | Load resistance (rectifier) | mΩ, Ω, kΩ, MΩ, GΩ | 10 Ω |
-| `Cf` | Smoothing capacitor (rectifier, optional) | pF, nF, µF, F |  µF |
+| `RL` | Load resistance (rectifier) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 Ω |
+| `Cf` | Smoothing capacitor (rectifier, optional) | pF, nF, µF, F, mF |  µF |
 | `it` | Inverter circuit and control | 0 = Single-phase full bridge, square wave; 1 = Single-phase full bridge, sine PWM; 2 = Three-phase bridge, six-step (180° conduction); 3 = Three-phase bridge, sine PWM; 4 = Three-phase bridge, PWM with third-harmonic injection or space-vector | 3 |
 | `Vd` | DC bus voltage (inverter) | µV, mV, V, kV, MV, GV | 600 V |
 | `ma` | Modulation index ma (PWM inverter) |  | 0.9 |
@@ -2933,7 +2914,7 @@ Outputs: `P1` (Group 1 demand, kW); `S1` (Group 1 apparent demand, kVA); `P2` (G
 | `tp` | DC-DC converter type | 0 = Buck (step-down); 1 = Boost (step-up); 2 = Buck-boost (inverting, output magnitude) | 0 |
 | `Vin` | Input voltage (DC-DC) | µV, mV, V, kV, MV, GV | 48 V |
 | `Vout` | Output voltage, magnitude (DC-DC) | µV, mV, V, kV, MV, GV | 12 V |
-| `Iout` | Output (load) current (DC-DC) | µA, mA, A, kA, MA | 5 A |
+| `Iout` | Output (load) current (DC-DC) | µA, mA, A, kA, MA, nA | 5 A |
 | `fsw` | Switching frequency (DC-DC) | Hz, kHz, MHz, GHz, THz, rad/s | 100 kHz |
 | `rl` | Inductor ripple current, % of its average current (DC-DC) |  | 30 |
 | `rv` | Output voltage ripple, % of output (DC-DC) |  | 1 |
@@ -2952,8 +2933,8 @@ Outputs: `Vm` (Peak voltage of the conducting source, V); `Vdc` (Average (DC) ou
 | `phi` | Flux per pole Φ (mWb) |  | 12 |
 | `V` | Terminal voltage V (used for a motor) | µV, mV, V, kV, MV, GV | 230 V |
 | `N` | Speed N (used for a generator) | rpm |  rpm |
-| `Ia` | Armature current Ia | µA, mA, A, kA, MA | 40 A |
-| `Ra` | Armature circuit resistance Ra | mΩ, Ω, kΩ, MΩ, GΩ | 0.25 Ω |
+| `Ia` | Armature current Ia | µA, mA, A, kA, MA, nA | 40 A |
+| `Ra` | Armature circuit resistance Ra | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.25 Ω |
 | `Vb` | Total brush contact drop | µV, mV, V, kV, MV, GV | 2 V |
 
 Outputs: `A` (Parallel paths A); `Ea` (Generated EMF Ea (back EMF for a motor), V); `Nr` (Speed N, rpm); `w` (Angular speed ω (rad/s)); `Vt` (Terminal voltage V, V); `Te` (Electromagnetic torque Te, N·m); `Pd` (Developed power Ea × Ia, kW); `Pcu` (Armature copper loss Ia² Ra, kW); `Pbr` (Brush contact loss Vb × Ia, kW); `Pt` (Terminal power V × Ia, kW); `eff` (Armature-circuit efficiency (%))
@@ -3048,16 +3029,6 @@ Outputs: `ma` (Length of A, |A|); `mb` (Length of B, |B|); `dot` (Dot product A 
 | `xp` | x to predict y at (optional) |  |  |
 
 Outputs: `m` (Slope m); `c` (Intercept c (y at x = 0)); `r` (Correlation coefficient r); `r2` (Coefficient of determination r²); `see` (Standard error of the fit (n − 2)); `n` (Number of points); `xbar` (Mean of x); `ybar` (Mean of y); `yp` (y at the chosen x)
-
-### `pythagorean-theorem`: Pythagorean Theorem (Right Triangle) Calculator
-
-| Input key | Meaning | Unit or options | Default |
-|---|---|---|---|
-| `a` | Side a (a leg) |  | 3 |
-| `b` | Side b (the other leg) |  | 4 |
-| `c` | Side c (the hypotenuse) |  |  |
-
-Outputs: `a` (Side a); `b` (Side b); `c` (Hypotenuse c); `angA` (Angle A, opposite side a (degrees)); `angB` (Angle B, opposite side b (degrees)); `area` (Area); `perim` (Perimeter)
 
 ### `triangle-calculator`: Triangle Calculator (Three Sides)
 
@@ -3189,7 +3160,7 @@ Outputs: `F` (Output F at the chosen inputs (0 or 1)); `ones` (Minterms (rows wh
 | `tcVoc` | Voc temperature coefficient (%/°C) |  | -0.28 |
 | `Vmp` | Module maximum-power voltage (STC) | µV, mV, V, kV, MV, GV | 41.5 V |
 | `tcVmp` | Vmp temperature coefficient (%/°C) |  | -0.3 |
-| `Isc` | Module short-circuit current (STC) | µA, mA, A, kA, MA | 13.9 A |
+| `Isc` | Module short-circuit current (STC) | µA, mA, A, kA, MA, nA | 13.9 A |
 | `Tmin` | Lowest cell temperature (°C) |  | -5 |
 | `Tmax` | Highest cell temperature (°C) |  | 70 |
 | `Pac` | Inverter AC rating | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 10 kW |
@@ -3197,7 +3168,7 @@ Outputs: `F` (Output F at the chosen inputs (0 or 1)); `ones` (Minterms (rows wh
 | `Vlo` | MPPT window: lowest voltage | µV, mV, V, kV, MV, GV | 200 V |
 | `Vhi` | MPPT window: highest voltage | µV, mV, V, kV, MV, GV | 800 V |
 | `nm` | MPPT inputs |  | 2 |
-| `Ilim` | Maximum short-circuit current per MPPT input | µA, mA, A, kA, MA | 18 A |
+| `Ilim` | Maximum short-circuit current per MPPT input | µA, mA, A, kA, MA, nA | 18 A |
 | `eta` | Inverter efficiency at high load (fraction) |  | 0.98 |
 | `k` | Peak array output as a fraction of its STC rating |  | 0.85 |
 | `rt` | Target DC to AC ratio |  | 1.25 |
@@ -3233,11 +3204,11 @@ Outputs: `Es` (Energy served by solar and battery per day, kWh); `En` (Part of i
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `Pd` | Power to deliver at the connection point (AC) | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 1000 kW |
-| `Td` | Duration at that power | µs, ms, s, min, h | 4 h |
+| `Td` | Duration at that power | µs, ms, s, min, h, d, wk | 4 h |
 | `rt` | AC round-trip efficiency |  | 0.88 |
 | `DoD` | Usable depth of discharge |  | 0.9 |
 | `SOH` | Capacity at end of life (share of nameplate) |  | 0.8 |
-| `Tc` | Time available to recharge | µs, ms, s, min, h | 4 h |
+| `Tc` | Time available to recharge | µs, ms, s, min, h, d, wk | 4 h |
 | `Cm` | Battery maximum C-rate (1/h) |  | 0.5 |
 | `pf` | Converter power factor at rated output |  | 1 |
 | `n` | Full cycles per day |  | 1 |
@@ -3250,9 +3221,9 @@ Outputs: `Eout` (Energy delivered per discharge (AC), kWh); `Edc` (Energy drawn 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `m` | Vehicle mass with driver and load (kg) |  | 1800 |
-| `v` | Constant speed | m/s, km/h, mph, kn | 90 km/h |
+| `v` | Constant speed | m/s, km/h, mph, kn, ft/s | 90 km/h |
 | `Cd` | Drag coefficient Cd |  | 0.28 |
-| `A` | Frontal area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 2.3 m² |
+| `A` | Frontal area | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 2.3 m² |
 | `Crr` | Rolling resistance coefficient Crr |  | 0.01 |
 | `rho` | Air density (kg/m³) |  | 1.2 |
 | `gr` | Road grade (%, uphill positive) |  | 0 |
@@ -3280,7 +3251,7 @@ Outputs: `Fr` (Rolling resistance force (N)); `Fa` (Air drag force (N)); `Fg` (G
 | `s1` | Reserve to keep at the end (%) |  | 10 |
 | `E` | Driving consumption at the battery (Wh/km) |  | 160 |
 | `Pa` | Auxiliary load (heating, cooling, electronics) | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 1 kW |
-| `v` | Average speed | m/s, km/h, mph, kn | 80 km/h |
+| `v` | Average speed | m/s, km/h, mph, kn, ft/s | 80 km/h |
 | `D` | Trip distance | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 250 km |
 
 Outputs: `Vp` (Pack nominal voltage, V); `Qp` (Pack capacity, Ah); `Ncell` (Cells in the pack); `Enom` (Pack nominal energy (new, at the reference temperature), kWh); `Eav` (Energy available at this health and temperature (100% to 0%), kWh); `Euse` (Usable energy between the start and the reserve, kWh); `Eaux` (Auxiliary energy per km (Wh/km)); `Etot` (Total consumption at the battery (Wh/km)); `R` (Range to the reserve, km); `Rmi` (Range to the reserve (miles)); `Rfull` (Range from 100% to 0% at this health and temperature, km); `Rnom` (Range of the new pack with no auxiliary load, 100% to 0%, km); `Rloss` (Range lost to ageing, cold, reserve, start charge and auxiliaries (%)); `kmpct` (Distance per 1% of charge (km)); `Tr` (Driving time to the reserve, h); `Pb` (Average battery power at this speed, kW); `Crate` (Average discharge rate (C, per hour)); `Etr` (Energy for the trip at the battery, kWh); `Sneed` (Charge needed for the trip (% of the available energy)); `Sarr` (Charge on arrival (%)); `Mk` (Distance margin over the trip (negative: short by), km)
@@ -3311,7 +3282,7 @@ Outputs: `f` (Frequency, MHz); `lam` (Wavelength in the medium, m); `lam0` (Wave
 | `H` | Hardness of the softer member (MPa) (mode 1) |  | 1000 |
 | `n` | Number of contact spots (mode 1) |  | 1 |
 | `sf` | Film resistance per unit area (mΩ·mm²) (mode 1) |  | 0 |
-| `I` | Current through the contact | µA, mA, A, kA, MA | 100 A |
+| `I` | Current through the contact | µA, mA, A, kA, MA, nA | 100 A |
 | `Um` | Measured voltage drop across the contact (mode 2) | µV, mV, V, kV, MV, GV | 5 mV |
 | `Tb` | Temperature of the bulk metal beside the contact (°C) |  | 30 |
 | `Ts` | Softening temperature of the contact metal (°C) |  | 190 |
@@ -3336,7 +3307,7 @@ Outputs: `A` (True contact area A = F / H (mm²), mm²); `a` (Radius of each con
 | `fs` | Motor fixed losses as a share of the full-load loss (%) |  | 35 |
 | `y` | Motor shaft load (% of rated) |  | 75 |
 | `Hm` | Motor running hours per year |  | 6000 |
-| `I` | Cable load current | µA, mA, A, kA, MA | 100 A |
+| `I` | Cable load current | µA, mA, A, kA, MA, nA | 100 A |
 | `L` | Cable route length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 200 m |
 | `R` | Cable conductor resistance | Ω/km, mΩ/m, Ω/m | 0.2 Ω/km |
 | `V` | Cable system voltage (L-L) | µV, mV, V, kV, MV, GV | 400 V |
@@ -3420,21 +3391,21 @@ Outputs: `r1` (Distance from charge 1, m); `r2` (Distance from charge 2, m); `r3
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `NT` | Total customers served |  | 20000 |
-| `T` | Reporting period | µs, ms, s, min, h | 8760 h |
+| `T` | Reporting period | µs, ms, s, min, h, d, wk | 8760 h |
 | `n` | Number of interruption events | 1 = One event; 2 = Two events; 3 = Three events; 4 = Four events; 5 = Five events | 5 |
 | `c1` | Event 1: customers interrupted |  | 1200 |
-| `d1` | Event 1: duration | µs, ms, s, min, h | 90 min |
+| `d1` | Event 1: duration | µs, ms, s, min, h, d, wk | 90 min |
 | `c2` | Event 2: customers interrupted |  | 450 |
-| `d2` | Event 2: duration | µs, ms, s, min, h | 240 min |
+| `d2` | Event 2: duration | µs, ms, s, min, h, d, wk | 240 min |
 | `c3` | Event 3: customers interrupted |  | 3000 |
-| `d3` | Event 3: duration | µs, ms, s, min, h | 45 min |
+| `d3` | Event 3: duration | µs, ms, s, min, h, d, wk | 45 min |
 | `c4` | Event 4: customers interrupted |  | 800 |
-| `d4` | Event 4: duration | µs, ms, s, min, h | 120 min |
+| `d4` | Event 4: duration | µs, ms, s, min, h, d, wk | 120 min |
 | `c5` | Event 5: customers interrupted |  | 150 |
-| `d5` | Event 5: duration | µs, ms, s, min, h | 360 min |
+| `d5` | Event 5: duration | µs, ms, s, min, h, d, wk | 360 min |
 | `Lc` | Average load of an interrupted customer | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 1.5 kW |
 | `tF` | SAIFI target (interruptions per customer per period, 0 to skip) |  | 0.5 |
-| `tD` | SAIDI target (0 to skip) | µs, ms, s, min, h | 30 min |
+| `tD` | SAIDI target (0 to skip) | µs, ms, s, min, h, d, wk | 30 min |
 
 Outputs: `CI` (Customer interruptions (customers interrupted, summed over events)); `CMI` (Customer minutes of interruption); `SAIFI` (SAIFI (interruptions per customer per period)); `SAIDI` (SAIDI (minutes without supply per customer per period), min); `CAIDI` (CAIDI (average minutes per interruption), min); `ASAI` (ASAI (fraction of the period supplied)); `ASAIp` (ASAI as a percentage); `ASUI` (ASUI (fraction of the period not supplied)); `ENS` (Energy not supplied, kWh); `AENS` (Average energy not supplied per customer, kWh); `top` (Largest single event: share of SAIDI (%)); `topn` (Event that contributes most to SAIDI)
 
@@ -3444,16 +3415,16 @@ Outputs: `CI` (Customer interruptions (customers interrupted, summed over events
 |---|---|---|---|
 | `mode` | What to calculate | 1 = Gate resistor for a DC or pulse trigger source; 2 = Firing angle with a resistor-triggered AC half-wave circuit | 1 |
 | `VGT` | Gate trigger voltage VGT | µV, mV, V, kV, MV, GV | 1 V |
-| `IGT` | Gate trigger current IGT | µA, mA, A, kA, MA | 15 mA |
+| `IGT` | Gate trigger current IGT | µA, mA, A, kA, MA, nA | 15 mA |
 | `Vs` | Trigger source voltage (mode 1) | µV, mV, V, kV, MV, GV | 12 V |
 | `k` | Safety margin on IGT (mode 1) |  | 2 |
-| `tp` | Pulse width (mode 1, 0 for a continuous gate current) | µs, ms, s, min, h | 100 µs |
-| `T` | Pulse repetition period (mode 1) | µs, ms, s, min, h | 10 ms |
+| `tp` | Pulse width (mode 1, 0 for a continuous gate current) | µs, ms, s, min, h, d, wk | 100 µs |
+| `T` | Pulse repetition period (mode 1) | µs, ms, s, min, h, d, wk | 10 ms |
 | `PGM` | Peak gate power rating PGM | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 5 W |
 | `PGAV` | Average gate power rating PG(AV) | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 0.5 W |
 | `Vac` | AC supply voltage, RMS (mode 2) | µV, mV, V, kV, MV, GV | 230 V |
 | `VD` | Series diode drop in the gate path (mode 2) | µV, mV, V, kV, MV, GV | 0.7 V |
-| `Rg` | Total series gate resistance (mode 2) | mΩ, Ω, kΩ, MΩ, GΩ | 10 kΩ |
+| `Rg` | Total series gate resistance (mode 2) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 kΩ |
 
 Outputs: `IG` (Gate current driven, mA); `Rmax` (Largest series gate resistor, Ω); `PGpk` (Gate power during the pulse (VGT × IG), W); `Pres` (Resistor power during the pulse, W); `duty` (Duty cycle of the gate current (%)); `PGav` (Average gate power, W); `Vm` (Peak of the AC supply, V); `Vth` (Supply voltage at which the gate fires, V); `alpha` (Firing angle (degrees)); `theta` (Conduction angle (degrees)); `Vavg` (Average load voltage (resistive load, half-wave), V); `Vrms` (RMS load voltage (resistive load, half-wave), V); `Rfire` (Largest total gate resistance that still fires, Ω)
 
@@ -3464,11 +3435,11 @@ Outputs: `IG` (Gate current driven, mA); `Rmax` (Largest series gate resistor, �
 | `method` | Tuning method | 1 = Ziegler-Nichols reaction curve (K, τ, θ); 2 = Cohen-Coon (K, τ, θ); 3 = Lambda / IMC (K, τ, θ and λ); 4 = Ziegler-Nichols ultimate gain (Ku, Pu); 5 = Tyreus-Luyben ultimate gain (Ku, Pu) | 1 |
 | `ctype` | Controller | 1 = P (proportional only); 2 = PI (proportional and integral); 3 = PID (proportional, integral and derivative) | 3 |
 | `K` | Process gain K (methods 1 to 3) |  | 2 |
-| `tau` | Process time constant τ (methods 1 to 3) | µs, ms, s, min, h | 50 s |
-| `theta` | Dead time θ (methods 1 to 3) | µs, ms, s, min, h | 10 s |
-| `lam` | Lambda λ, desired closed-loop time constant (method 3) | µs, ms, s, min, h | 30 s |
+| `tau` | Process time constant τ (methods 1 to 3) | µs, ms, s, min, h, d, wk | 50 s |
+| `theta` | Dead time θ (methods 1 to 3) | µs, ms, s, min, h, d, wk | 10 s |
+| `lam` | Lambda λ, desired closed-loop time constant (method 3) | µs, ms, s, min, h, d, wk | 30 s |
 | `Ku` | Ultimate gain Ku (methods 4 and 5) |  | 4 |
-| `Pu` | Ultimate period Pu (methods 4 and 5) | µs, ms, s, min, h | 20 s |
+| `Pu` | Ultimate period Pu (methods 4 and 5) | µs, ms, s, min, h, d, wk | 20 s |
 
 Outputs: `Kc` (Controller gain Kc); `Ti` (Integral time Ti, s); `Td` (Derivative time Td, s); `Ki` (Parallel-form integral gain Ki = Kc / Ti (per second)); `Kd` (Parallel-form derivative gain Kd = Kc × Td (seconds)); `PB` (Proportional band 100 / Kc (%)); `r` (Dead-time ratio θ / τ)
 
@@ -3483,7 +3454,7 @@ Outputs: `Kc` (Controller gain Kc); `Ti` (Integral time Ti, s); `Td` (Derivative
 | `p1` | Pole corner frequency p1 (rad/s, 0 = none) |  | 1 |
 | `p2` | Pole corner frequency p2 (rad/s, 0 = none) |  | 10 |
 | `p3` | Pole corner frequency p3 (rad/s, 0 = none) |  | 0 |
-| `theta` | Dead time θ | µs, ms, s, min, h | 0 s |
+| `theta` | Dead time θ | µs, ms, s, min, h, d, wk | 0 s |
 | `w` | Frequency to evaluate ω (rad/s) |  | 1 |
 
 Outputs: `mag` (Magnitude |G(jω)|); `dB` (Magnitude (dB)); `ph` (Phase (degrees)); `asym` (Straight-line (asymptotic) magnitude (dB)); `err` (Exact minus straight-line magnitude (dB)); `slope` (Slope of the straight-line magnitude at ω (dB per decade)); `wgc` (Gain crossover frequency (rad/s)); `PM` (Phase margin (degrees)); `wpc` (Phase crossover frequency (rad/s)); `GM` (Gain margin (dB))
@@ -3504,7 +3475,7 @@ Outputs: `mag` (Magnitude |G(jω)|); `dB` (Magnitude (dB)); `ph` (Phase (degrees
 | `Tmax` | Highest allowed internal air temperature (°C) |  | 45 |
 | `m` | Thermal mass: weight of enclosure and equipment (kg, 0 to skip) |  | 150 |
 | `cp` | Average specific heat of that mass (J/kg·K) |  | 500 |
-| `t` | Time since the heat started | µs, ms, s, min, h | 2 h |
+| `t` | Time since the heat started | µs, ms, s, min, h, d, wk | 2 h |
 | `rho` | Air density for the ventilation airflow (kg/m³) |  | 1.2 |
 
 Outputs: `A` (Exposed surface area, m²); `h` (Heat transfer coefficient used (W/m²K)); `G` (Thermal conductance to outside air (W/K)); `dT` (Steady-state temperature rise of the internal air above ambient (K)); `Ti` (Steady-state internal air temperature (°C)); `Pmax` (Heat the enclosure can lose with the internal air at the limit, W); `Pex` (Heat that must be removed (extra) to stay at the limit, W); `Q` (Ventilation airflow that removes it, with the air leaving at the limit, m³/h); `tau` (Thermal time constant, min); `Tt` (Internal air temperature after the time given (°C)); `tl` (Time to reach the limit, min)
@@ -3604,7 +3575,7 @@ Outputs: `avg` (Average intensity (cd)); `mn` (Lowest intensity (cd)); `mx` (Hig
 | `P4` | Group 4: lamp load per sign | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 60 W |
 | `T4` | Group 4: isolating transformer rating per sign | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 100 W |
 | `et` | Isolating transformer efficiency |  | 0.85 |
-| `I` | Circuit current | µA, mA, A, kA, MA | 6.6 A |
+| `I` | Circuit current | µA, mA, A, kA, MA, nA | 6.6 A |
 | `L` | Series cable loop length | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 3500 m |
 | `R` | Series cable resistance | Ω/km, mΩ/m, Ω/m | 3.08 Ω/km |
 | `Po` | Other load on the same circuit | µW, mW, W, kW, MW, HP, PS, BTU/h, TR, GW, BHP | 0 W |
@@ -3617,21 +3588,21 @@ Outputs: `ns` (Signs on the circuit); `Plamp` (Lamp load of all the signs, kW); 
 
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
-| `IL` | Maximum load current of the feeder | µA, mA, A, kA, MA | 180 A |
+| `IL` | Maximum load current of the feeder | µA, mA, A, kA, MA, nA | 180 A |
 | `kl` | Margin on load current (overload and error allowance) |  | 1.1 |
-| `Ipu` | Relay pick-up Is (downstream relay) | µA, mA, A, kA, MA | 250 A |
+| `Ipu` | Relay pick-up Is (downstream relay) | µA, mA, A, kA, MA, nA | 250 A |
 | `kr` | Relay reset (drop-off) ratio |  | 0.95 |
-| `Imin` | Smallest fault current at the far end of the zone | µA, mA, A, kA, MA | 1100 A |
+| `Imin` | Smallest fault current at the far end of the zone | µA, mA, A, kA, MA, nA | 1100 A |
 | `ks` | Required sensitivity factor |  | 1.5 |
-| `Imax` | Largest through-fault current (grading fault) | µA, mA, A, kA, MA | 6000 A |
-| `Ii` | Instantaneous (high-set) pick-up | µA, mA, A, kA, MA | 7500 A |
+| `Imax` | Largest through-fault current (grading fault) | µA, mA, A, kA, MA, nA | 6000 A |
+| `Ii` | Instantaneous (high-set) pick-up | µA, mA, A, kA, MA, nA | 7500 A |
 | `ki` | Instantaneous stability factor |  | 1.2 |
 | `cd` | Downstream relay curve (IEC 60255-151) | 0 = Standard inverse (SI): k = 0.14, α = 0.02; 1 = Very inverse (VI): k = 13.5, α = 1; 2 = Extremely inverse (EI): k = 80, α = 2; 3 = Long-time inverse (LTI): k = 120, α = 1 | 0 |
 | `TMSd` | Downstream relay TMS |  | 0.1 |
 | `cu` | Upstream relay curve (IEC 60255-151) | 0 = Standard inverse (SI): k = 0.14, α = 0.02; 1 = Very inverse (VI): k = 13.5, α = 1; 2 = Extremely inverse (EI): k = 80, α = 2; 3 = Long-time inverse (LTI): k = 120, α = 1 | 0 |
-| `Isu` | Upstream relay pick-up Is | µA, mA, A, kA, MA | 400 A |
+| `Isu` | Upstream relay pick-up Is | µA, mA, A, kA, MA, nA | 400 A |
 | `TMSu` | Upstream relay TMS |  | 0.25 |
-| `tm` | Grading margin wanted (coordination time interval) | µs, ms, s, min, h | 0.4 s |
+| `tm` | Grading margin wanted (coordination time interval) | µs, ms, s, min, h, d, wk | 0.4 s |
 
 Outputs: `lo` (Lowest pick-up that stays stable on load, A); `hi` (Highest pick-up that meets the sensitivity factor, A); `fL` (Load stability margin, pick-up / lowest stable pick-up (1 or more passes)); `S` (Sensitivity factor, smallest fault / pick-up); `Si` (Instantaneous stability factor, setting / largest through fault); `reach` (Smallest fault as a multiple of the instantaneous setting (1 or more: it reaches the far end)); `td` (Downstream operating time at the largest through fault, s); `tu` (Upstream operating time at the largest through fault, s); `marg` (Margin at the largest through fault, s); `tdl` (Downstream operating time at the smallest fault, s); `tul` (Upstream operating time at the smallest fault, s); `margl` (Margin at the smallest fault, s); `nchk` (Checks made); `nfail` (Checks failed)
 
@@ -3643,8 +3614,8 @@ Outputs: `lo` (Lowest pick-up that stays stable on load, A); `hi` (Highest pick-
 | `Vs` | Transformer secondary RMS voltage | µV, mV, V, kV, MV, GV | 12 V |
 | `f` | Mains frequency | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
 | `Vd` | Voltage drop of one diode | µV, mV, V, kV, MV, GV | 0.7 V |
-| `I` | DC load current | µA, mA, A, kA, MA | 0.5 A |
-| `C` | Filter capacitor | pF, nF, µF, F | 4700 µF |
+| `I` | DC load current | µA, mA, A, kA, MA, nA | 0.5 A |
+| `C` | Filter capacitor | pF, nF, µF, F, mF | 4700 µF |
 | `dVt` | Peak-to-peak ripple wanted | µV, mV, V, kV, MV, GV | 0.5 V |
 | `Vo` | Linear regulator output voltage (0 to leave the regulator out) | µV, mV, V, kV, MV, GV | 12 V |
 | `Vdo` | Regulator dropout voltage | µV, mV, V, kV, MV, GV | 2 V |
@@ -3657,11 +3628,11 @@ Outputs: `Vpk` (Peak voltage from the secondary, V); `Vp` (Peak voltage on the c
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `V` | Switched (off-state) voltage | µV, mV, V, kV, MV, GV | 48 V |
-| `I` | On-state current | µA, mA, A, kA, MA | 10 A |
+| `I` | On-state current | µA, mA, A, kA, MA, nA | 10 A |
 | `D` | Duty cycle D (fraction of the period the device conducts) |  | 0.5 |
 | `fsw` | Switching frequency | Hz, kHz, MHz, GHz, THz, rad/s | 100 kHz |
 | `Vo` | Conduction offset voltage (0 for a MOSFET) | µV, mV, V, kV, MV, GV | 0 V |
-| `Ron` | On-resistance at 25 °C (Rds(on), rce or the diode slope resistance) | mΩ, Ω, kΩ, MΩ, GΩ | 10 mΩ |
+| `Ron` | On-resistance at 25 °C (Rds(on), rce or the diode slope resistance) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 10 mΩ |
 | `tc` | On-resistance temperature coefficient (% per K) |  | 0 |
 | `sw` | Switching loss from | 0 = Rise and fall times (linear overlap); 1 = Data-sheet turn-on and turn-off energies | 0 |
 | `tr` | Current rise time tr (ns), used with the times |  | 20 |
@@ -3669,10 +3640,10 @@ Outputs: `Vpk` (Peak voltage from the secondary, V); `Vp` (Peak voltage on the c
 | `Eon` | Turn-on energy Eon at the test point (µJ), used with the energies |  | 100 |
 | `Eoff` | Turn-off energy Eoff at the test point (µJ), used with the energies |  | 60 |
 | `Vref` | Test voltage of Eon and Eoff | µV, mV, V, kV, MV, GV | 400 V |
-| `Iref` | Test current of Eon and Eoff | µA, mA, A, kA, MA | 10 A |
+| `Iref` | Test current of Eon and Eoff | µA, mA, A, kA, MA, nA | 10 A |
 | `Qg` | Total gate charge Qg (0 for a diode) | nC, µC, mC, C, e | 50 nC |
 | `Vg` | Gate drive voltage | µV, mV, V, kV, MV, GV | 10 V |
-| `Coss` | Output capacitance Coss (0 to leave out) | pF, nF, µF, F | 0 pF |
+| `Coss` | Output capacitance Coss (0 to leave out) | pF, nF, µF, F, mF | 0 pF |
 | `Qrr` | Reverse recovery charge Qrr of the diode that commutates with it (0 to leave out) | nC, µC, mC, C, e | 0 nC |
 | `Rth` | Junction-to-ambient thermal resistance (°C/W) |  | 30 |
 | `Ta` | Ambient temperature (°C) |  | 40 |
@@ -3691,9 +3662,9 @@ Outputs: `Rhot` (On-resistance at the junction temperature, mΩ); `Pc` (Conducti
 | `T` | Conductor temperature (°C) |  | 20 |
 | `sh` | Cross-section given as | 0 = Area; 1 = Diameter of a round solid conductor | 0 |
 | `L` | Length of the conductor (used unless solving for length) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 100 m |
-| `A` | Cross-section area (used with Area, unless solving for it) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 16 mm² |
+| `A` | Cross-section area (used with Area, unless solving for it) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 16 mm² |
 | `d` | Conductor diameter (used with Diameter, unless solving for the cross-section) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 4.5 mm |
-| `Rm` | Resistance (used when solving for resistivity, length or cross-section) | mΩ, Ω, kΩ, MΩ, GΩ | 0.1 Ω |
+| `Rm` | Resistance (used when solving for resistivity, length or cross-section) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0.1 Ω |
 
 Outputs: `R` (Resistance at the conductor temperature, Ω); `G` (Conductance (S, reciprocal of the resistance)); `R20` (Resistance of the same conductor at 20 °C, Ω); `Rk` (Resistance per unit length at the conductor temperature, Ω/km); `rhoT` (Resistivity at the conductor temperature, Ω·m); `rho20` (Resistivity at 20 °C, Ω·m); `rhoMm` (Resistivity at 20 °C (Ω·mm²/m)); `sg` (Conductivity at the conductor temperature (MS/m)); `iacs` (Conductivity at 20 °C as a percentage of annealed copper (% IACS)); `Lx` (Length, m); `Ax` (Cross-section area, mm²); `dx` (Diameter of the round conductor of that area, mm)
 
@@ -3703,16 +3674,16 @@ Outputs: `R` (Resistance at the conductor temperature, Ω); `G` (Conductance (S,
 |---|---|---|---|
 | `conn` | Load connection | 0 = Star with the neutral wire connected (four-wire); 1 = Star with no neutral wire (three-wire); 2 = Delta | 0 |
 | `VL` | Supply line-to-line voltage (balanced, phase order a-b-c) | µV, mV, V, kV, MV, GV | 400 V |
-| `Ra` | Impedance a: resistance R | mΩ, Ω, kΩ, MΩ, GΩ | 8 Ω |
-| `Xa` | Impedance a: reactance X (inductive +, capacitive −) | mΩ, Ω, kΩ, MΩ, GΩ | 6 Ω |
-| `Rb` | Impedance b: resistance R | mΩ, Ω, kΩ, MΩ, GΩ | 8 Ω |
-| `Xb` | Impedance b: reactance X (inductive +, capacitive −) | mΩ, Ω, kΩ, MΩ, GΩ | 6 Ω |
-| `Rc` | Impedance c: resistance R | mΩ, Ω, kΩ, MΩ, GΩ | 8 Ω |
-| `Xc` | Impedance c: reactance X (inductive +, capacitive −) | mΩ, Ω, kΩ, MΩ, GΩ | 6 Ω |
-| `Rl` | Line impedance in each line: resistance (0 for none) | mΩ, Ω, kΩ, MΩ, GΩ | 0 Ω |
-| `Xl` | Line impedance in each line: reactance (0 for none) | mΩ, Ω, kΩ, MΩ, GΩ | 0 Ω |
-| `Rn` | Neutral wire impedance: resistance (four-wire star only) | mΩ, Ω, kΩ, MΩ, GΩ | 0 Ω |
-| `Xn` | Neutral wire impedance: reactance (four-wire star only) | mΩ, Ω, kΩ, MΩ, GΩ | 0 Ω |
+| `Ra` | Impedance a: resistance R | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 8 Ω |
+| `Xa` | Impedance a: reactance X (inductive +, capacitive −) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 6 Ω |
+| `Rb` | Impedance b: resistance R | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 8 Ω |
+| `Xb` | Impedance b: reactance X (inductive +, capacitive −) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 6 Ω |
+| `Rc` | Impedance c: resistance R | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 8 Ω |
+| `Xc` | Impedance c: reactance X (inductive +, capacitive −) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 6 Ω |
+| `Rl` | Line impedance in each line: resistance (0 for none) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0 Ω |
+| `Xl` | Line impedance in each line: reactance (0 for none) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0 Ω |
+| `Rn` | Neutral wire impedance: resistance (four-wire star only) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0 Ω |
+| `Xn` | Neutral wire impedance: reactance (four-wire star only) | mΩ, Ω, kΩ, MΩ, GΩ, µΩ | 0 Ω |
 
 Outputs: `Ia` (Line current a, A); `Aa` (Line current a angle (degrees, from Van)); `Ib` (Line current b, A); `Ab` (Line current b angle (degrees)); `Ic` (Line current c, A); `Ac` (Line current c angle (degrees)); `In` (Neutral wire current (four-wire star), A); `Vn` (Shift of the load star point from the supply neutral (star), V); `Ja` (Current in load impedance a, A); `Jb` (Current in load impedance b, A); `Jc` (Current in load impedance c, A); `Va` (Voltage across load impedance a, V); `Vb` (Voltage across load impedance b, V); `Vc` (Voltage across load impedance c, V); `Vab` (Line voltage at the load, a-b, V); `Vbc` (Line voltage at the load, b-c, V); `Vca` (Line voltage at the load, c-a, V); `Pa` (Real power in impedance a, kW); `Pb` (Real power in impedance b, kW); `Pc` (Real power in impedance c, kW); `P` (Load real power, kW); `Q` (Load reactive power (inductive +, capacitive −), kVAR); `S` (Load apparent power, kVA); `pf` (Load power factor); `Ploss` (Loss in the line and neutral wires, kW); `Ps` (Supply real power, kW); `Qs` (Supply reactive power, kVAR); `Ss` (Supply apparent power, kVA); `pfs` (Supply power factor); `unbI` (Line current unbalance, largest deviation from the average (%)); `i2i1` (Negative-sequence current as a share of positive-sequence (%)); `vunb` (Line voltage unbalance at the load (%)); `vdrop` (Drop in the average line voltage at the load below the supply (%))
 
@@ -3721,21 +3692,21 @@ Outputs: `Ia` (Line current a, A); `Aa` (Line current a angle (degrees, from Van
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `src` | Self-inductances L1 and L2 come from | 0 = Entered values; 1 = Turns on one common core (L = N² / ℜ) | 0 |
-| `L1` | Coil 1 self-inductance L1 (used with Entered values) | µH, mH, H | 100 mH |
-| `L2` | Coil 2 self-inductance L2 (used with Entered values) | µH, mH, H | 25 mH |
+| `L1` | Coil 1 self-inductance L1 (used with Entered values) | µH, mH, H, nH | 100 mH |
+| `L2` | Coil 2 self-inductance L2 (used with Entered values) | µH, mH, H, nH | 25 mH |
 | `N1` | Coil 1 turns N1 (used with Turns on a common core) |  | 500 |
 | `N2` | Coil 2 turns N2 (used with Turns on a common core) |  | 250 |
-| `Ac` | Core cross-section area Ac (used with Turns on a common core) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil | 4 cm² |
+| `Ac` | Core cross-section area Ac (used with Turns on a common core) | mm², cm², m², ha, km², in², ft², yd², acre, mi², cmil, kcmil | 4 cm² |
 | `lc` | Core mean path length lc (used with Turns on a common core) | mm, cm, m, km, in, ft, yd, nm, µm, mil, mi, nmi | 30 cm |
 | `mur` | Core relative permeability μr (used with Turns on a common core) |  | 2000 |
 | `cpl` | Coupling is given as | 0 = Coupling coefficient k; 1 = Mutual inductance M; 2 = Series-aiding and series-opposing readings | 0 |
 | `k` | Coupling coefficient k (0 to 1) |  | 0.9 |
-| `M` | Mutual inductance M (used with Mutual inductance) | µH, mH, H | 45 mH |
-| `La` | Series-aiding inductance La (used with Series readings) | µH, mH, H | 215 mH |
-| `Lo` | Series-opposing inductance Lo (used with Series readings) | µH, mH, H | 35 mH |
+| `M` | Mutual inductance M (used with Mutual inductance) | µH, mH, H, nH | 45 mH |
+| `La` | Series-aiding inductance La (used with Series readings) | µH, mH, H, nH | 215 mH |
+| `Lo` | Series-opposing inductance Lo (used with Series readings) | µH, mH, H, nH | 35 mH |
 | `f` | Frequency f (for the reactances) | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
-| `i1` | Coil 1 current i1 (for the stored energy and flux linkage) | µA, mA, A, kA, MA | 2 A |
-| `i2` | Coil 2 current i2 (for the stored energy and flux linkage) | µA, mA, A, kA, MA | 1 A |
+| `i1` | Coil 1 current i1 (for the stored energy and flux linkage) | µA, mA, A, kA, MA, nA | 2 A |
+| `i2` | Coil 2 current i2 (for the stored energy and flux linkage) | µA, mA, A, kA, MA, nA | 1 A |
 | `di1dt` | Rate of change of coil 1 current di1/dt (A/s) |  | 100 |
 
 Outputs: `L1` (Self-inductance of coil 1, L1, mH); `L2` (Self-inductance of coil 2, L2, mH); `M` (Mutual inductance M, mH); `k` (Coupling coefficient k = M / √(L1 L2)); `a` (Turns-ratio equivalent √(L1 / L2)); `Lsa` (Series aiding L1 + L2 + 2M, mH); `Lso` (Series opposing L1 + L2 − 2M, mH); `Lpa` (Parallel aiding (L1 L2 − M²) / (L1 + L2 − 2M), mH); `Lpo` (Parallel opposing (L1 L2 − M²) / (L1 + L2 + 2M), mH); `Lsc1` (Leakage seen at coil 1 with coil 2 shorted, L1 (1 − k²), mH); `Lsc2` (Leakage seen at coil 2 with coil 1 shorted, L2 (1 − k²), mH); `Ta` (T-equivalent arm L1 − M (the shunt arm is M), mH); `Tb` (T-equivalent arm L2 − M, mH); `lam1` (Flux linkage of coil 1, L1 i1 + M i2 (Wb-turns)); `lam2` (Flux linkage of coil 2, L2 i2 + M i1 (Wb-turns)); `W` (Stored energy ½ L1 i1² + ½ L2 i2² + M i1 i2 (J)); `Wm` (Of which the mutual term M i1 i2 (J)); `XL1` (Reactance of coil 1, ω L1, Ω); `XL2` (Reactance of coil 2, ω L2, Ω); `XM` (Mutual reactance, ω M, Ω); `e1` (Voltage induced in coil 1 by its own current, L1 di1/dt (V)); `e2` (Voltage induced in coil 2 (open circuit), M di1/dt (V)); `Rel` (Core reluctance ℜ = lc / (μ₀ μr Ac) (A/Wb), turns on a core only); `Bc` (Core flux density (N1 i1 + N2 i2) μ₀ μr / lc (T), turns on a core only)
@@ -3749,7 +3720,7 @@ Outputs: `L1` (Self-inductance of coil 1, L1, mH); `L2` (Self-inductance of coil
 | `f` | Rated frequency f | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
 | `poles` | Number of poles |  | 4 |
 | `N` | Rated speed N | rpm | 1460 rpm |
-| `In` | Rated current In | µA, mA, A, kA, MA | 27.3 A |
+| `In` | Rated current In | µA, mA, A, kA, MA, nA | 27.3 A |
 | `pf` | Rated power factor cos φ |  | 0.85 |
 | `eta` | Rated efficiency η (%) |  | 90 |
 | `SF` | Service factor SF |  | 1 |
@@ -3757,7 +3728,7 @@ Outputs: `L1` (Self-inductance of coil 1, L1, mH); `L2` (Self-inductance of coil
 | `conn` | Winding connection at this voltage | 0 = Delta (Δ); 1 = Star (Y) | 0 |
 | `Vs` | Supply line voltage you have, Vs | µV, mV, V, kV, MV, GV | 400 V |
 | `fs` | Supply frequency you have, fs | Hz, kHz, MHz, GHz, THz, rad/s | 50 Hz |
-| `Im` | Measured running current Im (0 if not measured) | µA, mA, A, kA, MA | 0 A |
+| `Im` | Measured running current Im (0 if not measured) | µA, mA, A, kA, MA, nA | 0 A |
 
 Outputs: `Ns` (Synchronous speed Ns = 120 f / p, rpm); `slip` (Rated slip s = (Ns − N) / Ns (%)); `Nsl` (Slip speed Ns − N, rpm); `fr` (Rotor current frequency s f, Hz); `T` (Rated shaft torque T = P / ω, N·m); `Pin` (Rated input power P / η, kW); `Ploss` (Rated losses P / η − P, kW); `S` (Rated apparent power √3 V In (kVA)); `Q` (Rated reactive power √3 V In sin φ (kvar)); `Ical` (Current from P, V, cos φ and η, A); `Idiff` (Nameplate current against that value (%)); `etaI` (Efficiency implied by the plate current P / (√3 V In cos φ) (%)); `Vw` (Voltage across each winding, V); `Iw` (Current in each winding, A); `Ilr` (Locked-rotor current ILR = klr In, A); `Pmax` (Continuous output at the service factor, SF P, kW); `Tsf` (Torque at the service-factor output, at the rated speed, N·m); `Vdev` (Supply voltage against rated (%)); `fdev` (Supply frequency against rated (%)); `vf` (Volts per hertz against rated (%)); `Ns2` (Synchronous speed at the supply frequency, rpm); `Iat` (Current for the rated output at the supply voltage, In V / Vs, A); `load` (Loading by current, Im / In (%), rough)
 
@@ -3793,12 +3764,12 @@ Outputs: `Pshaft` (Power the motor must deliver, Pl / ηt, kW); `Pdes` (Design p
 | Input key | Meaning | Unit or options | Default |
 |---|---|---|---|
 | `dev` | Kind of protective device | 1 = MCB (miniature circuit-breaker); 2 = MCCB (moulded-case circuit-breaker); 3 = ACB (air circuit-breaker); 4 = Fuse link (gG, general purpose) | 2 |
-| `Ib` | Design current of the circuit, Ib | µA, mA, A, kA, MA | 85 A |
-| `Iz` | Current-carrying capacity of the cable, Iz | µA, mA, A, kA, MA | 105 A |
+| `Ib` | Design current of the circuit, Ib | µA, mA, A, kA, MA, nA | 85 A |
+| `Iz` | Current-carrying capacity of the cable, Iz | µA, mA, A, kA, MA, nA | 105 A |
 | `k2` | Conventional operating factor of the device, k2 |  | 1.3 |
-| `Isc` | Prospective short-circuit current at the device, Isc | µA, mA, A, kA, MA | 12 kA |
-| `Icu` | Rated breaking capacity of the device you plan to use | µA, mA, A, kA, MA | 25 kA |
-| `Imin` | Smallest fault current at the far end of the circuit | µA, mA, A, kA, MA | 1800 A |
+| `Isc` | Prospective short-circuit current at the device, Isc | µA, mA, A, kA, MA, nA | 12 kA |
+| `Icu` | Rated breaking capacity of the device you plan to use | µA, mA, A, kA, MA, nA | 25 kA |
+| `Imin` | Smallest fault current at the far end of the circuit | µA, mA, A, kA, MA, nA | 1800 A |
 | `m` | Instantaneous trip, highest setting (multiples of the rating) |  | 10 |
 | `I2t` | Let-through energy of the device at the fault, I²t (A²s) |  | 400000 |
 | `S` | Cable conductor area, S (mm²) |  | 25 |

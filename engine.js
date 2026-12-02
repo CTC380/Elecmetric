@@ -2,7 +2,7 @@
 (function (root) {
 'use strict';
 const SQ3 = Math.sqrt(3);
-const VERSION = '1.99.114';
+const VERSION = '1.99.127';
 /* Exact definitions (v1.8.2). Earlier versions rounded these: HP by 5.6e-10, BTU by 2.5e-9 and CFM by 1.4e-8, relative.
    Mechanical horsepower = 550 ft·lbf/s; International Table BTU = 1055.05585262 J; CFM = 0.3048³ / 60 m³/s. */
 const HP_W = 550 * 0.3048 * 0.45359237 * 9.80665, BTU_J = 1055.05585262, CFM_M3S = 0.3048 * 0.3048 * 0.3048 / 60;
@@ -46,17 +46,25 @@ const CONV_UNITS = {
      The calorie is the International Table calorie, 4.1868 J. */
   frequency: { base: 'Hz', units: _u('frequency', { GHz: 1e9, THz: 1e12, 'rad/s': 1 / (2 * Math.PI) }) },
   voltage: { base: 'V', units: _u('voltage', { GV: 1e9 }) },
+  /* v1.99.121: the electrical quantities the hub already listed but the checked API did not know (every one returned unknown_dimension).
+     Apparent power (VA) and reactive power (var) are their own kinds: they never convert to watts, because that needs the power factor. */
+  current: { base: 'A', units: _u('current', { nA: 1e-9 }) },
+  resistance: { base: 'Ω', units: _u('resistance', { 'µΩ': 1e-6 }) },
+  capacitance: { base: 'F', units: _u('capacitance', { mF: 1e-3 }) },
+  inductance: { base: 'H', units: _u('inductance', { nH: 1e-9 }) },
+  apparent: { base: 'VA', units: _u('apparent', {}) },
+  reactive: { base: 'VAR', units: _u('reactive', {}) },
   power: { base: 'W', units: _u('power', { GW: 1e9, BHP: HP_W }) },
   charge: { base: 'Ah', units: _u('charge', { C: 1 / 3600, mC: 1e-3 / 3600, kC: 1e3 / 3600 }) },
   energy: { base: 'Wh', units: _u('energy', { cal: 4.1868 / 3600, GeV: 1.602176634e-10 / 3600 }) },
   length: { base: 'm', units: _u('length', { nm: 1e-9, 'µm': 1e-6, mil: 2.54e-5, mi: 1609.344, nmi: 1852 }) },
-  area: { base: 'm²', units: _u('area', { ha: 1e4, 'km²': 1e6, 'in²': 0.0254 * 0.0254, 'ft²': 0.3048 * 0.3048, 'yd²': 0.9144 * 0.9144, acre: 4046.8564224, 'mi²': 1609.344 * 1609.344, cmil: Math.PI / 4 * 2.54e-5 * 2.54e-5 }) },
-  volume: { base: 'm³', units: _u('volume', { mL: 1e-6, 'cm³': 1e-6, 'in³': 0.0254 * 0.0254 * 0.0254, 'ft³': 0.3048 * 0.3048 * 0.3048, qt: 3.785411784e-3 / 4, galUK: 4.54609e-3 }) },
-  mass: { base: 'kg', units: { 'µg': 1e-9, mg: 1e-6, g: 1e-3, kg: 1, t: 1e3, oz: 0.45359237 / 16, lb: 0.45359237, tn: 907.18474 } },
+  area: { base: 'm²', units: _u('area', { ha: 1e4, 'km²': 1e6, 'in²': 0.0254 * 0.0254, 'ft²': 0.3048 * 0.3048, 'yd²': 0.9144 * 0.9144, acre: 4046.8564224, 'mi²': 1609.344 * 1609.344, cmil: Math.PI / 4 * 2.54e-5 * 2.54e-5, kcmil: 1000 * Math.PI / 4 * 2.54e-5 * 2.54e-5 }) },
+  volume: { base: 'm³', units: _u('volume', { mL: 1e-6, 'cm³': 1e-6, 'in³': 0.0254 * 0.0254 * 0.0254, 'ft³': 0.3048 * 0.3048 * 0.3048, qt: 3.785411784e-3 / 4, galUK: 4.54609e-3, pt: 3.785411784e-3 / 8, ptUK: 4.54609e-3 / 8, qtUK: 4.54609e-3 / 4 }) },
+  mass: { base: 'kg', units: { 'µg': 1e-9, mg: 1e-6, g: 1e-3, kg: 1, t: 1e3, oz: 0.45359237 / 16, lb: 0.45359237, tn: 907.18474, st: 0.45359237 * 14, lt: 0.45359237 * 2240 } },
   force: { base: 'N', units: { mN: 1e-3, N: 1, kN: 1e3, MN: 1e6, kgf: 9.80665, lbf: 0.45359237 * 9.80665, dyn: 1e-5 } },
   torque: { base: 'N·m', units: _u('torque', { 'mN·m': 1e-3, 'kgf·m': 9.80665, 'lbf·ft': 0.45359237 * 9.80665 * 0.3048, 'lbf·in': 0.45359237 * 9.80665 * 0.0254, 'ozf·in': 0.45359237 * 9.80665 / 16 * 0.0254 }) },
   pressure: { base: 'Pa', units: { Pa: 1, hPa: 100, kPa: 1e3, MPa: 1e6, mbar: 100, bar: 1e5, atm: 101325, psi: 0.45359237 * 9.80665 / (0.0254 * 0.0254), mmHg: 133.322387415, inHg: 25.4 * 133.322387415, torr: 101325 / 760, 'kgf/cm²': 9.80665 / 1e-4, mH2O: 9806.65 } },
-  flow: { base: 'm³/s', units: _u('flow', { CFM: CFM_M3S, 'L/min': 1e-3 / 60, 'm³/min': 1 / 60, GPM: 3.785411784e-3 / 60 }) },
+  flow: { base: 'm³/s', units: _u('flow', { CFM: CFM_M3S, 'L/min': 1e-3 / 60, 'm³/min': 1 / 60, GPM: 3.785411784e-3 / 60, GPMUK: 4.54609e-3 / 60 }) },
   bfield: { base: 'T', units: { nT: 1e-9, 'µT': 1e-6, mG: 1e-7, mT: 1e-3, G: 1e-4, T: 1 } },
   illuminance: { base: 'lx', units: { lx: 1, klx: 1e3, fc: 1 / (0.3048 * 0.3048), phot: 1e4 } },
   luminance: { base: 'cd/m²', units: { 'cd/m²': 1, 'kcd/m²': 1e3, 'cd/ft²': 1 / (0.3048 * 0.3048), fL: 1 / (Math.PI * 0.3048 * 0.3048), sb: 1e4 } },
@@ -72,6 +80,22 @@ const CONV_UNITS = {
      Degree = pi/180 rad, gradian = pi/200 rad, arcminute = 1/60 degree, arcsecond = 1/3600 degree, turn = 2 pi rad. */
   angle: { base: 'rad', units: { mrad: 1e-3, rad: 1, deg: Math.PI / 180, arcmin: Math.PI / 10800, arcsec: Math.PI / 648000, grad: Math.PI / 200, turn: 2 * Math.PI } },
   ratio: { base: 'ratio', units: { ratio: 1, '%': 1e-2, '‰': 1e-3, ppm: 1e-6, ppb: 1e-9 } },
+  /* Universal Unit Converter, Phase 1. Time: day = 86 400 s, week = 7 days. No month or year unit: neither has a fixed length, so each needs an approved convention first.
+     Speed: ft/s = 0.3048 m/s exactly; the knot is 1852 m per 3600 s exactly (the UNITS table keeps its rounded 0.514444444 for the calculators).
+     Digital storage: base is the bit; byte = 8 bit. Decimal prefixes (kB, MB, ...) are powers of 1000 and binary prefixes (KiB, MiB, ...) are powers of 1024; the two sets are never mixed. */
+  time: { base: 's', units: _u('time', { d: 86400, wk: 604800 }) },
+  velocity: { base: 'm/s', units: _u('velocity', { kn: 1852 / 3600, 'ft/s': 0.3048 }) },
+  storage: { base: 'bit', units: { bit: 1, B: 8, kB: 8e3, MB: 8e6, GB: 8e9, TB: 8e12, PB: 8e15, KiB: 8 * 1024, MiB: 8 * 1024 ** 2, GiB: 8 * 1024 ** 3, TiB: 8 * 1024 ** 4, PiB: 8 * 1024 ** 5 } },
+  /* Further quantity kinds, each its own kind: they convert only within themselves.
+     Acceleration: standard gravity gn = 9.80665 m/s² exactly (the unit gn, not the gram). Specific volume is the inverse of density. Conductance is the inverse of resistance in value only; this table does not invert.
+     Luminous flux is lumens only: lux, candela and cd/m² are other quantities and have no direct factor to lm.
+     Dynamic viscosity (Pa·s) and kinematic viscosity (m²/s) are separate kinds; moving between them needs the fluid density. */
+  acceleration: { base: 'm/s²', units: { 'm/s²': 1, 'cm/s²': 0.01, 'ft/s²': 0.3048, gn: 9.80665 } },
+  specvolume: { base: 'm³/kg', units: { 'm³/kg': 1, 'L/kg': 1e-3, 'cm³/g': 1e-3, 'ft³/lb': 0.3048 ** 3 / 0.45359237 } },
+  conductance: { base: 'S', units: { 'µS': 1e-6, mS: 1e-3, S: 1, kS: 1e3 } },
+  luminflux: { base: 'lm', units: { mlm: 1e-3, lm: 1, klm: 1e3 } },
+  dynvisc: { base: 'Pa·s', units: { 'mPa·s': 1e-3, 'Pa·s': 1, cP: 1e-3, P: 0.1, 'lb/(ft·s)': 0.45359237 / 0.3048 } },
+  kinvisc: { base: 'm²/s', units: { 'mm²/s': 1e-6, cSt: 1e-6, 'cm²/s': 1e-4, St: 1e-4, 'm²/s': 1, 'ft²/s': 0.3048 ** 2 } },
   /* Temperature has offsets, so it is not a table of factors. Each scale converts to and from kelvin. */
   temperature: { base: 'K', affine: {
     K: { to: (x) => x, from: (k) => k }, '°C': { to: (x) => x + 273.15, from: (k) => k - 273.15 },
@@ -81,8 +105,73 @@ const unitsOf = (dim) => { const d = CONV_UNITS[dim] || UNITS[dim]; return d.aff
 /* One conversion for the converters: a table quantity multiplies by the ratio of its factors, temperature goes through kelvin. */
 function convertUnits(dim, x, a, b) {
   const d = CONV_UNITS[dim] || UNITS[dim];
-  if (d.affine) return d.affine[b].from(d.affine[a].to(x));
+  if (d.affine) {
+    /* Direct formulas for the scales people convert between most. Going through kelvin leaves float noise (0 °C gave 31.999999999999943 °F). */
+    if (a === b) return x;
+    if (dim === 'temperature') {
+      if (a === '°C' && b === '°F') return x * 9 / 5 + 32;
+      if (a === '°F' && b === '°C') return (x - 32) * 5 / 9;
+      if (a === '°F' && b === '°R') return x + 459.67;
+      if (a === '°R' && b === '°F') return x - 459.67;
+    }
+    return d.affine[b].from(d.affine[a].to(x));
+  }
   return x * d.units[a] / d.units[b];
+}
+
+/* Checked conversion for callers that need errors as data. convertUnits stays the fast path the pages use; this one validates first and never throws.
+   Returns { ok: true, result } or { ok: false, error: { code, message } }. Codes: unknown_dimension, unknown_unit, invalid_value, below_absolute_zero.
+   Temperature points below absolute zero are rejected with a tolerance of 1e-9 K for floating-point error; temperature differences (tempdiff) may be negative. */
+function convertChecked(dim, x, a, b) {
+  const err = (code, message) => ({ ok: false, error: { code, message } });
+  const d = Object.prototype.hasOwnProperty.call(CONV_UNITS, dim) ? CONV_UNITS[dim] : null;
+  if (!d) return err('unknown_dimension', 'Unknown quantity: ' + String(dim));
+  const tbl = d.affine || d.units;
+  if (!Object.prototype.hasOwnProperty.call(tbl, a)) return err('unknown_unit', 'Unknown ' + dim + ' unit: ' + String(a));
+  if (!Object.prototype.hasOwnProperty.call(tbl, b)) return err('unknown_unit', 'Unknown ' + dim + ' unit: ' + String(b));
+  if (typeof x !== 'number' || !isFinite(x)) return err('invalid_value', 'The value must be a finite number');
+  if (d.affine && d.affine[a].to(x) < -1e-9) return err('below_absolute_zero', 'A temperature cannot be below absolute zero (0 K, -273.15 °C, -459.67 °F)');
+  /* The factor ratio carries binary noise (1 A to nA gave 999999999.9999999). Clean to 15 significant digits, which is below binary64's 15.95; the display still rounds separately. */
+  const r0 = convertUnits(dim, x, a, b), r = isFinite(r0) && r0 !== 0 ? Number(r0.toPrecision(15)) : r0;
+  return isFinite(r) ? { ok: true, result: r } : err('invalid_value', 'The result is outside the range of a number');
+}
+
+/* Factor status for every converter unit. Four values:
+   exact    : an SI prefix or a legal definition (inch, pound, imperial gallon, day, bit/byte, ...). The factor is the definition.
+   defined  : exact by a convention or standard table that is not SI (atm, gn, IT calorie and IT BTU, conventional mmHg, US gallon = 231 in³, ...).
+   computed : follows exactly from other exact or defined factors by arithmetic or pi (psi, hp, lbf, degree, ft³, ...). Exact in mathematics; the stored number is a binary64 value.
+   rounded  : a rounded reference value. Results are approximate and must not be presented as exact. No converter factor is rounded today: every factor was checked against its derivation (see tests). The value is kept so a future rounded factor can be labelled honestly.
+   Any unit not listed under its quantity is exact. Temperature scales (K, °C, °F, °R) are all exact. */
+const FACTOR_STATUS = {
+  frequency: { 'rad/s': 'computed' },
+  power: { HP: 'computed', BHP: 'computed', PS: 'defined', 'BTU/h': 'defined', TR: 'defined' },
+  energy: { kcal: 'defined', cal: 'defined', BTU: 'defined' },
+  area: { 'in²': 'computed', 'ft²': 'computed', 'yd²': 'computed', acre: 'computed', 'mi²': 'computed', cmil: 'computed', kcmil: 'computed' },
+  volume: { gal: 'defined', qt: 'defined', pt: 'defined', 'in³': 'computed', 'ft³': 'computed' },
+  force: { kgf: 'defined', lbf: 'computed' },
+  torque: { 'kgf·m': 'defined', 'lbf·ft': 'computed', 'lbf·in': 'computed', 'ozf·in': 'computed' },
+  pressure: { atm: 'defined', psi: 'computed', mmHg: 'defined', torr: 'defined', mH2O: 'defined', 'kgf/cm²': 'defined', inHg: 'computed' },
+  flow: { CFM: 'computed', GPM: 'computed', GPMUK: 'computed' },
+  illuminance: { fc: 'computed' },
+  luminance: { 'cd/ft²': 'computed', fL: 'computed' },
+  density: { 'lb/ft³': 'computed', 'lb/in³': 'computed', 'lb/gal': 'computed' },
+  rotation: { 'rad/s': 'computed', '°/s': 'computed' },
+  thermcond: { 'kcal/(h·m·°C)': 'defined', 'BTU/(h·ft·°F)': 'computed' },
+  specheat: { 'cal/(g·°C)': 'defined', 'kcal/(kg·°C)': 'defined', 'BTU/(lb·°F)': 'computed' },
+  angle: { deg: 'computed', arcmin: 'computed', arcsec: 'computed', grad: 'computed', turn: 'computed' },
+  acceleration: { gn: 'defined' },
+  specvolume: { 'ft³/lb': 'computed' },
+  dynvisc: { 'lb/(ft·s)': 'computed' },
+  kinvisc: { 'ft²/s': 'computed' }
+};
+/* factorStatus(dim, unit) -> 'exact' | 'defined' | 'computed' | 'rounded', or null for an unknown quantity or unit. */
+function factorStatus(dim, u) {
+  const d = Object.prototype.hasOwnProperty.call(CONV_UNITS, dim) ? CONV_UNITS[dim] : null;
+  if (!d) return null;
+  const tbl = d.affine || d.units;
+  if (!Object.prototype.hasOwnProperty.call(tbl, u)) return null;
+  const m = FACTOR_STATUS[dim];
+  return m && Object.prototype.hasOwnProperty.call(m, u) ? m[u] : 'exact';
 }
 
 /* Digit grouping for displayed numbers: 'intl' = 1,234,567  |  'indian' = 12,34,567.
@@ -3336,7 +3425,7 @@ CALCS.push(
     'Mean = (x₁ + x₂ + … + xₙ) / n     Median = middle value of the sorted readings (average of the two middle values when n is even)     Mode = the value that occurs most often     Range = largest − smallest',
     ['Every reading counts equally; the calculator does not weight or discard any value', 'The readings share one unit, and the results have the same unit', 'A mode exists only when some value occurs more than once. When several values tie, the smallest is shown and all of them are listed in the warning', 'Values that differ in the last digit are different values, so 230.1 and 230.10 are the same but 230.1 and 230.11 are not'],
     'The mean uses every reading, so one bad reading moves it; the median does not. When the two differ a lot, look for an outlier or a drifting reading. For the spread of the readings use the standard deviation calculator, and for how far the mean is from a known true value use the percentage error calculator.',
-    ['standard-deviation', 'calibration-error', 'rms-peak', 'complex-number'],
+    ['measurement-uncertainty', 'calibration-error', 'rms-peak', 'complex-number'],
     (i) => {
       const xs = []; for (let k = 1; k <= 12; k++) if (i['x' + k] != null) xs.push(i['x' + k]);
       const n = xs.length, s = xs.slice().sort((a, b) => a - b), sum = xs.reduce((a, b) => a + b, 0), mean = sum / n, w = [];
@@ -3360,40 +3449,6 @@ CALCS.push(
       { name: 'two modes: smallest shown and both listed', in: { x1: 1, x2: 1, x3: 5, x4: 5, x5: 9, x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mode: 1 }, tol: 1e-9, warn: '2 modes' },
       { name: 'one reading: spread is meaningless', in: { x1: 7, x2: '', x3: '', x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 7, median: 7, range: 0, n: 1 }, tol: 1e-9, warn: 'Only one reading' },
       { name: 'negative readings', in: { x1: -3, x2: -1, x3: 4, x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 0, median: -1, min: -3, max: 4, range: 7 }, tol: 1e-9 },
-      { name: 'first reading cannot be blank', in: { x1: '', x2: 5 }, error: 'x1' }]),
-  C('standard-deviation', 'Standard Deviation and Variance', '37 Engineering Mathematics', 'Enter up to 12 readings and get the sample and population standard deviation and variance, the mean, the standard error of the mean and the coefficient of variation. Blank boxes are ignored.',
-    ['standard deviation', 'standard deviation calculator', 'variance', 'variance calculator', 'sample standard deviation', 'population standard deviation', 'sample variance', 'population variance', 'standard error', 'coefficient of variation', 'spread of readings', 'repeatability', 'measurement scatter'],
-    [I('x1', 'Reading 1', 'number', '', 230.1, { hint: 'Enter the readings in any order, in one consistent unit. At least two readings are needed for a sample standard deviation; blank boxes are ignored.' }),
-      I('x2', 'Reading 2', 'number', '', 229.8, { optional: true }), I('x3', 'Reading 3', 'number', '', 230.4, { optional: true }), I('x4', 'Reading 4', 'number', '', 229.8, { optional: true }),
-      I('x5', 'Reading 5', 'number', '', 231, { optional: true }), I('x6', 'Reading 6', 'number', '', 230.2, { optional: true }), I('x7', 'Reading 7', 'number', '', '', { optional: true }),
-      I('x8', 'Reading 8', 'number', '', '', { optional: true }), I('x9', 'Reading 9', 'number', '', '', { optional: true }), I('x10', 'Reading 10', 'number', '', '', { optional: true }),
-      I('x11', 'Reading 11', 'number', '', '', { optional: true }), I('x12', 'Reading 12', 'number', '', '', { optional: true })],
-    [{ key: 'ssd', label: 'Sample standard deviation (s, n − 1)', dim: 'number', unit: '', prec: 6 }, { key: 'psd', label: 'Population standard deviation (σ, n)', dim: 'number', unit: '', prec: 6 },
-      { key: 'svar', label: 'Sample variance (s²)', dim: 'number', unit: '', prec: 6 }, { key: 'pvar', label: 'Population variance (σ²)', dim: 'number', unit: '', prec: 6 },
-      { key: 'mean', label: 'Mean', dim: 'number', unit: '', prec: 6 }, { key: 'n', label: 'Number of readings', dim: 'number', unit: '', prec: 0 },
-      { key: 'sem', label: 'Standard error of the mean (s / √n)', dim: 'number', unit: '', prec: 6 }, { key: 'cv', label: 'Coefficient of variation (s / |mean|, %)', dim: 'number', unit: '', prec: 4 }],
-    'Mean x̄ = Σx / n     Population variance σ² = Σ(x − x̄)² / n     Sample variance s² = Σ(x − x̄)² / (n − 1)     Standard deviation = √variance     Standard error = s / √n     CV = s / |x̄| × 100',
-    ['Use the sample standard deviation (n − 1) when the readings are a sample of a larger set, which is the usual case for test readings; use the population value only when the readings are the whole set', 'The deviations are taken from the mean of the readings entered', 'The sample values need at least two readings; with one reading they are shown as a dash', 'The coefficient of variation is not defined when the mean is zero', 'No distribution is assumed: these are descriptive figures, not a confidence interval'],
-    'A small standard deviation means the readings are close together, which is repeatability; it does not mean they are correct, since a consistent offset from the true value gives a small spread and a large error. For the offset use the percentage error calculator. For the mean, median and range see the mean, median and mode calculator.',
-    ['mean-median-mode', 'calibration-error', 'rms-peak', 'complex-number'],
-    (i) => {
-      const xs = []; for (let k = 1; k <= 12; k++) if (i['x' + k] != null) xs.push(i['x' + k]);
-      const n = xs.length, mean = xs.reduce((a, b) => a + b, 0) / n, ss = xs.reduce((a, x) => a + (x - mean) * (x - mean), 0), w = [];
-      const pvar = ss / n, psd = Math.sqrt(pvar), svar = n > 1 ? ss / (n - 1) : NaN, ssd = Math.sqrt(svar), sem = ssd / Math.sqrt(n), cv = mean === 0 ? NaN : ssd / Math.abs(mean) * 100;
-      if (n === 1) w.push('Only one reading was entered. The sample variance and standard deviation need at least two and are shown as a dash; the population values are 0.');
-      else if (mean === 0) w.push('The mean is zero, so the coefficient of variation is not defined and is shown as a dash.');
-      return { out: { ssd, psd, svar, pvar, mean, n, sem, cv }, warnings: w,
-        steps: [`Mean = ${fmt(mean, 6)} from n = ${n} reading${n === 1 ? '' : 's'}`, `Sum of squared deviations Σ(x − x̄)² = ${fmt(ss, 6)}`, `Population variance = ${fmt(ss, 6)} / ${n} = ${fmt(pvar, 6)}, so σ = ${fmt(psd, 6)}`,
-          n > 1 ? `Sample variance = ${fmt(ss, 6)} / ${n - 1} = ${fmt(svar, 6)}, so s = ${fmt(ssd, 6)}` : 'Sample variance: needs at least two readings', n > 1 ? `Standard error = s / √n = ${fmt(ssd, 6)} / ${fmt(Math.sqrt(n), 6)} = ${fmt(sem, 6)}` : 'Standard error: needs at least two readings'],
-        sentence: n > 1 ? `The ${n} readings have a mean of ${fmt(mean, 6)}, a sample standard deviation of ${fmt(ssd, 6)} and a population standard deviation of ${fmt(psd, 6)}.` : `One reading of ${fmt(mean, 6)} has no spread to measure.` };
-    },
-    [{ name: 'default readings: mean 230.2167, s 0.4491', in: { x1: 230.1, x2: 229.8, x3: 230.4, x4: 229.8, x5: 231, x6: 230.2 }, out: { mean: 230.216666667, n: 6, pvar: 0.1680555556, svar: 0.2016666667 }, tol: 1e-6 },
-      { name: 'classic data set 2, 4, 4, 4, 5, 5, 7, 9: population σ = 2', in: { x1: 2, x2: 4, x3: 4, x4: 4, x5: 5, x6: 5, x7: 7, x8: 9, x9: '', x10: '', x11: '', x12: '' }, out: { mean: 5, psd: 2, pvar: 4, svar: 4.571428571, ssd: 2.138089935 }, tol: 1e-8 },
-      { name: 'two readings 10 and 12: s = √2', in: { x1: 10, x2: 12, x3: '', x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { svar: 2, ssd: 1.414213562, pvar: 1, psd: 1, sem: 1, cv: 12.8564869307 }, tol: 1e-8 },
-      { name: 'identical readings have zero spread', in: { x1: 5, x2: 5, x3: 5, x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { ssd: 0, psd: 0, svar: 0, cv: 0, sem: 0 }, tol: 1e-12 },
-      { name: 'one reading: sample values undefined', in: { x1: 7, x2: '', x3: '', x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 7, psd: 0, pvar: 0, n: 1 }, tol: 1e-12, warn: 'Only one reading' },
-      { name: 'zero mean: coefficient of variation undefined', in: { x1: -1, x2: 1, x3: '', x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 0, svar: 2 }, tol: 1e-9, warn: 'mean is zero' },
-      { name: 'negative readings', in: { x1: -2, x2: -4, x3: -6, x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: -4, svar: 4, ssd: 2, cv: 50 }, tol: 1e-9 },
       { name: 'first reading cannot be blank', in: { x1: '', x2: 5 }, error: 'x1' }]),
   C('quadratic-solver', 'Quadratic Equation Solver', '37 Engineering Mathematics', 'Solve ax² + bx + c = 0. Gives both roots (real or complex), the discriminant and the vertex of the parabola, with the working. Uses a form of the formula that stays accurate when b is much larger than a and c.',
     ['quadratic equation', 'quadratic equation solver', 'quadratic formula', 'quadratic formula calculator', 'quadratic solver', 'solve quadratic', 'roots of quadratic', 'discriminant', 'discriminant calculator', 'complex roots', 'second order equation', 'parabola vertex'],
@@ -3559,7 +3614,7 @@ CALCS.push(
     'Round to d places: look at the next digit; 5 or more rounds away from zero     Significant figures: the first non-zero digit is the first significant figure     Rounded up = ceiling, rounded down = floor, truncated = drop the digits     Rounding error = |rounded − original|',
     ['Halves round away from zero (2.5 gives 3 and −2.5 gives −3), the usual school and engineering rule, not the round-half-to-even rule some software uses', 'The number is rounded as written, so 1.005 to two places is 1.01 even though the nearest binary number is slightly below 1.005', 'Decimal places and significant figures are rounded separately from the original number, not one after the other', 'Rounded up and rounded down follow the number line, so −2.3 rounded up to a whole number is −2 and rounded down is −3', 'Rounding to significant figures can give a value with trailing zeros that are not shown, so 1,234.5678 to three figures is 1,230'],
     'Round only the final answer, not the steps in between, or the rounding errors add up. Quote a result to no more significant figures than the least precise input supports. For the effect of a reading error see the percentage error calculator, and for the spread of repeated readings see the standard deviation calculator.',
-    ['percentage-calculator', 'measurement-uncertainty', 'standard-deviation', 'ratio-calculator'],
+    ['percentage-calculator', 'measurement-uncertainty', 'mean-median-mode', 'ratio-calculator'],
     (i) => {
       const x = i.x, d = i.d, s = i.s, ex = (v) => (String(v).indexOf('e') >= 0);
       const sh = (v, k, f) => (ex(v) || ex(Math.abs(v)) ? f(v * Math.pow(10, k)) / Math.pow(10, k) : Number(f(Number(String(v) + 'e' + k)) + 'e' + (-k)));
@@ -6166,7 +6221,7 @@ CALCS.push(
     'm = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²     c = ȳ − m x̄     r = Σ(x − x̄)(y − ȳ) / √(Σ(x − x̄)² Σ(y − ȳ)²)     r² = r × r     standard error = √(Σ(y − m x − c)² / (n − 2))',
     ['The relation is assumed to be a straight line, and the line is the one that makes the sum of the squared vertical distances from the points as small as possible; x is treated as exact and y as the measured quantity', 'At least two points are needed and the x values must not all be the same, because then the slope is not defined', 'With exactly two points the line passes through both, so r² is 1 and the standard error is not defined; a warning is shown', 'r² near 1 means the points lie close to the line; it does not prove that the relation is a straight line, so look at the points as well', 'If the y values are all equal the line is level and r is not defined, and a warning is shown', 'A chosen x outside the entered points is extrapolation and is less reliable'],
     'Use this to fit a calibration line to instrument readings, to find the slope and offset of a sensor, to find a resistance from voltage and current pairs (the slope of V against I), or to see whether test readings follow a trend. Check that the points look straight before relying on r². For just two points use the linear interpolation calculator.',
-    ['linear-interpolation', 'standard-deviation', 'mean-median-mode', 'calibration-error'],
+    ['linear-interpolation', 'measurement-uncertainty', 'mean-median-mode', 'calibration-error'],
     (i) => {
       const xs = [], ys = [], w = [];
       for (let k = 1; k <= 10; k++) if (i['x' + k] != null && i['y' + k] != null) { xs.push(i['x' + k]); ys.push(i['y' + k]); }
@@ -6205,41 +6260,6 @@ CALCS.push(
       { name: 'level data: slope 0, r not defined, warns', in: { x1: 1, y1: 5, x2: 2, y2: 5, x3: 3, y3: 5, x4: '', y4: '', x5: '', y5: '', x6: '', y6: '', x7: '', y7: '', x8: '', y8: '', x9: '', y9: '', x10: '', y10: '', xp: '' }, out: { m: 0, c: 5 }, tol: 1e-9, warn: 'not defined' },
       { name: 'all x the same rejected', in: { x1: 2, y1: 1, x2: 2, y2: 5, x3: 2, y3: 9, x4: '', y4: '', x5: '', y5: '', x6: '', y6: '', x7: '', y7: '', x8: '', y8: '', x9: '', y9: '', x10: '', y10: '', xp: '' }, error: 'x2' },
       { name: 'half-filled pair rejected', in: { x1: 1, y1: 2, x2: 2, y2: 4, x3: 3, y3: '', x4: '', y4: '', x5: '', y5: '', x6: '', y6: '', x7: '', y7: '', x8: '', y8: '', x9: '', y9: '', x10: '', y10: '', xp: '' }, error: 'y3' }]),
-  C('pythagorean-theorem', 'Pythagorean Theorem (Right Triangle) Calculator', '37 Engineering Mathematics', 'Enter any two sides of a right triangle, the legs a and b or a leg and the hypotenuse c, and get the third side, the two acute angles, the area and the perimeter. Leave the side you want to find blank.',
-    ['pythagorean theorem', 'pythagorean theorem calculator', 'pythagoras', 'right triangle calculator', 'right angle triangle', 'hypotenuse calculator', 'hypotenuse', 'find the hypotenuse', 'find the missing side', 'a squared plus b squared', '3 4 5 triangle', 'diagonal of a rectangle'],
-    [I('a', 'Side a (a leg)', 'number', '', 3, { min: 0, max: 1e12, optional: true, hint: 'Enter exactly two of the three sides and leave the one you want to find blank. All must be above zero, in one consistent unit.' }), I('b', 'Side b (the other leg)', 'number', '', 4, { min: 0, max: 1e12, optional: true }), I('c', 'Side c (the hypotenuse)', 'number', '', '', { min: 0, max: 1e12, optional: true, hint: 'The longest side, opposite the right angle.' })],
-    [{ key: 'a', label: 'Side a', dim: 'number', unit: '', prec: 10 }, { key: 'b', label: 'Side b', dim: 'number', unit: '', prec: 10 }, { key: 'c', label: 'Hypotenuse c', dim: 'number', unit: '', prec: 10 },
-      { key: 'angA', label: 'Angle A, opposite side a (degrees)', dim: 'number', unit: '', prec: 8 }, { key: 'angB', label: 'Angle B, opposite side b (degrees)', dim: 'number', unit: '', prec: 8 }, { key: 'area', label: 'Area', dim: 'number', unit: '', prec: 10 }, { key: 'perim', label: 'Perimeter', dim: 'number', unit: '', prec: 10 }],
-    'a² + b² = c²     c = √(a² + b²)     a = √(c² − b²)     b = √(c² − a²)     angle A = atan(a / b), angle B = atan(b / a)     area = a b / 2     perimeter = a + b + c',
-    ['The triangle has one right angle (90°); c is the longest side, opposite it, and a and b are the two legs', 'Exactly two sides must be entered. The side left blank is found; entering all three, or only one, is rejected', 'When the hypotenuse is entered it must be longer than the leg entered with it, because the hypotenuse is always the longest side', 'The tool works on plain numbers and does not track units: enter both sides in the same unit; the area is in that unit squared', 'The two acute angles add up to 90°'],
-    'Use this to find the diagonal of a rectangular panel or a trench, the length of a sloping cable run from its horizontal and vertical parts, the length of a guy wire, or the missing side of a right-angled impedance or power triangle. To work out the sides of any triangle from its three sides use the triangle calculator.',
-    ['triangle-calculator', 'trig-functions', 'complex-number', 'circle-calculator'],
-    (i) => {
-      let a = i.a, b = i.b, c = i.c;
-      if (c == null) c = Math.hypot(a, b); else if (a == null) a = Math.sqrt((c - b) * (c + b)); else b = Math.sqrt((c - a) * (c + a));
-      const angA = Math.atan2(a, b) * 180 / Math.PI, angB = Math.atan2(b, a) * 180 / Math.PI;
-      const found = i.c == null ? 'c = √(a² + b²)' : i.a == null ? 'a = √(c² − b²)' : 'b = √(c² − a²)';
-      return { out: { a, b, c, angA, angB, area: a * b / 2, perim: a + b + c }, warnings: [],
-        steps: [`Given two sides, the third is found from a² + b² = c²: ${found}`, `a = ${fmt(a, 10)}     b = ${fmt(b, 10)}     c = ${fmt(c, 10)}`, `Angle A = atan(a / b) = ${fmt(angA, 8)}°     Angle B = atan(b / a) = ${fmt(angB, 8)}°`, `Area = a × b / 2 = ${fmt(a * b / 2, 10)}     Perimeter = a + b + c = ${fmt(a + b + c, 10)}`],
-        sentence: `The right triangle has sides ${fmt(a, 6)}, ${fmt(b, 6)} and ${fmt(c, 6)}, with acute angles of ${fmt(angA, 6)}° and ${fmt(angB, 6)}°.` };
-    },
-    (v) => {
-      const e = [], have = ['a', 'b', 'c'].filter((k) => v[k] != null);
-      if (have.length !== 2) { e.push({ key: have.length < 2 ? 'a' : 'c', msg: have.length < 2 ? 'Enter two sides and leave the one you want to find blank' : 'Enter exactly two sides: clear the side you want to find' }); return e; }
-      have.forEach((k) => { if (!(v[k] > 0)) e.push({ key: k, msg: 'A side must be greater than zero' }); });
-      if (e.length) return e;
-      if (v.c != null && v.a != null && v.c <= v.a) e.push({ key: 'c', msg: 'The hypotenuse must be longer than side a' });
-      if (v.c != null && v.b != null && v.c <= v.b) e.push({ key: 'c', msg: 'The hypotenuse must be longer than side b' });
-      return e;
-    },
-    [{ name: '3 and 4 give the 3-4-5 triangle, area 6, perimeter 12', in: { a: 3, b: 4, c: '' }, out: { a: 3, b: 4, c: 5, angA: 36.8698976458, angB: 53.1301023542, area: 6, perim: 12 }, tol: 1e-8 },
-      { name: 'leg and hypotenuse: c = 13, b = 12 give a = 5', in: { a: '', b: 12, c: 13 }, out: { a: 5, area: 30, perim: 30 }, tol: 1e-9 },
-      { name: 'equal legs give 45° angles and c = √2', in: { a: 1, b: 1, c: '' }, out: { c: 1.4142135624, angA: 45, angB: 45 }, tol: 1e-9 },
-      { name: 'the other leg: a = 8, c = 17 give b = 15', in: { a: 8, b: '', c: 17 }, out: { b: 15 }, tol: 1e-9 },
-      { name: 'hypotenuse not longer than the leg rejected', in: { a: '', b: 5, c: 5 }, error: 'c' },
-      { name: 'all three sides entered rejected', in: { a: 3, b: 4, c: 5 }, error: 'c' },
-      { name: 'only one side entered rejected', in: { a: 3, b: '', c: '' }, error: 'a' },
-      { name: 'a zero side rejected', in: { a: 0, b: 4, c: '' }, error: 'a' }]),
   C('triangle-calculator', 'Triangle Calculator (Three Sides)', '37 Engineering Mathematics', 'Enter the three sides of any triangle and get its three angles, the area, the perimeter, the inscribed and circumscribed circle radii. Sides that cannot close into a triangle are rejected.',
     ['triangle calculator', 'triangle calculator three sides', 'sss triangle', 'triangle angles from sides', 'area of a triangle', 'heron\'s formula', 'herons formula calculator', 'law of cosines', 'law of cosines calculator', 'angles of a triangle', 'triangle area from three sides', 'scalene triangle'],
     [I('a', 'Side a', 'number', '', 7, { min: 0, max: 1e12, hint: 'Enter all three sides, in one consistent unit. The two shorter sides together must be longer than the longest.' }), I('b', 'Side b', 'number', '', 8, { min: 0, max: 1e12 }), I('c', 'Side c', 'number', '', 9, { min: 0, max: 1e12 })],
@@ -6248,7 +6268,7 @@ CALCS.push(
     's = (a + b + c) / 2     area = √(s (s − a)(s − b)(s − c))     cos A = (b² + c² − a²) / 2bc     A + B + C = 180°     inscribed radius = area / s     circumscribed radius = abc / (4 area)',
     ['The three sides must satisfy the triangle rule: each side is shorter than the sum of the other two. If the longest side equals the sum of the other two the triangle is flat and is rejected', 'Angles come from the law of cosines and always add up to 180°', 'The area is found with Heron\'s formula in a form that stays accurate for thin triangles', 'The tool works on plain numbers and does not track units: enter all three sides in the same unit; the area is in that unit squared', 'A warning is shown when the triangle is right-angled, as the Pythagorean theorem calculator then also applies'],
     'Use this to find the angles of a triangle you have measured with a tape, the area of a triangular plot or panel, or the angle between two cable runs from the three distances. For a right triangle with only two sides known use the Pythagorean theorem calculator.',
-    ['pythagorean-theorem', 'trig-functions', 'circle-calculator', 'phasor-sum'],
+    ['area-calculator', 'trig-functions', 'circle-calculator', 'phasor-sum'],
     (i) => {
       const [a, b, c] = [i.a, i.b, i.c], w = [], s = (a + b + c) / 2;
       const [x, y, z] = [a, b, c].slice().sort((p, q) => q - p);
@@ -6282,7 +6302,7 @@ CALCS.push(
     'd = 2r     circumference = 2πr = πd     area = πr² = πd² / 4     r = circumference / 2π     r = √(area / π)',
     ['The shape is a perfect circle', 'Only the one value chosen is used; the others are worked out from it', 'The tool works on plain numbers and does not track units: area is in the unit of length squared, so a diameter in mm gives an area in mm²', 'For a stranded conductor the area found here is that of a solid round conductor of the same diameter, which is more than the copper area', 'π is taken to full double-precision accuracy'],
     'Use this to find the cross-sectional area of a solid round conductor or a pipe from its diameter, the length of wire around a drum or a coil turn, or the diameter that gives a required area. For wire gauges use the AWG and SWG converters, which also give the diameter and area of standard sizes.',
-    ['pythagorean-theorem', 'triangle-calculator', 'wire-gauge-conversion', 'swg-wire'],
+    ['trig-functions', 'triangle-calculator', 'wire-gauge-conversion', 'swg-wire'],
     (i) => {
       const v = i.v, k = i.k, P = Math.PI;
       const r = k === 1 ? v : k === 2 ? v / 2 : k === 3 ? v / (2 * P) : Math.sqrt(v / P);
@@ -6308,7 +6328,7 @@ CALCS.push(
     'rectangle = l w     triangle = b h / 2     trapezoid = (a + b) h / 2     parallelogram = b h     ellipse = π a b     sector = r² θ / 2     ring = π (R² − r²)     regular polygon = n s² / (4 tan(π / n))',
     ['Every dimension is in one consistent unit, and the area is in that unit squared: metres give square metres, millimetres give square millimetres', 'The perimeter is shown for the rectangle, ellipse, sector, ring and regular polygon, where the dimensions fix it. The triangle, trapezoid and parallelogram need their slanted sides, which are not entered, so the perimeter shows a dash; for a triangle with three known sides use the triangle calculator', 'The ellipse perimeter has no simple closed form; it is found with the arithmetic-geometric mean method and is accurate to many digits. The ring perimeter is both circles added together. The sector perimeter is the two radii plus the arc', 'Dimensions the chosen shape does not use are ignored and a note says so', 'The tool works on plain numbers and does not track units'],
     'Use this to find the floor area of a plant room, the area of a panel, a trench cross-section, a solar array footprint, the area of a tapered duct or cable trench, or the face of a hexagonal nut. For a circle use the circle calculator, and for a triangle from its three sides use the triangle calculator. For volumes and surface areas of solids use the volume and surface area calculator.',
-    ['circle-calculator', 'triangle-calculator', 'volume-surface-area', 'pythagorean-theorem'],
+    ['circle-calculator', 'triangle-calculator', 'volume-surface-area', 'trig-functions'],
     (i) => {
       const s = i.s, x = i.x, y = i.y, z = i.z, P = Math.PI, w = [];
       const used = { 1: 2, 2: 2, 3: 3, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2 }[s];
@@ -6368,7 +6388,7 @@ CALCS.push(
     'box: V = l w h, S = 2 (lw + lh + wh)     cylinder: V = π r² h, S = 2π r (r + h)     sphere: V = 4π r³ / 3, S = 4π r²     cone: V = π r² h / 3, S = π r (r + √(r² + h²))     pipe: V = π (R² − r²) L',
     ['Every dimension is in one consistent unit; the volume is in that unit cubed and the surface area in that unit squared. Dimensions in metres give cubic metres, and one cubic metre is 1000 litres', 'The box side area is the four vertical faces; the cylinder and cone curved areas leave out the flat ends; for a sphere the curved area is the whole surface', 'The hollow cylinder (pipe) total surface counts the outer and inner curved surfaces and both ring-shaped ends; the volume is the material of the wall, not the bore', 'Dimensions the chosen solid does not use are ignored and a note says so', 'The tool works on plain numbers and does not track units; wall thickness is the outer radius minus the inner radius'],
     'Use this to find the capacity of a cylindrical tank or sump, the volume of concrete in a round foundation or a rectangular pad, the volume of a cable drum or duct section, the material in a pipe wall, or the paint or coating area of a pipe, tank or pole. For a flat shape use the area calculator, and for conductor or pipe cross-sections use the circle calculator.',
-    ['area-calculator', 'circle-calculator', 'pythagorean-theorem', 'triangle-calculator'],
+    ['area-calculator', 'circle-calculator', 'trig-functions', 'triangle-calculator'],
     (i) => {
       const s = i.s, x = i.x, y = i.y, z = i.z, P = Math.PI, w = [];
       const used = { 1: 3, 2: 2, 3: 1, 4: 2, 5: 3 }[s];
@@ -6408,7 +6428,7 @@ CALCS.push(
     'm = (y₂ − y₁) / (x₂ − x₁)     grade = 100 m     angle = atan(m)     1 in N: N = run / rise     length = √(run² + rise²)     y = m x + b,  b = y₁ − m x₁',
     ['The two points are joined by a straight line and the slope is the same everywhere along it', 'Slope is rise divided by run. A positive slope rises from point 1 to point 2, a negative slope falls, and the order of the points does not change the slope', 'Grade is the slope as a percentage, so a grade of 5% rises 5 units for every 100 units of run. "1 in N" is the same gradient written as the run needed for one unit of rise', 'A vertical line (the two x values equal) has no defined slope, grade, 1-in-N or y-intercept; its angle is 90° and its length is still found. A level line has slope zero and no 1-in-N figure', 'The tool works on plain numbers and does not track units: enter all four values in the same unit; the slope, grade and angle do not depend on which unit that is', 'Identical points do not define a line and are rejected'],
     'Use this to check the fall on a cable trench or drain, the gradient of a conduit or cable-tray run, the pitch of a ramp or access road, or the slope between two surveyed levels. For the straight-line distance between the points use the distance calculator, and for a value between two known points use the linear interpolation calculator.',
-    ['distance-calculator', 'linear-interpolation', 'pythagorean-theorem', 'trig-functions'],
+    ['distance-calculator', 'linear-interpolation', 'triangle-calculator', 'trig-functions'],
     (i) => {
       const { x1, y1, x2, y2 } = i, dx = x2 - x1, dy = y2 - y1, w = [];
       const len = Math.hypot(dx, dy), vert = dx === 0, level = dy === 0;
@@ -6439,7 +6459,7 @@ CALCS.push(
     'distance = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)     horizontal = √(Δx² + Δy²)     midpoint = ((x₁ + x₂) / 2, (y₁ + y₂) / 2, (z₁ + z₂) / 2)     angle = atan(Δz / horizontal)',
     ['The distance is the straight line between the two points, not the length of a cable route that goes around obstacles, so a real cable needs an allowance on top', 'Every coordinate is in one consistent unit and the distance is in that same unit. Negative coordinates are allowed', 'A blank z is taken as 0, so leaving every z blank gives the 2D distance. If only one point has a z value a note says the blank one was taken as 0', 'The angle is measured up from the horizontal plane; it is negative when point 2 is lower than point 1, and is not defined when the two points are the same', 'The tool works on plain numbers and does not track units'],
     'Use this to find the straight-line distance between two positions on a site plan, the length of a diagonal cable or conduit run in 3D, the span between two poles or towers, or the midpoint of a run for placing a pull box. For the length along a right-angled path use the Pythagorean theorem calculator, and for the slope of the line use the slope calculator.',
-    ['slope-calculator', 'pythagorean-theorem', 'vector-calculator', 'triangle-calculator'],
+    ['slope-calculator', 'trig-functions', 'vector-calculator', 'triangle-calculator'],
     (i) => {
       const x1 = i.x1, y1 = i.y1, x2 = i.x2, y2 = i.y2, z1 = i.z1 == null ? 0 : i.z1, z2 = i.z2 == null ? 0 : i.z2, w = [];
       const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1, horiz = Math.hypot(dx, dy), dist = Math.hypot(dx, dy, dz);
@@ -6468,7 +6488,7 @@ CALCS.push(
     'independent: P(A and B) = P(A) P(B)     mutually exclusive: P(A and B) = 0     P(A or B) = P(A) + P(B) − P(A and B)     P(neither) = 1 − P(A or B)     P(A given B) = P(A and B) / P(B)     n trials: P(every time) = P(A)ⁿ, P(at least once) = 1 − (1 − P(A))ⁿ',
     ['Probabilities are numbers from 0 to 1 (multiply by 100 for a percentage); the events are well defined and their probabilities are known or estimated', 'Independent events do not affect each other, so the chance of both is the product. Two components that fail for unrelated reasons are independent; two that share a power supply are not', 'Mutually exclusive events cannot both happen, so the chance of either is the sum and the chance of both is zero; this needs P(A) + P(B) not above 1', 'For overlapping events you enter P(A and B) yourself. It must lie between the larger of 0 and P(A) + P(B) − 1 and the smaller of P(A) and P(B)', 'A conditional probability has no value when the event it is conditioned on has probability zero, and is shown as a dash with a note', 'The repeated-trials figures assume each trial is independent and has the same probability of A. They do not model wear-out, repair or common-cause failures'],
     'Use this to estimate the chance that two protective devices both fail, that at least one of several redundant units works, or that a fault event occurs at least once over a number of attempts. For the spread of a set of readings use the standard deviation calculator, and for the average of readings use the mean, median and mode calculator.',
-    ['mean-median-mode', 'standard-deviation', 'percentage-calculator', 'ratio-calculator'],
+    ['mean-median-mode', 'calibration-error', 'percentage-calculator', 'ratio-calculator'],
     (i) => {
       const { pa, pb, rel, n } = i, w = [];
       const pand = rel === 1 ? pa * pb : rel === 2 ? 0 : i.pab;
@@ -6548,7 +6568,7 @@ CALCS.push(
     'P(X = k) = nCk pᵏ (1 − p)ⁿ⁻ᵏ     P(X ≤ k) = sum of P(X = j) for j = 0 to k     mean = n p     variance = n p (1 − p)',
     ['Each of the n trials is independent, has only two outcomes, and has the same probability p of success', 'Units that share a power supply, a cable or a cause of failure are not independent, so the result is optimistic for them', 'The tail figures are added up term by term, not found as 1 minus the other side, so a very small tail keeps its precision', 'Terms are calculated from sums of logarithms, accurate to about 12 significant figures for n up to 1000', 'k must be a whole number from 0 to n', 'The model has no wear-out, repair or ageing: p is the same for every trial'],
     'For a k-out-of-n system, count a unit that works as a success: the chance that at least k of n units work is the P(X ≥ k) result. For the number of ways to pick k items use the permutations and combinations calculator, and for two events use the probability calculator.',
-    ['permutations-combinations', 'probability-calculator', 'standard-deviation', 'percentage-calculator'],
+    ['permutations-combinations', 'probability-calculator', 'mean-median-mode', 'percentage-calculator'],
     (i) => {
       const { n, p, k } = i, w = [];
       const lf = [0]; for (let j = 1; j <= n; j++) lf.push(lf[j - 1] + Math.log(j));
@@ -9577,6 +9597,6 @@ function api(id, payload) {
   return { ok: true, id, calculatorVersion: def.version, engine: VERSION, outputs, warnings: r.warnings, summary: r.sentence };
 }
 
-root.Engine = { VERSION, APPLIANCES, BASES, api, UNITS, FACTOR, CONV_UNITS, unitsOf, convertUnits, fmt, q, setGrouping, getGrouping, detectGrouping, readNumber, CALCS, BY_ID, calculate, defaultsRaw, show, runTests, FEEDER_INPUTS, runFeeder, runCableSelection, CABLE_SEL_INPUTS, CABLE_SEL_NOT_CHECKED, parseDatasetCsv, DS_KINDS, parse, awgChart, awgFromArea, swgChart };
+root.Engine = { VERSION, APPLIANCES, BASES, api, UNITS, FACTOR, CONV_UNITS, unitsOf, convertUnits, convertChecked, factorStatus, FACTOR_STATUS, fmt, q, setGrouping, getGrouping, detectGrouping, readNumber, CALCS, BY_ID, calculate, defaultsRaw, show, runTests, FEEDER_INPUTS, runFeeder, runCableSelection, CABLE_SEL_INPUTS, CABLE_SEL_NOT_CHECKED, parseDatasetCsv, DS_KINDS, parse, awgChart, awgFromArea, swgChart };
 if (typeof module !== 'undefined') module.exports = root.Engine;
 })(typeof window !== 'undefined' ? window : globalThis);

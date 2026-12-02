@@ -1,0 +1,109 @@
+{
+  "_readme": "Single source for the site header (top navigation) and footer. Edit this file, then run: node tools/build_nav.js. Every href is relative to the site root and is checked at build time: a link to a page that does not exist stops the build. Calculator hubs, subject areas, library sections and hub counts are NOT listed here: they are read from tools/category_hubs.js, categories/, tools/library_sections.json and the hub pages, so a new hub, subject or library section appears in the menus and footer by itself. To add a top-level menu, add an entry to \"menus\". Item form: [href, label] or [href, label, note]. Prefix a label with nothing; add a 4th element 'soon' to mark a planned page.",
+  "digitsPages": ["index.html"],
+  "groups": {
+    "popular": [
+      ["calculators/cable-size/", "Cable Size"],
+      ["calculators/voltage-drop/", "Voltage Drop"],
+      ["calculators/breaker-size/", "Breaker Size"],
+      ["calculators/motor-current/", "Motor Current"],
+      ["calculators/transformer-sizing/", "Transformer Sizing"],
+      ["calculators/earth-resistance/", "Earth Resistance"],
+      ["calculators/pf-correction-kvar/", "Power Factor Correction"],
+      ["calculators/generator-sizing/", "Generator Sizing"],
+      ["calculators/battery-bank-sizing/", "Battery Bank Sizing"],
+      ["calculators/pv-energy/", "Solar PV Energy"]
+    ],
+    "workflows": [
+      ["index.html#feeder-designer", "Feeder Designer", "Size a feeder end to end: load, cable, drop and protection"],
+      ["calculators/energy-cost-analysis/", "Electricity Cost Planner", "Appliance and load energy cost over a year"],
+      ["calculators/basic-calculator/", "Basic Calculator"],
+      ["calculators/scientific-calculator/", "Scientific Calculator"]
+    ],
+    "electrical": [
+      ["pages/kw-to-amps.html", "kW to Amps"],
+      ["pages/amps-to-kw.html", "Amps to kW"],
+      ["pages/kva-to-kw.html", "kVA to kW"],
+      ["pages/watts-to-amps.html", "Watts to Amps"],
+      ["pages/wire-gauge.html", "AWG to mm\u00b2"]
+    ],
+    "units": [
+      ["converters/length-converter.html", "Length"],
+      ["converters/power-converter.html", "Power"],
+      ["converters/energy-converter.html", "Energy"],
+      ["converters/temperature-converter.html", "Temperature"]
+    ],
+    "formulas": [
+      ["converters/ohms-law-formulas.html", "Ohm\u2019s Law formulas"],
+      ["converters/kirchhoffs-laws.html", "Kirchhoff\u2019s laws"],
+      ["converters/cable-sizing-formulas.html", "Cable sizing formulas"],
+      ["converters/circuit-breaker-formulas.html", "Circuit breaker formulas"],
+      ["converters/ac-circuit-formulas.html", "AC circuit formulas"],
+      ["converters/battery-formulas.html", "Battery formulas"]
+    ],
+    "howItWorks": [
+      ["how-to-use/", "How to use"],
+      ["index.html#verification", "How it is verified"],
+      ["methodology/", "Methodology"],
+      ["calculation-engine/", "Calculation engine"],
+      ["technical-review-policy/", "Review & verification policy"],
+      ["sources-references-policy/", "Sources & references"]
+    ],
+    "trust": [
+      ["editorial-policy/", "Editorial policy"],
+      ["corrections-policy/", "Corrections policy"],
+      ["report-error/", "Report an error"],
+      ["advertising-disclosure/", "Advertising disclosure"],
+      ["accessibility/", "Accessibility"],
+      ["changelog/", "Changelog"]
+    ],
+    "helpAbout": [
+      ["help/", "Help Centre"],
+      ["faq/", "FAQ"],
+      ["contact/", "Contact"],
+      ["about/", "About"],
+      ["why-choose-elecmetric/", "Why choose Elecmetric"]
+    ]
+  },
+  "menus": [
+    { "id": "calculators", "label": "Calculators", "href": "calculators/", "kind": "explorer", "match": ["calculators", "categories"] },
+    {
+      "id": "converters", "label": "Converters", "href": "converters/index.html", "kind": "columns", "match": ["converters", "pages"],
+      "columns": [
+        { "title": "Electrical conversions", "group": "electrical", "more": ["pages/index.html", "All electrical conversions"] },
+        { "title": "Unit converters", "group": "units", "more": ["converters/index.html", "Conversion Centre"] },
+        { "title": "Formula references", "group": "formulas" }
+      ]
+    },
+    {
+      "id": "library", "label": "Library", "href": "technical-library/", "kind": "columns", "match": ["technical-library", "lessons"],
+      "columns": [
+        { "title": "Technical Library", "source": "librarySections", "more": ["technical-library/", "Library home"] },
+        { "title": "Lessons", "source": "lessons" }
+      ]
+    },
+    {
+      "id": "help", "label": "Method & Help", "href": "methodology/", "kind": "columns",
+      "match": ["methodology", "calculation-engine", "technical-review-policy", "sources-references-policy", "editorial-policy", "corrections-policy", "advertising-disclosure", "accessibility", "report-error", "changelog", "how-to-use", "help", "faq", "contact", "about", "why-choose-elecmetric", "privacy.html", "terms.html"],
+      "columns": [
+        { "title": "How it works", "group": "howItWorks" },
+        { "title": "Trust & standards", "group": "trust" },
+        { "title": "Help & about", "group": "helpAbout" }
+      ]
+    }
+  ],
+  "cta": { "label": "All tools", "href": "calculators/all-tools/" },
+  "footer": {
+    "tagline": "Calculate. Convert. Understand.",
+    "blurb": "Electrical engineering calculators, converters and technical references for working engineers.",
+    "columns": [
+      { "title": "Calculators", "source": "hubs", "more": ["calculators/all-tools/", "All tools"] },
+      { "title": "Popular", "group": "popular" },
+      { "title": "Convert", "groups": ["electrical", "units"], "more": ["converters/index.html", "Conversion Centre"] },
+      { "title": "Learn", "groups": ["formulas"], "source": "librarySections" },
+      { "title": "Method & trust", "groups": ["howItWorks", "trust"] },
+      { "title": "Elecmetric", "groups": ["helpAbout"], "extra": "contact" }
+    ],
+    "legalLinks": [["privacy.html", "Privacy"], ["terms.html", "Terms"]]
+  }
+}
