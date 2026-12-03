@@ -13,6 +13,7 @@ Website: [https://elecmetric.com](https://elecmetric.com)
 |---|---|
 | `index.html` | Main calculator application and verification report |
 | `engine.js` | Shared calculation engine and calculator registry |
+| `share.js` | "Share result" button on calculator and converter pages: a link that carries the entered values (`?V=230&V_u=V&R=46`), native share sheet on phones, copy and WhatsApp on computers. Loaded on every page by `tools/build_nav.js`; does nothing where there is no calculator |
 | `calculators/` | Calculator pages and category hubs |
 | `pages/` | Search-focused conversion and calculation pages |
 | `converters/` | Conversion Centre and formula/reference pages |
@@ -34,6 +35,7 @@ Run the test suite:
 ```bash
 node tests/run_tests.js
 node tests/router_test.js
+node tests/share_test.js   # Share result: link building and reading, share.js on every page, deploy lists
 node tests/category_pages_test.js   # Category landing pages (/categories/) and tool-page breadcrumbs: every category page, upcoming tools, indexing rule, 304 trails, JSON-LD
 node tests/master_architecture_test.js   # Master Category Architecture v1.0: every tool classified, IDs and generated docs current (node tools/build_master_architecture.js regenerates)
 node tests/halflife_test.js   # Half-Life Calculator (Mode 01; also gen_halflife_vectors.py)

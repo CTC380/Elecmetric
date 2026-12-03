@@ -37,7 +37,7 @@ if (fs.existsSync(hp)) {
   ok(/<title>[^<]{20,70}<\/title>/.test(html), 'title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 175, 'description length'); ok((html.match(/<h1>/g) || []).length === 1, 'one h1');
   ['ho-shapes', 'ho-fields', 'ho-opts', 'ho-out', 'ho-err', 'ho-outunit', 'ho-dec', 'ho-allunit', 'ho-steps', 'ho-parts', 'ho-title', 'ho-note', 'ho-section'].forEach((id) => ok(html.indexOf('id="' + id + '"') >= 0, 'element ' + id));
   ok(!/NaN|\[object|undefined/.test(txt), 'no undefined or NaN in the text'); ok(/aria-current="page">Mode 04 · Hollow Objects &amp; Internal Surface/.test(html) && /href="\.\.\/open-closed-container-surface-area\/">Mode 03/.test(html), 'mode strip');
-  ok(html.indexOf('localStorage') < 0 && html.indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/622\.0353/.test(txt) && /56\.5487/.test(txt), 'worked example figures on the page');
+  ok(require('./approved_remote.js').stripChrome(html).indexOf('localStorage') < 0 && require('./approved_remote.js').stripChrome(html).indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/622\.0353/.test(txt) && /56\.5487/.test(txt), 'worked example figures on the page');
   ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts');
 }
 console.log('surface area Mode 04: ' + n + ' checks'); if (fail) { console.log(fail + ' FAILED'); process.exit(1); }

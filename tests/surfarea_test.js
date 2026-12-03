@@ -84,7 +84,7 @@ if (fs.existsSync(hp)) {
   ok(/<title>[^<]{20,70}<\/title>/.test(html), 'title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 175, 'description length'); ok((html.match(/<h1>/g) || []).length === 1, 'one h1');
   ['sa-search', 'sa-shapes', 'sa-fields', 'sa-opts', 'sa-out', 'sa-err', 'sa-outunit', 'sa-dec', 'sa-steps', 'sa-viz'].forEach((id) => ok(html.indexOf('id="' + id + '"') >= 0, 'element ' + id));
   ok(!/NaN|\[object|undefined/.test(txt), 'no undefined or NaN'); ok(/aria-current="page">Mode 01 · Universal 3D Surface Area/.test(html) && /Mode 02 · Total, Lateral &amp; Curved Surface Area/.test(html), 'mode strip');
-  ok(html.indexOf('localStorage') < 0 && /window\.SURF|root\.SURF/.test(html), 'nothing stored, engine inlined'); ok(S.SHAPES.every((s) => txt.indexOf(s.name) >= 0), 'every solid is named on the page');
+  ok(require('./approved_remote.js').stripChrome(html).indexOf('localStorage') < 0 && /window\.SURF|root\.SURF/.test(html), 'nothing stored, engine inlined'); ok(S.SHAPES.every((s) => txt.indexOf(s.name) >= 0), 'every solid is named on the page');
   ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts');
   ok(/id="related"/.test(html), 'related section');
 }

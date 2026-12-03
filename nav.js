@@ -333,6 +333,103 @@
     u();
   })();
 
+  /* ---------- My Tools: pin the calculators you use most (kept in this browser only) ----------
+     Pinnable pages carry data-pin-u / data-pin-n on the header (tools/build_nav.js, from the All Tools catalogue). A star under the page title
+     and a star on every All Tools card pin or unpin; pinned tools show in a bar under the header on every page. Stored as a short list of
+     { u: address from the site root, n: name } under one key, never sent anywhere. */
+  (function () {
+    var MK = 'elecmetric-mytools', IK = 'elecmetric-mytools-imported', MAX = 12, bar = null, live = null, ok = true;
+    var STAR = '\u2606', STARON = '\u2605';
+    function good(o) { return o && typeof o.u === 'string' && typeof o.n === 'string' && o.n.length > 0 && o.n.length <= 100 && /^[A-Za-z0-9][A-Za-z0-9_\-.\/]*$/.test(o.u) && o.u.indexOf('..') < 0; }
+    function get() { try { var a = JSON.parse(ls(MK) || '[]'); return Array.isArray(a) ? a.filter(good).slice(0, MAX) : []; } catch (e) { return []; } }
+    function put(a) {
+      var v = a.length ? JSON.stringify(a) : ''; lsSet(MK, v);
+      ok = (ls(MK) || '') === v; return ok;
+    }
+    function idx(a, u) { for (var i = 0; i < a.length; i++) if (a[i].u === u) return i; return -1; }
+    function say(t) { if (!live) return; live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+    var here = H.getAttribute('data-pin-u') || '', hereN = H.getAttribute('data-pin-n') || '';
+    var seg = ''; try { var root = new URL(BASE || './', location.href).pathname, p = location.pathname; seg = (p.indexOf(root) === 0 ? p.slice(root.length) : p).replace(/^\/+/, ''); } catch (e) {}
+    var showEmpty = seg === '' || seg === 'index.html' || /^calculators\/all-tools\/?(index\.html)?$/.test(seg);
+
+    function toggle(u, n) {
+      var a = get(), i = idx(a, u);
+      if (i >= 0) { a.splice(i, 1); put(a); say(n + ' removed from My Tools.'); }
+      else if (a.length >= MAX) { say('My Tools is full (' + MAX + '). Remove a tool first.'); return; }
+      else { a.push({ u: u, n: n }); if (!put(a)) { say('Your browser would not save this, so My Tools cannot keep ' + n + '.'); render(); return; } say(n + ' pinned to My Tools.'); }
+      render();
+    }
+    function paintButtons() {
+      var a = get();
+      $$('.em-pin[data-pin-url]').forEach(function (b) {
+        var u = b.getAttribute('data-pin-url'), n = b.getAttribute('data-pin-name') || u, on = idx(a, u) >= 0, small = b.className.indexOf('em-pin-sm') >= 0;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + n + (on ? ' from My Tools' : ' to My Tools'));
+        b.title = on ? 'Remove from My Tools' : 'Pin to My Tools';
+        var i = $('.em-pin-i', b); if (i) i.textContent = on ? STARON : STAR;
+        var t = $('.em-pin-t', b); if (t && !small) t.textContent = on ? 'Pinned to My Tools' : 'Pin to My Tools';
+      });
+    }
+    function render() {
+      var a = get();
+      if (!bar) {
+        bar = el('div', 'em-mt'); bar.id = 'em-mt'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'My Tools');
+        H.parentNode.insertBefore(bar, H.nextSibling);
+        bar.addEventListener('click', function (e) {
+          var x = e.target.closest && e.target.closest('.em-mt-x'); if (!x) return;
+          e.preventDefault(); var u = x.getAttribute('data-u'), n = x.getAttribute('data-n'), list = get(), i = idx(list, u);
+          if (i >= 0) { list.splice(i, 1); put(list); say(n + ' removed from My Tools.'); render(); var nx = $('.em-mt-x', bar); if (nx) nx.focus(); }
+        });
+      }
+      if (!a.length && !showEmpty) { bar.hidden = true; paintButtons(); return; }
+      bar.hidden = false;
+      var items = a.map(function (o) {
+        var cur = o.u === here ? ' aria-current="page"' : '';
+        return '<li class="em-mt-i"><a href="' + esc(url(o.u)) + '"' + cur + '>' + esc(o.n) + '</a><button type="button" class="em-mt-x" data-u="' + esc(o.u) + '" data-n="' + esc(o.n) + '" aria-label="Remove ' + esc(o.n) + ' from My Tools"><span aria-hidden="true">\u00d7</span></button></li>';
+      }).join('');
+      bar.innerHTML = '<div class="em-mt-w"><p class="em-mt-l"><span class="em-mt-s" aria-hidden="true">' + STARON + '</span>My Tools</p>' +
+        (a.length ? '<ul class="em-mt-list">' + items + '</ul>' : '<p class="em-mt-empty">No pinned tools yet. Use the star on a calculator to keep it here.</p>') +
+        '<span class="em-mt-live" role="status" aria-live="polite"></span></div>';
+      live = $('.em-mt-live', bar);
+      paintButtons();
+    }
+
+    /* the star under the page title of a pinnable page */
+    if (here) {
+      var h1 = $('main h1') || $('h1');
+      if (h1 && h1.parentNode) {
+        var row = el('div', 'em-pin-row', '<button type="button" class="em-pin" data-pin-url="' + esc(here) + '" data-pin-name="' + esc(hereN) + '" aria-pressed="false"><span class="em-pin-i" aria-hidden="true">' + STAR + '</span><span class="em-pin-t">Pin to My Tools</span></button>');
+        h1.parentNode.insertBefore(row, h1.nextSibling);
+      }
+    }
+    D.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.em-pin[data-pin-url]'); if (!b) return;
+      e.preventDefault(); e.stopPropagation(); toggle(b.getAttribute('data-pin-url'), b.getAttribute('data-pin-name') || b.getAttribute('data-pin-url'));
+    });
+    /* other tabs, and cards the All Tools page draws again after a filter or page change */
+    W.addEventListener('storage', function (e) { if (e.key === MK || e.key === null) render(); });
+    var tl = $('#tlist'); if (tl && W.MutationObserver) new MutationObserver(paintButtons).observe(tl, { childList: true });
+    D.documentElement.classList.add('em-pins');
+
+    /* one-time: carry over the favourites kept by the home page calculators (elecmetric-fav, calculator ids) */
+    (function () {
+      if (ls(IK) || get().length) { if (!ls(IK)) lsSet(IK, '1'); return; }
+      var legacy; try { legacy = JSON.parse(ls('elecmetric-fav') || '[]'); } catch (e) { legacy = []; }
+      if (!Array.isArray(legacy) || !legacy.length) { lsSet(IK, '1'); return; }
+      loadIndex(function () {
+        var rows = W.LL_SEARCH || [], a = [];
+        legacy.slice(0, MAX).forEach(function (id) {
+          if (!/^[a-z0-9-]+$/i.test(String(id))) return;
+          var u = 'calculators/' + id + '/';
+          for (var i = 0; i < rows.length; i++) if (rows[i][1] === '/' + u) { a.push({ u: u, n: String(rows[i][0]).slice(0, 100) }); break; }
+        });
+        if (a.length) put(a);
+        lsSet(IK, '1'); render();
+      });
+    })();
+    render();
+  })();
+
   /* ---------- opened from disk (file://): a link to a folder shows a directory listing, so open its index.html instead ---------- */
   if (FILE) D.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;

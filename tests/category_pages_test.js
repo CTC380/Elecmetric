@@ -9,6 +9,8 @@ const bp = require('../tools/build_pages.js'), BC = require('../tools/breadcrumb
 const ARCH = require('../tools/master_architecture.json');
 let fails = 0, total = 0; const ok = (c, m) => { total++; if (!c) { fails++; console.log('  FAIL', m); } };
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+/* The shared header, footer and nav scripts are added after the generators run (tools/build_nav.js), so the committed page is compared without them. */
+const CHROME = require('./approved_remote.js').stripChrome;
 const norm = (s) => String(s).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, ' ').trim();
 const plain = bp.build({ base: '' }), BASE = 'https://elecmetric.com', dep = bp.build({ base: BASE });
 const L1 = ARCH.level1, cats = plain.cats;
@@ -63,10 +65,10 @@ L1.forEach((c) => {
   ok(noindex === !cats.meta.find((m) => m.slug === s).indexable, s + ': metadata agrees with the page robots tag');
   const remoteScripts = [...h.matchAll(/<script[^>]+src="(https?:\/\/[^"]+)"/gi)].map((m) => m[1]);
   ok(remoteScripts.length === 1 && remoteScripts[0] === 'https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z' && !/(href|src)="http:\/\//.test(h), s + ': only the approved Google Tag Manager script and no plain http link');
-  ok(read('categories/' + s + '/index.html') === h, s + ': the committed page equals generator output');
+  ok(CHROME(read('categories/' + s + '/index.html')) === CHROME(h), s + ': the committed page equals generator output');
 });
 ok(new Set(titles).size === 20 && new Set(descs).size === 20, 'category titles and descriptions are unique');
-ok(read('categories/index.html') === plain.cats.pages.index && L1.every((c) => plain.cats.pages.index.indexOf('href="' + c.slug + '/"') > 0), 'the index lists all 20 and the committed page equals generator output');
+ok(CHROME(read('categories/index.html')) === CHROME(plain.cats.pages.index) && L1.every((c) => plain.cats.pages.index.indexOf('href="' + c.slug + '/"') > 0), 'the index lists all 20 and the committed page equals generator output');
 const expectedIndexable = L1.filter((c) => ARCH.tools.filter((t) => t.l1 === c.id).length >= CAT.MIN_LIVE).map((c) => c.slug).sort();
 ok(cats.meta.filter((m) => m.indexable).map((m) => m.slug).sort().join() === expectedIndexable.join(), 'categories with at least ' + CAT.MIN_LIVE + ' live tools are exactly the indexable ones');
 

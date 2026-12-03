@@ -89,7 +89,7 @@ if (fs.existsSync(hp)) {
   ['ascii-converter', 'unicode-converter', 'number-system-converter', 'hex-calculator', 'big-number-calculator', 'random-number-generator', 'descriptive-statistics-calculator'].forEach((s) => ok(html.indexOf('href="../' + s + '/"') >= 0, 'related link ' + s));
   for (let i = 1; i <= 15; i++) ok(txt.indexOf('WC-' + String(i).padStart(3, '0')) >= 0, 'verification register row WC-' + String(i).padStart(3, '0'));
   ok(/Not yet independently reviewed|not yet independently reviewed/.test(txt) && !/Verified by|Approved by/.test(txt), 'the page claims no reviewer');
-  ok(/window\.TXTS|root\.TXTS/.test(html) && /id="ns-text"/.test(html) && html.indexOf('localStorage') < 0 && html.indexOf('sessionStorage') < 0, 'engine inlined and nothing is stored');
+  ok(/window\.TXTS|root\.TXTS/.test(html) && /id="ns-text"/.test(html) && require('./approved_remote.js').stripChrome(html).indexOf('localStorage') < 0 && require('./approved_remote.js').stripChrome(html).indexOf('sessionStorage') < 0, 'engine inlined and nothing is stored');
   ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts in the page');
   ok(txt.indexOf('Dr. Sharma works in engineering. He prepares technical reports.') >= 0, 'sentence example on the page');
 }

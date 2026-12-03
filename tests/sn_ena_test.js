@@ -60,7 +60,7 @@ if (fs.existsSync(pg)) {
   const h = fs.readFileSync(pg, 'utf8');
   ok(/<title>[^<]{20,70}<\/title>/.test(h), 'page title length'); const d = /name="description" content="([^"]*)"/.exec(h); ok(d && d[1].length >= 80 && d[1].length <= 175, 'page description length');
   ok((h.match(/<h1[ >]/g) || []).length === 1, 'one h1'); ok(/id="faq"/.test(h), 'visible FAQ');
-  ok(!/https?:\/\/(?!www\.googletagmanager|www\.google-analytics|region1\.google-analytics|analytics\.google|elecmetric\.com|schema\.org|www\.w3\.org)/.test(h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no external hosts');
+  ok(!/https?:\/\/(?!www\.googletagmanager|www\.google-analytics|region1\.google-analytics|analytics\.google|elecmetric\.com|schema\.org|www\.w3\.org)/.test(require('./approved_remote.js').stripApproved(h).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no external hosts');
   ok(!/undefined|NaN|\[object/.test(h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')), 'no undefined or NaN text on the page');
   for (const id of ['nu-v', 'nu-unit', 'nu-quantity', 'nu-sig', 'nu-fn', 'nu-in1', 'nu-in2', 'nu-in3', 'nu-fsig', 'nu-out', 'nu-ladder', 'nu-steps', 'nu-verify', 'nu-hist']) ok(h.indexOf('id="' + id + '"') >= 0, 'page has #' + id);
   ok(['SciNotation', 'SciArith', 'SciEng', 'SciEna'].every((k) => h.indexOf(k) >= 0), 'all four engines inlined');

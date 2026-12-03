@@ -1,7 +1,7 @@
 /* Elecmetric service worker: offline app shell. Bump CACHE_VERSION with engine.js VERSION (tests/run_tests.js checks they match). */
 const CACHE_VERSION = '1.99.127';
 const CACHE = 'elecmetric-' + CACHE_VERSION;
-/* v1.99.127: the install step caches only the home page and what it needs to start (16 URLs, about 2 MB raw), not the whole site (it used to fetch 859 URLs, about 73 MB with aliases).
+/* v1.99.127: the install step caches only the home page and what it needs to start (19 URLs, about 2 MB raw), not the whole site (it used to fetch 859 URLs, about 73 MB with aliases).
    Everything else is cached the first time it is used by the fetch handler below: calculator, converter, category and article pages when they are visited,
    and engine.js, loan-engine.js and the other scripts when the first page that needs them loads. A page visited once works offline; a page never visited does not. */
 const SHELL = [
@@ -11,6 +11,9 @@ const SHELL = [
   './nav.css',
   './nav.js',
   './nav-data.js',
+  './division.js',
+  './division.css',
+  './division-data.js',
   './search-index.js',
   './manifest.webmanifest',
   './icon.svg',

@@ -123,13 +123,30 @@ const I = {
   up: '<svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
+/* ---------- My Tools: which pages can be pinned ----------
+   A page is pinnable when the All Tools catalogue (search-index.js, written by build_pages.js) lists it. The header of such a page carries
+   data-pin-u (address from the site root) and data-pin-n (tool name); nav.js adds the star and the My Tools bar from those. */
+let CATALOG = null;
+function catalog() {
+  if (CATALOG) return CATALOG;
+  CATALOG = {};
+  try {
+    const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'search-index.js'), 'utf8'))(w);
+    (w.LL_SEARCH || []).forEach((r) => { if (r && r[1] && r[0]) CATALOG[String(r[1]).replace(/^\//, '')] = String(r[0]); });
+  } catch (e) { /* no catalogue yet: no page is pinnable */ }
+  return CATALOG;
+}
+const pinKey = (rel) => rel.replace(/index\.html$/, '');
+function pinFor(rel) { const c = catalog(), k = pinKey(rel); return rel && c[k] ? { u: k, n: c[k] } : null; }
+const pinAttrs = (pin) => pin ? ' data-pin-u="' + esc(pin.u) + '" data-pin-n="' + esc(pin.n) + '"' : '';
+
 /* ---------- header ---------- */
 function header(base, o) {
   const d = data(), a = (h) => esc(base + h);
   const items = d.menus.map((m) =>
     '<li class="em-item" data-menu="' + m.id + '" data-match="' + esc(m.m.join(' ')) + '"><a class="em-link" href="' + a(m.h) + '">' + esc(m.l) + '</a>' +
     '<button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-' + m.id + '" aria-label="' + esc(m.l) + ' menu">' + I.chev + '</button></li>').join('');
-  return '<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="' + esc(base) + '" data-prefs="' + (o && o.digits ? 'theme digits' : 'theme') + '">' +
+  return '<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="' + esc(base) + '" data-prefs="' + (o && o.digits ? 'theme digits' : 'theme') + '"' + pinAttrs(o && o.pin) + '>' +
     '<div class="em-bar"><a class="em-brand" href="' + a('') + '" aria-label="Elecmetric home"><img src="' + a('logo.png') + '" alt="Elecmetric" width="160" height="40" decoding="async"></a>' +
     '<div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu">' + items + '</ul></div>' +
     '<div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K">' + I.search + '<span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button>' +
@@ -164,6 +181,7 @@ function footer(base) {
     '<p class="em-ft-tag"><b>' + esc(f.tagline) + '</b><span>' + esc(f.blurb) + '</span></p>' +
     '<div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages">' + I.search + '<span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="' + a(cfg.cta.href) + '">' + esc(cfg.cta.label) + '</a></div></div>' +
     '<div class="em-ft-grid" role="navigation" aria-label="Site map">' + cols + '</div>' +
+    (f.social && f.social.length ? '<div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips">' + f.social.map((x) => '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on ' + esc(x[0]) + ' (' + esc(x[2]) + '), opens in a new tab">' + esc(x[0]) + '</a>').join('') + '</div></div>' : '') +
     (subj ? '<div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips">' + subj + '</div></div>' : '') +
     '<div class="em-ft-legal">' + legal + '</div></div>' +
     '<button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1">' + I.up + '<span>Top</span></button></footer><!--em-ft:end-->';
@@ -197,7 +215,10 @@ function inject(html, opts) {
   const digits = opts.digits != null ? opts.digits : (RE_HOME_BAR.test(html) || /<div class="em-hd"[^>]*data-prefs="theme digits"/.test(html));
   let s = html;
   if (hasHdr) {
-    const H = header(base, { digits });
+    /* pin: from the caller (run() knows the file), else kept from the header already in the page */
+    let pin = opts.rel != null ? pinFor(opts.rel) : null;
+    if (opts.rel == null) { const m = /<div class="em-hd"[^>]*? data-pin-u="([^"]*)" data-pin-n="([^"]*)"/.exec(s); if (m) pin = { u: unesc(m[1]), n: unesc(m[2]) }; }
+    const H = header(base, { digits, pin });
     if (RE_HDR_MARK.test(s)) s = s.replace(RE_HDR_MARK, () => H);
     else if (RE_HOME_BAR.test(s)) s = s.replace(RE_HOME_BAR, () => H + '\n');
     else s = s.replace(RE_HDR_OLD, () => H);
@@ -220,6 +241,9 @@ function inject(html, opts) {
   } else {
     s = s.replace(/(<link rel="stylesheet" href=")[^"]*(nav\.css" data-em><script defer src=")[^"]*(nav-data\.js" data-em><\/script><script defer src=")[^"]*(nav\.js" data-em>)/, (m, a1, a2, a3, a4) => a1 + base + a2 + base + a3 + base + a4);
   }
+  /* share.js: "Share result" with the entered values in the link (calculator and converter pages; it does nothing on other pages) */
+  if (/<script defer src="[^"]*share\.js" data-em><\/script>/.test(s)) s = s.replace(/(<script defer src=")[^"]*(share\.js" data-em>)/, (m, a1, a2) => a1 + base + a2);
+  else s = s.replace(/(<script defer src="[^"]*nav\.js" data-em><\/script>)/, (m) => m + '<script defer src="' + base + 'share.js" data-em></script>');
   return s;
 }
 
@@ -244,7 +268,7 @@ function run(opts) {
   let n = 0, changed = 0, skipped = 0;
   pages().forEach((f) => {
     const rel = path.relative(ROOT, f).split(path.sep).join('/'), s = fs.readFileSync(f, 'utf8'), base = rel === '404.html' ? '/' : null;
-    const out = inject(s, base ? { base } : {});
+    const out = inject(s, Object.assign({ rel }, base ? { base } : {}));
     if (out === s && inferBase(s) === null && !/em-hd/.test(s)) { skipped++; return; }
     n++;
     if (out !== s) { changed++; stale.push(rel); if (!opts.check) fs.writeFileSync(f, out); }

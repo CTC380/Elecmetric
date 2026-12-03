@@ -17,14 +17,13 @@ const os = require('os');
 const { spawn } = require('child_process');
 
 /* Fast, deploy-critical. run_tests.js is run with ELECMETRIC_ENGINE_ONLY=1 here (sections 1-7, calculation maths only). */
+/* Only what can break the live site or the checkers that guard it. Structure, SEO and link-graph tests (master_architecture, site_pages,
+   internal_link_graph, home_perf_search, division) run in the "full" group: they still turn the run red but never hold up deployment.
+   The deploy job's own steps (check_deploy, check_assets, check_site) already guard files, links and the upload set. */
 const GATE = [
   'run_tests.js',
   'router_test.js',
-  'check_site_test.js',
-  'master_architecture_test.js',
-  'site_pages_test.js',
-  'internal_link_graph_test.js',
-  'home_perf_search_test.js'
+  'check_site_test.js'
 ];
 /* Scripts whose "gate" run is a reduced version of the "full" run. */
 const GATE_ENV = { 'run_tests.js': { ELECMETRIC_ENGINE_ONLY: '1' } };
@@ -57,7 +56,7 @@ const t0 = Date.now();
 function runOne(job, cb) {
   const s = Date.now();
   let out = '';
-  const p = spawn(process.execPath, [path.join('tests', job.file)], { cwd: root, env: Object.assign({}, process.env, job.env) });
+  const p = spawn(process.execPath, [path.join('tests', job.file)], { cwd: root, env: Object.assign({}, process.env, { NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --max-old-space-size=4096').trim() }, job.env) });
   const timer = setTimeout(() => { out += '\nTIMED OUT\n'; p.kill('SIGKILL'); }, timeoutMs);
   p.stdout.on('data', d => { out += d; });
   p.stderr.on('data', d => { out += d; });

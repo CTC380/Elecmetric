@@ -53,7 +53,9 @@ K(/if \(ready\) window\.Elecmetric = E;/.test(idx), 'window.Elecmetric must be t
   const shell = [...(/const SHELL = \[([\s\S]*?)\];/.exec(swSrc) || [, ''])[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   ['./search-index.js', './home-data.js'].forEach((f) => K(shell.indexOf(f) >= 0, f + ' is not in the service worker offline cache list'));
   K(shell.indexOf('./engine.js') < 0, 'engine.js (about 2 MB) is not precached: the fetch handler caches it when a calculator first needs it');
-  K(/engine\.js search-index\.js home-data\.js sw\.js/.test(wf) && /engine\.js search-index\.js home-data\.js sw\.js/.test(dep), 'home-data.js is not in the deploy copy list or DEPLOY.md'); }
+  /* Each file must be in the workflow's cp list and in DEPLOY.md's upload list. Membership, not one literal run of names: the list grows (loan-engine.js was added between engine.js and search-index.js) and its order is not part of the contract. */
+  const cpLine = (wf.split('\n').find((l) => /\bcp -r\b.*\b_site\/?/.test(l)) || '').split(/\s+/), upLine = ((/Upload: `([^`]+)`/.exec(dep) || [, ''])[1]).split(/\s+/);
+  ['engine.js', 'search-index.js', 'home-data.js', 'sw.js'].forEach((f) => K(cpLine.indexOf(f) >= 0 && upLine.indexOf(f) >= 0, f + ' is not in the deploy copy list (pages.yml) or the DEPLOY.md upload list')); }
 { /* loader: with home-data.js the app boots at once and no engine is requested; without it the engine is loaded first, and a load error shows a message */
   const ld = idx.split('<script>').filter((x) => /The home page starts from home-data\.js/.test(x))[0].split('</script>')[0];
   let booted = 0, appended = null; const sheet = { textContent: '' };

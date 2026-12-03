@@ -20,7 +20,7 @@ const ok = (cond, msg) => { total++; if (!cond) { fails++; console.log('  FAIL',
 let docWarnings = 0; const soft = (cond, msg) => { total++; if (!cond) { if (process.env.STRICT_DOCS === '1') { fails++; console.log('  FAIL', msg); } else { docWarnings++; console.log('  WARN (documentation, not blocking)', msg); } } };
 /* The site-wide footer nav (footer.mf) links to many pages; its links are checked by their own test ("footer navigation"), so the per-page link scans below skip it. */
 /* The shared header and footer (tools/build_nav.js) are generated after the page generators run, so tests that compare generator output with the committed page ignore both (the nav has its own test: tests/nav_test.js). */
-const NAVSTRIP = (h) => String(h).replace(/<!--em-hd:start-->[\s\S]*?<!--em-hd:end-->/g, '').replace(/<!--em-ft:start-->[\s\S]*?<!--em-ft:end-->/g, '').replace(/<header>\s*<div class="w">\s*<a class="brand"[\s\S]*?<\/header>/g, '').replace(/<footer class="mf">[\s\S]*?<\/footer>/g, '').replace(/<script data-em>[\s\S]*?<\/script>/g, '').replace(/<link rel="stylesheet" href="[^"]*nav\.css" data-em><script defer src="[^"]*nav-data\.js" data-em><\/script><script defer src="[^"]*nav\.js" data-em><\/script>/g, '').replace(/<a class="em-skip" href="#main">[^<]*<\/a>/g, '').replace(/<main id="main"/g, '<main');
+const NAVSTRIP = (h) => require('./approved_remote.js').stripChrome(h); /* one shared definition of the nav chrome (tests/approved_remote.js) */
 const noFoot = (h) => NAVSTRIP(h);
 const close = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-300);
 
@@ -442,14 +442,14 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     /* v1.11.1: the committed sitemap lists exactly the pages on disk, and DEPLOY.md quotes the true counts (both had drifted). */
     { const smx = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), locs = [...smx.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
       const ls = (d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.html$/.test(f)), lc = (d) => ls(d).filter((f) => !/data-redirect="/.test(fs.readFileSync(path.join(root, d, f), 'utf8'))), walkCalc = fs.readdirSync(path.join(root, 'calculators')).filter((f) => fs.existsSync(path.join(root, 'calculators', f, 'index.html')) && !/data-redirect="|<body data-coming-soon="/.test(fs.readFileSync(path.join(root, 'calculators', f, 'index.html'), 'utf8')));
-      const want = ['/'].concat(ls('pages').map((f) => '/pages/' + f), ['/calculators/'], walkCalc.map((f) => '/calculators/' + f + '/'), lc('converters').map((f) => '/converters/' + f), ['/technical-library/', '/technical-library/technical-articles/'], ['/categories/'], fs.readdirSync(path.join(root, 'categories')).filter((d) => fs.existsSync(path.join(root, 'categories', d, 'index.html')) && !/content="noindex/.test(fs.readFileSync(path.join(root, 'categories', d, 'index.html'), 'utf8'))).map((d) => '/categories/' + d + '/')), got = locs.map((u) => u.replace(/^https:\/\/elecmetric\.com/, ''));
+      const want = ['/'].concat(ls('pages').map((f) => '/pages/' + f), ['/calculators/'], walkCalc.map((f) => '/calculators/' + f + '/'), lc('converters').map((f) => '/converters/' + f), ['/technical-library/', '/technical-library/technical-articles/'], ['/categories/'], fs.readdirSync(path.join(root, 'lessons')).filter((d) => fs.existsSync(path.join(root, 'lessons', d, 'index.html'))).map((d) => '/lessons/' + d + '/'), fs.readdirSync(path.join(root, 'categories')).filter((d) => fs.existsSync(path.join(root, 'categories', d, 'index.html')) && !/content="noindex/.test(fs.readFileSync(path.join(root, 'categories', d, 'index.html'), 'utf8'))).map((d) => '/categories/' + d + '/')), got = locs.map((u) => u.replace(/^https:\/\/elecmetric\.com/, ''));
       D(want.length === got.length && want.every((u) => got.indexOf(u) >= 0), 'committed sitemap.xml lists exactly the pages on disk (' + got.length + ' URLs; missing: ' + want.filter((u) => got.indexOf(u) < 0).slice(0, 3).join(', ') + ')');
       D(dep2.indexOf('(' + got.length + ' URLs') >= 0 && dep2.indexOf('lists ' + got.length + ' URLs') >= 0, 'DEPLOY.md quotes the true sitemap URL count (' + got.length + ')');
       D(dep2.indexOf('writes ' + lc('converters').length + ' pages to `converters/') >= 0, 'DEPLOY.md quotes the true Conversion Centre page count (' + lc('converters').length + ')'); }
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'elec-assets-'));
     ['sw.js', 'manifest.webmanifest', 'index.html', '404.html'].forEach((f) => fs.copyFileSync(path.join(root, f), path.join(tmp, f)));
     shell.forEach((f) => { const d = path.join(tmp, path.dirname(f)); fs.mkdirSync(d, { recursive: true }); if (!fs.existsSync(path.join(tmp, f))) fs.writeFileSync(path.join(tmp, f), 'x'); });
-    ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon.svg', 'apple-touch-icon.png', 'logo.png', 'nav.css', 'nav.js', 'nav-data.js'].forEach((f) => { if (!fs.existsSync(path.join(tmp, f))) fs.writeFileSync(path.join(tmp, f), 'x'); });
+    ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon.svg', 'apple-touch-icon.png', 'logo.png', 'nav.css', 'nav.js', 'share.js', 'nav-data.js'].forEach((f) => { if (!fs.existsSync(path.join(tmp, f))) fs.writeFileSync(path.join(tmp, f), 'x'); });
     D(CA.missing(tmp).length === 0, 'upload-set guard passes on a complete folder');
     fs.unlinkSync(path.join(tmp, 'icon-512.png'));
     D(CA.missing(tmp).some((m) => /icon-512\.png is missing/.test(m)), 'upload-set guard catches a missing icon');
@@ -508,7 +508,7 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
   C(/not a cable rating/.test(cpg['cable-size']) && /short-circuit withstand/.test(cpg['cable-size']), 'cable-size page says it is voltage drop only and points to ampacity and short-circuit checks');
   /* links */
   /* Only anchors navigate. Canonical, icon and other link-element hrefs are metadata/resources, not calculator-page routes. */
-  const hrefs = (h) => [...noFoot(h).matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]); const bad = [];
+  const hrefs = (h) => [...noFoot(h).replace(/<script\b[\s\S]*?<\/script>/gi, '').matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]); const bad = []; /* anchors only; inline script code can contain href text */
   Object.keys(cpg).forEach((s) => hrefs(cpg[s]).forEach((u) => {
     if (s === 'index') { if (/^[a-z0-9-]+\/(index\.html)?$/.test(u)) { if (!cpg[u.split('/')[0]]) bad.push(s + ' -> ' + u); } else if (!['../pages/index.html', '../converters/index.html', '../technical-library/', '../', '../index.html', '../index.html#verification', '../privacy.html', '../terms.html', '../icon.svg', '../apple-touch-icon.png', '../manifest.webmanifest'].includes(u)) bad.push(s + ' -> ' + u); return; }
     if (/^\.\.\/[a-z0-9-]+\/(index\.html)?$/.test(u)) { if (!(cpg[u.split('/')[1]] || require('../tools/future_hubs.js').HUBS.some((h) => h.slug === u.split('/')[1])) || u === '../index.html' && false) bad.push(s + ' -> ' + u); }
@@ -519,6 +519,8 @@ total += n8; console.log('8. landing pages:', n8 + '/' + n8, 'checked');
     else if (/^#[a-z-]+$/.test(u)) { if (cpg[s].indexOf('id="' + u.slice(1) + '"') < 0) bad.push(s + ' -> ' + u); }
     else if (/^\.\.\/\.\.\/pages\/[a-z0-9-]+\.html$/.test(u)) { if (!require('fs').existsSync(require('path').join(__dirname, '..', u.slice(6)))) bad.push(s + ' -> ' + u); }
     else if (/^\.\.\/\.\.\/converters\/[a-z0-9-]+\.html$/.test(u)) { if (!require('fs').existsSync(require('path').join(__dirname, '..', u.slice(6)))) bad.push(s + ' -> ' + u); }
+    else if (/^\.\.\/\.\.\/calculators\/[a-z0-9-]+\/$/.test(u)) { if (!require('fs').existsSync(require('path').join(__dirname, '..', u.slice(6), 'index.html'))) bad.push(s + ' -> ' + u); } /* a calculator linking to another calculator page */
+    else if (/^\.\.\/\.\.\/lessons\/[a-z0-9-]+\/$/.test(u)) { if (!require('fs').existsSync(require('path').join(__dirname, '..', u.slice(6), 'index.html'))) bad.push(s + ' -> ' + u); } /* static lessons, v1.99.143 */
     else if (/^\.\.\/\.\.\/index\.html(#.*)?$/.test(u)) { const id = (u.split('#')[1] || '').split('?')[0]; if (id && !E.BY_ID[id] && ['verification', 'feeder-designer'].indexOf(id) < 0) bad.push(s + ' -> ' + u); }
     else if (!['../../pages/index.html', '../../converters/index.html', '../../technical-library/', '../../privacy.html', '../../terms.html', '../../icon.svg', '../../apple-touch-icon.png', '../../manifest.webmanifest'].includes(u)) bad.push(s + ' -> ' + u);
   }));

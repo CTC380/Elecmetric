@@ -44,7 +44,7 @@ if (fs.existsSync(hp)) {
   ok(/<title>[^<]{20,70}<\/title>/.test(html), 'title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 175, 'description length'); ok((html.match(/<h1>/g) || []).length === 1, 'one h1');
   ['en-shapes', 'en-fields', 'en-opts', 'en-out', 'en-err', 'en-outunit', 'en-dec', 'en-unit', 'en-steps', 'en-comps', 'en-model', 'en-coat', 'en-note2', 'en-thermal'].forEach((id) => ok(html.indexOf('id="' + id + '"') >= 0, 'element ' + id));
   ok(!/NaN|\[object|undefined/.test(txt), 'no undefined or NaN in the text'); ok(/aria-current="page">Mode 08 · Engineering Surface Analysis/.test(html) && /href="\.\.\/surface-area-unit-converter\/">Mode 07/.test(html), 'mode strip');
-  ok(html.indexOf('localStorage') < 0 && html.indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/heat-transfer coefficients/.test(txt) && /separate/.test(txt), 'thermal caveat on the page');
+  ok(require('./approved_remote.js').stripChrome(html).indexOf('localStorage') < 0 && require('./approved_remote.js').stripChrome(html).indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/heat-transfer coefficients/.test(txt) && /separate/.test(txt), 'thermal caveat on the page');
   ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts');
 }
 console.log('surface area Mode 08: ' + n + ' checks'); if (fail) { console.log(fail + ' FAILED'); process.exit(1); }

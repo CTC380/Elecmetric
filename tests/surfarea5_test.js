@@ -51,7 +51,7 @@ if (fs.existsSync(hp)) {
   ok(/<title>[^<]{20,70}<\/title>/.test(html), 'title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 175, 'description length'); ok((html.match(/<h1>/g) || []).length === 1, 'one h1');
   ['cs-modes', 'cs-stack', 'cs-surfaces', 'cs-out', 'cs-err', 'cs-outunit', 'cs-dec', 'cs-unit', 'cs-steps', 'cs-viz', 'cs-comp', 'cs-preset', 'cs-block'].forEach((id) => ok(html.indexOf('id="' + id + '"') >= 0, 'element ' + id));
   ok(!/NaN|\[object|undefined/.test(txt), 'no undefined or NaN in the text'); ok(/aria-current="page">Mode 05 · Composite Solids/.test(html) && /href="\.\.\/hollow-object-surface-area\/">Mode 04/.test(html), 'mode strip');
-  ok(html.indexOf('localStorage') < 0 && html.indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/301\.5929/.test(txt) && /273\.3186/.test(txt) && /226\.1947/.test(txt), 'worked example figures on the page');
+  ok(require('./approved_remote.js').stripChrome(html).indexOf('localStorage') < 0 && require('./approved_remote.js').stripChrome(html).indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/301\.5929/.test(txt) && /273\.3186/.test(txt) && /226\.1947/.test(txt), 'worked example figures on the page');
   ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts');
 }
 console.log('surface area Mode 05: ' + n + ' checks'); if (fail) { console.log(fail + ' FAILED'); process.exit(1); }

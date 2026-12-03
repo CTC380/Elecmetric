@@ -105,6 +105,7 @@ function build(ctx) {
     const attr = (k, v) => ' data-' + k + '="' + esc(v) + '"';
     return '<li class="tcard"' + attr('c', it.c) + attr('s', it.s) + attr('t', it.t) + attr('m', it.m) + attr('y', it.y) + attr('k', it.k) + attr('a', it.apps.join('|')) + attr('b', it.basis) + attr('g', it.std) + attr('n', it.name.toLowerCase()) + attr('q', q) + '>' +
       '<a class="tname" href="' + esc(it.url.indexOf('/calculators/') === 0 ? '../' + it.url.slice('/calculators/'.length) : '../../' + it.url.slice(1)) + '">' + esc(it.name) + '</a>' +
+      '<button type="button" class="em-pin em-pin-sm" data-pin-url="' + esc(it.url.slice(1)) + '" data-pin-name="' + esc(it.name) + '" aria-pressed="false" aria-label="Pin ' + esc(it.name) + ' to My Tools"><span class="em-pin-i" aria-hidden="true">\u2606</span></button>' +
       (it.desc ? '<p class="tdesc">' + esc(it.desc) + '</p>' : '') +
       '<p class="ttags"><span>' + esc(famName(it.t)) + '</span><span>' + esc(cat[it.c].name) + '</span>' + (it.s ? '<span>' + esc(sub[it.s].name) + '</span>' : '') + '<span>' + esc(it.k) + '</span></p>' +
       (it.ver ? '<p class="tver">Verification: ' + (it.ver === 'Not verified' ? 'not independently verified' : esc(it.ver.toLowerCase())) + '</p>' : '') + '</li>';
@@ -175,7 +176,8 @@ function build(ctx) {
   const ld = BASE ? ldScript({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     { '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    { '@type': 'CollectionPage', name: TITLE, url: calcUrl('all-tools'), description: DESC, about: 'Online calculators, unit converters and engineering reference tools', numberOfItems: items.length }] }) : '';
+    { '@type': 'CollectionPage', name: TITLE, url: calcUrl('all-tools'), description: DESC, about: 'Online calculators, unit converters and engineering reference tools', numberOfItems: items.length },
+    { '@type': 'ItemList', name: 'Calculator subjects', itemListElement: ARCH.level1.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: BASE + '/categories/' + c.slug + '/' })) }] }) : '';
   const script = '<script>(function(){var D=document;D.documentElement.className+=" js";var L=' + JSON.stringify(lookup).replace(/</g, '\\u003c') + ';' + fs.readFileSync(path.join(__dirname, 'all_tools_client.js'), 'utf8') + '})()</script>';
   const html = page('all-tools', TITLE, DESC, body, ld + '<style>' + css + '</style>', script, { url: BASE ? calcUrl('all-tools') : '', prefix: '../../' });
   /* Shared search index for the home page search: one compact row per catalogue entry, [name, url, discipline, type, engine-backed 0|1, search words]. Written to search-index.js by build_pages.js and loaded only when a visitor starts searching. */

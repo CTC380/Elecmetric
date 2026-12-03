@@ -30,7 +30,7 @@ if (fs.existsSync(hp)) {
   ok(/<title>[^<]{20,70}<\/title>/.test(html), 'title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 175, 'description length'); ok((html.match(/<h1>/g) || []).length === 1, 'one h1');
   ['uc-value', 'uc-from', 'uc-to', 'uc-mode', 'uc-digits', 'uc-group', 'uc-err', 'uc-out', 'uc-table', 'uc-batch', 'uc-batchout', 'uc-length', 'uc-note2'].forEach((id) => ok(html.indexOf('id="' + id + '"') >= 0, 'element ' + id));
   ok(!/NaN|\[object|undefined/.test(txt), 'no undefined or NaN in the text'); ok(/aria-current="page">Mode 07 · Surface Area Unit Converter/.test(html) && /href="\.\.\/surface-coating-material-calculator\/">Mode 06/.test(html), 'mode strip');
-  ok(html.indexOf('localStorage') < 0 && html.indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/10\.7639/.test(txt) && /1,550\.0031/.test(txt) && /4,046\.8564224/.test(txt), 'conversion table on the page');
+  ok(require('./approved_remote.js').stripChrome(html).indexOf('localStorage') < 0 && require('./approved_remote.js').stripChrome(html).indexOf('sessionStorage') < 0, 'nothing stored'); ok(/id="related"/.test(html) && /id="faq"/.test(html), 'related and faq'); ok(/10\.7639/.test(txt) && /1,550\.0031/.test(txt) && /4,046\.8564224/.test(txt), 'conversion table on the page');
   ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts');
 }
 console.log('surface area Mode 07: ' + n + ' checks'); if (fail) { console.log(fail + ' FAILED'); process.exit(1); }

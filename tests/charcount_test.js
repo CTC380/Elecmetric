@@ -29,7 +29,7 @@ if (fs.existsSync(hp)) {
   ok(/<title>[^<]{20,60}<\/title>/.test(html), 'title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 175, 'description length'); eq((html.match(/<h1>/g) || []).length, 1, 'one h1');
   ['ns-text', 'ns-out', 'ns-details', 'ns-freq', 'ns-limit', 'ns-unit', 'ns-top', 'ns-case', 'ns-limitout', 'ns-err'].forEach((id) => ok(html.indexOf('id="' + id + '"') >= 0, 'element ' + id));
   ok(!/NaN|\[object/.test(txt) && !/undefined/.test(txt), 'no undefined or NaN'); ok(/aria-current="page">Tool 02 · Character Counter/.test(html) && /href="\.\.\/word-counter\/"/.test(html) && /Tool 03 · Keyword Density \(coming\)/.test(html), 'tool strip');
-  ok(html.indexOf('localStorage') < 0 && /window\.TXTS|root\.TXTS/.test(html), 'nothing stored, engine inlined');
+  ok(require('./approved_remote.js').stripChrome(html).indexOf('localStorage') < 0 && /window\.TXTS|root\.TXTS/.test(html), 'nothing stored, engine inlined');
   ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts');
 }
 console.log('character counter engine and page: ' + n + ' checks'); if (fail) { console.log(fail + ' FAILED'); process.exit(1); }
