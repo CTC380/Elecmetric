@@ -1,0 +1,1402 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Writing Technical Inspection and Test Reports That Can Be Audited</title><meta name="description" content="Learn how to write technical inspection and test reports that can be audited: requirements, record structure, instrument calibration traceability, measurement evaluation, conformity, nonconformities, review, document control and digital records."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/writing-technical-inspection-and-test-reports-that-can-be-audited.html"><meta property="og:title" content="Writing Technical Inspection and Test Reports That Can Be Audited | Elecmetric"><meta property="og:description" content="Learn how to write technical inspection and test reports that can be audited: requirements, record structure, instrument calibration traceability, measurement evaluation, conformity, nonconformities, review, document control and digital records."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/writing-technical-inspection-and-test-reports-that-can-be-audited.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Writing Technical Inspection and Test Reports That Can Be Audited | Elecmetric"><meta name="twitter:description" content="Learn how to write technical inspection and test reports that can be audited: requirements, record structure, instrument calibration traceability, measurement evaluation, conformity, nonconformities, review, document control and digital records."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Writing Technical Inspection and Test Reports That Can Be Audited", "description": "Learn how to write technical inspection and test reports that can be audited: requirements, record structure, instrument calibration traceability, measurement evaluation, conformity, nonconformities, review, document control and digital records.", "dateModified": "2026-12-14", "inLanguage": "en", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/writing-technical-inspection-and-test-reports-that-can-be-audited.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Writing Technical Inspection and Test Reports That Can Be Audited", "item": "https://elecmetric.com/technical-library/technical-articles/writing-technical-inspection-and-test-reports-that-can-be-audited.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What makes a technical report auditable?", "acceptedAnswer": {"@type": "Answer", "text": "An auditable report can be traced from the conclusion back to the evidence. It should have a unique report number and revision, state the scope and the procedure or standard used, identify the equipment and instruments, give the acceptance criteria, the actual results, the pass or fail decision and the names of those who tested and reviewed it. An independent reader should be able to follow how each conclusion was reached."}}, {"@type": "Question", "name": "Why should instrument calibration details be recorded?", "acceptedAnswer": {"@type": "Answer", "text": "Calibration details show that the measurements are traceable to a recognised reference and were valid on the test date. Record the instrument identification, the calibration date and due date, and the stated uncertainty where it is relevant to the acceptance decision. A reading from an instrument with no valid calibration may not be accepted."}}, {"@type": "Question", "name": "How should failed or out-of-tolerance results be recorded?", "acceptedAnswer": {"@type": "Answer", "text": "Record the actual measured value and not only the word fail, and note the criteria that were not met. Record the corrective action, the retest result and who approved the outcome. The original failed result should stay in the report and not be overwritten."}}, {"@type": "Question", "name": "How should corrections and revisions be handled?", "acceptedAnswer": {"@type": "Answer", "text": "Corrections should go through document control: a new revision identifier, the date, a description of what changed and why, and the approver. Show the change clearly and keep the superseded version available. Do not delete or overwrite entries in a signed report without a recorded reason."}}, {"@type": "Question", "name": "How much raw data should be included?", "acceptedAnswer": {"@type": "Answer", "text": "Include enough for an independent reviewer to reproduce or check the conclusion, such as readings, test conditions, settings, photographs and data sheets. Large data sets can be attached or referenced with a controlled location. Too little data makes a report hard to audit, and unstructured data makes it hard to read, so organise it by test item."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}.ladder{font:13px/1.35 var(--mono);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}</style><style>.fig .w2{stroke:var(--ink);stroke-width:2.5;fill:none}.fig .win{fill:var(--orange);fill-opacity:.5;stroke:var(--ink);stroke-width:1.5}.fig .bg{fill:var(--field)}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Engineering Practice</p><h1>Writing Technical Inspection and Test Reports That Can Be Audited</h1><p class="lede">A clear engineering guide to auditable inspection and test reporting: report structure, evidence and traceability, calibration, calculations and acceptance, nonconformities, approval, revision control and a worked example.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-196</span><span class="tl-badge b-id">Technical Reporting</span><span class="tl-badge b-id">Diploma to practising engineers</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 14 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples, figures and quiz answers were checked.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. Understanding Technical Inspection and Test Reports</a></li><li><a href="#s4">4. Why Must Engineering Reports Be Auditable?</a></li><li><a href="#s5">5. Applicable Standards and Engineering References</a></li><li><a href="#s6">6. Establishing the Inspection and Test Requirements</a></li><li><a href="#s7">7. Preparation Before Conducting an Inspection or Test</a></li><li><a href="#s8">8. Structure of a Professional Technical Inspection and Test Report</a></li><li><a href="#s9">9. Recording Inspection Observations and Test Results</a></li><li><a href="#s10">10. Instrument Identification and Calibration Traceability</a></li><li><a href="#s11">11. Documenting the Inspection or Test Method</a></li><li><a href="#s12">12. Measurement Calculations and Acceptance Evaluation</a></li><li><a href="#s13">13. Reporting Conformity and Nonconformity</a></li><li><a href="#s14">14. Recording Nonconformities and Corrective Actions</a></li><li><a href="#s15">15. Photographic Evidence and Supporting Attachments</a></li><li><a href="#s16">16. Review and Approval of Technical Reports</a></li><li><a href="#s17">17. Document Control, Revision and Record Retention</a></li><li><a href="#s18">18. Digital Technical Reports and Electronic Records</a></li><li><a href="#s19">19. Worked Example: Preparing an Auditable Inspection Report</a></li><li><a href="#s20">20. Recommended Technical Inspection and Test Report Template</a></li><li><a href="#s21">21. Common Mistakes in Technical Inspection and Test Reporting</a></li><li><a href="#s22">22. Practical Engineering Checks Before Releasing a Report</a></li><li><a href="#s23">23. Technical Inspection and Test Report Review Checklist</a></li><li><a href="#s24">24. Recommended Improvements for Engineering Organisations</a></li><li><a href="#s25">25. Frequently Asked Questions</a></li><li><a href="#s26">26. Key Formula Summary</a></li><li><a href="#s27">27. Conclusion</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></details>
+<section class="tl-panel panel" id="s0"><h2 class="nonum" id="key-takeaways-at-a-glance">Key takeaways</h2><p>A technical report is not just a record that work happened. It should link approved requirements, the method used, the actual measurements and the conclusion, so another person can trace every result back to evidence.</p><div class="qgrid"><div class="qcard"><p><strong>Traceability</strong> <span class="sym">requirement &rarr; result</span> Every conclusion should point to identifiable evidence, a method and an approved requirement.</p></div><div class="qcard"><p><strong>Instruments</strong> <span class="sym"><a href="instrument-calibration-range-span-accuracy-and-traceability.html">calibration</a> status</span> Record the instrument identity, calibration validity and traceability for each measurement.</p></div><div class="qcard"><p><strong>Conformity</strong> <span class="sym">deviation vs tolerance</span> Compare measured values with stated criteria and report nonconformities with corrective actions.</p></div><div class="qcard"><p><strong>Control</strong> <span class="sym">review, revision, retention</span> Approval, document control and secure records keep the report reliable over time.</p></div></div><ul><li>Record observations when they are made, with date, location and the person responsible.</li><li>Photographs and attachments should be identified and linked to the finding.</li><li>Use a standard template and a release checklist before issuing a report.</li></ul></section>
+<section class="tl-panel panel" id="s1"><h2 id="1-introduction">1. Introduction</h2><p>Technical inspection and test reports are essential engineering documents used to demonstrate that equipment, materials, installations and systems have been inspected or tested against defined requirements.</p><p>In electrical engineering and industrial projects, engineers routinely prepare reports for:</p><ul>
+<li><p>Electrical installation inspections.</p></li>
+<li><p>Cable continuity and <a href="insulation-resistance-testing-methods-and-interpretation.html">insulation resistance</a> testing.</p></li>
+<li><p>Transformer testing.</p></li>
+<li><p>Switchgear inspection and testing.</p></li>
+<li><p>Earthing and lightning protection verification.</p></li>
+<li><p>Electrical panel inspection.</p></li>
+<li><p>Motor and generator testing.</p></li>
+<li><p>Factory Acceptance Tests (FAT).</p></li>
+<li><p>Site Acceptance Tests (SAT).</p></li>
+<li><p>Equipment commissioning.</p></li>
+<li><p>Preventive and corrective maintenance.</p></li>
+<li><p>Quality assurance and quality control activities.</p></li>
+</ul><p>However, recording a measurement or writing that an inspection was satisfactory does not automatically produce an auditable engineering report.</p><p>A technically reliable report must establish what was inspected, why the inspection was performed, which requirements were applied, how the work was conducted, what measurements were obtained, which instruments were used and who reviewed and approved the results.</p><p>For example, consider an electrical contractor submitting a report stating:</p><p><strong>Insulation resistance: PASS</strong></p><p>This statement provides limited technical information. An auditor or project engineer may need to know:</p><ul>
+<li><p>Which equipment or cable was tested?</p></li>
+<li><p>What was the test voltage?</p></li>
+<li><p>What was the measured insulation resistance?</p></li>
+<li><p>Which test procedure was followed?</p></li>
+<li><p>Which instrument was used?</p></li>
+<li><p>Was the instrument within its calibration or verification status?</p></li>
+<li><p>What acceptance criterion was applied?</p></li>
+<li><p>Who performed and verified the test?</p></li>
+<li><p>When was the test conducted?</p></li>
+</ul><p>Without these details, the result may be difficult to independently verify.</p><p>An audit-ready technical report creates a traceable connection between the engineering requirement, inspection or test activity, recorded evidence, evaluation and final approval.</p><p>This article explains how practising engineers can develop that reporting capability using structured documentation, worked calculations, practical examples and quality-control procedures.</p></section>
+<section class="tl-panel panel" id="s2"><h2 id="2-learning-objectives">2. Learning Objectives</h2><p>After studying this article, readers should be able to:</p><ol type="1">
+<li><p>Understand the purpose of technical inspection and test reports.</p></li>
+<li><p>Distinguish between inspection reports, test reports, check sheets and test certificates.</p></li>
+<li><p>Identify the applicable standards, specifications and acceptance criteria.</p></li>
+<li><p>Prepare a structured engineering inspection report.</p></li>
+<li><p>Record inspection observations and test measurements accurately.</p></li>
+<li><p>Maintain instrument identification and calibration traceability.</p></li>
+<li><p>Document test methods, environmental conditions and deviations.</p></li>
+<li><p>Apply basic measurement calculations and acceptance evaluations.</p></li>
+<li><p>Record nonconformities and corrective actions.</p></li>
+<li><p>Prepare photographic and documentary evidence.</p></li>
+<li><p>Establish report review and approval procedures.</p></li>
+<li><p>Manage report revisions and document control.</p></li>
+<li><p>Maintain traceable electronic engineering records.</p></li>
+<li><p>Identify common reporting mistakes.</p></li>
+<li><p>Review reports for technical completeness and audit readiness.</p></li>
+</ol></section>
+<section class="tl-panel panel" id="s3"><h2 id="3-understanding-technical-inspection-and-test-reports">3. Understanding Technical Inspection and Test Reports</h2><h3 id="s31-sub">3.1 What Is a Technical Inspection Report?</h3><p>A technical inspection report is a controlled engineering document that records the examination of equipment, materials, structures, installations or processes.</p><p>It describes the inspected item, inspection requirements, examination method, observations and conformity status.</p><p>Examples include:</p><ul>
+<li><p>Electrical panel visual inspection.</p></li>
+<li><p>Cable installation inspection.</p></li>
+<li><p>Earthing system installation inspection.</p></li>
+<li><p>Transformer installation inspection.</p></li>
+<li><p>Cable tray routing inspection.</p></li>
+<li><p>Switchgear mechanical inspection.</p></li>
+<li><p>Industrial equipment condition inspection.</p></li>
+</ul><p>An inspection report may contain visual observations, dimensional measurements, photographs, checklists and references to approved drawings.</p><h3 id="s28">3.2 What Is a Technical Test Report?</h3><p>A technical test report records the results obtained from a defined testing activity.</p><p>Unlike a purely visual inspection, testing generally involves applying a specified method or test condition to obtain measurable or observable results.</p><p>Examples include:</p><ul>
+<li><p>Insulation resistance testing.</p></li>
+<li><p>Winding resistance testing.</p></li>
+<li><p>Earth resistance testing.</p></li>
+<li><p>Contact resistance testing.</p></li>
+<li><p>High-voltage withstand testing.</p></li>
+<li><p>Protection relay testing.</p></li>
+<li><p>Transformer ratio testing.</p></li>
+<li><p>Functional testing of control systems.</p></li>
+</ul><p>A test report should provide sufficient information to understand and evaluate the reported results.</p><h3 id="s33">3.3 Inspection Report vs Test Report</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">3.3 Inspection Report vs Test Report</caption>
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Inspection report</strong></th>
+<th><strong>Test report</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main purpose</td>
+<td>Examine condition or conformity</td>
+<td>Determine performance or measured characteristics</td>
+</tr>
+<tr>
+<td>Main evidence</td>
+<td>Observations, measurements and photographs</td>
+<td>Test readings and calculated results</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Inspection procedure or checklist</td>
+<td>Approved test procedure</td>
+</tr>
+<tr>
+<td>Instruments</td>
+<td>Used where measurement is required</td>
+<td>Normally identified when used</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Defined inspection criteria</td>
+<td>Defined test acceptance criteria</td>
+</tr>
+<tr>
+<td>Typical example</td>
+<td>Electrical panel visual inspection</td>
+<td>Insulation resistance test</td>
+</tr>
+</tbody>
+</table></div><p>Some engineering activities combine inspection and testing. In these situations, a single controlled report may contain separate inspection and test sections.</p><h3 id="s34">3.4 Other Related Engineering Documents</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">3.4 Other Related Engineering Documents</caption>
+
+<thead>
+<tr>
+<th><strong>Document</strong></th>
+<th><strong>Purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspection and Test Plan (ITP)</td>
+<td>Defines inspection stages, responsibilities and inspection or test points</td>
+</tr>
+<tr>
+<td>Inspection checklist</td>
+<td>Records completion of defined inspection items</td>
+</tr>
+<tr>
+<td>Test certificate</td>
+<td>Provides formal certification or a summary of specified test results</td>
+</tr>
+<tr>
+<td>FAT report</td>
+<td>Records factory acceptance testing</td>
+</tr>
+<tr>
+<td>SAT report</td>
+<td>Records site acceptance testing</td>
+</tr>
+<tr>
+<td>Nonconformance Report (NCR)</td>
+<td>Records a deviation from a specified requirement</td>
+</tr>
+<tr>
+<td>Commissioning report</td>
+<td>Records commissioning activities and results</td>
+</tr>
+<tr>
+<td>Calibration certificate</td>
+<td>Documents calibration results for an instrument</td>
+</tr>
+<tr>
+<td>Method statement</td>
+<td>Describes how work will be performed</td>
+</tr>
+</tbody>
+</table></div><p>These documents may refer to one another, but they serve different purposes. A completed checklist, for example, does not necessarily replace a detailed test report when the project requires recorded measurements and supporting evidence.</p><figure class="fig"><svg viewBox="0 0 560 236" role="img" aria-labelledby="it id" xmlns="http://www.w3.org/2000/svg"><title id="it">Inspection and testing compared</title><desc id="id">Inspection relies on observation and testing on measurement, but both need a method and an acceptance criterion.</desc><text class="lbl" x="150" y="52" text-anchor="middle">Inspection</text><text class="lbl" x="390" y="52" text-anchor="middle">Testing</text><text class="lbl s" x="14" y="88" text-anchor="start">Evidence</text><rect class="part bg" x="100" y="64" width="190" height="34" rx="4"/><text class="lbl s" x="195" y="86" text-anchor="middle">Observations, photographs</text><rect class="part bg" x="300" y="64" width="190" height="34" rx="4"/><text class="lbl s" x="395" y="86" text-anchor="middle">Readings, calculations</text><text class="lbl s" x="14" y="132" text-anchor="start">Method</text><rect class="part bg" x="100" y="108" width="190" height="34" rx="4"/><text class="lbl s" x="195" y="130" text-anchor="middle">Procedure or checklist</text><rect class="part bg" x="300" y="108" width="190" height="34" rx="4"/><text class="lbl s" x="395" y="130" text-anchor="middle">Approved test procedure</text><text class="lbl s" x="14" y="176" text-anchor="start">Instruments</text><rect class="part bg" x="100" y="152" width="190" height="34" rx="4"/><text class="lbl s" x="195" y="174" text-anchor="middle">Where measuring</text><rect class="part bg" x="300" y="152" width="190" height="34" rx="4"/><text class="lbl s" x="395" y="174" text-anchor="middle">Identified when used</text><text class="lbl s" x="280" y="216" text-anchor="middle">Both need an acceptance criterion and an identifiable method</text></svg><figcaption>Inspection and measurement-based testing compared. Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s4"><h2 id="4-why-must-engineering-reports-be-auditable">4. Why Must Engineering Reports Be Auditable?</h2><p>An auditable report should allow an independent reviewer to establish the technical history of the reported activity.</p><p>The report should answer five fundamental questions:</p><ol type="1">
+<li><p><strong>What was done?</strong> Identification and scope of inspection or testing.</p></li>
+<li><p><strong>Why was it done?</strong> Applicable requirements and acceptance criteria.</p></li>
+<li><p><strong>How was it done?</strong> Procedure, method, equipment and conditions.</p></li>
+<li><p><strong>What was found?</strong> Measurements, observations and calculations.</p></li>
+<li><p><strong>Who accepted it?</strong> Review, authorization and final disposition.</p></li>
+</ol><h3 id="s41">4.1 Technical Traceability</h3><p>Traceability means connecting the reported result to its original source and supporting evidence.</p><p>A useful reporting sequence is:</p><p><strong>Approved requirement</strong></p><p>Contract, specification, drawing or standard</p><p><strong>Inspection or test procedure</strong></p><p>Method, steps and equipment</p><p><strong>Original inspection and test evidence</strong></p><p>Readings, observations and photographs</p><p><strong>Evaluation and acceptance decision</strong></p><p>Calculated results and conformity assessment</p><p><strong>Reviewed and approved report</strong></p><p>Authorized issue and controlled record</p><p>Each stage should be supported by identifiable documentation.</p><h3 id="s42">4.2 Important Characteristics of an Auditable Report</h3><p>An auditable technical report should demonstrate:</p><ul>
+<li><p>Accuracy of recorded information.</p></li>
+<li><p>Clear equipment identification.</p></li>
+<li><p>Traceability to applicable requirements.</p></li>
+<li><p>Reproducibility of the inspection or test method.</p></li>
+<li><p>Availability of original measurements.</p></li>
+<li><p>Identification of measurement instruments.</p></li>
+<li><p>Technical review and authorization.</p></li>
+<li><p>Controlled revisions.</p></li>
+<li><p>Retention of supporting evidence.</p></li>
+<li><p>Transparent treatment of nonconforming results.</p></li>
+</ul><p>A report should present what actually happened, rather than what was expected to happen.</p><figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-labelledby="at ad" xmlns="http://www.w3.org/2000/svg"><title id="at">Audit trail</title><desc id="ad">The chain from requirement through method, evidence and evaluation to approval.</desc><rect class="part bg" x="14" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="61.5" y="86" text-anchor="middle">Requirement</text><path class="w2" d="M109 88H115"/><path class="fill-ink" d="M123 88l-9 -5v10z"/><rect class="part bg" x="123" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="170.5" y="86" text-anchor="middle">Method</text><path class="w2" d="M218 88H224"/><path class="fill-ink" d="M232 88l-9 -5v10z"/><rect class="win" x="232" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="279.5" y="86" text-anchor="middle">Evidence</text><path class="w2" d="M327 88H333"/><path class="fill-ink" d="M341 88l-9 -5v10z"/><rect class="part bg" x="341" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="388.5" y="86" text-anchor="middle">Evaluation</text><path class="w2" d="M436 88H442"/><path class="fill-ink" d="M450 88l-9 -5v10z"/><rect class="part bg" x="450" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="497.5" y="86" text-anchor="middle">Approval</text><text class="lbl s" x="280" y="150" text-anchor="middle">Each report claim should trace back through this chain</text><text class="lbl s" x="280" y="170" text-anchor="middle">If a link is missing, the conclusion cannot be audited</text></svg><figcaption>Audit trail: requirement, method, evidence, evaluation, approval. Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s5"><h2 id="5-applicable-standards-and-engineering-references">5. Applicable Standards and Engineering References</h2><p>Technical reports should be prepared using requirements applicable to the relevant engineering activity.</p><p>Not every standard applies to every report. An internal site inspection, an accredited laboratory test and a third-party inspection-body assessment may have different requirements.</p><p>The following references provide useful frameworks.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">5. Applicable Standards and Engineering References</caption>
+
+<thead>
+<tr>
+<th><strong>Standard or guidance</strong></th>
+<th><strong>Engineering relevance</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISO 9001:2026</td>
+<td>Quality management systems and controlled quality records</td>
+</tr>
+<tr>
+<td>ISO/IEC 17025:2017</td>
+<td>Competence and reporting requirements for testing and calibration laboratories</td>
+</tr>
+<tr>
+<td>ISO/IEC 17020:2026</td>
+<td>Competence, impartiality and operation of inspection bodies</td>
+</tr>
+<tr>
+<td>ISO 19011:2026</td>
+<td>Guidance for auditing management systems</td>
+</tr>
+<tr>
+<td>ISO 10012:2026</td>
+<td>Measurement management systems</td>
+</tr>
+<tr>
+<td>ILAC G8:09/2019</td>
+<td>Decision rules and statements of conformity</td>
+</tr>
+<tr>
+<td>ILAC G17:01/2021</td>
+<td>Measurement uncertainty in testing</td>
+</tr>
+</tbody>
+</table></div><p>The current editions have been checked against the relevant official publication records. ISO/IEC 17025:2017 remains current, while the 2026 editions of ISO 9001, ISO/IEC 17020, ISO 19011 and ISO 10012 have replaced their respective previous editions.</p><p><strong>5.1 ISO 9001:2026</strong></p><p>ISO 9001 provides a quality management system framework for organisations.</p><p>Its application is relevant to controlling engineering records, ensuring evidence of conformity, managing nonconforming outputs and establishing appropriate review processes.</p><p>It does not prescribe one universal format for every electrical inspection or test report.</p><p>The organisation must determine the documentation needed for its activities and applicable obligations.</p><h3 id="s52">5.2 ISO/IEC 17025:2017</h3><p>This standard applies to testing and calibration laboratories.</p><p>It addresses laboratory competence and the reliable reporting of testing and calibration activities.</p><p>Clause 7.8 deals with reporting results, including review and authorization before release, as well as the information needed to communicate results clearly and accurately.</p><p>It is particularly relevant when an engineer uses reports issued by an accredited testing laboratory.</p><p>However, an ordinary site test report should not automatically be described as an ISO/IEC 17025-accredited report.</p><h3 id="s53">5.3 ISO/IEC 17020:2026</h3><p>This standard addresses the competence, impartiality and consistent operation of inspection bodies.</p><p>It is relevant when inspection activities are undertaken by an inspection body operating within this conformity-assessment framework.</p><p>It should not be treated as a mandatory accreditation requirement for every internal project inspection.</p><p>Requirements for bodies performing inspection</p><p><strong>5.4 ISO 19011:2026</strong></p><p>ISO 19011 provides guidance for auditing management systems.</p><p>It is useful when considering how technical documentation, inspection records and supporting evidence may be examined during an audit.</p><p>The 2026 edition is the current published edition, replacing ISO 19011:2018.</p><p><strong>5.5 ISO 10012:2026</strong></p><p>ISO 10012 provides requirements for measurement management systems.</p><p>It helps organisations establish confidence in measurement processes and the reliability of measurement results.</p><p>The 2026 edition replaces ISO 10012:2003.</p><h3 id="s56">5.6 Electrical Regulations and Indian Requirements</h3><p>For electrical engineering projects in India, applicable statutory requirements should be identified in addition to project specifications and technical standards.</p><p>The Central Electricity Authority's official website lists the Central Electricity Authority (Measures relating to Safety and Electric Supply) Regulations, 2023, together with a 2026 amendment.</p><p>Engineers should establish which notified provisions and amendments apply to the particular installation and activity. Requirements from the relevant electrical inspectorate and other competent authorities should also be considered.</p><div class="callout"><p><strong>Important:</strong> A standard's existence does not automatically make it applicable to every inspection. Always verify scope, contractual obligations, regulatory applicability, exact edition and amendments before publication or project execution.</p></div></section>
+<section class="tl-panel panel" id="s6"><h2 id="6-establishing-the-inspection-and-test-requirements">6. Establishing the Inspection and Test Requirements</h2><p>Before preparing a report, an engineer must identify the basis against which the inspection or test will be evaluated.</p><h3 id="s61">6.1 Identify the Governing Documents</h3><p>Typical governing documents include:</p><ul>
+<li><p>Contractual technical specifications.</p></li>
+<li><p>Approved engineering drawings.</p></li>
+<li><p>Approved material specifications.</p></li>
+<li><p>Equipment manufacturer's documentation.</p></li>
+<li><p>Inspection and Test Plan.</p></li>
+<li><p>Approved method statements.</p></li>
+<li><p>Approved inspection and test procedures.</p></li>
+<li><p>Applicable technical standards.</p></li>
+<li><p>Statutory requirements.</p></li>
+<li><p>Approved project deviations and concessions.</p></li>
+</ul><p>The report should identify the relevant document number and revision.</p><p>For example:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">6.1 Identify the Governing Documents</caption>
+
+<thead>
+<tr>
+<th><strong>Reference document</strong></th>
+<th><strong>Document number</strong></th>
+<th><strong>Revision</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electrical installation drawing</td>
+<td>EL-DWG-105</td>
+<td>Rev C</td>
+</tr>
+<tr>
+<td>Inspection and Test Plan</td>
+<td>EL-ITP-004</td>
+<td>Rev 2</td>
+</tr>
+<tr>
+<td>Cable installation specification</td>
+<td>EL-SPEC-012</td>
+<td>Rev B</td>
+</tr>
+<tr>
+<td>Test procedure</td>
+<td>EL-TP-008</td>
+<td>Rev 1</td>
+</tr>
+</tbody>
+</table></div><h3 id="s62">6.2 Define Acceptance Criteria</h3><p>Acceptance criteria determine whether the inspection or test result meets the specified requirement.</p><p>Examples include:</p><ul>
+<li><p>Minimum insulation resistance.</p></li>
+<li><p>Maximum earth resistance.</p></li>
+<li><p>Permitted contact resistance.</p></li>
+<li><p>Dimensional tolerances.</p></li>
+<li><p>Approved torque values.</p></li>
+<li><p>Protection relay operating time.</p></li>
+<li><p>Required functional operation.</p></li>
+<li><p>Visual installation requirements.</p></li>
+</ul><p>The acceptance criterion should come from an applicable approved source.</p><p>An engineer must not invent a pass/fail limit simply because a measured value appears reasonable.</p><h3 id="s63">6.3 Verify Document Revisions</h3><p>A test performed against an outdated drawing or superseded specification may produce an unreliable acceptance decision.</p><p>Before starting the work, confirm:</p><ol type="1">
+<li><p>The applicable drawing revision.</p></li>
+<li><p>The approved test procedure.</p></li>
+<li><p>The current acceptance criterion.</p></li>
+<li><p>Any approved deviation.</p></li>
+<li><p>The relevant project inspection stage.</p></li>
+<li><p>Any special client or regulatory requirements.</p></li>
+</ol><p>Record the actual revision used in the report.</p></section>
+<section class="tl-panel panel" id="s7"><h2 id="7-preparation-before-conducting-an-inspection-or-test">7. Preparation Before Conducting an Inspection or Test</h2><p>An auditable report begins before inspection or testing starts.</p><h3 id="s71">7.1 Confirm Scope</h3><p>The engineer should identify:</p><ul>
+<li><p>Equipment or installation to be inspected.</p></li>
+<li><p>Equipment tag number.</p></li>
+<li><p>Location.</p></li>
+<li><p>Inspection boundaries.</p></li>
+<li><p>Test activities.</p></li>
+<li><p>Sampling requirements, where applicable.</p></li>
+<li><p>Applicable acceptance criteria.</p></li>
+<li><p>Inspection responsibilities.</p></li>
+<li><p>Required witness or hold points.</p></li>
+</ul><h3 id="s72">7.2 Confirm Personnel Competence</h3><p>The persons conducting and reviewing the work should have appropriate knowledge and authorization for their responsibilities.</p><p>The report should identify the people involved and their roles.</p><p>Typical responsibilities include:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">7.2 Confirm Personnel Competence</caption>
+
+<thead>
+<tr>
+<th><strong>Role</strong></th>
+<th><strong>Responsibility</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testing technician</td>
+<td>Performs the approved test</td>
+</tr>
+<tr>
+<td>Site engineer</td>
+<td>Coordinates and records the work</td>
+</tr>
+<tr>
+<td>QA/QC engineer</td>
+<td>Verifies inspection documentation</td>
+</tr>
+<tr>
+<td>Commissioning engineer</td>
+<td>Reviews functional performance</td>
+</tr>
+<tr>
+<td>Authorized reviewer</td>
+<td>Reviews and approves the report</td>
+</tr>
+<tr>
+<td>Client representative</td>
+<td>Witnesses activities when required</td>
+</tr>
+</tbody>
+</table></div><h3 id="s73">7.3 Review Safety Requirements</h3><p>Electrical inspection and testing can involve hazardous voltages, stored energy and unexpected equipment operation.</p><p>Before conducting work, review relevant:</p><ul>
+<li><p><a href="electrical-permit-to-work-and-site-risk-assessment.html">Permit-to-work</a> requirements.</p></li>
+<li><p>Isolation procedures.</p></li>
+<li><p><a href="safe-isolation-lockout-and-tagout-procedures.html">Lockout</a> and tagout arrangements.</p></li>
+<li><p>Electrical safety precautions.</p></li>
+<li><p>Personal protective equipment.</p></li>
+<li><p>Test-area restrictions.</p></li>
+<li><p>Discharge and earthing arrangements.</p></li>
+<li><p>Equipment-specific safety instructions.</p></li>
+</ul><p>The report may reference the relevant permit or safety authorization record.</p><p>Recording a test result does not replace safe execution of the work.</p><h3 id="s74">7.4 Prepare Inspection Instruments</h3><p>Check the instruments required for the activity.</p><p>Typical instruments include:</p><ul>
+<li><p>Digital multimeters.</p></li>
+<li><p>Insulation resistance testers.</p></li>
+<li><p>Earth resistance testers.</p></li>
+<li><p>Clamp meters.</p></li>
+<li><p>Micro-ohmmeters.</p></li>
+<li><p>Primary injection test sets.</p></li>
+<li><p>Secondary injection test sets.</p></li>
+<li><p>Voltage and current measuring instruments.</p></li>
+<li><p>Torque wrenches.</p></li>
+<li><p>Dimensional measuring instruments.</p></li>
+</ul><p>Instrument identification and measurement traceability are discussed in Section 10.</p></section>
+<section class="tl-panel panel" id="s8"><h2 id="8-structure-of-a-professional-technical-inspection-and-test-report">8. Structure of a Professional Technical Inspection and Test Report</h2><p>A well-structured report should be easy to follow, review and retrieve.</p><p>The following sections form a practical report structure.</p><h3 id="s81">8.1 Report Identification</h3><p>Every report should have a unique document number.</p><p>Typical fields include:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">8.1 Report Identification</caption>
+
+<thead>
+<tr>
+<th><strong>Field</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report title</td>
+<td>Electrical Equipment Inspection and Test Report</td>
+</tr>
+<tr>
+<td>Report number</td>
+<td>PRJ-EL-ITR-026</td>
+</tr>
+<tr>
+<td>Project name</td>
+<td>Industrial Power Distribution Project</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Project Client</td>
+</tr>
+<tr>
+<td>Contractor</td>
+<td>Electrical Contractor</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Main Electrical Room</td>
+</tr>
+<tr>
+<td>Issue date</td>
+<td>18 November 2026</td>
+</tr>
+<tr>
+<td>Revision</td>
+<td>Rev 0</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Issued for Review</td>
+</tr>
+</tbody>
+</table></div><p>The examples in this article are illustrative, not actual project records.</p><h3 id="s82">8.2 Equipment Identification</h3><p>The report must clearly identify the inspected or tested asset.</p><p>Useful information includes:</p><ul>
+<li><p>Equipment description.</p></li>
+<li><p>Equipment tag number.</p></li>
+<li><p>Manufacturer.</p></li>
+<li><p>Model number.</p></li>
+<li><p>Serial number.</p></li>
+<li><p>Rated voltage.</p></li>
+<li><p>Rated current.</p></li>
+<li><p>Equipment location.</p></li>
+<li><p>Circuit or feeder identification.</p></li>
+<li><p>Installation reference.</p></li>
+</ul><p>For example:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">8.2 Equipment Identification</caption>
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipment</td>
+<td>LV Switchboard</td>
+</tr>
+<tr>
+<td>Equipment tag</td>
+<td>MDB-01</td>
+</tr>
+<tr>
+<td>Rated voltage</td>
+<td>415 V</td>
+</tr>
+<tr>
+<td>Rated current</td>
+<td>1600 A</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Main Electrical Room</td>
+</tr>
+<tr>
+<td>Manufacturer</td>
+<td>As per equipment nameplate</td>
+</tr>
+<tr>
+<td>Serial number</td>
+<td>As per equipment nameplate</td>
+</tr>
+</tbody>
+</table></div><p>If several similar items are tested, each item should remain individually identifiable.</p><h3 id="s83">8.3 Scope of Inspection and Testing</h3><p>This section describes the activities covered by the report.</p><p>For example:</p><p>"This report covers the visual inspection, mechanical installation checks, electrical continuity verification and functional inspection of the identified low-voltage switchboard."</p><p>The scope should also state relevant exclusions.</p><p>For example:</p><p>"High-voltage dielectric testing and protection coordination studies are excluded from this report."</p><p>An explicit scope prevents readers from interpreting a limited inspection as approval of the entire installation.</p><h3 id="s84">8.4 Applicable Standards and Procedures</h3><p>Record the standards, specifications, drawings and approved procedures used.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">8.4 Applicable Standards and Procedures</caption>
+
+<thead>
+<tr>
+<th><strong>Reference</strong></th>
+<th><strong>Document description</strong></th>
+<th><strong>Revision</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EL-TP-001</td>
+<td>Electrical Testing Procedure</td>
+<td>Rev 2</td>
+</tr>
+<tr>
+<td>EL-ITP-004</td>
+<td>Switchboard Inspection and Test Plan</td>
+<td>Rev 1</td>
+</tr>
+<tr>
+<td>EL-DWG-105</td>
+<td>Electrical Single Line Diagram</td>
+<td>Rev C</td>
+</tr>
+<tr>
+<td>Project Specification</td>
+<td>LV Switchboard Requirements</td>
+<td>Rev B</td>
+</tr>
+</tbody>
+</table></div><p>Where a specific clause, table or drawing detail establishes the acceptance requirement, identify it where practical.</p><h3 id="s85">8.5 Inspection and Test Conditions</h3><p>The report should contain relevant operating and environmental conditions.</p><p>Examples include:</p><ul>
+<li><p>Ambient temperature.</p></li>
+<li><p>Relative humidity.</p></li>
+<li><p>Equipment operating condition.</p></li>
+<li><p>System voltage.</p></li>
+<li><p>Supply frequency.</p></li>
+<li><p>Load current.</p></li>
+<li><p>Isolation status.</p></li>
+<li><p>Circuit configuration.</p></li>
+<li><p>Test connection arrangement.</p></li>
+<li><p>Surface condition.</p></li>
+<li><p>Weather conditions for outdoor testing.</p></li>
+</ul><p>Not every activity needs all these parameters.</p><p>Record the conditions that can affect interpretation, validity or repeatability of the result.</p><figure class="fig"><svg viewBox="0 0 560 280" role="img" aria-labelledby="st sd" xmlns="http://www.w3.org/2000/svg"><title id="st">Report structure</title><desc id="sd">Eighteen report sections grouped as identify, define, evidence, evaluate and control.</desc><rect class="win" x="10" y="44" width="102" height="34" rx="4"/><text class="lbl" x="61" y="66" text-anchor="middle">Identify</text><rect class="part bg" x="10" y="86" width="102" height="26" rx="4"/><text class="lbl s" x="61" y="104" text-anchor="middle">1 Doc control</text><rect class="part bg" x="10" y="116" width="102" height="26" rx="4"/><text class="lbl s" x="61" y="134" text-anchor="middle">2 Project</text><rect class="part bg" x="10" y="146" width="102" height="26" rx="4"/><text class="lbl s" x="61" y="164" text-anchor="middle">3 Equipment</text><rect class="win" x="119" y="44" width="102" height="34" rx="4"/><text class="lbl" x="170" y="66" text-anchor="middle">Define</text><rect class="part bg" x="119" y="86" width="102" height="26" rx="4"/><text class="lbl s" x="170" y="104" text-anchor="middle">4 Scope</text><rect class="part bg" x="119" y="116" width="102" height="26" rx="4"/><text class="lbl s" x="170" y="134" text-anchor="middle">5 Requirements</text><rect class="part bg" x="119" y="146" width="102" height="26" rx="4"/><text class="lbl s" x="170" y="164" text-anchor="middle">6 Personnel</text><rect class="part bg" x="119" y="176" width="102" height="26" rx="4"/><text class="lbl s" x="170" y="194" text-anchor="middle">7 Instruments</text><rect class="part bg" x="119" y="206" width="102" height="26" rx="4"/><text class="lbl s" x="170" y="224" text-anchor="middle">8 Conditions</text><rect class="part bg" x="119" y="236" width="102" height="26" rx="4"/><text class="lbl s" x="170" y="254" text-anchor="middle">9 Method</text><rect class="win" x="228" y="44" width="102" height="34" rx="4"/><text class="lbl" x="279" y="66" text-anchor="middle">Evidence</text><rect class="part bg" x="228" y="86" width="102" height="26" rx="4"/><text class="lbl s" x="279" y="104" text-anchor="middle">10 Results</text><rect class="part bg" x="228" y="116" width="102" height="26" rx="4"/><text class="lbl s" x="279" y="134" text-anchor="middle">11 Calculations</text><rect class="part bg" x="228" y="146" width="102" height="26" rx="4"/><text class="lbl s" x="279" y="164" text-anchor="middle">14 Photographs</text><rect class="part bg" x="228" y="176" width="102" height="26" rx="4"/><text class="lbl s" x="279" y="194" text-anchor="middle">15 Attachments</text><rect class="win" x="337" y="44" width="102" height="34" rx="4"/><text class="lbl" x="388" y="66" text-anchor="middle">Evaluate</text><rect class="part bg" x="337" y="86" width="102" height="26" rx="4"/><text class="lbl s" x="388" y="104" text-anchor="middle">12 Acceptance</text><rect class="part bg" x="337" y="116" width="102" height="26" rx="4"/><text class="lbl s" x="388" y="134" text-anchor="middle">13 Nonconform.</text><rect class="part bg" x="337" y="146" width="102" height="26" rx="4"/><text class="lbl s" x="388" y="164" text-anchor="middle">16 Conclusion</text><rect class="win" x="446" y="44" width="102" height="34" rx="4"/><text class="lbl" x="497" y="66" text-anchor="middle">Control</text><rect class="part bg" x="446" y="86" width="102" height="26" rx="4"/><text class="lbl s" x="497" y="104" text-anchor="middle">17 Approval</text><rect class="part bg" x="446" y="116" width="102" height="26" rx="4"/><text class="lbl s" x="497" y="134" text-anchor="middle">18 Revisions</text></svg><figcaption>Main sections of an auditable report grouped by purpose (section numbers follow the template in Section 20). Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s9"><h2 id="9-recording-inspection-observations-and-test-results">9. Recording Inspection Observations and Test Results</h2><p>The results section is one of the most important parts of an engineering report.</p><h3 id="s91">9.1 Record Actual Results</h3><p>A report should show the actual observation or measured value rather than only a general conclusion.</p><p>Weak reporting:</p><p>"All connections satisfactory."</p><p>Better reporting:</p><p>"Visual inspection of the identified terminal connections was completed against the approved installation checklist. No visible loose connections, damaged insulation or missing terminal identification was observed at the inspected locations."</p><p>Where a measurement is involved, record the numerical result and unit.</p><h3 id="s92">9.2 Use Structured Result Tables</h3><p>A structured table helps reviewers compare measured values against acceptance criteria.</p><p>Example:</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">9.2 Use Structured Result Tables</caption>
+
+<thead>
+<tr>
+<th><strong>Test parameter</strong></th>
+<th><strong>Measured value</strong></th>
+<th><strong>Acceptance criterion</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test 1</td>
+<td>0.18 Ω</td>
+<td>Project criterion</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Test 2</td>
+<td>0.16 Ω</td>
+<td>Project criterion</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Test 3</td>
+<td>0.22 Ω</td>
+<td>Project criterion</td>
+<td>Fail</td>
+</tr>
+</tbody>
+</table></div><p>This is an illustrative reporting layout; the limits and acceptance method must be obtained from the actual approved project requirement.</p><h3 id="s93">9.3 Record Units Correctly</h3><p>Measurement units are an essential part of technical results.</p><p>Examples:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">9.3 Record Units Correctly</caption>
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Correct unit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltage</td>
+<td>V or kV</td>
+</tr>
+<tr>
+<td>Current</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Resistance</td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>Insulation resistance</td>
+<td>MΩ or GΩ</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>W or kW</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>Hz</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>s or ms</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td>N·m</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>mm or m</td>
+</tr>
+</tbody>
+</table></div><p>Avoid recording a numerical measurement without its corresponding unit.</p><h3 id="s94">9.4 Maintain Measurement Resolution</h3><p>Do not report more decimal places than the measurement method and instrument support.</p><p>For example, an instrument displaying 0.18 Ω should not normally be reported as 0.180000 Ω without a justified calculation or data-processing reason.</p><p>Avoid premature rounding when calculations or acceptance limits are involved.</p><h3 id="s95">9.5 Distinguish Observations from Interpretations</h3><p>A report should separate factual observations from engineering conclusions.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">9.5 Distinguish Observations from Interpretations</caption>
+
+<thead>
+<tr>
+<th><strong>Observation</strong></th>
+<th><strong>Interpretation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enclosure door was found damaged</td>
+<td>Mechanical condition requires corrective action</td>
+</tr>
+<tr>
+<td>Equipment tag was missing</td>
+<td>Identification requirement not satisfied</td>
+</tr>
+<tr>
+<td>Measured value was 0.22 Ω</td>
+<td>Compare with the approved criterion</td>
+</tr>
+<tr>
+<td>Test circuit did not operate</td>
+<td>Functional requirement was not demonstrated</td>
+</tr>
+</tbody>
+</table></div><p>This distinction makes the report more objective and reduces ambiguity.</p></section>
+<section class="tl-panel panel" id="s10"><h2 id="10-instrument-identification-and-calibration-traceability">10. Instrument Identification and Calibration Traceability</h2><p>Measurement instruments directly influence the credibility of test results.</p><p>An auditable report should identify the instruments used and provide enough information to establish their suitability and status.</p><h3 id="s101">10.1 Instrument Details</h3><p>Record relevant information such as:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">10.1 Instrument Details</caption>
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrument name</td>
+<td>Insulation resistance tester</td>
+</tr>
+<tr>
+<td>Manufacturer</td>
+<td>Instrument manufacturer</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Instrument model</td>
+</tr>
+<tr>
+<td>Serial number</td>
+<td>Unique manufacturer serial number</td>
+</tr>
+<tr>
+<td>Asset ID</td>
+<td>Organisation's equipment identification</td>
+</tr>
+<tr>
+<td>Measuring range</td>
+<td>Applicable measurement range</td>
+</tr>
+<tr>
+<td>Resolution</td>
+<td>Display resolution</td>
+</tr>
+<tr>
+<td>Calibration certificate</td>
+<td>Certificate reference</td>
+</tr>
+<tr>
+<td>Calibration date</td>
+<td>Calibration or verification date</td>
+</tr>
+<tr>
+<td>Calibration status</td>
+<td>Status at the time of use</td>
+</tr>
+</tbody>
+</table></div><p>Include additional information when required by the test procedure or measurement risk.</p><h3 id="s102">10.2 Why Is Calibration Traceability Important?</h3><p>Calibration and verification records provide evidence about measurement instrument performance.</p><p>For example, an insulation resistance value measured using an unidentified instrument is difficult to independently evaluate.</p><p>An identified instrument with suitable range, documented calibration or verification status, and relevant supporting records provides stronger measurement evidence.</p><p>However, an instrument's calibration status alone does not establish that the measurement method was correct or that the instrument was appropriate for the test.</p><h3 id="s103">10.3 Calibration Certificate Reference</h3><p>A test report may identify its instrument using a reference such as:</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">10.3 Calibration Certificate Reference</caption>
+
+<thead>
+<tr>
+<th><strong>Field</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrument</td>
+<td>Digital insulation tester</td>
+</tr>
+<tr>
+<td>Asset ID</td>
+<td>IR-047</td>
+</tr>
+<tr>
+<td>Calibration certificate</td>
+<td>CAL-2026-115</td>
+</tr>
+<tr>
+<td>Calibration date</td>
+<td>20 October 2026</td>
+</tr>
+<tr>
+<td>Status at test</td>
+<td>Valid under applicable equipment control procedure</td>
+</tr>
+</tbody>
+</table></div><p>The actual certificate should be retrievable from the equipment calibration record system.</p><h3 id="s104">10.4 Instrument Found Out of Calibration</h3><p>Suppose an instrument is subsequently found to be outside its specified limits.</p><p>The organisation should evaluate whether previous measurements could have been affected.</p><p>Relevant considerations include:</p><ul>
+<li><p>Last known acceptable instrument condition.</p></li>
+<li><p>Calibration results.</p></li>
+<li><p>Measurement range used.</p></li>
+<li><p>Previous test activities.</p></li>
+<li><p>Potential impact on reported results.</p></li>
+<li><p>Need for retesting or technical reassessment.</p></li>
+<li><p>Notification and correction of affected reports.</p></li>
+</ul><p>An out-of-calibration finding should not be handled simply by updating the instrument's calibration sticker.</p><figure class="fig"><svg viewBox="0 0 560 172" role="img" aria-labelledby="tt td" xmlns="http://www.w3.org/2000/svg"><title id="tt">Measurement traceability</title><desc id="td">From test instrument to calibration record, traceability and the report entry.</desc><rect class="part bg" x="14" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="75.0" y="82" text-anchor="middle">Test</text><text class="lbl s" x="75.0" y="98" text-anchor="middle">instrument</text><path class="w2" d="M136 88H142"/><path class="fill-ink" d="M150 88l-9 -5v10z"/><rect class="part bg" x="150" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="211.0" y="82" text-anchor="middle">Calibration</text><text class="lbl s" x="211.0" y="98" text-anchor="middle">record</text><path class="w2" d="M272 88H278"/><path class="fill-ink" d="M286 88l-9 -5v10z"/><rect class="part bg" x="286" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="347.0" y="82" text-anchor="middle">Measurement</text><text class="lbl s" x="347.0" y="98" text-anchor="middle">traceability</text><path class="w2" d="M408 88H414"/><path class="fill-ink" d="M422 88l-9 -5v10z"/><rect class="win" x="422" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="483.0" y="86" text-anchor="middle">Report</text><text class="lbl s" x="280" y="150" text-anchor="middle">Identify the instrument, show it was in calibration, and link it to the result</text></svg><figcaption>Measurement traceability chain. Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s11"><h2 id="11-documenting-the-inspection-or-test-method">11. Documenting the Inspection or Test Method</h2><p>A technically complete report should explain how the activity was conducted.</p><h3 id="s111">11.1 Test Procedure</h3><p>Record the applicable procedure number and revision.</p><p>The report should also identify deviations from the approved method.</p><p>A typical test method description includes:</p><ol type="1">
+<li><p>Equipment identification.</p></li>
+<li><p>Preparation and isolation.</p></li>
+<li><p>Test instrument connection.</p></li>
+<li><p>Applied test conditions.</p></li>
+<li><p>Test duration, where applicable.</p></li>
+<li><p>Measurement collection.</p></li>
+<li><p>Post-test restoration.</p></li>
+<li><p>Recording and evaluation of results.</p></li>
+</ol><p>The actual steps must follow the approved procedure for the specific test.</p><h3 id="s112">11.2 Inspection Method</h3><p>For physical inspection, document the relevant examination approach.</p><p>Examples include:</p><ul>
+<li><p>Visual inspection.</p></li>
+<li><p>Dimensional verification.</p></li>
+<li><p>Alignment checks.</p></li>
+<li><p>Mechanical checks.</p></li>
+<li><p>Identification and labelling checks.</p></li>
+<li><p>Installation conformity checks.</p></li>
+<li><p>Condition assessment.</p></li>
+</ul><h3 id="s113">11.3 Deviations from Approved Procedures</h3><p>Where the approved procedure cannot be followed, record:</p><ul>
+<li><p>Required procedural step.</p></li>
+<li><p>Actual condition.</p></li>
+<li><p>Reason for deviation.</p></li>
+<li><p>Technical impact.</p></li>
+<li><p>Approval or authorization.</p></li>
+<li><p>Alternative method used.</p></li>
+<li><p>Any restrictions on interpretation.</p></li>
+</ul><p>Do not silently replace a required test step with another method.</p></section>
+<section class="tl-panel panel" id="s12"><h2 id="12-measurement-calculations-and-acceptance-evaluation">12. Measurement Calculations and Acceptance Evaluation</h2><p>Some technical reports require engineering calculations to convert raw measurements into results that can be evaluated against specified criteria.</p><p>The calculations should be transparent, reproducible and supported by recorded input values.</p><h3 id="s121">12.1 Absolute Measurement Deviation</h3><p>The difference between a measured value and a reference value is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><msub><mi>X</mi><mi>m</mi></msub><mo>−</mo><msub><mi>X</mi><mi>r</mi></msub></mrow></mrow><annotation encoding="application/x-tex">\boxed{\Delta X = X_{m} - X_{r}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">\Delta X</annotation></semantics></math> = Measurement deviation.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>m</mi></msub><annotation encoding="application/x-tex">X_{m}</annotation></semantics></math> = Measured value.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>r</mi></msub><annotation encoding="application/x-tex">X_{r}</annotation></semantics></math> = Reference or nominal value.</p></li>
+</ul><p>A positive result indicates a value above the reference. A negative result indicates a value below the reference.</p><h3 id="s122">12.2 Percentage Deviation</h3><p>Percentage deviation is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>%</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Deviation</mtext></mrow><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mi>m</mi></msub><mo>−</mo><msub><mi>X</mi><mi>r</mi></msub></mrow><msub><mi>X</mi><mi>r</mi></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{\%\text{ Deviation} = \frac{X_{m} - X_{r}}{X_{r}} \times 100}</annotation></semantics></math></p><p>This equation is applicable when the reference value is non-zero and percentage deviation is an appropriate comparison.</p><h3 id="s123">12.3 Tolerance Verification</h3><p>For a specified lower and upper tolerance:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">LSL</mtext><mo>≤</mo><msub><mi>X</mi><mi>m</mi></msub><mo>≤</mo><mtext mathvariant="normal">USL</mtext></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{LSL} \leq X_{m} \leq \text{USL}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p>LSL = Lower Specification Limit.</p></li>
+<li><p>USL = Upper Specification Limit.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>m</mi></msub><annotation encoding="application/x-tex">X_{m}</annotation></semantics></math> = Measured value.</p></li>
+</ul><p>The measurement satisfies this simple acceptance rule when it falls within the defined limits.</p><p>The decision must also consider any applicable measurement uncertainty and agreed decision rule.</p><h3 id="s124">12.4 Worked Example: Inspection of Cable Tray Support Spacing</h3><div class="example"><p><strong>Problem</strong></p><p>An engineer is inspecting cable tray support spacing against an approved project drawing.</p><p>The drawing specifies:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>r</mi></msub><mo>=</mo><mn>1500</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">X_{r} = 1500\text{ mm}</annotation></semantics></math></p><p>Permitted tolerance:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>25</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 25\text{ mm}</annotation></semantics></math></p><p>Therefore:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">LSL</mtext><mo>=</mo><mn>1500</mn><mo>−</mo><mn>25</mn><mo>=</mo><mn>1475</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">\text{LSL} = 1500 - 25 = 1475\text{ mm}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">USL</mtext><mo>=</mo><mn>1500</mn><mo>+</mo><mn>25</mn><mo>=</mo><mn>1525</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">\text{USL} = 1500 + 25 = 1525\text{ mm}</annotation></semantics></math></p><p>The engineer records the following inspection measurements.</p><p><strong>Given data</strong></p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">12.4 Worked Example: Inspection of Cable Tray Support Spacing</caption>
+
+<thead>
+<tr>
+<th><strong>Location</strong></th>
+<th><strong>Measured spacing</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1-S01</td>
+<td>1492 mm</td>
+</tr>
+<tr>
+<td>T1-S02</td>
+<td>1507 mm</td>
+</tr>
+<tr>
+<td>T1-S03</td>
+<td>1522 mm</td>
+</tr>
+</tbody>
+</table></div><p><strong>Step 1: Calculate the deviation for T1-S01</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><mn>1492</mn><mo>−</mo><mn>1500</mn></mrow><annotation encoding="application/x-tex">\Delta X = 1492 - 1500</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><mo>−</mo><mn>8</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\Delta X = - 8\text{ mm}}</annotation></semantics></math></p><p><strong>Step 2: Calculate percentage deviation</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Deviation</mtext></mrow><mo>=</mo><mfrac><mrow><mo>−</mo><mn>8</mn></mrow><mn>1500</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\text{ Deviation} = \frac{- 8}{1500} \times 100</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mo>−</mo><mn>0.53</mn><mi>%</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{- 0.53\%}</annotation></semantics></math></p><p><strong>Step 3: Calculate deviation for T1-S02</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><mn>1507</mn><mo>−</mo><mn>1500</mn></mrow><annotation encoding="application/x-tex">\Delta X = 1507 - 1500</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><mo>+</mo><mn>7</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\Delta X = + 7\text{ mm}}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Deviation</mtext></mrow><mo>=</mo><mfrac><mn>7</mn><mn>1500</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\text{ Deviation} = \frac{7}{1500} \times 100</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mo>+</mo><mn>0.47</mn><mi>%</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{+ 0.47\%}</annotation></semantics></math></p><p><strong>Step 4: Calculate deviation for T1-S03</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><mn>1522</mn><mo>−</mo><mn>1500</mn></mrow><annotation encoding="application/x-tex">\Delta X = 1522 - 1500</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><mo>+</mo><mn>22</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\Delta X = + 22\text{ mm}}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Deviation</mtext></mrow><mo>=</mo><mfrac><mn>22</mn><mn>1500</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\text{ Deviation} = \frac{22}{1500} \times 100</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mo>+</mo><mn>1.47</mn><mi>%</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{+ 1.47\%}</annotation></semantics></math></p><p><strong>Step 5: Verify acceptance</strong></p><p>The results are compared with:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1475</mn><mo>≤</mo><msub><mi>X</mi><mi>m</mi></msub><mo>≤</mo><mn>1525</mn></mrow><annotation encoding="application/x-tex">1475 \leq X_{m} \leq 1525</annotation></semantics></math></p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">12.4 Worked Example: Inspection of Cable Tray Support Spacing</caption>
+
+<thead>
+<tr>
+<th><strong>Location</strong></th>
+<th><strong>Measured</strong></th>
+<th><strong>Deviation</strong></th>
+<th><strong>Acceptance range</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1-S01</td>
+<td>1492 mm</td>
+<td>-8 mm</td>
+<td>1475–1525 mm</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>T1-S02</td>
+<td>1507 mm</td>
+<td>+7 mm</td>
+<td>1475–1525 mm</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>T1-S03</td>
+<td>1522 mm</td>
+<td>+22 mm</td>
+<td>1475–1525 mm</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table></div><p>All three sampled locations pass</p><p><strong>Step 6: Calculate average spacing</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mtext mathvariant="normal">avg</mtext></msub><mo>=</mo><mfrac><mrow><mn>1492</mn><mo>+</mo><mn>1507</mn><mo>+</mo><mn>1522</mn></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">X_{\text{avg}} = \frac{1492 + 1507 + 1522}{3}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>X</mi><mtext mathvariant="normal">avg</mtext></msub><mo>=</mo><mn>1507</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{X_{\text{avg}} = 1507\text{ mm}}</annotation></semantics></math></p><p>The average spacing is 1507 mm.</p><p>However, the average must not replace individual acceptance checks. A satisfactory average can conceal an individual measurement outside its permitted tolerance.</p><p><strong>Engineering conclusion</strong></p><p>All three recorded cable tray support spacing measurements comply with the illustrative project tolerance.</p><p>This conclusion applies only to the inspected locations and the specified inspection requirement. It does not automatically establish conformity of uninspected sections.</p><p>The example assumes the approved inspection method uses the stated simple tolerance comparison. Where measurement uncertainty or a different decision rule is required, it must also be addressed.</p></div></section>
+<section class="tl-panel panel" id="s13"><h2 id="13-reporting-conformity-and-nonconformity">13. Reporting Conformity and Nonconformity</h2><p>The report should clearly communicate the outcome of each inspection or test.</p><p><strong>13.1 Pass</strong></p><p>Use PASS when the available evidence demonstrates conformity with the applicable acceptance criteria under the defined decision rule.</p><p><strong>13.2 Fail</strong></p><p>Use FAIL when the result does not meet an applicable acceptance requirement.</p><p>The report should identify the failed parameter and supporting measurement or observation.</p><h3 id="s133">13.3 Not Tested</h3><p>Use NOT TESTED when an activity was not performed.</p><p>The reason should be documented.</p><p>For example:</p><p>"Protection relay secondary injection testing was not performed because the required test arrangement was unavailable."</p><h3 id="s134">13.4 Not Applicable</h3><p>Use NOT APPLICABLE when an inspection or test requirement does not apply to the identified equipment or activity.</p><p>A reason should be provided rather than leaving the field blank.</p><h3 id="s135">13.5 Pending</h3><p>Use PENDING when the required assessment or supporting evidence has not yet been completed.</p><p>A pending status should not be interpreted as acceptance.</p><h3 id="s136">13.6 Nonconformity</h3><p>A nonconformity occurs when an identified requirement has not been fulfilled.</p><p>For example:</p><ul>
+<li><p>Incorrect equipment installation.</p></li>
+<li><p>Missing identification labels.</p></li>
+<li><p>Failed electrical test.</p></li>
+<li><p>Incorrect material specification.</p></li>
+<li><p>Inadequate mechanical installation.</p></li>
+<li><p>Missing required inspection evidence.</p></li>
+</ul><p>A failure must not be hidden by replacing the measured result with the expected value.</p></section>
+<section class="tl-panel panel" id="s14"><h2 id="14-recording-nonconformities-and-corrective-actions">14. Recording Nonconformities and Corrective Actions</h2><p>A report should provide a clear connection between the identified nonconformity and its resolution.</p><h3 id="s141">14.1 Nonconformity Identification</h3><p>Each nonconformity should receive a unique reference number.</p><p>For example:</p><p><strong>Nonconformance Record</strong></p><p>NCR number</p><p><strong>NCR-EL-026</strong></p><p>Equipment</p><p><strong>MDB-01</strong></p><p>Location</p><p><strong>Main Electrical Room</strong></p><p>Inspection activity</p><p><strong>Visual inspection</strong></p><p>Status</p><p>Open</p><p><strong>Description</strong></p><p>Equipment identification labels were found missing at two inspected outgoing feeder locations.</p><p><strong>Required action</strong></p><p>Install approved identification labels and arrange reinspection.</p><p><strong>Supporting evidence</strong></p><p>Inspection checklist, equipment photographs and relevant drawing reference.</p><h3 id="s142">14.2 Corrective Action Process</h3><p>A typical process includes:</p><ol type="1">
+<li><p>Identify and record the nonconformity.</p></li>
+<li><p>Establish immediate containment where necessary.</p></li>
+<li><p>Inform responsible personnel.</p></li>
+<li><p>Evaluate the cause and potential impact.</p></li>
+<li><p>Determine the corrective action.</p></li>
+<li><p>Implement the corrective action.</p></li>
+<li><p>Arrange reinspection or retesting.</p></li>
+<li><p>Verify effectiveness where required.</p></li>
+<li><p>Close the nonconformity through authorized review.</p></li>
+<li><p>Maintain supporting evidence.</p></li>
+</ol><p>A correction addresses the detected problem. Corrective action addresses its cause to prevent recurrence. They should not be treated as automatically interchangeable.</p><h3 id="s143">14.3 Link the Corrected Result to the Original Report</h3><p>When a failed test is repeated, retain the original failed result.</p><p>The new report or revision should reference the earlier report and explain:</p><ul>
+<li><p>Original failure.</p></li>
+<li><p>Corrective work performed.</p></li>
+<li><p>Retesting date.</p></li>
+<li><p>New measurements.</p></li>
+<li><p>Final acceptance status.</p></li>
+<li><p>NCR closure reference.</p></li>
+</ul><p>This creates a reliable engineering history.</p><figure class="fig"><svg viewBox="0 0 560 172" role="img" aria-labelledby="nt nd" xmlns="http://www.w3.org/2000/svg"><title id="nt">Nonconformity workflow</title><desc id="nd">Nonconformity identification, nonconformance report, correction, retest and closure.</desc><rect class="part bg" x="14" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="61.5" y="86" text-anchor="middle">Identify</text><path class="w2" d="M109 88H115"/><path class="fill-ink" d="M123 88l-9 -5v10z"/><rect class="win" x="123" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="170.5" y="86" text-anchor="middle">NCR</text><path class="w2" d="M218 88H224"/><path class="fill-ink" d="M232 88l-9 -5v10z"/><rect class="part bg" x="232" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="279.5" y="86" text-anchor="middle">Correction</text><path class="w2" d="M327 88H333"/><path class="fill-ink" d="M341 88l-9 -5v10z"/><rect class="part bg" x="341" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="388.5" y="86" text-anchor="middle">Retest</text><path class="w2" d="M436 88H442"/><path class="fill-ink" d="M450 88l-9 -5v10z"/><rect class="part bg" x="450" y="60" width="95" height="56" rx="4"/><text class="lbl s" x="497.5" y="86" text-anchor="middle">Closure</text><text class="lbl s" x="280" y="150" text-anchor="middle">Closure needs evidence that the nonconformity was resolved</text></svg><figcaption>Nonconformity workflow. Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s15"><h2 id="15-photographic-evidence-and-supporting-attachments">15. Photographic Evidence and Supporting Attachments</h2><p>Photographic evidence can provide valuable information during technical review and future audits.</p><h3 id="s151">15.1 Inspection Photographs</h3><p>Photographs may be useful for:</p><ul>
+<li><p>Equipment installation conditions.</p></li>
+<li><p>Damaged components.</p></li>
+<li><p>Cable termination arrangements.</p></li>
+<li><p>Earthing connections.</p></li>
+<li><p>Nameplate identification.</p></li>
+<li><p>Equipment location.</p></li>
+<li><p>Corrective actions.</p></li>
+<li><p>Completed installation work.</p></li>
+</ul><h3 id="s152">15.2 Photograph Identification</h3><p>Each photograph should be traceable to the relevant inspection activity.</p><p>Recommended details include:</p><ul>
+<li><p>Photograph number.</p></li>
+<li><p>Inspection report number.</p></li>
+<li><p>Equipment tag.</p></li>
+<li><p>Location.</p></li>
+<li><p>Date and time.</p></li>
+<li><p>Inspection activity.</p></li>
+<li><p>Brief description.</p></li>
+<li><p>Photographer or responsible person, where required.</p></li>
+</ul><p>Example:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">15.2 Photograph Identification</caption>
+
+<thead>
+<tr>
+<th><strong>Photo ID</strong></th>
+<th><strong>Equipment</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PH-001</td>
+<td>MDB-01</td>
+<td>Front view of switchboard</td>
+</tr>
+<tr>
+<td>PH-002</td>
+<td>MDB-01</td>
+<td>Equipment nameplate</td>
+</tr>
+<tr>
+<td>PH-003</td>
+<td>MDB-01</td>
+<td>Feeder identification</td>
+</tr>
+<tr>
+<td>PH-004</td>
+<td>MDB-01</td>
+<td>Observed identification defect</td>
+</tr>
+</tbody>
+</table></div><h3 id="s153">15.3 Supporting Documents</h3><p>Depending on the activity, the report may include:</p><ul>
+<li><p>Calibration certificates.</p></li>
+<li><p>Test instrument records.</p></li>
+<li><p>Inspection checklists.</p></li>
+<li><p>Approved drawings.</p></li>
+<li><p>Test procedure.</p></li>
+<li><p>Test data sheets.</p></li>
+<li><p>Photographs.</p></li>
+<li><p>Equipment datasheets.</p></li>
+<li><p>Laboratory reports.</p></li>
+<li><p>NCR records.</p></li>
+<li><p>Corrective action evidence.</p></li>
+</ul><p>Attachments should have clear identification and document references.</p><p>A photograph alone should not replace the required measurement or inspection record.</p></section>
+<section class="tl-panel panel" id="s16"><h2 id="16-review-and-approval-of-technical-reports">16. Review and Approval of Technical Reports</h2><p>A report should be checked before formal issue.</p><p>The review should consider both technical correctness and document completeness.</p><h3 id="s161">16.1 Technical Review</h3><p>The reviewer should confirm:</p><ul>
+<li><p>Correct equipment identification.</p></li>
+<li><p>Correct test method.</p></li>
+<li><p>Correct governing documents.</p></li>
+<li><p>Correct measurement units.</p></li>
+<li><p>Accuracy of recorded values.</p></li>
+<li><p>Correct calculations.</p></li>
+<li><p>Appropriate acceptance criteria.</p></li>
+<li><p>Proper treatment of nonconformities.</p></li>
+<li><p>Supporting evidence availability.</p></li>
+<li><p>Clear technical conclusions.</p></li>
+</ul><h3 id="s162">16.2 Authorization</h3><p>The report should identify the personnel who performed, reviewed and authorized the relevant work.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">16.2 Authorization</caption>
+
+<thead>
+<tr>
+<th><strong>Role</strong></th>
+<th><strong>Name</strong></th>
+<th><strong>Signature or approval record</strong></th>
+<th><strong>Date</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prepared by</td>
+<td>Engineer A</td>
+<td>Signature</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>Tested/inspected by</td>
+<td>Technician B</td>
+<td>Signature</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>Reviewed by</td>
+<td>QA/QC Engineer</td>
+<td>Signature</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>Approved by</td>
+<td>Authorized Engineer</td>
+<td>Signature</td>
+<td>Date</td>
+</tr>
+</tbody>
+</table></div><p>The actual approval arrangement depends on the organisation's quality system and project requirements.</p><p>For reports governed by ISO/IEC 17025, results are subject to review and authorization before release.</p></section>
+<section class="tl-panel panel" id="s17"><h2 id="17-document-control-revision-and-record-retention">17. Document Control, Revision and Record Retention</h2><p>Technical reports are engineering records and should be managed through a defined document-control process.</p><h3 id="s171">17.1 Unique Report Identification</h3><p>Use a consistent document numbering system.</p><p>For example:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">PRJ-EL-ITR-026-Rev0</mtext><annotation encoding="application/x-tex">\text{PRJ-EL-ITR-026-Rev0}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p>PRJ = Project identifier.</p></li>
+<li><p>EL = Electrical discipline.</p></li>
+<li><p>ITR = Inspection and Test Report.</p></li>
+<li><p>026 = Document sequence.</p></li>
+<li><p>Rev0 = Initial revision.</p></li>
+</ul><p>The numbering structure should be consistent with project document-control procedures.</p><h3 id="s172">17.2 Revision Control</h3><p>When a report is revised, include:</p><ul>
+<li><p>Revision number.</p></li>
+<li><p>Revision date.</p></li>
+<li><p>Reason for revision.</p></li>
+<li><p>Description of changes.</p></li>
+<li><p>Prepared-by information.</p></li>
+<li><p>Reviewed-by information.</p></li>
+<li><p>Approval status.</p></li>
+</ul><p>Do not silently overwrite an approved report.</p><h3 id="s173">17.3 Corrections to Original Records</h3><p>Corrections should preserve the original information and make the change traceable.</p><p>For paper records, this generally involves clearly identifying the incorrect entry, recording the corrected information and retaining the correction's date and authorisation details.</p><p>For electronic systems, use controlled revision history and audit trails.</p><p>Do not delete or replace the original measurement simply because a later result is different.</p><h3 id="s174">17.4 Record Retention</h3><p>Retention should follow applicable contractual, statutory, regulatory and organisational requirements.</p><p>Engineering records may be required for:</p><ul>
+<li><p>Future maintenance.</p></li>
+<li><p>Warranty claims.</p></li>
+<li><p>Equipment failure investigations.</p></li>
+<li><p>Regulatory inspections.</p></li>
+<li><p>Contractual disputes.</p></li>
+<li><p>Asset lifecycle management.</p></li>
+<li><p>Internal and external audits.</p></li>
+</ul><p>The retention period should therefore be defined rather than arbitrarily selected by the person preparing the report.</p><figure class="fig"><svg viewBox="0 0 560 172" role="img" aria-labelledby="vt vd" xmlns="http://www.w3.org/2000/svg"><title id="vt">Report revision workflow</title><desc id="vd">Initial issue, review, revision and reapproval.</desc><rect class="part bg" x="14" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="75.0" y="82" text-anchor="middle">Initial</text><text class="lbl s" x="75.0" y="98" text-anchor="middle">issue</text><path class="w2" d="M136 88H142"/><path class="fill-ink" d="M150 88l-9 -5v10z"/><rect class="part bg" x="150" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="211.0" y="86" text-anchor="middle">Review</text><path class="w2" d="M272 88H278"/><path class="fill-ink" d="M286 88l-9 -5v10z"/><rect class="part bg" x="286" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="347.0" y="86" text-anchor="middle">Revision</text><path class="w2" d="M408 88H414"/><path class="fill-ink" d="M422 88l-9 -5v10z"/><rect class="win" x="422" y="60" width="122" height="56" rx="4"/><text class="lbl s" x="483.0" y="86" text-anchor="middle">Reapproval</text><text class="lbl s" x="280" y="150" text-anchor="middle">Record what changed, why it changed and who approved the new revision</text></svg><figcaption>Report revision workflow with a revision history entry at each change. Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s18"><h2 id="18-digital-technical-reports-and-electronic-records">18. Digital Technical Reports and Electronic Records</h2><p>Engineering organisations increasingly use digital reporting systems instead of paper-based documentation.</p><p>Digital reports can improve information accessibility and reduce manual administration when properly controlled.</p><h3 id="s181">18.1 Digital Reporting Systems</h3><p>Examples include:</p><ul>
+<li><p>Electronic inspection forms.</p></li>
+<li><p>Mobile test recording applications.</p></li>
+<li><p>Quality management systems.</p></li>
+<li><p>Document management systems.</p></li>
+<li><p>Maintenance management systems.</p></li>
+<li><p>Asset management databases.</p></li>
+<li><p>Laboratory information management systems.</p></li>
+</ul><h3 id="s182">18.2 Recommended Digital Report Features</h3><p>A digital reporting system should support:</p><ol type="1">
+<li><p>Unique report numbering.</p></li>
+<li><p>Controlled document templates.</p></li>
+<li><p>User identification.</p></li>
+<li><p>Defined access permissions.</p></li>
+<li><p>Date and time records.</p></li>
+<li><p>Measurement input validation.</p></li>
+<li><p>Controlled calculations.</p></li>
+<li><p>Attachment management.</p></li>
+<li><p>Revision history.</p></li>
+<li><p>Review and approval workflows.</p></li>
+<li><p>Searchable records.</p></li>
+<li><p>Reliable backup and recovery.</p></li>
+</ol><h3 id="s183">18.3 Protecting Electronic Measurement Data</h3><p>Where instrument readings are transferred electronically, retain the original data or source record required to support the reported result.</p><p>The engineer should also understand whether any software processes, filters or modifies the raw information.</p><p>A spreadsheet that automatically calculates PASS or FAIL should be reviewed and validated for its intended purpose.</p><h3 id="s184">18.4 Electronic Signatures</h3><p>Electronic approvals should be associated with identifiable authorized users and controlled approval records.</p><p>The process should establish:</p><ul>
+<li><p>Who approved the document.</p></li>
+<li><p>What version was approved.</p></li>
+<li><p>When approval occurred.</p></li>
+<li><p>Whether the document changed after approval.</p></li>
+<li><p>Whether previous approval records remain retrievable.</p></li>
+</ul><p>An image of a signature pasted into a document does not, by itself, establish a reliable electronic approval process.</p></section>
+<section class="tl-panel panel" id="s19"><h2 id="19-worked-example-preparing-an-auditable-inspection-report">19. Worked Example: Preparing an Auditable Inspection Report</h2><div class="example"><p>Consider a hypothetical inspection of a cable tray installation in an industrial electrical room.</p><p>The approved project drawing specifies support spacing of 1500 ± 25 mm.</p><h3 id="s191">19.1 Report Identification</h3><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">19.1 Report Identification</caption>
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Recorded information</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report number</td>
+<td>PRJ-EL-ITR-027</td>
+</tr>
+<tr>
+<td>Equipment/system</td>
+<td>Cable Tray CT-01</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Utility Building</td>
+</tr>
+<tr>
+<td>Inspection date</td>
+<td>18 November 2026</td>
+</tr>
+<tr>
+<td>Drawing reference</td>
+<td>EL-DRG-204 Rev C</td>
+</tr>
+<tr>
+<td>ITP reference</td>
+<td>EL-ITP-004 Rev 2</td>
+</tr>
+<tr>
+<td>Inspection method</td>
+<td>Dimensional inspection</td>
+</tr>
+<tr>
+<td>Instrument</td>
+<td>Measuring tape ST-014</td>
+</tr>
+<tr>
+<td>Calibration record</td>
+<td>CAL-1156</td>
+</tr>
+<tr>
+<td>Acceptance criterion</td>
+<td>1500 ± 25 mm</td>
+</tr>
+</tbody>
+</table></div><h3 id="s192">19.2 Inspection Results</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">19.2 Inspection Results</caption>
+
+<thead>
+<tr>
+<th><strong>Inspection location</strong></th>
+<th><strong>Actual spacing</strong></th>
+<th><strong>Permitted range</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-01-S01</td>
+<td>1492 mm</td>
+<td>1475–1525 mm</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>CT-01-S02</td>
+<td>1507 mm</td>
+<td>1475–1525 mm</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>CT-01-S03</td>
+<td>1522 mm</td>
+<td>1475–1525 mm</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table></div><h3 id="s193">19.3 Inspection Observations</h3><p>The report should also include relevant observations, for example:</p><ul>
+<li><p>Cable tray identification checked.</p></li>
+<li><p>Visible mechanical damage checked.</p></li>
+<li><p>Support installation condition inspected.</p></li>
+<li><p>Drawing reference verified.</p></li>
+<li><p>Photographic evidence attached.</p></li>
+<li><p>No deviation observed in the inspected sample.</p></li>
+</ul><p>Only observations actually made should be recorded.</p><h3 id="s194">19.4 Conclusion</h3><p>"Dimensional inspection of the three recorded cable tray support locations was completed against EL-DRG-204 Rev C. All three recorded measurements were within the approved project tolerance of 1500 ± 25 mm.</p><p>The inspected sample is acceptable against this dimensional requirement. This conclusion is limited to the locations and inspection activities recorded in this report."</p><h3 id="s195">19.5 Supporting Attachments</h3><p>The report should include, as applicable:</p><ul>
+<li><p>Approved drawing reference.</p></li>
+<li><p>Completed dimensional inspection sheet.</p></li>
+<li><p>Measuring instrument identification.</p></li>
+<li><p>Relevant instrument calibration record.</p></li>
+<li><p>Inspection photographs.</p></li>
+<li><p>Inspector and reviewer approvals.</p></li>
+</ul><p>This example demonstrates how a simple measurement can be converted into a documented and reviewable engineering record.</p></div></section>
+<section class="tl-panel panel" id="s20"><h2 id="20-recommended-technical-inspection-and-test-report-template">20. Recommended Technical Inspection and Test Report Template</h2><p>The following structure can be used as a starting point for developing an organisation-specific report.</p><p>It should be adapted to the equipment, inspection activity, project requirements and applicable standards.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">20. Recommended Technical Inspection and Test Report Template</caption>
+
+<thead>
+<tr>
+<th><strong>Section</strong></th>
+<th><strong>Recommended fields</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Document control</td>
+<td>Report title, report number, revision, issue date, status</td>
+</tr>
+<tr>
+<td>2. Project information</td>
+<td>Project name, client, contractor, location</td>
+</tr>
+<tr>
+<td>3. Equipment identification</td>
+<td>Equipment name, tag number, serial number, manufacturer</td>
+</tr>
+<tr>
+<td>4. Scope</td>
+<td>Inspection or testing covered and exclusions</td>
+</tr>
+<tr>
+<td>5. Applicable requirements</td>
+<td>Drawings, specifications, procedures and standards</td>
+</tr>
+<tr>
+<td>6. Personnel</td>
+<td>Inspector, test technician, reviewer and approver</td>
+</tr>
+<tr>
+<td>7. Instruments</td>
+<td>Instrument ID, model, serial number and calibration reference</td>
+</tr>
+<tr>
+<td>8. Conditions</td>
+<td>Ambient and operating conditions relevant to the activity</td>
+</tr>
+<tr>
+<td>9. Methodology</td>
+<td>Inspection or test method and procedure revision</td>
+</tr>
+<tr>
+<td>10. Results</td>
+<td>Original readings, observations and measurements</td>
+</tr>
+<tr>
+<td>11. Calculations</td>
+<td>Equations, inputs, calculated results and units</td>
+</tr>
+<tr>
+<td>12. Acceptance</td>
+<td>Acceptance criteria and decision rule</td>
+</tr>
+<tr>
+<td>13. Nonconformities</td>
+<td>Failures, observations, NCR references and actions</td>
+</tr>
+<tr>
+<td>14. Photographs</td>
+<td>Photo numbers, captions and location references</td>
+</tr>
+<tr>
+<td>15. Attachments</td>
+<td>Test sheets, certificates, drawings and supporting records</td>
+</tr>
+<tr>
+<td>16. Conclusion</td>
+<td>Technical evaluation and scope of acceptance</td>
+</tr>
+<tr>
+<td>17. Approval</td>
+<td>Signatures or controlled electronic approvals</td>
+</tr>
+<tr>
+<td>18. Revision history</td>
+<td>Revision, date, reason and approvals</td>
+</tr>
+</tbody>
+</table></div><h3 id="s201">20.1 Minimum Measurement Record</h3><p>Every important test result should have a supporting record containing enough information to interpret it.</p><p>A practical format is:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">20.1 Minimum Measurement Record</caption>
+
+<thead>
+<tr>
+<th><strong>Field</strong></th>
+<th><strong>Recorded information</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test point</td>
+<td>TP-001</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>MDB-01</td>
+</tr>
+<tr>
+<td>Test parameter</td>
+<td>Insulation resistance</td>
+</tr>
+<tr>
+<td>Test method</td>
+<td>Approved procedure reference</td>
+</tr>
+<tr>
+<td>Test voltage</td>
+<td>Actual applied test voltage</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>Actual test duration</td>
+</tr>
+<tr>
+<td>Measured result</td>
+<td>Actual result and unit</td>
+</tr>
+<tr>
+<td>Instrument</td>
+<td>Unique instrument identification</td>
+</tr>
+<tr>
+<td>Acceptance criteria</td>
+<td>Approved source and limit</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Pass, fail or other defined status</td>
+</tr>
+<tr>
+<td>Technician</td>
+<td>Name or authorized ID</td>
+</tr>
+<tr>
+<td>Date and time</td>
+<td>Actual test date and time</td>
+</tr>
+</tbody>
+</table></div><p>Additional fields should be included when necessary, such as environmental conditions, circuit configuration, measurement uncertainty, correction factors or test connections.</p></section>
+<section class="tl-panel panel" id="s21"><h2 id="21-common-mistakes-in-technical-inspection-and-test-reporting">21. Common Mistakes in Technical Inspection and Test Reporting</h2><p>The following mistakes can reduce the technical reliability of reports and create difficulties during audits.</p><h3 id="s211">21.1 Writing Only Pass or Fail</h3><p>A final status without the supporting measurement or observation provides insufficient evidence.</p><p><strong>Improvement:</strong> Record actual values, units, conditions and applicable limits.</p><h3 id="s212">21.2 Missing Equipment Identification</h3><p>A report that does not uniquely identify the equipment may not be traceable to the asset.</p><p><strong>Improvement:</strong> Record tag number, equipment description and location.</p><h3 id="s213">21.3 Using Incorrect Acceptance Criteria</h3><p>A result can be incorrectly accepted when an outdated specification or unrelated standard is used.</p><p><strong>Improvement:</strong> Verify approved documents and revisions before testing.</p><h3 id="s214">21.4 Missing Instrument Identification</h3><p>Without instrument information, measurement traceability becomes difficult.</p><p><strong>Improvement:</strong> Record instrument identification and relevant calibration or verification references.</p><h3 id="s215">21.5 Omitting Test Conditions</h3><p>Test conditions can influence the interpretation of measurements.</p><p><strong>Improvement:</strong> Include conditions relevant to the test method and reported result.</p><h3 id="s216">21.6 Reporting Calculated Values Without Showing the Method</h3><p>A reviewer may be unable to verify the calculation.</p><p><strong>Improvement:</strong> Include the equation, inputs, units and result.</p><h3 id="s217">21.7 Hiding Failed Results</h3><p>Replacing failed measurements with later satisfactory readings destroys the history of the inspection or test.</p><p><strong>Improvement:</strong> Preserve original results and connect subsequent testing to the original report and corrective action record.</p><h3 id="s218">21.8 Missing Supporting Photographs</h3><p>An inspection report may lose useful contextual evidence when relevant photographs are not identified or attached.</p><p><strong>Improvement:</strong> Maintain numbered, traceable photographic records where appropriate.</p><h3 id="s219">21.9 Missing Reviewer Approval</h3><p>A technically complete report may still be unreleased or unauthorized.</p><p><strong>Improvement:</strong> Follow the defined review and approval workflow.</p><h3 id="s2110">21.10 Uncontrolled Report Revisions</h3><p>Overwriting approved reports can create uncertainty about which version is valid.</p><p><strong>Improvement:</strong> Maintain revision history and retrievable issue records.</p></section>
+<section class="tl-panel panel" id="s22"><h2 id="22-practical-engineering-checks-before-releasing-a-report">22. Practical Engineering Checks Before Releasing a Report</h2><p>Before releasing a technical inspection and test report, the responsible engineer should perform the following checks.</p><h3 id="s221">22.1 Document Verification</h3><ul>
+<li><p>Confirm report number and revision.</p></li>
+<li><p>Confirm project and equipment identification.</p></li>
+<li><p>Verify the drawing and procedure revisions.</p></li>
+<li><p>Check all referenced documents.</p></li>
+<li><p>Confirm the scope and exclusions.</p></li>
+</ul><h3 id="s222">22.2 Inspection and Test Verification</h3><ul>
+<li><p>Confirm the correct method was followed.</p></li>
+<li><p>Check that actual results are recorded.</p></li>
+<li><p>Verify units and measurement resolution.</p></li>
+<li><p>Confirm relevant operating conditions.</p></li>
+<li><p>Record deviations and abnormal observations.</p></li>
+</ul><h3 id="s223">22.3 Measurement Verification</h3><ul>
+<li><p>Verify instrument identification.</p></li>
+<li><p>Check instrument suitability and status.</p></li>
+<li><p>Confirm relevant calibration evidence.</p></li>
+<li><p>Independently verify calculations.</p></li>
+<li><p>Check measurement limits and decision rules.</p></li>
+</ul><h3 id="s224">22.4 Quality Verification</h3><ul>
+<li><p>Ensure failed results are recorded.</p></li>
+<li><p>Verify nonconformity references.</p></li>
+<li><p>Check corrective action and retest records.</p></li>
+<li><p>Confirm attachment references.</p></li>
+<li><p>Ensure photographs are correctly identified.</p></li>
+</ul><h3 id="s225">22.5 Approval and Release</h3><ul>
+<li><p>Confirm technical review.</p></li>
+<li><p>Verify authorized approval.</p></li>
+<li><p>Check the report issue status.</p></li>
+<li><p>Confirm electronic or physical record retention.</p></li>
+<li><p>Ensure the released version is controlled.</p></li>
+</ul></section>
+<section class="tl-panel panel" id="s23"><h2 id="23-technical-inspection-and-test-report-review-checklist">23. Technical Inspection and Test Report Review Checklist</h2><p>Use the following checklist during report preparation and review.</p><p><strong>Report release checklist</strong></p><p>0/19 checked</p><p>☐ Unique report number and revision recorded</p><p>☐ Project, equipment and location identified</p><p>☐ Inspection and test scope clearly defined</p><p>☐ Applicable drawings and specifications verified</p><p>☐ Correct document revisions recorded</p><p>☐ Acceptance criteria identified</p><p>☐ Inspector and test personnel identified</p><p>☐ Test method and procedure documented</p><p>☐ Instruments and calibration references recorded</p><p>☐ Relevant test conditions documented</p><p>☐ Actual readings and observations recorded</p><p>☐ Measurement units and calculations checked</p><p>☐ Acceptance results independently reviewed</p><p>☐ Nonconformities and deviations documented</p><p>☐ Photographs and attachments traceable</p><p>☐ Conclusion matches the actual evidence</p><p>☐ Authorized technical review completed</p><p>☐ Approval and issue status recorded</p><p>☐ Report revision and retention controls applied</p><p>Reset checklist</p><p>This checklist is a practical review aid, not a replacement for a project-specific ITP, contractual requirements or an accredited body's reporting procedures.</p></section>
+<section class="tl-panel panel" id="s24"><h2 id="24-recommended-improvements-for-engineering-organisations">24. Recommended Improvements for Engineering Organisations</h2><p>Organisations can improve report quality by establishing standardised processes across engineering, construction, testing and maintenance activities.</p><h3 id="s241">24.1 Develop Standard Report Templates</h3><p>Create controlled templates for:</p><ul>
+<li><p>Electrical inspection.</p></li>
+<li><p>Electrical testing.</p></li>
+<li><p>Equipment commissioning.</p></li>
+<li><p>Mechanical inspection.</p></li>
+<li><p>Instrumentation testing.</p></li>
+<li><p>FAT and SAT.</p></li>
+<li><p>Preventive maintenance.</p></li>
+<li><p>Corrective maintenance.</p></li>
+</ul><p>Each template should reflect the information needed for the relevant engineering activity.</p><h3 id="s242">24.2 Establish a Report Review System</h3><p>Define responsibilities for report preparation, technical verification and authorization.</p><p>This reduces the likelihood of incomplete or incorrectly evaluated reports reaching clients.</p><h3 id="s243">24.3 Maintain Instrument Registers</h3><p>Maintain a central instrument register containing:</p><ul>
+<li><p>Equipment ID.</p></li>
+<li><p>Instrument description.</p></li>
+<li><p>Manufacturer and model.</p></li>
+<li><p>Serial number.</p></li>
+<li><p>Measurement range.</p></li>
+<li><p>Calibration or verification status.</p></li>
+<li><p>Supporting certificate.</p></li>
+<li><p>Equipment owner.</p></li>
+<li><p>Applicable calibration interval.</p></li>
+</ul><h3 id="s244">24.4 Standardise Nonconformity Management</h3><p>Link inspection reports, test reports, NCRs and corrective action records using unique references.</p><p>This allows engineers and auditors to follow the technical history of a problem.</p><h3 id="s245">24.5 Train Engineering Personnel</h3><p>Training should cover:</p><ul>
+<li><p>Technical report writing.</p></li>
+<li><p>Measurement recording.</p></li>
+<li><p>Instrument identification.</p></li>
+<li><p>Acceptance criteria.</p></li>
+<li><p>Engineering calculations.</p></li>
+<li><p>Document control.</p></li>
+<li><p>Nonconformity reporting.</p></li>
+<li><p>Evidence management.</p></li>
+<li><p>Technical review.</p></li>
+</ul><p>A technically competent engineer should also be able to communicate findings clearly and objectively.</p></section>
+<section class="tl-panel panel" id="s25"><h2 id="25-frequently-asked-questions">25. Frequently Asked Questions</h2><div class="faq"><details><summary>What makes a technical report auditable?</summary><p>An auditable report can be traced from the conclusion back to the evidence. It should have a unique report number and revision, state the scope and the procedure or standard used, identify the equipment and instruments, give the acceptance criteria, the actual results, the pass or fail decision and the names of those who tested and reviewed it. An independent reader should be able to follow how each conclusion was reached.</p></details><details><summary>Why should instrument calibration details be recorded?</summary><p>Calibration details show that the measurements are traceable to a recognised reference and were valid on the test date. Record the instrument identification, the calibration date and due date, and the stated uncertainty where it is relevant to the acceptance decision. A reading from an instrument with no valid calibration may not be accepted.</p></details><details><summary>How should failed or out-of-tolerance results be recorded?</summary><p>Record the actual measured value and not only the word fail, and note the criteria that were not met. Record the corrective action, the retest result and who approved the outcome. The original failed result should stay in the report and not be overwritten.</p></details><details><summary>How should corrections and revisions be handled?</summary><p>Corrections should go through document control: a new revision identifier, the date, a description of what changed and why, and the approver. Show the change clearly and keep the superseded version available. Do not delete or overwrite entries in a signed report without a recorded reason.</p></details><details><summary>How much raw data should be included?</summary><p>Include enough for an independent reviewer to reproduce or check the conclusion, such as readings, test conditions, settings, photographs and data sheets. Large data sets can be attached or referenced with a controlled location. Too little data makes a report hard to audit, and unstructured data makes it hard to read, so organise it by test item.</p></details></div></section>
+<section class="tl-panel panel" id="s26"><h2 id="26-key-formula-summary">26. Key Formula Summary</h2><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">26. Key Formula Summary</caption>
+
+<thead>
+<tr>
+<th><strong>Calculation</strong></th>
+<th><strong>Formula</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute deviation</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>X</mi><mo>=</mo><msub><mi>X</mi><mi>m</mi></msub><mo>−</mo><msub><mi>X</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\Delta X = X_{m} - X_{r}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Percentage deviation</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>X</mi><mi>m</mi></msub><mo>−</mo><msub><mi>X</mi><mi>r</mi></msub></mrow><msub><mi>X</mi><mi>r</mi></msub></mfrac><mo>×</mo><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\frac{X_{m} - X_{r}}{X_{r}} \times 100\%</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Average measurement</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mo>∑</mo><msub><mi>X</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac><annotation encoding="application/x-tex">\frac{\sum X_{i}}{n}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Measurement range</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mo>max</mo></msub><mo>−</mo><msub><mi>X</mi><mo>min</mo></msub></mrow><annotation encoding="application/x-tex">X_{\max} - X_{\min}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Tolerance verification</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">LSL</mtext><mo>≤</mo><msub><mi>X</mi><mi>m</mi></msub><mo>≤</mo><mtext mathvariant="normal">USL</mtext></mrow><annotation encoding="application/x-tex">\text{LSL} \leq X_{m} \leq \text{USL}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div><p>These calculations are basic reporting tools. Other inspection and testing activities may require specialised electrical, mechanical, statistical or metrological calculations.</p></section>
+<section class="tl-panel panel" id="s27"><h2 id="27-conclusion">27. Conclusion</h2><p>Technical inspection and test reports are important engineering records that demonstrate the results of inspection, measurement and testing activities.</p><p>A reliable report should do more than state whether equipment has passed or failed.</p><p>It should establish the connection between approved engineering requirements, inspection methods, actual measurements, instrument identification, acceptance criteria, technical conclusions and authorization.</p><p>Engineers should pay particular attention to report traceability, measurement accuracy, instrument status, document revisions, nonconformity management and supporting evidence.</p><p>Organisations can improve reporting quality through standardised templates, controlled inspection procedures, trained personnel, effective review systems and reliable electronic records.</p><p>A well-prepared technical report supports project quality assurance, equipment reliability, commissioning, maintenance, regulatory review and future engineering investigations.</p><p><strong>The fundamental principle is simple: every important engineering conclusion should be supported by identifiable, traceable and verifiable technical evidence.</strong></p></section>
+<section class="tl-panel panel" id="s-related"><h2 class="nonum" id="related-tools-and-learning-resources">Related tools and learning resources</h2><p>Browse the full set of Elecmetric tools, or continue learning in the Technical Library:</p><div class="rgrid"><p><a class="rcard" href="../../calculators/all-tools/"><strong>All Tools</strong> The searchable catalogue of Elecmetric calculators and converters.</a></p></div><p><strong>Related articles</strong></p><div class="rgrid"><p><a class="rcard" href="electrical-preventive-and-predictive-maintenance-planning.html"><strong>Electrical Preventive and Predictive Maintenance Planning</strong> The inspection and testing programmes whose results are reported here.</a> <a class="rcard" href="sensors-and-transducers-principles-types-and-selection.html"><strong>Sensors and Transducers</strong> Measurement principles, accuracy and calibration.</a></p></div><p>The Technical Report Template mentioned in the draft is not yet available as an online resource.</p></section>
+<div class="panel" id="refs" role="list"><h2 class="nonum" id="28-technical-references-and-further-reading">28. Technical References and Further Reading</h2><p>The following references provide a starting point for further study. Obtain the authoritative publication and verify its full scope and applicable requirements before using it in project documentation.</p><ol type="1">
+<li><p><strong>ISO 9001:2026</strong> – Quality management systems – Requirements. Current edition published September 2026. <a href="https://committee.iso.org/standard/9001"><u>ISO publication information</u></a>.</p></li>
+<li><p><strong>ISO/IEC 17025:2017</strong> – General requirements for the competence of testing and calibration laboratories. Current edition confirmed by ISO in 2023. <a href="https://www.iso.org/standard/66912.html"><u>ISO publication information</u></a>.</p></li>
+<li><p><strong>ISO/IEC 17020:2026</strong> – Conformity assessment – Requirements for bodies performing inspection. <a href="https://www.iso.org/standard/17020"><u>ISO publication information</u></a>.</p></li>
+<li><p><strong>ISO 19011:2026</strong> – Guidelines for auditing management systems. <a href="https://www.iso.org/standard/19011"><u>ISO publication information</u></a>.</p></li>
+<li><p><strong>ISO 10012:2026</strong> – Quality management – Requirements for measurement management systems. <a href="https://www.iso.org/standard/10012"><u>ISO publication information</u></a>.</p></li>
+<li><p><strong>ILAC G8:09/2019</strong> – Guidelines on Decision Rules and Statements of Conformity. <a href="https://ilac.org/publications-and-resources/ilac-guidance-series/"><u>ILAC guidance documents</u></a>.</p></li>
+<li><p><strong>ILAC G17:01/2021</strong> – ILAC Guidelines for Measurement Uncertainty in Testing. <a href="https://ilac.org/publications-and-resources/ilac-guidance-series/"><u>ILAC guidance documents</u></a>.</p></li>
+<li><p><strong>ILAC P10:07/2020</strong> – ILAC Policy on Metrological Traceability of Measurement Results. <a href="https://ilac.org/publications-and-resources/ilac-policy-series/"><u>ILAC policy documents</u></a>.</p></li>
+<li><p><strong>Central Electricity Authority (Measures relating to Safety and Electric Supply) Regulations, 2023</strong>, together with applicable notified amendments. <a href="https://www.cea.nic.in/regulations-subcategory/fcc40554-bd26-40e2-98b3-d5d4c139a4ce?lang=en"><u>CEA official regulations page</u></a>.</p></li>
+</ol></div><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="electrical-fat-sat-and-site-commissioning-documentation.html">Electrical FAT, SAT and Site Commissioning Documentation</a></li><li><a href="engineering-change-control-revision-history-and-document-management.html">Engineering Change Control, Revision History and Document Management</a></li><li><a href="how-to-prepare-check-and-control-an-engineering-calculation-sheet.html">How to Prepare, Check and Control an Engineering Calculation Sheet</a></li><li><a href="reading-electrical-technical-specifications-and-compliance-schedules.html">Reading Electrical Technical Specifications and Compliance Schedules</a></li><li><a href="measurement-uncertainty-accuracy-precision-and-calibration.html">Measurement Uncertainty, Accuracy, Precision and Calibration</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. Understanding Technical Inspection and Test Reports</a></li><li><a href="#s4">4. Why Must Engineering Reports Be Auditable?</a></li><li><a href="#s5">5. Applicable Standards and Engineering References</a></li><li><a href="#s6">6. Establishing the Inspection and Test Requirements</a></li><li><a href="#s7">7. Preparation Before Conducting an Inspection or Test</a></li><li><a href="#s8">8. Structure of a Professional Technical Inspection and Test Report</a></li><li><a href="#s9">9. Recording Inspection Observations and Test Results</a></li><li><a href="#s10">10. Instrument Identification and Calibration Traceability</a></li><li><a href="#s11">11. Documenting the Inspection or Test Method</a></li><li><a href="#s12">12. Measurement Calculations and Acceptance Evaluation</a></li><li><a href="#s13">13. Reporting Conformity and Nonconformity</a></li><li><a href="#s14">14. Recording Nonconformities and Corrective Actions</a></li><li><a href="#s15">15. Photographic Evidence and Supporting Attachments</a></li><li><a href="#s16">16. Review and Approval of Technical Reports</a></li><li><a href="#s17">17. Document Control, Revision and Record Retention</a></li><li><a href="#s18">18. Digital Technical Reports and Electronic Records</a></li><li><a href="#s19">19. Worked Example: Preparing an Auditable Inspection Report</a></li><li><a href="#s20">20. Recommended Technical Inspection and Test Report Template</a></li><li><a href="#s21">21. Common Mistakes in Technical Inspection and Test Reporting</a></li><li><a href="#s22">22. Practical Engineering Checks Before Releasing a Report</a></li><li><a href="#s23">23. Technical Inspection and Test Report Review Checklist</a></li><li><a href="#s24">24. Recommended Improvements for Engineering Organisations</a></li><li><a href="#s25">25. Frequently Asked Questions</a></li><li><a href="#s26">26. Key Formula Summary</a></li><li><a href="#s27">27. Conclusion</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-196</dd><dt>Division</dt><dd>Engineering Practice</dd><dt>Subject</dt><dd>Technical reporting</dd><dt>Level</dt><dd>Diploma to practising engineers</dd><dt>Reading time</dt><dd>About 30 to 35 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>30 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 14 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="electrical-preventive-and-predictive-maintenance-planning.html"><span>Related: Preventive and Predictive Maintenance</span><span aria-hidden="true">&rarr;</span></a><a href="sensors-and-transducers-principles-types-and-selection.html"><span>Related: Sensors and Transducers</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Tools</h3><div class="tl-cta"><a class="primary" href="../../calculators/all-tools/"><span>All Tools</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

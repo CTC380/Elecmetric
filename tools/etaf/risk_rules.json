@@ -1,0 +1,507 @@
+{
+ "_readme": "Elecmetric Technical Assurance Framework (ETAF) risk rules. A tool's category is set by the CONSEQUENCE of an incorrect result, not by how hard the mathematics is. Order of precedence: overrides (per tool id) > keyword rules (standalone tools only) > division default (registry calculators) > level-1 default (standalone tools). Every category carries a written basis that appears in the Calculation Verification Record. Change a category only by editing this file and giving the reason; tools/etaf_build.js --check fails if any tool has no category. External independent review is optional for every category and is never a classification or release prerequisite.",
+ "version": "2.1",
+ "classes": {
+  "A": {
+   "name": "Standard",
+   "consequence": "An error is unlikely to cause injury, damage or a material financial loss: unit conversions, identities, basic mathematics, statistics and low-stakes estimates.",
+   "required": "Documented formula and assumptions + automated tests (no human review required)"
+  },
+  "B": {
+   "name": "Engineering",
+   "consequence": "An error could mislead an engineering or commercial decision (rating, sizing, energy, impedance, cost), but a separate design check normally follows.",
+   "required": "Documented formula + automated tests + technical peer review"
+  },
+  "C": {
+   "name": "Critical",
+   "consequence": "An error could lead to an unsafe design being accepted: protection, short-circuit, earthing, conductor and busbar sizing, safety-related and aviation-lighting circuits.",
+   "required": "Second-person formula check + technical peer review + at least three reference vectors"
+  }
+ },
+ "division_defaults": {
+  "02": [
+   "B",
+   "Electrical quantity relationships used in design calculations."
+  ],
+  "03": [
+   "B",
+   "AC circuit and impedance analysis feeding design work."
+  ],
+  "04": [
+   "B",
+   "Circuit analysis feeding design work."
+  ],
+  "05": [
+   "B",
+   "Single-phase current and power conversions used to size circuits."
+  ],
+  "06": [
+   "B",
+   "Three-phase current and power used to size equipment."
+  ],
+  "07": [
+   "B",
+   "Energy and demand figures that drive load, billing and sizing decisions."
+  ],
+  "08": [
+   "B",
+   "Power factor figures used for billing and reactive compensation."
+  ],
+  "09": [
+   "B",
+   "Voltage drop is a design check on cable length and size."
+  ],
+  "10": [
+   "B",
+   "Cable resistance, loss and selection support."
+  ],
+  "11": [
+   "B",
+   "Raceway fill is a code-compliance check."
+  ],
+  "12": [
+   "B",
+   "Motor sizing, starting and efficiency."
+  ],
+  "13": [
+   "B",
+   "Transformer sizing and performance."
+  ],
+  "14": [
+   "B",
+   "Generator and alternator sizing."
+  ],
+  "15": [
+   "B",
+   "Battery and UPS sizing and runtime."
+  ],
+  "16": [
+   "C",
+   "Protective devices and settings decide whether a fault is cleared safely."
+  ],
+  "17": [
+   "C",
+   "Fault levels decide breaking-capacity and equipment-withstand choices."
+  ],
+  "18": [
+   "C",
+   "Earthing results decide touch and step voltage safety."
+  ],
+  "19": [
+   "B",
+   "Power-system studies that feed protection and design decisions."
+  ],
+  "20": [
+   "B",
+   "Harmonic distortion assessment."
+  ],
+  "21": [
+   "B",
+   "Reactive compensation sizing."
+  ],
+  "23": [
+   "B",
+   "Electronic circuit design values."
+  ],
+  "24": [
+   "B",
+   "Semiconductor and power-electronics design values."
+  ],
+  "25": [
+   "B",
+   "Photovoltaic sizing and yield."
+  ],
+  "26": [
+   "B",
+   "Renewable energy yield estimates."
+  ],
+  "27": [
+   "B",
+   "EV charging energy and supply sizing."
+  ],
+  "28": [
+   "B",
+   "Lighting design quantities."
+  ],
+  "29": [
+   "B",
+   "Industrial load and thermal design."
+  ],
+  "30": [
+   "C",
+   "Electrical-safety disconnection checks."
+  ],
+  "31": [
+   "B",
+   "Instrumentation and measurement scaling."
+  ],
+  "32": [
+   "B",
+   "Test and measurement interpretation."
+  ],
+  "34": [
+   "B",
+   "Data-centre power and cooling efficiency."
+  ],
+  "35": [
+   "B",
+   "Airport lighting design and energy quantities."
+  ],
+  "36": [
+   "B",
+   "Power and energy conversions with converter models."
+  ],
+  "37": [
+   "A",
+   "Engineering mathematics: a result can be reproduced independently by hand."
+  ]
+ },
+ "overrides": {
+  "ohms-law": [
+   "A",
+   "Single textbook identity."
+  ],
+  "power-vir": [
+   "A",
+   "Single textbook identity."
+  ],
+  "ac-ohms-law": [
+   "A",
+   "Single textbook identity."
+  ],
+  "vipr-solver": [
+   "A",
+   "Textbook identities."
+  ],
+  "energy-voltage-charge": [
+   "A",
+   "Single textbook identity."
+  ],
+  "resistivity-conductance": [
+   "A",
+   "Definition of resistivity and conductance."
+  ],
+  "frequency-period": [
+   "A",
+   "Definition: f = 1/T."
+  ],
+  "wavelength": [
+   "A",
+   "Definition: wavelength = v/f."
+  ],
+  "rms-peak": [
+   "A",
+   "Waveform identities."
+  ],
+  "lc-energy": [
+   "A",
+   "Textbook identity."
+  ],
+  "resistance-series": [
+   "A",
+   "Textbook identity."
+  ],
+  "resistance-parallel": [
+   "A",
+   "Textbook identity."
+  ],
+  "delta-wye": [
+   "A",
+   "Textbook transformation."
+  ],
+  "kwh-to-kw": [
+   "A",
+   "Unit relationship between energy, power and time."
+  ],
+  "power-energy-time": [
+   "A",
+   "Unit relationship between energy, power and time."
+  ],
+  "battery-mah-wh": [
+   "A",
+   "Unit conversion."
+  ],
+  "energy-cost": [
+   "A",
+   "Simple energy x tariff arithmetic; tariff accuracy is the user's input."
+  ],
+  "multi-appliance-cost": [
+   "A",
+   "Simple energy x tariff arithmetic."
+  ],
+  "load-energy-cost": [
+   "A",
+   "Simple energy x tariff arithmetic."
+  ],
+  "energy-savings": [
+   "A",
+   "Simple before/after energy arithmetic."
+  ],
+  "replacement-savings": [
+   "A",
+   "Simple before/after cost arithmetic."
+  ],
+  "led-retrofit-payback": [
+   "A",
+   "Simple payback arithmetic."
+  ],
+  "electricity-bill-slabs": [
+   "B",
+   "Tariff slabs change by regulator order; see the regulatory-update process."
+  ],
+  "tou-demand-bill": [
+   "B",
+   "Tariff structure changes by regulator order."
+  ],
+  "electricity-bill-meter": [
+   "B",
+   "Tariff structure changes by regulator order."
+  ],
+  "electricity-cost-planner": [
+   "B",
+   "Tariff structure changes by regulator order."
+  ],
+  "wire-gauge-conversion": [
+   "A",
+   "Unit conversion between gauge systems."
+  ],
+  "swg-wire": [
+   "A",
+   "Unit conversion between gauge systems."
+  ],
+  "cable-size-vd": [
+   "C",
+   "Selects a conductor size; an undersized conductor is a fire and safety risk."
+  ],
+  "cable-sc-withstand": [
+   "C",
+   "Short-circuit withstand of a conductor; an error leaves a cable unprotected."
+  ],
+  "cable-derating": [
+   "C",
+   "Derating decides whether a cable can carry its load without overheating."
+  ],
+  "parallel-cable-sets": [
+   "C",
+   "Current sharing in parallel cables; an error can overload one core."
+  ],
+  "busbar-sizing": [
+   "C",
+   "Busbar current and short-circuit capability."
+  ],
+  "railway-backup-load": [
+   "C",
+   "Backup supply for railway safety systems."
+  ],
+  "pv-string-size": [
+   "C",
+   "String voltage against equipment and system limits at temperature extremes."
+  ],
+  "per-unit-convert": [
+   "A",
+   "Unit conversion between per-unit and actual values."
+  ],
+  "agl-ccr-loading": [
+   "C",
+   "Constant-current regulator loading on an aviation lighting series circuit."
+  ],
+  "agl-max-fittings": [
+   "C",
+   "Number of fittings a series circuit can carry."
+  ],
+  "agl-isolating-transformer": [
+   "C",
+   "Isolating transformer loading on an aviation lighting circuit."
+  ],
+  "agl-lamp-failure-load": [
+   "C",
+   "Circuit behaviour when lamps fail."
+  ],
+  "agl-brightness-steps": [
+   "C",
+   "Brightness-step currents on an aviation lighting circuit."
+  ],
+  "agl-cable-loop-loss": [
+   "C",
+   "Series-circuit cable loss on an aviation lighting circuit."
+  ],
+  "agl-cable-size-loss": [
+   "C",
+   "Series-circuit cable sizing on an aviation lighting circuit."
+  ],
+  "decibel": [
+   "A",
+   "Logarithmic ratio definition."
+  ],
+  "boolean-logic": [
+   "A",
+   "Logic evaluation."
+  ],
+  "rc-time-constant": [
+   "A",
+   "Textbook identity."
+  ],
+  "rc-filter-cutoff": [
+   "A",
+   "Textbook identity."
+  ],
+  "voltage-divider": [
+   "A",
+   "Textbook identity."
+  ],
+  "ev-range": [
+   "A",
+   "Low-consequence estimate."
+  ],
+  "ev-charge-time": [
+   "A",
+   "Low-consequence estimate."
+  ],
+  "ev-energy-consumption": [
+   "A",
+   "Low-consequence estimate."
+  ],
+  "lumens-lux-area": [
+   "A",
+   "Unit relationship."
+  ],
+  "candela-lux-distance": [
+   "A",
+   "Inverse-square relationship."
+  ],
+  "candela-lumens-beam": [
+   "A",
+   "Unit relationship."
+  ],
+  "lumens-watts": [
+   "A",
+   "Unit relationship."
+  ],
+  "lux-to-watts": [
+   "A",
+   "Unit relationship."
+  ],
+  "millicandela-lumens-beam": [
+   "A",
+   "Unit relationship."
+  ],
+  "watts-to-lux": [
+   "A",
+   "Unit relationship."
+  ],
+  "capacitance-series-parallel": [
+   "A",
+   "Textbook identity."
+  ],
+  "pue": [
+   "A",
+   "Ratio definition."
+  ],
+  "ladder-logic-simulator": [
+   "A",
+   "Logic simulation for learning."
+  ],
+  "hp-kw-converter": [
+   "A",
+   "Unit conversion."
+  ],
+  "energy-converter": [
+   "A",
+   "Unit conversion."
+  ]
+ },
+ "regulatory_update_process": {
+  "_readme": "Financial, tax and tariff calculators additionally need a regulatory-update check. An electrical engineering reviewer is not treated as an expert in tax compliance. The check records who confirmed the rates or slabs in force, from which official source, and on what date.",
+  "ids": [
+   "electricity-bill-slabs",
+   "tou-demand-bill",
+   "electricity-bill-meter",
+   "electricity-cost-planner"
+  ],
+  "l1_names": [
+   "Finance & Money"
+  ]
+ },
+ "specialist_discipline": {
+  "Health & Fitness": "Subject specialist (health) before any assurance claim",
+  "Finance & Money": "Tax / finance specialist, separate regulatory-update process",
+  "Construction & Architecture": "Civil / construction specialist"
+ },
+ "standalone_l1_defaults": {
+  "Business & Economics": [
+   "A",
+   "Discount, markup and margin arithmetic that can be reproduced by hand."
+  ],
+  "Geography & Astronomy": [
+   "A",
+   "Coordinate and map distance arithmetic."
+  ],
+  "Mathematics": [
+   "A",
+   "Mathematics: a result can be reproduced independently by hand."
+  ],
+  "Statistics & Data Analysis": [
+   "A",
+   "Statistics: a result can be reproduced independently."
+  ],
+  "Unit Conversion & Measurement": [
+   "A",
+   "Unit conversion."
+  ],
+  "Everyday Life & Home": [
+   "A",
+   "Everyday arithmetic."
+  ],
+  "Computer Science & IT": [
+   "A",
+   "Text and number-system utilities."
+  ],
+  "Engineering & Technology": [
+   "A",
+   "Number-system, logic and error-analysis utilities."
+  ],
+  "Finance & Money": [
+   "B",
+   "Loan and tax figures that can affect a financial decision; rates change by regulation."
+  ],
+  "Health & Fitness": [
+   "B",
+   "Health estimates that a user may act on."
+  ],
+  "Construction & Architecture": [
+   "B",
+   "Material quantity and cost estimates that drive purchasing."
+  ]
+ },
+ "standalone_overrides": {
+  "tolerance-verification": [
+   "B",
+   "A pass/fail result against a tolerance can accept or reject a part."
+  ],
+  "hsn-sac-code-finder": [
+   "B",
+   "Tax rate reference; rates change by notification, see the regulatory-update process."
+  ],
+  "bmi-calculator": [
+   "B",
+   "Health estimate a user may act on."
+  ]
+ },
+ "review_requirements": {
+  "A": {
+   "formula_check": false,
+   "peer_review": false,
+   "min_vectors": 1
+  },
+  "B": {
+   "formula_check": false,
+   "peer_review": true,
+   "min_vectors": 1
+  },
+  "C": {
+   "formula_check": true,
+   "peer_review": true,
+   "min_vectors": 3
+  }
+ }
+}

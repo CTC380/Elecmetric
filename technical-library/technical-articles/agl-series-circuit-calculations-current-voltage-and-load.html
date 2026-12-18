@@ -1,0 +1,1186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>AGL Series Circuit Calculations: Current, Voltage and Load</title><meta name="description" content="AGL series circuit calculations: 6.6 A current, circuit voltage, transformer loading, cable resistance, voltage drop, losses, impedance and CCR capacity."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/agl-series-circuit-calculations-current-voltage-and-load.html"><meta property="og:title" content="AGL Series Circuit Calculations: Current, Voltage and Load | Elecmetric"><meta property="og:description" content="AGL series circuit calculations: 6.6 A current, circuit voltage, transformer loading, cable resistance, voltage drop, losses, impedance and CCR capacity."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/agl-series-circuit-calculations-current-voltage-and-load.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AGL Series Circuit Calculations: Current, Voltage and Load | Elecmetric"><meta name="twitter:description" content="AGL series circuit calculations: 6.6 A current, circuit voltage, transformer loading, cable resistance, voltage drop, losses, impedance and CCR capacity."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}.task-list{list-style:none;padding-left:0}.task-list input{margin-right:8px}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "AGL Series Circuit Calculations: Current, Voltage and Load", "description": "AGL series circuit calculations: 6.6 A current, circuit voltage, transformer loading, cable resistance, voltage drop, losses, impedance and CCR capacity.", "dateModified": "2026-12-14", "inLanguage": "en", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/agl-series-circuit-calculations-current-voltage-and-load.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "AGL Series Circuit Calculations: Current, Voltage and Load", "item": "https://elecmetric.com/technical-library/technical-articles/agl-series-circuit-calculations-current-voltage-and-load.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an AGL series circuit?", "acceptedAnswer": {"@type": "Answer", "text": "An AGL series circuit is a constant-current electrical distribution arrangement used in traditional airfield ground lighting systems. The primary windings of multiple isolation transformers are connected in series and supplied by a CCR."}}, {"@type": "Question", "name": "What is the standard current in an AGL series circuit?", "acceptedAnswer": {"@type": "Answer", "text": "A nominal current of 6.6 A RMS is widely used in traditional AGL series circuits. Other architectures and current ratings also exist."}}, {"@type": "Question", "name": "Does current increase when more transformers are added?", "acceptedAnswer": {"@type": "Answer", "text": "No.\u00a0The CCR maintains the specified series current. Adding transformers generally increases the total circuit impedance and required regulator voltage."}}, {"@type": "Question", "name": "How is AGL circuit voltage calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a simplified equivalent circuit:\n\nV\u2004=\u2004IZ\n\nFor a practical installation, calculate the combined cable and transformer impedance using actual manufacturer data and appropriate AC phasor methods."}}, {"@type": "Question", "name": "How is total AGL transformer load calculated?", "acceptedAnswer": {"@type": "Answer", "text": "A preliminary load allocation can be calculated using:\n\nS_(total)\u2004=\u2004\u2211S_(k)\n\nHowever, transformer nameplate VA ratings must not automatically be treated as actual connected load or CCR input requirements."}}, {"@type": "Question", "name": "How do you calculate AGL cable resistance?", "acceptedAnswer": {"@type": "Answer", "text": "For a uniform conductor:\n\nR = \u03c1L / A\n\nFor an outgoing and return cable arrangement, include both conductor lengths."}}, {"@type": "Question", "name": "How do you calculate AGL cable voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "For a simplified resistive circuit:\n\n\u0394V\u2004=\u2004IR\n\nFor an AC circuit, cable impedance and current phase relationships must be considered."}}, {"@type": "Question", "name": "How do you calculate AGL cable power loss?", "acceptedAnswer": {"@type": "Answer", "text": "For a resistive conductor:\n\nP_(loss)\u2004=\u2004I\u00b2R\n\nThe calculation should use resistance at the appropriate conductor operating temperature."}}, {"@type": "Question", "name": "How is CCR capacity estimated?", "acceptedAnswer": {"@type": "Answer", "text": "For a single-phase equivalent:\n\nS\u2004=\u2004VI\n\nThe final equipment selection must satisfy the manufacturer\u2019s current-voltage operating envelope and specified circuit requirements."}}, {"@type": "Question", "name": "Why is transformer impedance important?", "acceptedAnswer": {"@type": "Answer", "text": "Transformer impedance influences the voltage required to maintain the specified series current. It must be included when evaluating the complete primary circuit."}}, {"@type": "Question", "name": "Why does cable size affect AGL circuit performance?", "acceptedAnswer": {"@type": "Answer", "text": "Larger conductor areas generally reduce resistance, voltage drop and resistive power losses."}}, {"@type": "Question", "name": "Can a 6.6 A CCR supply any AGL lighting circuit?", "acceptedAnswer": {"@type": "Answer", "text": "No.\u00a0The regulator must be compatible with the circuit\u2019s transformer arrangement, lighting equipment, voltage requirement and total electrical loading."}}, {"@type": "Question", "name": "What is the difference between active power and apparent power?", "acceptedAnswer": {"@type": "Answer", "text": "Active power represents the real electrical power consumed, measured in watts. Apparent power represents the combined voltage-current loading, measured in volt-amperes."}}, {"@type": "Question", "name": "Which standard covers AGL series circuit power supplies?", "acceptedAnswer": {"@type": "Answer", "text": "IEC 61820-3-2:2023 covers power supply requirements for AGL series circuits, including traditional 6.6 A CCR arrangements and power electronic converter systems."}}, {"@type": "Question", "name": "Why is an AGL Circuit Load Calculator useful?", "acceptedAnswer": {"@type": "Answer", "text": "It helps engineers organise circuit parameters, calculate preliminary electrical quantities, estimate cable losses and check regulator capacity before completing detailed engineering verification."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}.ladder{font:13px/1.35 var(--mono);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Infrastructure Engineering</p><h1>AGL Series Circuit Calculations: Current, Voltage and Load</h1><p class="lede">Current, voltage, transformer loading, cable losses, impedance and CCR capacity in AGL series circuits, with worked examples.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-187</span><span class="tl-badge b-id">Airfield Ground Lighting</span><span class="tl-badge b-id">Diploma to practising engineers</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 14 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples and figures were checked. Worked examples are simplified and illustrative, not a CCR selection method. Confirm requirements with current standards, DGCA/AAI and equipment data.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. Fundamentals of AGL Series Circuit Calculations</a></li><li><a href="#s4">4. Basic Electrical Equations for AGL Circuits</a></li><li><a href="#s5">5. Understanding Current in AGL Series Circuits</a></li><li><a href="#s6">6. Understanding Voltage in AGL Series Circuits</a></li><li><a href="#s7">7. Transformer Loading Calculations</a></li><li><a href="#s8">8. Worked Example 1: Calculate Total Transformer Load</a></li><li><a href="#s9">9. Worked Example 2: Calculate Circuit Voltage from Apparent Power</a></li><li><a href="#s10">10. Worked Example 3: Calculate Cable Resistance</a></li><li><a href="#s11">11. Worked Example 4: Calculate Cable Voltage Drop</a></li><li><a href="#s12">12. Worked Example 5: Calculate Cable Power Loss</a></li><li><a href="#s13">13. Worked Example 6: Calculate CCR Apparent Power</a></li><li><a href="#s14">14. Worked Example 7: Effect of Current on Cable Losses</a></li><li><a href="#s15">15. Effect of Cable Length and Conductor Size</a></li><li><a href="#s16">16. AC Impedance and Complete AGL Circuit Voltage Calculation</a></li><li><a href="#s17">17. Transformer Rating vs Actual Electrical Load</a></li><li><a href="#s18">18. CCR Capacity and Selection</a></li><li><a href="#s19">19. Effect of Transformer Quantity on Circuit Voltage</a></li><li><a href="#s20">20. AGL Series Circuit Load Calculation Procedure</a></li><li><a href="#s21">21. Practical Engineering Design Checks</a></li><li><a href="#s22">22. Common Mistakes in AGL Current, Voltage and Load Calculations</a></li><li><a href="#s23">23. Preliminary and engineering calculations</a></li><li><a href="#s24">24. Frequently Asked Questions (FAQs)</a></li><li><a href="#s25">25. Conclusion</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></details><section class="tl-panel panel" id="s0"><h2 class="nonum" id="key-takeaways-at-a-glance">Key takeaways</h2><p>Simple sums are for screening. Final CCR selection needs manufacturer data.</p><div class="qgrid"><div class="qcard"><p><strong>Current</strong> <span class="sym">set by the CCR</span> More transformers raise the voltage needed, not the series current setpoint.</p></div><div class="qcard"><p><strong>Transformer VA</strong> <span class="sym">rating is not load</span> Summed nameplate ratings do not establish the actual CCR output.</p></div><div class="qcard"><p><strong>Voltage</strong> <span class="sym">add as phasors</span> Use equipment impedance data rather than adding AC magnitudes.</p></div></div></section><section class="tl-panel panel" id="s1"><h2 id="1-introduction">1. Introduction</h2><p>Airfield Ground Lighting (AGL) systems require carefully engineered electrical circuits to ensure that runway, taxiway, approach and other visual lighting equipment operates reliably.</p>
+<p>One of the most important aspects of AGL electrical engineering is the calculation of series circuit current, voltage and electrical load.</p>
+<p>Traditional AGL installations commonly use constant-current series circuits, in which a <a href="constant-current-regulators-working-principle-and-selection.html">Constant Current Regulator</a> (CCR) maintains a specified current through multiple isolation transformer primary windings connected along a common circuit.</p>
+<p>Unlike conventional low-voltage parallel lighting installations, AGL series circuits require engineers to consider the combined electrical characteristics of:</p>
+<ul>
+<li><p>Isolation transformers.</p></li>
+<li><p>Primary series cables.</p></li>
+<li><p>Secondary lighting loads.</p></li>
+<li><p>Circuit resistance and reactance.</p></li>
+<li><p>Operating current.</p></li>
+<li><p>Regulator output voltage.</p></li>
+<li><p>Apparent power and active power.</p></li>
+<li><p>Cable and transformer losses.</p></li>
+</ul>
+<p>A calculation error can result in an incorrectly selected regulator, inadequate output voltage, excessive cable losses or incompatible transformer loading.</p>
+<p>For example, a conventional 6.6 A AGL series circuit may contain several dozen isolation transformers distributed across a runway lighting installation. Although the same regulated current passes through the primary series path, the voltage required from the regulator depends on the electrical characteristics of the complete circuit.</p>
+<p>Therefore, engineers must understand the difference between current, voltage, apparent power, active power and impedance before selecting AGL equipment.</p>
+<p>This article explains the fundamental equations, calculation procedures, worked examples and practical design checks required for AGL series circuit engineering.</p>
+</section>
+<section class="tl-panel panel" id="s2"><h2 id="2-learning-objectives">2. Learning Objectives</h2><p>After completing this article, readers should be able to:</p>
+<ol type="1">
+<li><p>Explain the working principle of AGL constant-current series circuits.</p></li>
+<li><p>Identify the electrical parameters used in AGL calculations.</p></li>
+<li><p>Understand the relationship between circuit current and voltage.</p></li>
+<li><p>Calculate total transformer loading.</p></li>
+<li><p>Calculate apparent power and active power.</p></li>
+<li><p>Estimate AGL series circuit voltage requirements.</p></li>
+<li><p>Calculate primary cable resistance.</p></li>
+<li><p>Estimate <a href="cable-voltage-drop-calculation-and-design-considerations.html">cable voltage drop</a>.</p></li>
+<li><p>Calculate cable power losses.</p></li>
+<li><p>Understand transformer impedance and its effect on circuit voltage.</p></li>
+<li><p>Estimate CCR output capacity.</p></li>
+<li><p>Differentiate between individual transformer VA and complete circuit loading.</p></li>
+<li><p>Understand the effect of operating current on circuit loading.</p></li>
+<li><p>Analyse the effect of cable length and conductor size.</p></li>
+<li><p>Perform preliminary series circuit calculations.</p></li>
+<li><p>Identify common AGL calculation errors.</p></li>
+<li><p>Verify electrical calculations against equipment ratings.</p></li>
+<li><p>Apply practical engineering checks before finalising an AGL design.</p></li>
+</ol>
+</section>
+<section class="tl-panel panel" id="s3"><h2 id="3-fundamentals-of-agl-series-circuit-calculations">3. Fundamentals of AGL Series Circuit Calculations</h2><h3 id="what-is-an-agl-series-circuit">3.1 What Is an AGL Series Circuit?</h3>
+<p>An AGL series circuit is an electrical distribution arrangement in which the primary windings of multiple isolation transformers are connected sequentially in a common circuit supplied by a constant-current regulator.</p>
+<p>The regulator maintains the specified circuit current within its operating limits.</p>
+<p>Each isolation transformer supplies an individual lighting fixture through its secondary winding.</p>
+<p>A simplified arrangement is shown below.</p>
+<pre><code>CONSTANT CURRENT REGULATOR
+          CCR
+           |
+           |
+     PRIMARY CABLE
+           |
+    TRANSFORMER 1
+     PRIMARY WINDING
+           |
+    TRANSFORMER 2
+     PRIMARY WINDING
+           |
+    TRANSFORMER 3
+     PRIMARY WINDING
+           |
+    TRANSFORMER 4
+     PRIMARY WINDING
+           |
+      RETURN CABLE
+           |
+          CCR</code></pre>
+<p>Each transformer secondary supplies its respective lighting fixture.</p>
+<pre><code>TRANSFORMER 1 SECONDARY ---&gt; LIGHT 1
+TRANSFORMER 2 SECONDARY ---&gt; LIGHT 2
+TRANSFORMER 3 SECONDARY ---&gt; LIGHT 3
+TRANSFORMER 4 SECONDARY ---&gt; LIGHT 4</code></pre>
+<p>The primary circuit is a series circuit, whereas the secondary lighting connections are individual isolated load circuits.</p>
+<h3 id="why-is-current-constant">3.2 Why Is Current Constant?</h3>
+<p>In a conventional AGL series circuit, the CCR adjusts its output voltage to maintain the required current.</p>
+<p>If circuit impedance increases, the regulator increases its output voltage within its rated capability.</p>
+<p>If circuit impedance decreases, the regulator reduces its output voltage accordingly.</p>
+<p>The basic relationship is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">V=IZ</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> = Circuit voltage (V).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> = Circuit current (A).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> = Circuit impedance (Ω).</p></li>
+</ul>
+<p>For a traditional 6.6 A circuit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p>This is a widely used conventional AGL rating, not a universal requirement for every installation.</p>
+<h3 id="important-electrical-parameters">3.3 Important Electrical Parameters</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Symbol</strong></th>
+<th><strong>Unit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math></td>
+<td>A</td>
+</tr>
+<tr>
+<td>Voltage</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></td>
+<td>V</td>
+</tr>
+<tr>
+<td>Resistance</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>Reactance</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>Impedance</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math></td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>Apparent power</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></td>
+<td>VA or kVA</td>
+</tr>
+<tr>
+<td>Active power</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></td>
+<td>W or kW</td>
+</tr>
+<tr>
+<td>Reactive power</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></td>
+<td>var or kvar</td>
+</tr>
+<tr>
+<td>Power factor</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\cos ϕ</annotation></semantics></math></td>
+<td>Dimensionless</td>
+</tr>
+<tr>
+<td>Transformer rating</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>T</mi></msub><annotation encoding="application/x-tex">S_{T}</annotation></semantics></math></td>
+<td>VA</td>
+</tr>
+<tr>
+<td>Cable length</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></td>
+<td>m</td>
+</tr>
+<tr>
+<td>Cable area</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></td>
+<td>mm²</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">η</annotation></semantics></math></td>
+<td>Dimensionless</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 560 245" role="img" aria-labelledby="g1t g1d" xmlns="http://www.w3.org/2000/svg"><title id="g1t">AGL series circuit with isolating transformers</title><desc id="g1d">A constant current regulator drives a series loop containing the primaries of several isolating transformers, each feeding its own lamp through its secondary.</desc><defs><marker id="gk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><polyline class="wire" points="75,95 75,60 500,60 500,200 75,200 75,155"/><rect class="part bg" x="30" y="95" width="90" height="60" rx="8" style="fill:var(--field);"/><text x="75.0" y="123.0" class="lbl" text-anchor="middle" style="font-size:13px">CCR</text><text x="75.0" y="139.0" class="lbl s" text-anchor="middle" style="font-size:12px">regulator</text><rect class="part bg" x="160" y="42" width="80" height="36" rx="6" style="fill:var(--field)"/><text x="200" y="65" class="lbl" text-anchor="middle" style="font-size:13px">T1</text><line class="wire" x1="200" y1="78" x2="200" y2="113"  style="stroke-dasharray:5 4"/><circle cx="200" cy="125" r="12" class="part bg" style="fill:var(--field)"/><line class="wire" x1="193" y1="118" x2="207" y2="132" /><line class="wire" x1="207" y1="118" x2="193" y2="132" /><rect class="part bg" x="260" y="42" width="80" height="36" rx="6" style="fill:var(--field)"/><text x="300" y="65" class="lbl" text-anchor="middle" style="font-size:13px">T2</text><line class="wire" x1="300" y1="78" x2="300" y2="113"  style="stroke-dasharray:5 4"/><circle cx="300" cy="125" r="12" class="part bg" style="fill:var(--field)"/><line class="wire" x1="293" y1="118" x2="307" y2="132" /><line class="wire" x1="307" y1="118" x2="293" y2="132" /><rect class="part bg" x="360" y="42" width="80" height="36" rx="6" style="fill:var(--field)"/><text x="400" y="65" class="lbl" text-anchor="middle" style="font-size:13px">T3</text><line class="wire" x1="400" y1="78" x2="400" y2="113"  style="stroke-dasharray:5 4"/><circle cx="400" cy="125" r="12" class="part bg" style="fill:var(--field)"/><line class="wire" x1="393" y1="118" x2="407" y2="132" /><line class="wire" x1="407" y1="118" x2="393" y2="132" /><text x="450" y="52" class="lbl b" text-anchor="middle" style="font-size:13px">···</text><text x="300" y="24" class="lbl s" text-anchor="middle" style="font-size:12px">Isolating transformer primaries in series</text><text x="300" y="158" class="lbl s" text-anchor="middle" style="font-size:12px">Lamp (secondary)</text><line class="acc" x1="110" y1="60" x2="150" y2="60" marker-end="url(#ga1)"/><text x="128" y="48" class="lbl b" text-anchor="middle" style="font-size:12px">I = 6.6 A</text><text x="300" y="226" class="lbl s" text-anchor="middle" style="font-size:12px">The same current flows through every primary: 6.6 A in the article’s examples</text></svg><figcaption>In an AGL series circuit one regulator drives the same current through all transformer primaries; each secondary feeds its own lamp. Simplified schematic.</figcaption></figure></section>
+<section class="tl-panel panel" id="s4"><h2 id="4-basic-electrical-equations-for-agl-circuits">4. Basic Electrical Equations for AGL Circuits</h2><h3 id="ohms-law">4.1 Ohm's Law</h3>
+<p>For a resistive circuit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">V=IR</annotation></semantics></math></p>
+<p>Rearranging:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mi>V</mi><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">I=\frac{V}{R}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mi>V</mi><mi>I</mi></mfrac></mrow><annotation encoding="application/x-tex">R=\frac{V}{I}</annotation></semantics></math></p>
+<p>These equations provide the basic relationship between voltage, current and resistance.</p>
+<p>For an AC AGL circuit containing transformer and cable impedance, the complete impedance relationship must be used.</p>
+<h3 id="ac-impedance">4.2 AC Impedance</h3>
+<p>The magnitude of impedance for a series R-L circuit is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mi>X</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z=\sqrt{R^{2}+X^{2}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> = Total resistance (Ω).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> = Total reactance (Ω).</p></li>
+</ul>
+<p>The voltage magnitude is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">V=IZ</annotation></semantics></math></p>
+<p>This magnitude relationship is useful for preliminary calculations.</p>
+<p>However, when different circuit components have different phase angles, voltage drops must be added as phasors rather than simply adding their magnitudes.</p>
+<h3 id="apparent-power">4.3 Apparent Power</h3>
+<p>For a single-phase AC circuit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S=VI</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> = Apparent power (VA).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> = RMS voltage (V).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> = RMS current (A).</p></li>
+</ul>
+<h3 id="active-power">4.4 Active Power</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">P=VI\cos ϕ</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> = Active power (W).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\cos ϕ</annotation></semantics></math> = <a href="power-factor-calculation-causes-and-correction.html">Power factor</a>.</p></li>
+</ul>
+<h3 id="reactive-power">4.5 Reactive Power</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>V</mi><mi>I</mi><mo>sin</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">Q=VI\sin ϕ</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> = <a href="active-reactive-and-apparent-power-explained.html">Reactive power</a> (var).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">ϕ</annotation></semantics></math> = Phase angle.</p></li>
+</ul>
+<p>The power triangle relationship is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S^{2}=P^{2}+Q^{2}</annotation></semantics></math></p>
+<p>These equations are applicable to the appropriate single-phase equivalent circuit. A complete AGL load calculation must use actual equipment characteristics rather than assuming every transformer is a simple resistive load.</p>
+</section>
+<section class="tl-panel panel" id="s5"><h2 id="5-understanding-current-in-agl-series-circuits">5. Understanding Current in AGL Series Circuits</h2><h3 id="series-circuit-current">5.1 Series Circuit Current</h3>
+<p>In a traditional AGL series circuit, the same current flows through every transformer primary winding connected in the series path.</p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mi>⋯</mi><mo>=</mo><msub><mi>I</mi><mi>n</mi></msub><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">I_{1}=I_{2}=I_{3}=⋯=I_{n}=I</annotation></semantics></math></p>
+<p>For example, if a CCR supplies a nominal current of 6.6 A:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p>The current through each transformer primary winding is nominally 6.6 A.</p>
+<p>The number of transformers does not directly increase the series current. Instead, additional transformers increase the total circuit voltage and loading requirements.</p>
+<h3 id="current-at-different-brightness-steps">5.2 Current at Different Brightness Steps</h3>
+<p>Traditional AGL regulators may provide multiple brightness steps.</p>
+<p>The actual current values depend on the regulator design and connected lighting equipment.</p>
+<p>For illustration, consider a hypothetical five-step regulator:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Brightness step</strong></th>
+<th><strong>Example output current</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 1</td>
+<td>2.8 A</td>
+</tr>
+<tr>
+<td>Step 2</td>
+<td>3.4 A</td>
+</tr>
+<tr>
+<td>Step 3</td>
+<td>4.1 A</td>
+</tr>
+<tr>
+<td>Step 4</td>
+<td>5.2 A</td>
+</tr>
+<tr>
+<td>Step 5</td>
+<td>6.6 A</td>
+</tr>
+</tbody>
+</table></div>
+<p>Illustrative values only. These are not prescribed universal AGL brightness-step currents. Use the regulator manufacturer's actual output-current table.</p>
+<p>Changing the operating current can affect:</p>
+<ul>
+<li><p>Lighting output.</p></li>
+<li><p>Transformer secondary voltage.</p></li>
+<li><p>Transformer loading.</p></li>
+<li><p>Cable losses.</p></li>
+<li><p>Regulator operating conditions.</p></li>
+</ul>
+<h3 id="current-calculation-from-apparent-power">5.3 Current Calculation from Apparent Power</h3>
+<p>For a simplified single-phase equivalent load:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mi>S</mi><mi>V</mi></mfrac></mrow><annotation encoding="application/x-tex">I=\frac{S}{V}</annotation></semantics></math></p>
+<p>Suppose:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>1500</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S=1500\text{ VA}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>227</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V=227\text{ V}</annotation></semantics></math></p>
+<p>Then:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mn>1500</mn><mn>227</mn></mfrac></mrow><annotation encoding="application/x-tex">I=\frac{1500}{227}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.61</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.61\text{ A}</annotation></semantics></math></p>
+<p>This equation is useful for checking a conventional AC equivalent load. In an actual CCR-based series circuit, the current is specified by the regulator, and the required voltage is determined by the complete series-loop impedance.</p>
+</section>
+<section class="tl-panel panel" id="s6"><h2 id="6-understanding-voltage-in-agl-series-circuits">6. Understanding Voltage in AGL Series Circuits</h2><h3 id="why-does-circuit-voltage-increase">6.1 Why Does Circuit Voltage Increase?</h3>
+<p>When additional isolation transformers are connected to a series circuit, the regulator must supply the voltage needed to drive the specified current through the complete circuit.</p>
+<p>The required voltage depends on:</p>
+<ol type="1">
+<li><p>Transformer primary characteristics.</p></li>
+<li><p>Primary cable resistance.</p></li>
+<li><p>Primary cable reactance.</p></li>
+<li><p>Number of transformers.</p></li>
+<li><p>Transformer loading and operating characteristics.</p></li>
+<li><p>Circuit current.</p></li>
+<li><p>Operating frequency.</p></li>
+<li><p>Cable temperature.</p></li>
+</ol>
+<p>The regulator must have sufficient output voltage capability for the complete circuit under the specified operating conditions.</p>
+<h3 id="total-circuit-voltage">6.2 Total Circuit Voltage</h3>
+<p>For a simplified series circuit containing predominantly resistive components:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>+</mo><msub><mi>V</mi><mn>2</mn></msub><mo>+</mo><msub><mi>V</mi><mn>3</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>V</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">V_{\text{total}}=V_{1}+V_{2}+V_{3}+⋯+V_{n}</annotation></semantics></math></p>
+<p>For a practical AC circuit, use complex impedance:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><munder><mi>Z</mi><mo accent="true">_</mo></munder><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><msub><munder><mi>Z</mi><mo accent="true">_</mo></munder><mtext mathvariant="normal">cable</mtext></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><munder><mi>Z</mi><mo accent="true">_</mo></munder><mrow><mtext mathvariant="normal">transformer</mtext><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">{\underline{Z}}_{\text{total}}={\underline{Z}}_{\text{cable}}+\sum_{k=1}^{n}{{\underline{Z}}_{\text{transformer},k}}</annotation></semantics></math></p>
+<p>Then:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><munder><mi>V</mi><mo accent="true">_</mo></munder><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><munder><mi>I</mi><mo accent="true">_</mo></munder><msub><munder><mi>Z</mi><mo accent="true">_</mo></munder><mtext mathvariant="normal">total</mtext></msub></mrow><annotation encoding="application/x-tex">{\underline{V}}_{\text{total}}=\underline{I}{\underline{Z}}_{\text{total}}</annotation></semantics></math></p>
+<p>The RMS voltage magnitude is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mi>I</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Z</mi><mtext mathvariant="normal">total</mtext></msub><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">V_{\text{total}}=I\lvert Z_{\text{total}}\rvert</annotation></semantics></math></p>
+<p>This is the appropriate general framework for an equivalent linear series-circuit model.</p>
+<p>However, transformer equivalent impedance and losses must be derived from appropriate equipment data and the actual operating configuration.</p>
+<h3 id="maximum-output-voltage-consideration">6.3 Maximum Output Voltage Consideration</h3>
+<p>The regulator must be capable of supplying the required circuit voltage without exceeding its rated output limits.</p>
+<p>A preliminary design check is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">required</mtext></msub><mo>≤</mo><msub><mi>V</mi><mtext mathvariant="normal">CCR,rated</mtext></msub></mrow><annotation encoding="application/x-tex">V_{\text{required}}≤V_{\text{CCR,rated}}</annotation></semantics></math></p>
+<p>The final check must also consider the regulator's specified current-voltage operating envelope, ambient conditions, operating step, power factor and manufacturer requirements.</p>
+<figure class="fig"><svg viewBox="0 0 560 235" role="img" aria-labelledby="g2t g2d" xmlns="http://www.w3.org/2000/svg"><title id="g2t">Voltage builds up around a series loop</title><desc id="g2d">Individual transformer voltages and the cable voltage add up to the voltage the regulator must supply, with the current the same everywhere.</desc><defs><marker id="gk2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="part bg" x="20" y="36" width="105" height="56" rx="8" style="fill:var(--field);"/><text x="72.5" y="62.0" class="lbl" text-anchor="middle" style="font-size:13px">Transformer 1</text><text x="72.5" y="78.0" class="lbl s" text-anchor="middle" style="font-size:12px">V₁</text><text x="140" y="70" class="lbl b" text-anchor="middle" style="font-size:13px">+</text><rect class="part bg" x="155" y="36" width="105" height="56" rx="8" style="fill:var(--field);"/><text x="207.5" y="62.0" class="lbl" text-anchor="middle" style="font-size:13px">Transformer 2</text><text x="207.5" y="78.0" class="lbl s" text-anchor="middle" style="font-size:12px">V₂</text><text x="275" y="70" class="lbl b" text-anchor="middle" style="font-size:13px">+</text><rect class="part bg" x="290" y="36" width="105" height="56" rx="8" style="fill:var(--field);"/><text x="342.5" y="62.0" class="lbl" text-anchor="middle" style="font-size:13px">Transformer n</text><text x="342.5" y="78.0" class="lbl s" text-anchor="middle" style="font-size:12px">Vₙ</text><text x="410" y="70" class="lbl b" text-anchor="middle" style="font-size:13px">+</text><rect class="part bg" x="425" y="36" width="105" height="56" rx="8" style="fill:var(--field);"/><text x="477.5" y="62.0" class="lbl" text-anchor="middle" style="font-size:13px">Cable</text><text x="477.5" y="78.0" class="lbl s" text-anchor="middle" style="font-size:12px">I·Z</text><line class="wire" x1="280" y1="92" x2="280" y2="128" marker-end="url(#gk2)" /><rect class="part bg" x="130" y="130" width="300" height="56" rx="8" style="fill:var(--field);stroke:var(--orange);stroke-width:3;"/><text x="280.0" y="156.0" class="lbl" text-anchor="middle" style="font-size:13px">CCR output voltage</text><text x="280.0" y="172.0" class="lbl s" text-anchor="middle" style="font-size:12px">V ≈ ΣV(transformers) + V(cable)</text><text x="280" y="216" class="lbl s" text-anchor="middle" style="font-size:12px">AC drops add as phasors, not always arithmetically</text></svg><figcaption>Current is common to the whole loop while voltages accumulate. Real AC drops must be combined with their phase relationships (Section 16).</figcaption></figure></section>
+<section class="tl-panel panel" id="s7"><h2 id="7-transformer-loading-calculations">7. Transformer Loading Calculations</h2><h3 id="understanding-transformer-va-rating">7.1 Understanding Transformer VA Rating</h3>
+<p>Isolation transformers used in AGL installations have specified apparent power ratings.</p>
+<p>The VA rating represents the transformer capacity under its specified electrical and thermal operating conditions.</p>
+<p>For example, an installation may use transformers with different ratings depending on the associated lighting fixtures.</p>
+<p>Illustrative ratings include:</p>
+<ul>
+<li><p>30 VA.</p></li>
+<li><p>45 VA.</p></li>
+<li><p>65 VA.</p></li>
+<li><p>100 VA.</p></li>
+</ul>
+<p>These are examples, not a universal standardised list for all AGL applications.</p>
+<h3 id="total-transformer-loading">7.2 Total Transformer Loading</h3>
+<p>For a simplified preliminary load schedule:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>S</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">S_{\text{total}}=\sum_{k=1}^{n}{S_{k}}</annotation></semantics></math></p>
+<p>If all transformers have the same rating:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mi>N</mi><mo>×</mo><msub><mi>S</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">S_{\text{total}}=N×S_{T}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> = Number of transformers.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>T</mi></msub><annotation encoding="application/x-tex">S_{T}</annotation></semantics></math> = Apparent power allocation per transformer (VA).</p></li>
+</ul>
+<p>For example, consider 30 transformers, each assigned a 65 VA load.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>30</mn><mo>×</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">S_{\text{total}}=30×65</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>1950</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{\text{total}}=1950\text{ VA}</annotation></semantics></math></p>
+<p>The estimated aggregate transformer loading is 1.95 kVA.</p>
+<p><strong>Important:</strong> This is a preliminary sum of load allocations, not necessarily the actual power drawn by the CCR. Transformer losses, magnetising current, load power factors and primary-side characteristics must be considered for final sizing.</p>
+<h3 id="mixed-transformer-ratings">7.3 Mixed Transformer Ratings</h3>
+<p>Consider an AGL circuit containing:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Transformer group</strong></th>
+<th><strong>Quantity</strong></th>
+<th><strong>Assumed VA each</strong></th>
+<th><strong>Total VA</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group A</td>
+<td>10</td>
+<td>30</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Group B</td>
+<td>12</td>
+<td>45</td>
+<td>540</td>
+</tr>
+<tr>
+<td>Group C</td>
+<td>8</td>
+<td>65</td>
+<td>520</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>30</strong></td>
+<td></td>
+<td><strong>1,360</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The total estimated load allocation is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>300</mn><mo>+</mo><mn>540</mn><mo>+</mo><mn>520</mn></mrow><annotation encoding="application/x-tex">S_{\text{total}}=300+540+520</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>1360</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{\text{total}}=1360\text{ VA}</annotation></semantics></math></p>
+<p>This calculation is particularly useful when different lighting fixtures are installed on the same AGL circuit.</p>
+</section>
+<section class="tl-panel panel" id="s8"><h2 id="8-worked-example-1-calculate-total-transformer-load">8. Worked Example 1: Calculate Total Transformer Load</h2><p><strong>Problem</strong></p>
+<p>A runway lighting series circuit contains 40 isolation transformers.</p>
+<p>Each transformer has an assumed connected load allocation of 45 VA.</p>
+<p>Calculate the total estimated transformer load.</p>
+<p><strong>Given data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">N=40</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mn>45</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{T}=45\text{ VA}</annotation></semantics></math></p>
+<p><strong>Step 1: Apply the total load equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mi>N</mi><mo>×</mo><msub><mi>S</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">S_{\text{total}}=N×S_{T}</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>40</mn><mo>×</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">S_{\text{total}}=40×45</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>1800</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{\text{total}}=1800\text{ VA}</annotation></semantics></math></p>
+<p>Calculated result</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>1.8</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{\text{total}}=1.8\text{ kVA}</annotation></semantics></math></p>
+<p><strong>Engineering interpretation</strong></p>
+<p>The total assumed transformer load allocation is 1.8 kVA.</p>
+<p>The actual regulator requirement cannot be established from this value alone. The transformer excitation and equivalent impedance, cable characteristics and manufacturer load data must also be evaluated.</p>
+</section>
+<section class="tl-panel panel" id="s9"><h2 id="9-worked-example-2-calculate-circuit-voltage-from-apparent-power">9. Worked Example 2: Calculate Circuit Voltage from Apparent Power</h2><p><strong>Problem</strong></p>
+<p>An equivalent single-phase AGL circuit has an estimated apparent power of 1.8 kVA and operates at 6.6 A.</p>
+<p>Calculate the equivalent RMS voltage.</p>
+<p><strong>Given data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>1800</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S=1800\text{ VA}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p><strong>Step 1: Apply the apparent power equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S=VI</annotation></semantics></math></p>
+<p>Rearranging:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mi>S</mi><mi>I</mi></mfrac></mrow><annotation encoding="application/x-tex">V=\frac{S}{I}</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>1800</mn><mn>6.6</mn></mfrac></mrow><annotation encoding="application/x-tex">V=\frac{1800}{6.6}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>272.73</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V=272.73\text{ V}</annotation></semantics></math></p>
+<p>Calculated result</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>272.73</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V=272.73\text{ V}</annotation></semantics></math></p>
+<p><strong>Engineering interpretation</strong></p>
+<p>The calculated equivalent voltage is approximately 272.73 V.</p>
+<p>This is a simplified equivalent-load calculation. It is not a substitute for calculating the voltage requirement of each transformer primary and the cable impedance in the actual series circuit.</p>
+<figure class="fig"><svg viewBox="0 0 560 195" role="img" aria-labelledby="g3t g3d" xmlns="http://www.w3.org/2000/svg"><title id="g3t">From transformer load to equivalent voltage</title><desc id="g3d">Forty transformers at 45 volt-amperes give 1,800 volt-amperes, which at 6.6 amperes corresponds to an equivalent voltage of about 272.73 volts.</desc><defs><marker id="gk3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="part bg" x="14" y="60" width="120" height="64" rx="8" style="fill:var(--field);"/><text x="74.0" y="90.0" class="lbl" text-anchor="middle" style="font-size:13px">40 transformers</text><text x="74.0" y="106.0" class="lbl s" text-anchor="middle" style="font-size:12px">× 45 VA</text><line class="wire" x1="134" y1="92" x2="154" y2="92" marker-end="url(#gk3)" /><rect class="part bg" x="154" y="60" width="120" height="64" rx="8" style="fill:var(--field);"/><text x="214.0" y="90.0" class="lbl" text-anchor="middle" style="font-size:13px">S = 1,800 VA</text><text x="214.0" y="106.0" class="lbl s" text-anchor="middle" style="font-size:12px">= 1.8 kVA</text><line class="wire" x1="274" y1="92" x2="294" y2="92" marker-end="url(#gk3)" /><rect class="part bg" x="294" y="60" width="120" height="64" rx="8" style="fill:var(--field);"/><text x="354.0" y="90.0" class="lbl" text-anchor="middle" style="font-size:13px">V = S / I</text><text x="354.0" y="106.0" class="lbl s" text-anchor="middle" style="font-size:12px">= 1,800 / 6.6 A</text><line class="wire" x1="414" y1="92" x2="434" y2="92" marker-end="url(#gk3)" /><rect class="part bg" x="434" y="60" width="120" height="64" rx="8" style="fill:var(--field);stroke:var(--orange);stroke-width:3;"/><text x="494.0" y="90.0" class="lbl" text-anchor="middle" style="font-size:13px">≈ 272.73 V</text><text x="494.0" y="106.0" class="lbl s" text-anchor="middle" style="font-size:12px">equivalent RMS</text><text x="280" y="36" class="lbl s" text-anchor="middle" style="font-size:12px">Examples 1 and 2</text><text x="280" y="170" class="lbl s" text-anchor="middle" style="font-size:12px">Simplified equivalent-load estimate, not the circuit’s true voltage requirement</text></svg><figcaption>Worked Examples 1 and 2. The 45 VA is an assumed load allocation; actual regulator voltage must be built up from each transformer’s own data and the cable impedance.</figcaption></figure></section>
+<section class="tl-panel panel" id="s10"><h2 id="10-worked-example-3-calculate-cable-resistance">10. Worked Example 3: Calculate Cable Resistance</h2><p><strong>Problem</strong></p>
+<p>A primary AGL cable installation has the following characteristics:</p>
+<ul>
+<li><p>Conductor material: Copper.</p></li>
+<li><p>Conductor area: 10 mm².</p></li>
+<li><p>One-way route length: 1,200 m.</p></li>
+<li><p>Assumed copper resistivity: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0175</mn><mi>Ω</mi><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup><mo>/</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">0.0175 Ω{\text{ mm}}^{2}/\text{m}</annotation></semantics></math>.</p></li>
+</ul>
+<p>Calculate the resistance of the outgoing and return cable path.</p>
+<p><strong>Given data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.0175</mn><mi>Ω</mi><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup><mo>/</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">ρ=0.0175 Ω{\text{ mm}}^{2}/\text{m}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>10</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=10{\text{ mm}}^{2}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">L=1200\text{ m}</annotation></semantics></math></p>
+<p><strong>Step 1: Calculate total conductor length</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>2</mn><mo>×</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">L_{\text{total}}=2×1200</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>2400</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">L_{\text{total}}=2400\text{ m}</annotation></semantics></math></p>
+<p><strong>Step 2: Apply the resistance equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><msub><mi>L</mi><mtext mathvariant="normal">total</mtext></msub></mrow><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">R=\frac{ρL_{\text{total}}}{A}</annotation></semantics></math></p>
+<p><strong>Step 3: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mn>0.0175</mn><mo>×</mo><mn>2400</mn></mrow><mn>10</mn></mfrac></mrow><annotation encoding="application/x-tex">R=\frac{0.0175×2400}{10}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>4.2</mn><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R=4.2 Ω</annotation></semantics></math></p>
+<p>Calculated result</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>4.2</mn><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R=4.2 Ω</annotation></semantics></math></p>
+<p><strong>Engineering interpretation</strong></p>
+<p>The estimated outgoing and return cable resistance is 4.2 Ω at the assumed reference temperature.</p>
+<p>For final engineering calculations, use the manufacturer's conductor resistance data and correct for operating temperature. The physical cable route and actual conductor arrangement must also be considered.</p>
+<figure class="fig"><svg viewBox="0 0 560 230" role="img" aria-labelledby="g4t g4d" xmlns="http://www.w3.org/2000/svg"><title id="g4t">Resistance of the outgoing and return cable path</title><desc id="g4d">A 1,200 metre primary cable run with outgoing and return conductors, 2,400 metres of 10 square millimetre copper in total, has a resistance of 4.2 ohms.</desc><defs><marker id="gk4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="part bg" x="30" y="70" width="90" height="70" rx="8" style="fill:var(--field);"/><text x="75.0" y="110.0" class="lbl" text-anchor="middle" style="font-size:13px">CCR</text><polyline class="wire" points="120,90 450,90"/><polyline class="wire" points="450,120 120,120"/><line class="wire" x1="450" y1="90" x2="450" y2="120"/><line class="acc" x1="160" y1="76" x2="420" y2="76" marker-end="url(#ga5)" /><text x="290" y="66" class="lbl s" text-anchor="middle" style="font-size:12px">Outgoing 1,200 m</text><line class="acc" x1="420" y1="134" x2="160" y2="134" marker-end="url(#ga5)"/><text x="290" y="152" class="lbl s" text-anchor="middle" style="font-size:12px">Return 1,200 m</text><text x="480" y="108" class="lbl s" text-anchor="start" style="font-size:12px">Far end</text><text x="280" y="184" class="lbl s" text-anchor="middle" style="font-size:12px">L = 2 × 1,200 = 2,400 m,  A = 10 mm² copper,  ρ = 0.0175 Ω·mm²/m (assumed)</text><text x="280" y="210" class="lbl b" text-anchor="middle" style="font-size:13px">R = ρ L / A = 0.0175 × 2,400 / 10 = 4.2 Ω</text></svg><figcaption>Worked Example 3: both outgoing and return conductors count, so the resistance uses 2,400 m. Use the manufacturer’s conductor data and temperature correction for final calculations.</figcaption></figure></section>
+<section class="tl-panel panel" id="s11"><h2 id="11-worked-example-4-calculate-cable-voltage-drop">11. Worked Example 4: Calculate Cable Voltage Drop</h2><p><strong>Problem</strong></p>
+<p>An AGL series circuit operates at 6.6 A.</p>
+<p>The total primary cable resistance is 4.2 Ω.</p>
+<p>Calculate the resistive cable voltage drop.</p>
+<p><strong>Given data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>4.2</mn><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R=4.2 Ω</annotation></semantics></math></p>
+<p><strong>Step 1: Apply Ohm's law</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">ΔV=IR</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>V</mi><mo>=</mo><mn>6.6</mn><mo>×</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">ΔV=6.6×4.2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>V</mi><mo>=</mo><mn>27.72</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">ΔV=27.72\text{ V}</annotation></semantics></math></p>
+<p>Calculated result</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>V</mi><mo>=</mo><mn>27.72</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">ΔV=27.72\text{ V}</annotation></semantics></math></p>
+<p><strong>Engineering interpretation</strong></p>
+<p>The estimated resistive cable voltage drop is 27.72 V.</p>
+<p>The actual AC voltage contribution must be calculated using the cable impedance and the circuit's current phase relationship.</p>
+</section>
+<section class="tl-panel panel" id="s12"><h2 id="12-worked-example-5-calculate-cable-power-loss">12. Worked Example 5: Calculate Cable Power Loss</h2><p><strong>Problem</strong></p>
+<p>Using the previous example, calculate the resistive power loss in the primary cable.</p>
+<p><strong>Given data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>4.2</mn><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R=4.2 Ω</annotation></semantics></math></p>
+<p><strong>Step 1: Apply the power loss equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">P_{\text{loss}}=I^{2}R</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><msup><mn>6.6</mn><mn>2</mn></msup><mo>×</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">P_{\text{loss}}=6.6^{2}×4.2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><mn>43.56</mn><mo>×</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">P_{\text{loss}}=43.56×4.2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><mn>182.952</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{\text{loss}}=182.952\text{ W}</annotation></semantics></math></p>
+<p>Calculated result</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>≈</mo><mn>183</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{\text{loss}}≈183\text{ W}</annotation></semantics></math></p>
+<p><strong>Engineering interpretation</strong></p>
+<p>The cable dissipates approximately 183 W under the assumed operating conditions.</p>
+<p>This is an important design consideration because primary cable losses contribute to the overall electrical loading of the AGL circuit.</p>
+<figure class="fig"><svg viewBox="0 0 560 215" role="img" aria-labelledby="g5t g5d" xmlns="http://www.w3.org/2000/svg"><title id="g5t">Cable voltage drop and power loss</title><desc id="g5d">A current of 6.6 amperes through 4.2 ohms of cable gives a resistive voltage drop of 27.72 volts and a power loss of about 182.95 watts.</desc><defs><marker id="gk5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><polyline class="wire" points="40,110 150,110 166,122 182,98 198,122 214,98 230,122 246,98 262,122 278,98 294,122 310,98 326,122 342,98 358,122 374,98 390,122 390,110 520,110"/><text x="270" y="84" class="lbl" text-anchor="middle" style="font-size:12px">R = 4.2 Ω</text><line class="acc" x1="60" y1="96" x2="130" y2="96" marker-end="url(#ga6)"/><text x="95" y="84" class="lbl s" text-anchor="middle" style="font-size:12px">I = 6.6 A</text><text x="280" y="168" class="lbl b" text-anchor="middle" style="font-size:13px">V = I R = 6.6 × 4.2 = 27.72 V</text><text x="280" y="194" class="lbl b" text-anchor="middle" style="font-size:13px">P = I² R = 6.6² × 4.2 ≈ 182.95 W</text></svg><figcaption>Worked Examples 4 and 5: resistive drop and loss only. The actual AC contribution needs the cable impedance and the current’s phase relationship.</figcaption></figure></section>
+<section class="tl-panel panel" id="s13"><h2 id="13-worked-example-6-calculate-ccr-apparent-power">13. Worked Example 6: Calculate CCR Apparent Power</h2><p><strong>Problem</strong></p>
+<p>A traditional AGL CCR supplies a circuit with:</p>
+<ul>
+<li><p>Operating current: 6.6 A.</p></li>
+<li><p>Calculated required output voltage: 500 V.</p></li>
+</ul>
+<p>Estimate the regulator's apparent output power.</p>
+<p><strong>Given data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>500</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V=500\text{ V}</annotation></semantics></math></p>
+<p><strong>Step 1: Apply the apparent power equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S=VI</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>500</mn><mo>×</mo><mn>6.6</mn></mrow><annotation encoding="application/x-tex">S=500×6.6</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3300</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S=3300\text{ VA}</annotation></semantics></math></p>
+<p>Calculated result</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3.3</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S=3.3\text{ kVA}</annotation></semantics></math></p>
+<p><strong>Engineering interpretation</strong></p>
+<p>The estimated apparent output requirement is 3.3 kVA.</p>
+<p>The selected CCR must have sufficient rated output capacity and voltage capability at the specified current.</p>
+<p>The final selection must be made using the manufacturer's regulator rating and output characteristics, rather than assuming that a nominal kVA calculation alone establishes suitability.</p>
+</section>
+<section class="tl-panel panel" id="s14"><h2 id="14-worked-example-7-effect-of-current-on-cable-losses">14. Worked Example 7: Effect of Current on Cable Losses</h2><p><strong>Problem</strong></p>
+<p>A primary cable has a resistance of 4.2 Ω.</p>
+<p>Calculate its resistive losses at two operating currents:</p>
+<ul>
+<li><p>Condition A: 6.6 A.</p></li>
+<li><p>Condition B: 5.0 A.</p></li>
+</ul>
+<p><strong>Condition A</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>A</mi></msub><mo>=</mo><msup><mn>6.6</mn><mn>2</mn></msup><mo>×</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">P_{A}=6.6^{2}×4.2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>A</mi></msub><mo>=</mo><mn>182.95</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{A}=182.95\text{ W}</annotation></semantics></math></p>
+<p><strong>Condition B</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>B</mi></msub><mo>=</mo><msup><mn>5</mn><mn>2</mn></msup><mo>×</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">P_{B}=5^{2}×4.2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>B</mi></msub><mo>=</mo><mn>105</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{B}=105\text{ W}</annotation></semantics></math></p>
+<p><strong>Comparison</strong></p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Condition A</strong></th>
+<th><strong>Condition B</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current</td>
+<td>6.6 A</td>
+<td>5.0 A</td>
+</tr>
+<tr>
+<td>Cable resistance</td>
+<td>4.2 Ω</td>
+<td>4.2 Ω</td>
+</tr>
+<tr>
+<td>Cable voltage drop</td>
+<td>27.72 V</td>
+<td>21.00 V</td>
+</tr>
+<tr>
+<td>Cable power loss</td>
+<td>182.95 W</td>
+<td>105 W</td>
+</tr>
+</tbody>
+</table></div>
+<p>The comparison demonstrates that cable power loss varies with the square of current.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>∝</mo><msup><mi>I</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_{\text{loss}}∝I^{2}</annotation></semantics></math></p>
+<p>This relationship is useful when assessing the electrical impact of operating current changes.</p>
+<figure class="fig"><svg viewBox="0 0 560 245" role="img" aria-labelledby="g6t g6d" xmlns="http://www.w3.org/2000/svg"><title id="g6t">Effect of current on cable loss and voltage drop</title><desc id="g6d">Bars for a 4.2 ohm cable: at 6.6 amperes the loss is 182.95 watts and the voltage drop 27.72 volts; at 5.0 amperes the loss is 105 watts and the drop 21.00 volts.</desc><defs><marker id="gk6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="30" y="26" class="lbl" text-anchor="start" style="font-size:13px">Cable power loss (W)</text><text x="30" y="52" class="lbl s" text-anchor="start" style="font-size:12px">6.6 A</text><rect x="140" y="36" width="292.71999999999997" height="22" style="fill:var(--orange);opacity:0.95"/><text x="440.71999999999997" y="52" class="lbl" text-anchor="start" style="font-size:12px">182.95 W</text><text x="30" y="84" class="lbl s" text-anchor="start" style="font-size:12px">5.0 A</text><rect x="140" y="68" width="168.0" height="22" style="fill:var(--orange);opacity:0.55"/><text x="316.0" y="84" class="lbl" text-anchor="start" style="font-size:12px">105 W</text><text x="30" y="126" class="lbl" text-anchor="start" style="font-size:13px">Cable voltage drop (V)</text><text x="30" y="152" class="lbl s" text-anchor="start" style="font-size:12px">6.6 A</text><rect x="140" y="136" width="166.32" height="22" style="fill:var(--orange);opacity:0.95"/><text x="314.32" y="152" class="lbl" text-anchor="start" style="font-size:12px">27.72 V</text><text x="30" y="184" class="lbl s" text-anchor="start" style="font-size:12px">5.0 A</text><rect x="140" y="168" width="126" height="22" style="fill:var(--orange);opacity:0.55"/><text x="274" y="184" class="lbl" text-anchor="start" style="font-size:12px">21 V</text><text x="280" y="224" class="lbl s" text-anchor="middle" style="font-size:12px">Resistance 4.2 Ω in both cases; loss scales with I², voltage drop with I</text></svg><figcaption>Worked Example 7: reducing current from 6.6 A to 5.0 A cuts loss by about 43 % but voltage drop by only about 24 %, because loss varies with I². Each pair of bars is drawn to its own scale.</figcaption></figure></section>
+<section class="tl-panel panel" id="s15"><h2 id="15-effect-of-cable-length-and-conductor-size">15. Effect of Cable Length and Conductor Size</h2><p>Primary cable resistance is affected by conductor material, conductor area, length and operating temperature.</p>
+<p>For a uniform conductor:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>L</mi></mrow><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">R=\frac{ρL}{A}</annotation></semantics></math></p>
+<p>This relationship indicates:</p>
+<ul>
+<li><p>Increasing cable length increases resistance.</p></li>
+<li><p>Increasing conductor area reduces resistance.</p></li>
+<li><p>Higher conductor resistivity increases resistance.</p></li>
+<li><p>Higher conductor temperature generally increases copper resistance.</p></li>
+</ul>
+<p><strong>Example: Comparing Cable Sizes</strong></p>
+<p>Assume:</p>
+<ul>
+<li><p>One-way route length = 1,000 m.</p></li>
+<li><p>Copper resistivity = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0175</mn><mi>Ω</mi><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup><mo>/</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">0.0175 Ω{\text{ mm}}^{2}/\text{m}</annotation></semantics></math>.</p></li>
+<li><p>Outgoing and return conductor arrangement.</p></li>
+</ul>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Conductor area</strong></th>
+<th><strong>Total cable resistance</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 mm²</td>
+<td>8.75 Ω</td>
+</tr>
+<tr>
+<td>6 mm²</td>
+<td>5.83 Ω</td>
+</tr>
+<tr>
+<td>10 mm²</td>
+<td>3.50 Ω</td>
+</tr>
+<tr>
+<td>16 mm²</td>
+<td>2.19 Ω</td>
+</tr>
+<tr>
+<td>25 mm²</td>
+<td>1.40 Ω</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calculated values at the assumed reference resistivity and temperature, excluding AC effects and connection resistance.</p>
+<p>The comparison illustrates why conductor area is an important design parameter in long-distance AGL series circuits.</p>
+<figure class="fig"><svg viewBox="0 0 560 205" role="img" aria-labelledby="g7t g7d" xmlns="http://www.w3.org/2000/svg"><title id="g7t">What sets primary cable resistance</title><desc id="g7d">Resistance equals resistivity times length divided by area. Longer cable raises resistance, larger conductor area lowers it, and higher resistivity or temperature raises it.</desc><defs><marker id="gk7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="280" y="34" class="lbl b" text-anchor="middle" style="font-size:13px">R = ρ L / A</text><rect class="part bg" x="20" y="60" width="160" height="84" rx="8" style="fill:var(--field);"/><text x="100.0" y="100.0" class="lbl" text-anchor="middle" style="font-size:13px">Longer cable</text><text x="100.0" y="116.0" class="lbl s" text-anchor="middle" style="font-size:12px">L ↑  →  R ↑</text><rect class="part bg" x="200" y="60" width="160" height="84" rx="8" style="fill:var(--field);"/><text x="280.0" y="100.0" class="lbl" text-anchor="middle" style="font-size:13px">Larger conductor area</text><text x="280.0" y="116.0" class="lbl s" text-anchor="middle" style="font-size:12px">A ↑  →  R ↓</text><rect class="part bg" x="380" y="60" width="160" height="84" rx="8" style="fill:var(--field);"/><text x="460.0" y="100.0" class="lbl" text-anchor="middle" style="font-size:13px">Higher resistivity</text><text x="460.0" y="116.0" class="lbl s" text-anchor="middle" style="font-size:12px">ρ ↑  →  R ↑</text><text x="280" y="184" class="lbl s" text-anchor="middle" style="font-size:12px">Higher temperature also raises R: use manufacturer data corrected for operating temperature</text></svg><figcaption>For a uniform conductor, resistance rises with length and resistivity and falls with conductor area; operating temperature also matters.</figcaption></figure></section>
+<section class="tl-panel panel" id="s16"><h2 id="16-ac-impedance-and-complete-agl-circuit-voltage-calculation">16. AC Impedance and Complete AGL Circuit Voltage Calculation</h2><p>The previous examples used simplified resistive calculations. A practical AGL series circuit is an AC system, so engineers must also understand impedance and phase relationships.</p>
+<h3 id="resistance-and-reactance">16.1 Resistance and Reactance</h3>
+<p>Resistance represents the opposition to current flow that produces active power losses.</p>
+<p>Reactance represents the opposition associated with inductance and capacitance.</p>
+<p>For a simplified series R-L circuit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>R</mi><mo>+</mo><mi>j</mi><msub><mi>X</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">Z=R+jX_{L}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> = Circuit resistance (Ω).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>L</mi></msub><annotation encoding="application/x-tex">X_{L}</annotation></semantics></math> = Inductive reactance (Ω).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> = Imaginary operator.</p></li>
+</ul>
+<p>The magnitude of impedance is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>X</mi><mi>L</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\lvert Z\rvert=\sqrt{R^{2}+X_{L}^{2}}</annotation></semantics></math></p>
+<h3 id="calculate-inductive-reactance">16.2 Calculate Inductive Reactance</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">X_{L}=2πfL</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> = Frequency (Hz).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> = Inductance (H).</p></li>
+</ul>
+<p>For a 50 Hz system, the reactance depends on the inductance of the actual cable and connected equipment.</p>
+<h3 id="worked-example-8-calculate-circuit-impedance">16.3 Worked Example 8: Calculate Circuit Impedance</h3>
+<p><strong>Problem</strong></p>
+<p>A simplified AGL circuit has:</p>
+<ul>
+<li><p>Resistance = 4.2 Ω.</p></li>
+<li><p>Inductive reactance = 3.0 Ω.</p></li>
+</ul>
+<p>Calculate the impedance magnitude.</p>
+<p><strong>Step 1: Apply the impedance equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mi>X</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z=\sqrt{R^{2}+X^{2}}</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><msup><mn>4.2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z=\sqrt{4.2^{2}+3^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><mn>17.64</mn><mo>+</mo><mn>9</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z=\sqrt{17.64+9}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msqrt><mn>26.64</mn></msqrt></mrow><annotation encoding="application/x-tex">Z=\sqrt{26.64}</annotation></semantics></math></p>
+<p>Calculated result</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>5.16</mn><mi>Ω</mi></mrow><annotation encoding="application/x-tex">Z=5.16 Ω</annotation></semantics></math></p>
+<h3 id="calculate-voltage-using-impedance">16.4 Calculate Voltage Using Impedance</h3>
+<p>Assume:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>5.16</mn><mi>Ω</mi></mrow><annotation encoding="application/x-tex">Z=5.16 Ω</annotation></semantics></math></p>
+<p>Then:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">V=IZ</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>6.6</mn><mo>×</mo><mn>5.16</mn></mrow><annotation encoding="application/x-tex">V=6.6×5.16</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≈</mo><mn>34.06</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V≈34.06\text{ V}</annotation></semantics></math></p>
+<p>This is the voltage magnitude across the assumed equivalent impedance.</p>
+<p>It should not be interpreted as the complete CCR voltage for an AGL circuit containing multiple isolation transformers.</p>
+<h3 id="why-phasor-addition-matters">16.5 Why Phasor Addition Matters</h3>
+<p>In an AC circuit, voltage drops across resistive and reactive elements have different phase relationships.</p>
+<p>For example:</p>
+<ul>
+<li><p>Resistive voltage drop is in phase with current.</p></li>
+<li><p>Inductive voltage drop leads the current by 90 degrees in an ideal inductor.</p></li>
+<li><p>Capacitive voltage drop lags the current by 90 degrees in an ideal capacitor.</p></li>
+</ul>
+<p>Consequently, voltage drops cannot always be added arithmetically.</p>
+<p>For a simple series R-L circuit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>V</mi><mo accent="true">_</mo></munder><mo>=</mo><mi>I</mi><mi>R</mi><mo>+</mo><mi>j</mi><mi>I</mi><msub><mi>X</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\underline{V}=IR+jIX_{L}</annotation></semantics></math></p>
+<p>The voltage magnitude becomes:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>X</mi><mi>L</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">V=I\sqrt{R^{2}+X_{L}^{2}}</annotation></semantics></math></p>
+<p>For a real AGL installation, use the equivalent impedance and electrical characteristics of each connected transformer and cable section.</p>
+<figure class="fig"><svg viewBox="0 0 560 235" role="img" aria-labelledby="g8t g8d" xmlns="http://www.w3.org/2000/svg"><title id="g8t">Impedance triangle for Worked Example 8</title><desc id="g8d">Right triangle with resistance 4.2 ohms, inductive reactance 3.0 ohms and impedance about 5.16 ohms. At 6.6 amperes the voltage across it is about 34.06 volts.</desc><defs><marker id="gk8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><polygon class="tri" points="140,200 308.0,200 308.0,80"/><path d="M298.0,200 L298.0,190 L308.0,190" class="ax"/><text x="224.0" y="222" class="lbl" text-anchor="middle" style="font-size:13px">R = 4.2 Ω</text><text x="318.0" y="144.0" class="lbl" text-anchor="start" style="font-size:13px">X = 3.0 Ω</text><text x="200" y="116.0" class="lbl b" text-anchor="end" style="font-size:13px">Z ≈ 5.16 Ω</text><text x="420" y="70" class="lbl" text-anchor="start" style="font-size:12px">Z = √(R² + X²)</text><text x="420" y="86" class="lbl" text-anchor="start" style="font-size:12px">  = √(17.64 + 9)</text><text x="420" y="114" class="lbl s" text-anchor="start" style="font-size:12px">V = I Z = 6.6 × 5.16</text><text x="420" y="132" class="lbl b" text-anchor="start" style="font-size:12px">≈ 34.06 V</text></svg><figcaption>Worked Example 8: resistance and reactance combine as phasors (R² + X²), not by simple addition. 34.06 V is the voltage across this assumed impedance only, not the complete CCR voltage. Drawn to scale.</figcaption></figure></section>
+<section class="tl-panel panel" id="s17"><h2 id="17-transformer-rating-vs-actual-electrical-load">17. Transformer Rating vs Actual Electrical Load</h2><p>This distinction is particularly important in AGL circuit calculations.</p>
+<p>A transformer nameplate VA rating represents its rated capacity. It does not necessarily represent the actual power consumed by the connected lighting fixture.</p>
+<p>Consider a transformer rated at 100 VA supplying a fixture that has a different actual operating load.</p>
+<p>The engineer must distinguish between:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transformer rated VA</td>
+<td>Maximum specified apparent power capacity under rated conditions</td>
+</tr>
+<tr>
+<td>Connected fixture load</td>
+<td>Actual electrical requirement of the lighting fixture</td>
+</tr>
+<tr>
+<td>Transformer losses</td>
+<td>Power dissipated in transformer windings and core</td>
+</tr>
+<tr>
+<td>Transformer primary impedance</td>
+<td>Electrical characteristic affecting primary circuit voltage</td>
+</tr>
+<tr>
+<td>Secondary load current</td>
+<td>Current drawn by the connected fixture</td>
+</tr>
+<tr>
+<td>Primary series current</td>
+<td>Current maintained by the CCR through the primary series circuit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-this-matters">17.1 Why This Matters</h3>
+<p>Simply multiplying the number of transformers by their nameplate VA ratings does not establish the actual CCR output requirement.</p>
+<p>For example:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>×</mo><mn>100</mn><mo>=</mo><mn>3000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">30×100=3000\text{ VA}</annotation></semantics></math></p>
+<p>This gives 3 kVA of aggregate transformer nameplate capacity, not necessarily 3 kVA of actual circuit loading.</p>
+<p>For proper design, obtain:</p>
+<ul>
+<li><p>Transformer primary voltage or impedance characteristics.</p></li>
+<li><p>Transformer rated current.</p></li>
+<li><p>Secondary voltage and current characteristics.</p></li>
+<li><p>Actual fixture load.</p></li>
+<li><p>Transformer efficiency and losses.</p></li>
+<li><p>Manufacturer-approved operating combinations.</p></li>
+</ul>
+<p>The complete primary circuit must be evaluated using the equipment-specific electrical model.</p>
+</section>
+<section class="tl-panel panel" id="s18"><h2 id="18-ccr-capacity-and-selection">18. CCR Capacity and Selection</h2><h3 id="understanding-ccr-rating">18.1 Understanding CCR Rating</h3>
+<p>A Constant Current Regulator is selected according to its rated output current, output voltage capability and apparent power capacity.</p>
+<p>For a simplified single-phase output:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">CCR</mtext></msub><mo>=</mo><msub><mi>V</mi><mtext mathvariant="normal">out</mtext></msub><msub><mi>I</mi><mtext mathvariant="normal">out</mtext></msub></mrow><annotation encoding="application/x-tex">S_{\text{CCR}}=V_{\text{out}}I_{\text{out}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mtext mathvariant="normal">CCR</mtext></msub><annotation encoding="application/x-tex">S_{\text{CCR}}</annotation></semantics></math> = Apparent output power (VA).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mtext mathvariant="normal">out</mtext></msub><annotation encoding="application/x-tex">V_{\text{out}}</annotation></semantics></math> = RMS output voltage (V).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">out</mtext></msub><annotation encoding="application/x-tex">I_{\text{out}}</annotation></semantics></math> = RMS output current (A).</p></li>
+</ul>
+<h3 id="preliminary-ccr-selection-procedure">18.2 Preliminary CCR Selection Procedure</h3>
+<ol type="1">
+<li><p>Identify the required circuit operating current.</p></li>
+<li><p>Determine the transformer and lighting equipment configuration.</p></li>
+<li><p>Calculate primary cable impedance.</p></li>
+<li><p>Establish the required circuit voltage using transformer data.</p></li>
+<li><p>Calculate the apparent output requirement.</p></li>
+<li><p>Check the regulator voltage-current operating envelope.</p></li>
+<li><p>Verify operating steps and monitoring requirements.</p></li>
+<li><p>Confirm equipment compatibility and applicable standards.</p></li>
+</ol>
+<h3 id="ccr-selection-example">18.3 CCR Selection Example</h3>
+<p>Assume the preliminary design calculation establishes:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6.6\text{ A}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">required</mtext></msub><mo>=</mo><mn>600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{\text{required}}=600\text{ V}</annotation></semantics></math></p>
+<p>Then:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>600</mn><mo>×</mo><mn>6.6</mn></mrow><annotation encoding="application/x-tex">S=600×6.6</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3960</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> VA</mtext></mrow></mrow><annotation encoding="application/x-tex">S=3960\text{ VA}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3.96</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S=3.96\text{ kVA}</annotation></semantics></math></p>
+<p>The preliminary apparent output requirement is 3.96 kVA.</p>
+<p>The selected equipment must be checked against its rated output voltage, output current, kVA capacity and operating conditions.</p>
+<p>A nominal 4 kVA rating should not automatically be accepted without verifying its permitted operating envelope and design margins.</p>
+<figure class="fig"><svg viewBox="0 0 560 215" role="img" aria-labelledby="g9t g9d" xmlns="http://www.w3.org/2000/svg"><title id="g9t">Apparent power the CCR must supply</title><desc id="g9d">Bars of apparent output power at 6.6 amperes: 3.30 kilovolt-amperes for 500 volts and 3.96 kilovolt-amperes for 600 volts, with a 4 kilovolt-ampere nominal marker.</desc><defs><marker id="gk9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="30" y="32" class="lbl" text-anchor="start" style="font-size:13px">Apparent output S = V × I at 6.6 A</text><text x="30" y="68" class="lbl s" text-anchor="start" style="font-size:12px">500 V</text><rect x="120" y="52" width="231.0" height="26" style="fill:var(--orange);opacity:0.7"/><text x="359.0" y="70" class="lbl" text-anchor="start" style="font-size:12px">3.30 kVA (Ex. 6)</text><text x="30" y="112" class="lbl s" text-anchor="start" style="font-size:12px">600 V</text><rect x="120" y="96" width="277.2" height="26" style="fill:var(--orange);opacity:0.7"/><text x="405.2" y="114" class="lbl" text-anchor="start" style="font-size:12px">3.96 kVA (Sec. 18.3)</text><line class="cv3" x1="400" y1="90" x2="400" y2="140" /><text x="400" y="158" class="lbl s" text-anchor="middle" style="font-size:12px">4 kVA nominal</text><text x="280" y="194" class="lbl s" text-anchor="middle" style="font-size:12px">A nominal rating must still be checked against its permitted operating envelope</text></svg><figcaption>S = V × I for the simplified single-phase output: 500 V × 6.6 A = 3.3 kVA (Worked Example 6) and 600 V × 6.6 A = 3.96 kVA (Section 18.3). A nominal rating is not accepted without checking voltage, current and kVA limits.</figcaption></figure></section>
+<section class="tl-panel panel" id="s19"><h2 id="19-effect-of-transformer-quantity-on-circuit-voltage">19. Effect of Transformer Quantity on Circuit Voltage</h2><p>Adding isolation transformers to a series circuit changes the total circuit impedance.</p>
+<p>The required regulator voltage can therefore increase as the number of transformers increases.</p>
+<p>However, the relationship is not necessarily linear.</p>
+<p>It depends on:</p>
+<ul>
+<li><p>Transformer primary impedance.</p></li>
+<li><p>Actual secondary loading.</p></li>
+<li><p>Transformer core characteristics.</p></li>
+<li><p>Cable length.</p></li>
+<li><p>Cable resistance and reactance.</p></li>
+<li><p>Operating current.</p></li>
+<li><p>Operating frequency.</p></li>
+</ul>
+<p><strong>Illustrative Comparison</strong></p>
+<p>Consider a simplified example in which each identical transformer contributes an assumed equivalent series impedance of 8 Ω, with a fixed cable resistance of 4 Ω.</p>
+<p>For this example, assume all equivalent impedances are purely resistive.</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Transformer quantity</strong></th>
+<th><strong>Transformer impedance</strong></th>
+<th><strong>Cable resistance</strong></th>
+<th><strong>Total resistance</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>40 Ω</td>
+<td>4 Ω</td>
+<td>44 Ω</td>
+</tr>
+<tr>
+<td>10</td>
+<td>80 Ω</td>
+<td>4 Ω</td>
+<td>84 Ω</td>
+</tr>
+<tr>
+<td>15</td>
+<td>120 Ω</td>
+<td>4 Ω</td>
+<td>124 Ω</td>
+</tr>
+<tr>
+<td>20</td>
+<td>160 Ω</td>
+<td>4 Ω</td>
+<td>164 Ω</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 6.6 A, the simplified voltage requirement is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">V=IR</annotation></semantics></math></p>
+<p>For 20 transformers:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>6.6</mn><mo>×</mo><mn>164</mn></mrow><annotation encoding="application/x-tex">V=6.6×164</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>1082.4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V=1082.4\text{ V}</annotation></semantics></math></p>
+<p>Illustrative mathematical model only. The assumed 8 Ω per transformer is not a typical transformer specification or a recommended design value. Actual transformer primary behaviour must be obtained from manufacturer data.</p>
+<p>The example demonstrates why transformer quantity and electrical characteristics must be considered when determining regulator voltage capability.</p>
+<figure class="fig"><svg viewBox="0 0 560 268" role="img" aria-labelledby="g10t g10d" xmlns="http://www.w3.org/2000/svg"><title id="g10t">Effect of transformer quantity on required voltage</title><desc id="g10d">Bars of total circuit resistance for 5, 10, 15 and 20 transformers: 44, 84, 124 and 164 ohms, with corresponding voltages at 6.6 amperes of about 290.4, 554.4, 818.4 and 1082.4 volts.</desc><defs><marker id="gk10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="ax" x1="60" y1="215" x2="520" y2="215" /><rect x="90" y="177.6" width="70" height="37.4" style="fill:var(--orange);opacity:0.35"/><text x="125" y="155.6" class="lbl" text-anchor="middle" style="font-size:12px">44 Ω</text><text x="125" y="171.6" class="lbl s" text-anchor="middle" style="font-size:12px">290.4 V</text><text x="125" y="234" class="lbl s" text-anchor="middle" style="font-size:12px">5 transformers</text><rect x="200" y="143.60000000000002" width="70" height="71.39999999999999" style="fill:var(--orange);opacity:0.55"/><text x="235" y="121.60000000000002" class="lbl" text-anchor="middle" style="font-size:12px">84 Ω</text><text x="235" y="137.60000000000002" class="lbl s" text-anchor="middle" style="font-size:12px">554.4 V</text><text x="235" y="234" class="lbl s" text-anchor="middle" style="font-size:12px">10 transformers</text><rect x="310" y="109.60000000000001" width="70" height="105.39999999999999" style="fill:var(--orange);opacity:0.75"/><text x="345" y="87.60000000000001" class="lbl" text-anchor="middle" style="font-size:12px">124 Ω</text><text x="345" y="103.60000000000001" class="lbl s" text-anchor="middle" style="font-size:12px">818.4 V</text><text x="345" y="234" class="lbl s" text-anchor="middle" style="font-size:12px">15 transformers</text><rect x="420" y="75.6" width="70" height="139.4" style="fill:var(--orange);opacity:0.9500000000000001"/><text x="455" y="53.599999999999994" class="lbl" text-anchor="middle" style="font-size:12px">164 Ω</text><text x="455" y="69.6" class="lbl s" text-anchor="middle" style="font-size:12px">1082.4 V</text><text x="455" y="234" class="lbl s" text-anchor="middle" style="font-size:12px">20 transformers</text><text x="280" y="254" class="lbl s" text-anchor="middle" style="font-size:12px">Each transformer 8 Ω + 4 Ω cable, purely resistive; voltage = 6.6 A × total R (derived)</text></svg><figcaption>Illustrative model only: an assumed 8 Ω per transformer plus 4 Ω of cable, all resistive. The voltages for 5, 10 and 15 transformers are derived from the table (6.6 A × R); the model is not a real transformer specification.</figcaption></figure></section>
+<section class="tl-panel panel" id="s20"><h2 id="20-agl-series-circuit-load-calculation-procedure">20. AGL Series Circuit Load Calculation Procedure</h2><p>A practical calculation should follow a consistent engineering workflow.</p>
+<p><strong>Step 1 — Establish circuit parameters</strong></p>
+<ul>
+<li><p>Circuit current.</p></li>
+<li><p>Operating frequency.</p></li>
+<li><p>Circuit length.</p></li>
+<li><p>Number of lighting fixtures.</p></li>
+<li><p>Transformer types and ratings.</p></li>
+</ul>
+<p><strong>Step 2 — Establish actual loads</strong></p>
+<ul>
+<li><p>Fixture electrical characteristics.</p></li>
+<li><p>Transformer secondary loading.</p></li>
+<li><p>Transformer losses.</p></li>
+<li><p>Equipment compatibility.</p></li>
+</ul>
+<p><strong>Step 3 — Calculate cable characteristics</strong></p>
+<ul>
+<li><p>Conductor resistance.</p></li>
+<li><p>Temperature correction.</p></li>
+<li><p>Cable reactance.</p></li>
+<li><p>Total cable impedance.</p></li>
+</ul>
+<p><strong>Step 4 — Calculate circuit voltage</strong></p>
+<ul>
+<li><p>Transformer primary voltage requirements.</p></li>
+<li><p>Cable voltage contribution.</p></li>
+<li><p>Phasor relationships.</p></li>
+<li><p>Maximum operating condition.</p></li>
+</ul>
+<p><strong>Step 5 — Verify regulator capacity</strong></p>
+<ul>
+<li><p>Output current.</p></li>
+<li><p>Output voltage.</p></li>
+<li><p>Apparent power.</p></li>
+<li><p>Operating steps.</p></li>
+<li><p>Rated operating envelope.</p></li>
+</ul>
+<p><strong>Step 6 — Complete design verification</strong></p>
+<ul>
+<li><p>Manufacturer data.</p></li>
+<li><p>Applicable standards.</p></li>
+<li><p>Equipment compatibility.</p></li>
+<li><p>Protection and safety.</p></li>
+<li><p>Design documentation.</p></li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 560 270" role="img" aria-labelledby="g11t g11d" xmlns="http://www.w3.org/2000/svg"><title id="g11t">AGL series circuit load calculation procedure</title><desc id="g11d">Six steps: establish circuit parameters, establish actual loads, calculate cable characteristics, calculate circuit voltage, verify regulator capacity and complete design verification.</desc><defs><marker id="gk11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ga11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="34" y="42" class="lbl s" text-anchor="start" style="font-size:12px">Step 1</text><rect class="part bg" x="30" y="50" width="160" height="56" rx="8" style="fill:var(--field);"/><text x="110.0" y="76.0" class="lbl" text-anchor="middle" style="font-size:13px">Establish</text><text x="110.0" y="92.0" class="lbl s" text-anchor="middle" style="font-size:12px">circuit parameters</text><line class="wire" x1="190" y1="78" x2="200" y2="78" marker-end="url(#gk11)" /><text x="204" y="42" class="lbl s" text-anchor="start" style="font-size:12px">Step 2</text><rect class="part bg" x="200" y="50" width="160" height="56" rx="8" style="fill:var(--field);"/><text x="280.0" y="76.0" class="lbl" text-anchor="middle" style="font-size:13px">Establish</text><text x="280.0" y="92.0" class="lbl s" text-anchor="middle" style="font-size:12px">actual loads</text><line class="wire" x1="360" y1="78" x2="370" y2="78" marker-end="url(#gk11)" /><text x="374" y="42" class="lbl s" text-anchor="start" style="font-size:12px">Step 3</text><rect class="part bg" x="370" y="50" width="160" height="56" rx="8" style="fill:var(--field);"/><text x="450.0" y="76.0" class="lbl" text-anchor="middle" style="font-size:13px">Calculate cable</text><text x="450.0" y="92.0" class="lbl s" text-anchor="middle" style="font-size:12px">characteristics</text><text x="34" y="142" class="lbl s" text-anchor="start" style="font-size:12px">Step 4</text><rect class="part bg" x="30" y="150" width="160" height="56" rx="8" style="fill:var(--field);stroke:var(--orange);stroke-width:3;"/><text x="110.0" y="176.0" class="lbl" text-anchor="middle" style="font-size:13px">Calculate</text><text x="110.0" y="192.0" class="lbl s" text-anchor="middle" style="font-size:12px">circuit voltage</text><line class="wire" x1="190" y1="178" x2="200" y2="178" marker-end="url(#gk11)" /><text x="204" y="142" class="lbl s" text-anchor="start" style="font-size:12px">Step 5</text><rect class="part bg" x="200" y="150" width="160" height="56" rx="8" style="fill:var(--field);"/><text x="280.0" y="176.0" class="lbl" text-anchor="middle" style="font-size:13px">Verify regulator</text><text x="280.0" y="192.0" class="lbl s" text-anchor="middle" style="font-size:12px">capacity</text><line class="wire" x1="360" y1="178" x2="370" y2="178" marker-end="url(#gk11)" /><text x="374" y="142" class="lbl s" text-anchor="start" style="font-size:12px">Step 6</text><rect class="part bg" x="370" y="150" width="160" height="56" rx="8" style="fill:var(--field);"/><text x="450.0" y="176.0" class="lbl" text-anchor="middle" style="font-size:13px">Complete design</text><text x="450.0" y="192.0" class="lbl s" text-anchor="middle" style="font-size:12px">verification</text><text x="280" y="250" class="lbl s" text-anchor="middle" style="font-size:12px">Use manufacturer data and applicable standards at every step</text></svg><figcaption>The six-step calculation workflow from Section 20.</figcaption></figure></section>
+<section class="tl-panel panel" id="s21"><h2 id="21-practical-engineering-design-checks">21. Practical Engineering Design Checks</h2><p>Before approving an AGL series circuit calculation, engineers should review the following parameters.</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Design check</strong></th>
+<th><strong>Required verification</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nominal current</td>
+<td>Matches the selected AGL architecture</td>
+</tr>
+<tr>
+<td>Transformer quantity</td>
+<td>Matches the approved lighting layout</td>
+</tr>
+<tr>
+<td>Transformer ratings</td>
+<td>Suitable for actual fixture loads</td>
+</tr>
+<tr>
+<td>Transformer losses</td>
+<td>Included in circuit evaluation</td>
+</tr>
+<tr>
+<td>Primary cable resistance</td>
+<td>Calculated at relevant temperature</td>
+</tr>
+<tr>
+<td>Cable reactance</td>
+<td>Included where significant</td>
+</tr>
+<tr>
+<td>Circuit voltage</td>
+<td>Within CCR output capability</td>
+</tr>
+<tr>
+<td>Apparent power</td>
+<td>Evaluated using actual circuit characteristics</td>
+</tr>
+<tr>
+<td>CCR capacity</td>
+<td>Meets current, voltage and loading requirements</td>
+</tr>
+<tr>
+<td>Brightness steps</td>
+<td>Compatible with luminaires and regulator</td>
+</tr>
+<tr>
+<td>Cable insulation</td>
+<td>Suitable for maximum electrical stress</td>
+</tr>
+<tr>
+<td>Circuit protection</td>
+<td>Appropriate for the selected topology</td>
+</tr>
+<tr>
+<td>Equipment compatibility</td>
+<td>Verified using manufacturer documentation</td>
+</tr>
+<tr>
+<td>Design margins</td>
+<td>Consistent with project requirements</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>Calculations and assumptions recorded</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="tl-panel panel" id="s22"><h2 id="22-common-mistakes-in-agl-current-voltage-and-load-calculations">22. Common Mistakes in AGL Current, Voltage and Load Calculations</h2><p><strong>Mistake 1: Assuming That More Transformers Increase Current</strong></p>
+<p>In a conventional series circuit, the same regulated current flows through every transformer primary winding.</p>
+<p>Adding transformers changes the circuit impedance and voltage requirement, not the series current setpoint.</p>
+<p><strong>Mistake 2: Adding Transformer VA Ratings and Treating the Result as Actual CCR Load</strong></p>
+<p>Nameplate transformer capacity is not the same as actual electrical consumption.</p>
+<p>Use actual connected-load and transformer data.</p>
+<p><strong>Mistake 3: Ignoring Cable Resistance</strong></p>
+<p>Long primary cable routes can produce significant resistive voltage drops and power losses.</p>
+<p><strong>Mistake 4: Using Only DC Resistance for Final AC Design</strong></p>
+<p>A preliminary resistance estimate is useful, but actual AC impedance may be important depending on the cable and circuit characteristics.</p>
+<p><strong>Mistake 5: Adding AC Voltage Magnitudes Directly</strong></p>
+<p>Voltage drops must be combined using appropriate phasor calculations when their phase angles differ.</p>
+<p><strong>Mistake 6: Selecting a CCR Based Only on kVA</strong></p>
+<p>A regulator must also satisfy the specified current and voltage operating requirements.</p>
+<p><strong>Mistake 7: Ignoring Operating Temperature</strong></p>
+<p>Cable resistance increases with conductor temperature. Calculations should use appropriate temperature-adjusted data.</p>
+<p><strong>Mistake 8: Mixing Equipment from Incompatible AGL Architectures</strong></p>
+<p>Traditional 6.6 A systems and newer power electronic converter systems are not automatically interchangeable.</p>
+<p>Equipment compatibility must be demonstrated.</p>
+</section>
+<section class="tl-panel panel" id="s23"><h2 id="23-preliminary-and-engineering-calculations">23. Preliminary and engineering calculations</h2><p>Keep the two levels of calculation separate.</p>
+<p><strong>Preliminary calculations</strong></p>
+<ul>
+<li><p>Current and voltage calculations.</p></li>
+<li><p>Transformer capacity summation.</p></li>
+<li><p>Cable resistance.</p></li>
+<li><p>Resistive voltage drop.</p></li>
+<li><p>Cable power losses.</p></li>
+<li><p>Apparent power estimation.</p></li>
+</ul>
+<p><strong>Engineering calculations</strong></p>
+<ul>
+<li><p>AC impedance.</p></li>
+<li><p>Temperature-adjusted cable resistance.</p></li>
+<li><p>Transformer equivalent circuit.</p></li>
+<li><p>Phasor voltage calculations.</p></li>
+<li><p>Actual connected load.</p></li>
+<li><p>Regulator output requirements.</p></li>
+<li><p>Equipment rating verification.</p></li>
+</ul>
+<p>Engineering calculations need manufacturer-specific transformer data. Do not infer actual transformer primary impedance from nameplate VA alone.</p>
+</section>
+<section class="tl-panel panel" id="s24"><h2 id="24-frequently-asked-questions-faqs">24. Frequently Asked Questions (FAQs)</h2><div class="faq"><details><summary>What is an AGL series circuit?</summary><p>An AGL series circuit is a constant-current electrical distribution arrangement used in traditional airfield ground lighting systems. The primary windings of multiple isolation transformers are connected in series and supplied by a CCR.</p>
+</details><details><summary>What is the standard current in an AGL series circuit?</summary><p>A nominal current of 6.6 A RMS is widely used in traditional AGL series circuits. Other architectures and current ratings also exist.</p>
+</details><details><summary>Does current increase when more transformers are added?</summary><p>No. The CCR maintains the specified series current. Adding transformers generally increases the total circuit impedance and required regulator voltage.</p>
+</details><details><summary>How is AGL circuit voltage calculated?</summary><p>For a simplified equivalent circuit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">V=IZ</annotation></semantics></math></p>
+<p>For a practical installation, calculate the combined cable and transformer impedance using actual manufacturer data and appropriate AC phasor methods.</p>
+</details><details><summary>How is total AGL transformer load calculated?</summary><p>A preliminary load allocation can be calculated using:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mo>∑</mo><msub><mi>S</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">S_{\text{total}}=∑S_{k}</annotation></semantics></math></p>
+<p>However, transformer nameplate VA ratings must not automatically be treated as actual connected load or CCR input requirements.</p>
+</details><details><summary>How do you calculate AGL cable resistance?</summary><p>For a uniform conductor:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>L</mi></mrow><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">R=\frac{ρL}{A}</annotation></semantics></math></p>
+<p>For an outgoing and return cable arrangement, include both conductor lengths.</p>
+</details><details><summary>How do you calculate AGL cable voltage drop?</summary><p>For a simplified resistive circuit:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">ΔV=IR</annotation></semantics></math></p>
+<p>For an AC circuit, cable impedance and current phase relationships must be considered.</p>
+</details><details><summary>How do you calculate AGL cable power loss?</summary><p>For a resistive conductor:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">P_{\text{loss}}=I^{2}R</annotation></semantics></math></p>
+<p>The calculation should use resistance at the appropriate conductor operating temperature.</p>
+</details><details><summary>How is CCR capacity estimated?</summary><p>For a single-phase equivalent:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S=VI</annotation></semantics></math></p>
+<p>The final equipment selection must satisfy the manufacturer's current-voltage operating envelope and specified circuit requirements.</p>
+</details><details><summary>Why is transformer impedance important?</summary><p>Transformer impedance influences the voltage required to maintain the specified series current. It must be included when evaluating the complete primary circuit.</p>
+</details><details><summary>Why does cable size affect AGL circuit performance?</summary><p>Larger conductor areas generally reduce resistance, voltage drop and resistive power losses.</p>
+</details><details><summary>Can a 6.6 A CCR supply any AGL lighting circuit?</summary><p>No. The regulator must be compatible with the circuit's transformer arrangement, lighting equipment, voltage requirement and total electrical loading.</p>
+</details><details><summary>What is the difference between active power and apparent power?</summary><p>Active power represents the real electrical power consumed, measured in watts. Apparent power represents the combined voltage-current loading, measured in volt-amperes.</p>
+</details><details><summary>Which standard covers AGL series circuit power supplies?</summary><p>IEC 61820-3-2:2023 covers power supply requirements for AGL series circuits, including traditional 6.6 A CCR arrangements and power electronic converter systems.</p>
+</details><details><summary>Why is an AGL Circuit Load Calculator useful?</summary><p>It helps engineers organise circuit parameters, calculate preliminary electrical quantities, estimate cable losses and check regulator capacity before completing detailed engineering verification.</p>
+</details></div></section>
+<section class="tl-panel panel" id="s25"><h2 id="25-conclusion">25. Conclusion</h2><p>AGL series circuit calculations are an essential part of airport electrical engineering.</p>
+<p>Understanding the relationship between current, voltage, impedance and electrical load allows engineers to design suitable power supply arrangements for runway, taxiway and approach lighting systems.</p>
+<p>In traditional AGL installations, the CCR maintains the specified series current while adjusting its output voltage according to the complete circuit impedance.</p>
+<p>The number of isolation transformers, their electrical characteristics, primary cable resistance, cable reactance and connected lighting loads all influence the circuit's voltage and loading requirements.</p>
+<p>Engineers should therefore avoid relying on simplified transformer VA summation or basic resistance calculations alone when selecting a regulator for an actual airport project.</p>
+<p>A complete design should include:</p>
+<ul>
+<li><p>Series circuit current verification.</p></li>
+<li><p>Transformer loading assessment.</p></li>
+<li><p>Primary cable resistance and impedance calculations.</p></li>
+<li><p>AC voltage drop and phasor analysis.</p></li>
+<li><p>Cable power loss calculations.</p></li>
+<li><p>CCR voltage and capacity verification.</p></li>
+<li><p>Equipment compatibility checks.</p></li>
+<li><p>Compliance with applicable technical standards.</p></li>
+</ul>
+<p>By applying these principles, engineers can develop reliable AGL series circuit designs and make informed decisions about electrical equipment selection, circuit configuration and system performance.</p>
+</section><section class="tl-panel panel" id="s-related"><h2 class="nonum" id="related-tools-and-learning-resources">Related tools and learning resources</h2><div class="rgrid"><p><a class="rcard" href="../../calculators/all-tools/"><strong>All Tools</strong> The searchable catalogue of Elecmetric calculators and converters.</a></p></div><p><strong>Related articles</strong></p><div class="rgrid"><p><a class="rcard" href="airfield-ground-lighting-system-architecture-and-circuit-topology.html"><strong>AGL System Architecture and Circuit Topology</strong></a> <a class="rcard" href="airport-electrical-infrastructure-systems-interfaces-and-redundancy.html"><strong>Airport Electrical Infrastructure</strong></a></p></div><p>The AGL Circuit Load Calculator is not yet linked.</p></section><div class="panel" id="refs"><h2 class="nonum" id="26-technical-standards-and-references">26. Technical Standards and References</h2><p>The following documents are recommended for technical verification and further study.</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Reference</strong></th>
+<th><strong>Subject</strong></th>
+<th><strong>Application</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEC 61820-1:2019</td>
+<td>AGL fundamental principles</td>
+<td>Overall electrical installation design</td>
+</tr>
+<tr>
+<td>IEC 61820-3-2:2023</td>
+<td>Series circuit power supplies</td>
+<td>CCR and PECS requirements</td>
+</tr>
+<tr>
+<td>IEC 60076 series</td>
+<td>Power transformers</td>
+<td>Transformer engineering principles</td>
+</tr>
+<tr>
+<td>IEC 60228</td>
+<td>Conductors of insulated cables</td>
+<td>Conductor characteristics</td>
+</tr>
+<tr>
+<td>IEC 60287 series</td>
+<td>Cable current rating calculations</td>
+<td>Cable thermal design</td>
+</tr>
+<tr>
+<td>FAA AC 150/5345-10H</td>
+<td>Constant Current Regulators and Regulator Monitors</td>
+<td>CCR equipment</td>
+</tr>
+<tr>
+<td>FAA AC 150/5345-47C</td>
+<td>Series Isolation Transformers</td>
+<td>AGL transformer equipment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Official technical resources:</p>
+<ol type="1">
+<li><p><a href="https://webstore.iec.ch/en/publication/32670">IEC 61820-1:2019 – AGL Fundamental Principles</a>.</p></li>
+<li><p><a href="https://webstore.iec.ch/en/publication/67387">IEC 61820-3-2:2023 – AGL Series Circuit Power Supplies</a>.</p></li>
+<li><p><a href="https://www.faa.gov/airports/resources/advisory_circulars/index.cfm/go/document.current/documentNumber/150_5345-10">FAA AC 150/5345-10H – Constant Current Regulators</a>.</p></li>
+<li><p><a href="https://www.faa.gov/airports/resources/advisory_circulars/index.cfm/go/document.information/documentID/1019421">FAA AC 150/5345-47C – Series Isolation Transformers</a>.</p></li>
+<li><p><a href="https://cdn.standards.iteh.ai/samples/104483/73b369f23d274e3b9f898c1cc5cf438a/IEC-61820-3-2-2023.pdf">IEC 61820-3-2:2023 – Technical scope and equipment compatibility information</a>.</p></li>
+</ol>
+<p>The IEC catalogue identifies IEC 61820-3-2:2023 as the first edition, published on 10 October 2023, replacing IEC 61822:2009. It also specifically addresses interoperability between different converter-driven AGL systems.</p>
+<p>The FAA currently lists AC 150/5345-10H, issued on 5 November 2014, and AC 150/5345-47C, issued on 22 July 2011, as active documents.</p>
+<p><strong>Publication requirements:</strong> Verify the latest editions, amendments, national adoptions and project applicability before publication. For Indian airport projects, assess the applicable DGCA, AAI, BIS and contractual requirements. Record the technical reviewer, reference editions and last-reviewed date.</p>
+</div><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="agl-isolating-transformers-ratings-connections-and-applications.html">AGL Isolating Transformers: Ratings, Connections and Applications</a></li><li><a href="agl-series-cables-and-connectors-selection-and-installation.html">AGL Series Cables and Connectors: Selection and Installation</a></li><li><a href="airfield-lighting-photometry-measurements-and-performance-assessment.html">Airfield Lighting Photometry: Measurements and Performance Assessment</a></li><li><a href="agl-testing-and-commissioning-inspection-and-test-records.html">AGL Testing and Commissioning: Inspection and Test Records</a></li><li><a href="airport-signs-and-airfield-electrical-signage-systems.html">Airport Signs and Airfield Electrical Signage Systems</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. Fundamentals of AGL Series Circuit Calculations</a></li><li><a href="#s4">4. Basic Electrical Equations for AGL Circuits</a></li><li><a href="#s5">5. Understanding Current in AGL Series Circuits</a></li><li><a href="#s6">6. Understanding Voltage in AGL Series Circuits</a></li><li><a href="#s7">7. Transformer Loading Calculations</a></li><li><a href="#s8">8. Worked Example 1: Calculate Total Transformer Load</a></li><li><a href="#s9">9. Worked Example 2: Calculate Circuit Voltage from Apparent Power</a></li><li><a href="#s10">10. Worked Example 3: Calculate Cable Resistance</a></li><li><a href="#s11">11. Worked Example 4: Calculate Cable Voltage Drop</a></li><li><a href="#s12">12. Worked Example 5: Calculate Cable Power Loss</a></li><li><a href="#s13">13. Worked Example 6: Calculate CCR Apparent Power</a></li><li><a href="#s14">14. Worked Example 7: Effect of Current on Cable Losses</a></li><li><a href="#s15">15. Effect of Cable Length and Conductor Size</a></li><li><a href="#s16">16. AC Impedance and Complete AGL Circuit Voltage Calculation</a></li><li><a href="#s17">17. Transformer Rating vs Actual Electrical Load</a></li><li><a href="#s18">18. CCR Capacity and Selection</a></li><li><a href="#s19">19. Effect of Transformer Quantity on Circuit Voltage</a></li><li><a href="#s20">20. AGL Series Circuit Load Calculation Procedure</a></li><li><a href="#s21">21. Practical Engineering Design Checks</a></li><li><a href="#s22">22. Common Mistakes in AGL Current, Voltage and Load Calculations</a></li><li><a href="#s23">23. Preliminary and engineering calculations</a></li><li><a href="#s24">24. Frequently Asked Questions (FAQs)</a></li><li><a href="#s25">25. Conclusion</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-187</dd><dt>Division</dt><dd>Infrastructure Engineering</dd><dt>Subject</dt><dd>Airfield Ground Lighting</dd><dt>Level</dt><dd>Diploma, undergraduate and practising engineers</dd><dt>Reading time</dt><dd>About 16 to 19 min</dd><dt>Version</dt><dd>1.0</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 14 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="airfield-ground-lighting-system-architecture-and-circuit-topology.html"><span>Related: AGL System Architecture and Circuit Topology</span><span aria-hidden="true">&rarr;</span></a><a href="airport-electrical-infrastructure-systems-interfaces-and-redundancy.html"><span>Related: Airport Electrical Infrastructure</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Tools</h3><div class="tl-cta"><a class="primary" href="../../calculators/all-tools/"><span>All Tools</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Time Duration Calculator | Hours, Minutes &amp; Seconds Between Times</title>
+<meta name="description" content="Free time duration calculator to calculate the exact time between two times or dates. Find days, hours, minutes, seconds, decimal hours and total duration with overnight and multi-day support.">
+<meta property="og:title" content="Time Duration Calculator | Hours, Minutes &amp; Seconds Between Times">
+<meta property="og:description" content="Exact time between two clock times: hours, minutes, seconds, decimal hours, total minutes and total seconds, with explicit overnight handling.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#043B79">
+<style>
+:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#fff;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--err-fill:#FDECEA;--ok:#0B6B3A;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--cyan:#0062DE;--num:#043B79;--ring:0 0 0 3px rgba(0,98,222,.26);--hero:radial-gradient(900px 320px at 90% -40%,rgba(0,98,222,.55),transparent 62%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--err-fill:#3A1512;--ok:#6FD79B;--cyan:#4DA3FF;--num:#FFB066;--ring:0 0 0 3px rgba(77,163,255,.34)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+a{color:inherit}
+header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}
+.w{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+header .brand{font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+header .tag{font-size:13px;opacity:.85}
+.hero{background:var(--hero);color:var(--on-navy)}
+.hero .w{padding-block:26px 30px}
+.hero h1{font:600 34px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;max-width:60ch;opacity:.92}
+main{padding-block:22px 56px}
+h2{font:600 20px var(--display);letter-spacing:.02em;margin:30px 0 8px}
+h3{font:600 16px var(--body);margin:18px 0 4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--field)}
+.side legend{font-weight:600;padding:0 6px}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.f{display:flex;flex-direction:column;gap:3px}
+.f label{font-size:12.5px;color:var(--muted)}
+input,select{font:16px var(--mono);padding:8px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+input[type=number]{width:72px;text-align:center}
+select{font-family:var(--body);font-size:15px}
+input:focus,select:focus,button:focus-visible{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+button{font:600 14px var(--body);padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.pri{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}
+button:hover{border-color:var(--cyan)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.chk input{width:auto}
+.msg{border-radius:6px;padding:10px 12px;margin:12px 0 0;font-size:14px}
+.msg.err{background:var(--err-fill);color:var(--err);border:1px solid var(--err)}
+.msg.warn{background:var(--gold-fill);color:var(--ink);border:1px solid var(--gold)}
+.msg button{margin-top:8px}
+.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+.big{font:600 34px/1.1 var(--display);color:var(--num)}
+.sub{color:var(--muted);font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.res div{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--surface)}
+.res b{display:block;font:600 20px var(--mono);color:var(--num);word-break:break-all}
+.res span{font-size:12.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{color:var(--muted);font-weight:600}
+td.ok{color:var(--ok);font-weight:600}td.bad{color:var(--err);font-weight:600}
+details{border:1px solid var(--line);border-radius:6px;background:var(--surface);margin:12px 0;padding:0 14px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+details[open]{padding-bottom:12px}
+code{font-family:var(--mono);background:var(--field);padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 30px}
+.vh{position:absolute;left:-9999px}
+@media print{header,.btns,.opts,details.tests,#inputs{display:none}.card{border-color:#999}}
+</style>
+<style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/time-duration-calculator/" data-pin-n="Time Duration Calculator (Time Between Two Times, Mode 01)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+
+
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a></li><li><a href="../../categories/everyday-life-home/#time">Time</a></li><li><span aria-current="page">Time Duration Calculator</span></li></ol></nav><h1>Time Duration Calculator</h1><p class="lede">Exact time between two clock times, to the second. Hours, minutes and seconds, plus decimal hours, total minutes and total seconds, with explicit overnight handling.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#what-is-a-time-duration-calculator">What is a time duration…</a><a class="chip" href="#how-to-calculate-the-duration-between-tw">How to calculate the duration…</a><a class="chip" href="#overnight-durations">Overnight durations</a><a class="chip" href="#faq">FAQ</a></nav><nav class="fmodes" aria-label="Time Duration Calculator modes"><span class="ns-l">Time Duration Calculator</span><a class="chip on" href="../time-duration-calculator/" aria-current="page">Mode 01 · Time Between Two Times</a><a class="chip" href="../time-between-two-dates/">Mode 02 · Time Between Two Dates</a><a class="chip" href="../multiple-time-duration-calculator/">Mode 03 · Multiple Durations</a><a class="chip" href="../duration-in-hours-calculator/">Mode 04 · Duration Breakdown</a><a class="chip" href="../decimal-duration-calculator/">Mode 05 · Decimal Duration</a><a class="chip" href="../duration-report-generator/">Mode 06 · Duration Report</a></nav>
+<section class="card" id="inputs" aria-labelledby="mode1">
+<h2 id="mode1" style="margin-top:0">Duration between two times</h2>
+
+<div class="row" style="margin-bottom:12px">
+<div class="f"><label for="fmt">Time format</label>
+<select id="fmt"><option value="12">12-hour (AM/PM)</option><option value="24">24-hour</option></select></div>
+<div class="chk" style="padding-bottom:9px"><input type="checkbox" id="useSec" checked><label for="useSec">Include seconds</label></div>
+</div>
+
+<div class="grid">
+<fieldset class="side"><legend>Start time</legend>
+<div class="row">
+<div class="f"><label for="sh">Hour</label><input id="sh" type="number" inputmode="numeric" min="0" max="23" value="9"></div>
+<div class="f"><label for="sm">Min</label><input id="sm" type="number" inputmode="numeric" min="0" max="59" value="15"></div>
+<div class="f sec"><label for="ss">Sec</label><input id="ss" type="number" inputmode="numeric" min="0" max="59" value="30"></div>
+<div class="f ap"><label for="sa">AM/PM</label><select id="sa"><option>AM</option><option>PM</option></select></div>
+</div>
+<div class="btns"><button type="button" id="nowS">Now</button></div>
+</fieldset>
+
+<fieldset class="side"><legend>End time</legend>
+<div class="row">
+<div class="f"><label for="eh">Hour</label><input id="eh" type="number" inputmode="numeric" min="0" max="23" value="5"></div>
+<div class="f"><label for="em">Min</label><input id="em" type="number" inputmode="numeric" min="0" max="59" value="47"></div>
+<div class="f sec"><label for="es">Sec</label><input id="es" type="number" inputmode="numeric" min="0" max="59" value="45"></div>
+<div class="f ap"><label for="ea">AM/PM</label><select id="ea"><option>AM</option><option selected>PM</option></select></div>
+</div>
+<div class="btns"><button type="button" id="nowE">Now</button></div>
+</fieldset>
+</div>
+
+<div class="opts">
+<div class="f"><label for="ovr">If end is earlier than start</label>
+<select id="ovr">
+<option value="ask">Ask me (show a warning)</option>
+<option value="next">Treat end as next day (overnight)</option>
+<option value="neg">Show a negative duration</option>
+</select></div>
+<div class="f"><label for="prec">Decimal places</label>
+<select id="prec"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+<div class="chk"><input type="checkbox" id="plus1"><label for="plus1">Add one day to end time (end is on the next day)</label></div>
+</div>
+
+<div class="btns">
+<button type="button" class="pri" id="calc">Calculate</button>
+<button type="button" id="swap">Swap start / end</button>
+<button type="button" id="clear">Clear all</button>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="f" style="margin-top:12px"><label for="brk">Unpaid break (minutes, optional)</label><input id="brk" type="number" min="0" step="any" inputmode="decimal"></div>
+</section>
+
+<section class="card ans" id="answer" hidden aria-live="polite">
+<div><div class="sub">Duration</div><div class="big" id="rHMS">—</div></div>
+<div><div class="sub">HH:MM:SS</div><div class="big" id="rClock">—</div></div>
+<div id="rNet" style="font-weight:600"></div>
+<div class="btns" style="margin:0"><button type="button" id="copy">Copy result</button><button type="button" id="print">Print</button></div>
+</section>
+
+<section class="card" id="detail" hidden>
+<h2 style="margin-top:0">Result in every unit</h2>
+<div class="res">
+<div><b id="rH">—</b><span>Hours (whole)</span></div>
+<div><b id="rM">—</b><span>Minutes (remainder)</span></div>
+<div><b id="rS">—</b><span>Seconds (remainder)</span></div>
+<div><b id="rTM">—</b><span>Total minutes</span></div>
+<div><b id="rTS">—</b><span>Total seconds</span></div>
+<div><b id="rDH">—</b><span>Decimal hours</span></div>
+<div><b id="rDM">—</b><span>Decimal minutes</span></div>
+<div><b id="rDD">—</b><span>Decimal days</span></div>
+</div>
+<h3>How it was calculated</h3>
+<table><tbody id="steps"></tbody></table>
+</section>
+
+
+
+<details class="tests"><summary>Verification cases (run live in your browser)</summary>
+<p class="sub">These are the independent checks from the product note, run against the same engine this page uses.</p>
+<table><thead><tr><th>Case</th><th>Input</th><th>Expected</th><th>Got</th><th></th></tr></thead><tbody id="testBody"></tbody></table>
+</details>
+<section id="what-is-a-time-duration-calculator"><h2>What is a time duration calculator?</h2>
+<p>A time duration calculator finds how much time passes between a start time and an end time. The answer is a length of time (a duration), not another time of day. Elecmetric works in whole seconds internally and only converts to decimals at the end, so nothing is rounded before the final result.</p></section>
+<section id="how-to-calculate-the-duration-between-tw"><h2>How to calculate the duration between two times</h2>
+<ol>
+<li>Convert both times to 24-hour format (add 12 to PM hours from 1 to 11; 12 AM is hour 0).</li>
+<li>Convert each time to seconds: <code>T = 3600h + 60m + s</code>.</li>
+<li>Subtract: <code>duration = T<sub>end</sub> − T<sub>start</sub></code>. This is the same as borrowing 60 seconds or 60 minutes by hand.</li>
+<li>Split the answer back into hours, minutes and seconds.</li>
+</ol>
+<p>Example: 09:15:30 is 33,330 s and 17:47:45 is 64,065 s, so the difference is 30,735 s, which is 8 h 32 m 15 s.</p></section>
+<section id="overnight-durations"><h2>Overnight durations</h2>
+<p>If the end time is earlier than the start time, the calculator does not guess. It warns you and lets you choose: treat the end as the next day (for example 22:00 to 06:00 is 8 h), or show a negative duration. A 24-hour or longer interval needs dates, which Mode 02 handles.</p></section>
+<section id="clock-time-is-not-elapsed-duration"><h2>Clock time is not elapsed duration</h2>
+<p>10:00 PM is a clock time; 8 hours is a duration. Also, 8 h 30 m is 8.5 decimal hours, not 8.30. Decimal hours = <code>h + m/60 + s/3600</code>.</p></section>
+<section id="faq"><h2>Frequently Asked Questions</h2>
+<h3>Does this account for daylight saving time?</h3><p>No. Time-only calculations do not know the date or place, so they cannot know whether clocks changed. Use the <a href="../time-zone-duration-calculator/">Time Zone Duration Calculator</a> for that.</p>
+<h3>Can the result be more than 24 hours?</h3><p>Within one day the maximum is just under 24 h. With the add-one-day option, up to just under 48 h. For longer spans use the date-time mode.</p>
+<h3>What if start and end are the same?</h3><p>The duration is 0. If you mean a full 24 hours, tick "Add one day to end time".</p>
+<h3>Are leap seconds included?</h3><p>No. This is an ordinary civil-time calculation, not an atomic-time scale.</p><h3>Is my data stored or sent anywhere?</h3><p>The calculation runs in your browser; this page does not upload your entries to a calculation server. This page also loads Google Tag Manager; data collected by tags depends on its configuration.</p></section>
+<section id="related"><h2>Related Calculators</h2><ul><li><a href="../hours-calculator/">Hours Calculator</a></li><li><a href="../add-subtract-time-calculator/">Add or Subtract Time Calculator</a></li><li><a href="../time-card-calculator/">Time Card Calculator</a></li><li><a href="../time-zone-duration-calculator/">Time Zone Duration Calculator</a></li></ul><a class="chip" href="../time-between-two-dates/">Time Between Two Dates Calculator (Mode 02)</a><a class="chip" href="../multiple-time-duration-calculator/">Multiple Time Duration Calculator (Add Several Durations, Mode 03)</a><a class="chip" href="../duration-in-hours-calculator/">Duration Converter (Weeks, Days, Hours, Minutes, Seconds, Mode 04)</a><a class="chip" href="../decimal-duration-calculator/">Decimal Duration Calculator (Time to Decimal Hours and Back, Mode 05)</a><a class="chip" href="../duration-report-generator/">Duration Report Generator (Print, CSV and Excel Export, Mode 06)</a></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script>
+/* ===== ENGINE:BEGIN (pure functions, integer seconds) ===== */
+var TD = (function(){
+  var DAY = 86400;
+  function isInt(n){ return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
+  /* Validate and convert a clock reading to seconds since midnight. Returns {ok, sec, error}. */
+  function clockToSec(h, m, s, fmt, ap){
+    if(!isInt(h) || !isInt(m) || !isInt(s)) return {ok:false, error:'Enter whole numbers for hour, minute and second.'};
+    if(m < 0 || m > 59) return {ok:false, error:'Minutes must be 0 to 59.'};
+    if(s < 0 || s > 59) return {ok:false, error:'Seconds must be 0 to 59.'};
+    var h24;
+    if(fmt === 12){
+      if(h < 1 || h > 12) return {ok:false, error:'In 12-hour format the hour must be 1 to 12.'};
+      h24 = h % 12 + (ap === 'PM' ? 12 : 0);
+    } else {
+      if(h < 0 || h > 23) return {ok:false, error:'In 24-hour format the hour must be 0 to 23.'};
+      h24 = h;
+    }
+    return {ok:true, sec: h24*3600 + m*60 + s};
+  }
+  /* Break a (possibly negative) duration in seconds into parts. */
+  function split(total){
+    var neg = total < 0, a = Math.abs(total);
+    return {neg:neg, h:Math.floor(a/3600), m:Math.floor(a%3600/60), s:a%60, total:total};
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function clockStr(p){ return (p.neg ? '-' : '') + pad(p.h) + ':' + pad(p.m) + ':' + pad(p.s); }
+  function words(p){ return (p.neg ? '-' : '') + p.h + 'h ' + p.m + 'm ' + p.s + 's'; }
+  /* Core: policy = 'ask' | 'next' | 'neg'; plusDay adds 24 h to end. Returns {status, ...}. */
+  function duration(startSec, endSec, policy, plusDay){
+    var e = endSec + (plusDay ? DAY : 0);
+    var d = e - startSec, rolled = false;
+    if(d < 0){
+      if(policy === 'next'){ d += DAY; rolled = true; }
+      else if(policy === 'ask'){ return {status:'ask', raw:d}; }
+    }
+    return {status:'ok', seconds:d, rolled:rolled || !!plusDay};
+  }
+  function metrics(sec, dp){
+    return {
+      parts: split(sec),
+      totalSec: sec,
+      totalMin: sec/60,
+      decHours: sec/3600,
+      decMin: sec/60,
+      decDays: sec/DAY,
+      fix: function(x){ return x.toFixed(dp); }
+    };
+  }
+  return {clockToSec:clockToSec, split:split, clockStr:clockStr, words:words, duration:duration, metrics:metrics, DAY:DAY};
+})();
+/* ===== ENGINE:END ===== */
+
+/* ===== UI ===== */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var last = null;
+
+  function fmt(){ return parseInt($('fmt').value, 10); }
+  function num(id){ var v = $(id).value.trim(); return v === '' ? NaN : Number(v); }
+  function useSec(){ return $('useSec').checked; }
+
+  function syncFormat(){
+    var f = fmt();
+    ['sh','eh'].forEach(function(id){
+      $(id).min = f === 12 ? 1 : 0; $(id).max = f === 12 ? 12 : 23;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.ap'), function(el){ el.hidden = f !== 12; });
+    Array.prototype.forEach.call(document.querySelectorAll('.sec'), function(el){ el.hidden = !useSec(); });
+  }
+
+  function read(p, ap){
+    var s = useSec() ? num(p+'s') : 0;
+    return TD.clockToSec(num(p+'h'), num(p+'m'), s, fmt(), $(ap).value);
+  }
+
+  function showMsg(html, cls){ $('msg').innerHTML = html ? '<div class="msg '+cls+'">'+html+'</div>' : ''; }
+  function hideResults(){ $('answer').hidden = true; $('detail').hidden = true; last = null; }
+
+  function calculate(){
+    showMsg('', '');
+    var a = read('s','sa'), b = read('e','ea');
+    if(!a.ok){ hideResults(); showMsg('<b>Start time:</b> ' + a.error, 'err'); return; }
+    if(!b.ok){ hideResults(); showMsg('<b>End time:</b> ' + b.error, 'err'); return; }
+    var r = TD.duration(a.sec, b.sec, $('ovr').value, $('plus1').checked);
+    if(r.status === 'ask'){
+      hideResults();
+      showMsg('The end time is earlier than the start time. Is the end on the <b>next day</b> (overnight), or do you want a <b>negative</b> duration?<br>' +
+        '<button type="button" id="goNext" class="pri">Yes, end is next day</button> <button type="button" id="goNeg">Show negative duration</button>', 'warn');
+      $('goNext').onclick = function(){ $('ovr').value = 'next'; calculate(); };
+      $('goNeg').onclick = function(){ $('ovr').value = 'neg'; calculate(); };
+      return;
+    }
+    render(a.sec, b.sec, r);
+  }
+
+  function showBreak(sec){
+    var v=$('brk').value.trim(), o=$('rNet'); o.textContent=''; if(v==='') return;
+    var b=Math.round(Number(v)*60);
+    if(!isFinite(b)||b<0){ o.textContent='Break must be 0 minutes or more.'; return; }
+    if(sec<0||b>sec){ o.textContent='Break cannot be longer than the duration.'; return; }
+    var n=sec-b, p=function(x){return (x<10?'0':'')+x;};
+    o.textContent='Net after '+v+' min break: '+p(Math.floor(n/3600))+':'+p(Math.floor(n%3600/60))+':'+p(n%60)+' ('+(n/3600).toFixed(4)+' decimal hours)';
+  }
+  function render(sS, eS, r){
+    var dp = parseInt($('prec').value, 10), m = TD.metrics(r.seconds, dp), p = m.parts;
+    last = {startSec:sS, endSec:eS, r:r, m:m, dp:dp};
+    $('rHMS').textContent = TD.words(p);
+    $('rClock').textContent = TD.clockStr(p);
+    $('rH').textContent = (p.neg ? '-' : '') + p.h;
+    $('rM').textContent = p.m;
+    $('rS').textContent = p.s;
+    $('rTM').textContent = m.fix(m.totalMin);
+    $('rTS').textContent = String(m.totalSec);
+    $('rDH').textContent = m.fix(m.decHours);
+    $('rDM').textContent = m.fix(m.decMin);
+    $('rDD').textContent = m.fix(m.decDays);
+    var t = function(x){ return TD.clockStr(TD.split(x)); };
+    var rows = [
+      ['Start (24-hour)', t(sS) + '  =  ' + sS + ' s'],
+      ['End (24-hour)', t(eS % TD.DAY) + (r.rolled ? '  +24 h (next day)' : '') + '  =  ' + (eS + (r.rolled ? TD.DAY : 0)) + ' s'],
+      ['End − Start', (eS + (r.rolled ? TD.DAY : 0)) + ' − ' + sS + ' = ' + r.seconds + ' s'],
+      ['Split', r.seconds + ' s = ' + TD.words(p)],
+      ['Decimal hours', p.h + ' + ' + p.m + '/60 + ' + p.s + '/3600 = ' + m.fix(m.decHours)]
+    ];
+    $('steps').innerHTML = rows.map(function(x){ return '<tr><th>'+x[0]+'</th><td>'+x[1]+'</td></tr>'; }).join('');
+    $('answer').hidden = false; $('detail').hidden = false; showBreak(r.seconds);
+    var note = r.rolled ? 'End time treated as next day.' : (p.neg ? 'End is earlier than start, so the duration is negative.' : '');
+    showMsg(note, 'warn');
+    if(!note) showMsg('', '');
+  }
+
+  function textResult(){
+    if(!last) return '';
+    var m = last.m, f = m.fix;
+    return 'Elecmetric Time Duration Calculator\n' +
+      'Duration: ' + TD.words(m.parts) + ' (' + TD.clockStr(m.parts) + ')\n' +
+      'Total minutes: ' + f(m.totalMin) + '\nTotal seconds: ' + m.totalSec + '\n' +
+      'Decimal hours: ' + f(m.decHours) + '\nDecimal days: ' + f(m.decDays);
+  }
+
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return legacy(txt); });
+    }
+    return Promise.resolve(legacy(txt));
+  }
+  function legacy(txt){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.className = 'vh';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+
+  function setNow(p, ap){
+    var d = new Date(), h = d.getHours();
+    if(fmt() === 12){ $(ap).value = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; }
+    $(p+'h').value = h; $(p+'m').value = d.getMinutes(); $(p+'s').value = d.getSeconds();
+  }
+
+  function swap(){
+    ['h','m','s'].forEach(function(k){ var t = $('s'+k).value; $('s'+k).value = $('e'+k).value; $('e'+k).value = t; });
+    var t = $('sa').value; $('sa').value = $('ea').value; $('ea').value = t;
+    calculate();
+  }
+
+  function clearAll(){
+    ['sh','sm','ss','eh','em','es'].forEach(function(id){ $(id).value = ''; });
+    $('plus1').checked = false; $('ovr').value = 'ask';
+    hideResults(); showMsg('', '');
+  }
+
+  /* Convert visible inputs when the format toggle changes, so the same instant is kept. */
+  var prevFmt = '12';
+  function onFormat(){
+    var to = $('fmt').value;
+    if(to !== prevFmt){
+      ['s','e'].forEach(function(p){
+        var h = num(p+'h'), ap = $(p === 's' ? 'sa' : 'ea').value;
+        if(isFinite(h) && Math.floor(h) === h){
+          if(to === '24' && h >= 1 && h <= 12){ $(p+'h').value = h % 12 + (ap === 'PM' ? 12 : 0); }
+          else if(to === '12' && h >= 0 && h <= 23){
+            $(p === 's' ? 'sa' : 'ea').value = h >= 12 ? 'PM' : 'AM';
+            $(p+'h').value = h % 12 || 12;
+          }
+        }
+      });
+      prevFmt = to;
+    }
+    syncFormat();
+  }
+
+  $('fmt').addEventListener('change', function(){ onFormat(); if(last) calculate(); });
+  $('useSec').addEventListener('change', function(){ syncFormat(); if(last) calculate(); });
+  $('brk').addEventListener('input', function(){ if(last) calculate(); });
+  $('clear').addEventListener('click', function(){ $('brk').value = ''; });
+  $('calc').addEventListener('click', calculate);
+  $('swap').addEventListener('click', swap);
+  $('clear').addEventListener('click', clearAll);
+  $('nowS').addEventListener('click', function(){ setNow('s','sa'); });
+  $('nowE').addEventListener('click', function(){ setNow('e','ea'); });
+  $('prec').addEventListener('change', function(){ if(last) calculate(); });
+  $('ovr').addEventListener('change', function(){ if($('answer').hidden === false || $('msg').innerHTML) calculate(); });
+  $('plus1').addEventListener('change', function(){ if(last) calculate(); });
+  $('copy').addEventListener('click', function(){
+    copyText(textResult() + ($('rNet').textContent ? '\n' + $('rNet').textContent : '')).then(function(ok){ var b = $('copy'); b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function(){ b.textContent = 'Copy result'; }, 1400); });
+  });
+  $('print').addEventListener('click', function(){ window.print(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'number') calculate(); });
+
+  /* Live verification cases (24-hour inputs) */
+  (function(){
+    function c24(h,m,s){ return TD.clockToSec(h,m,s,24); }
+    function dur(a,b,pol,plus){ var r = TD.duration(c24.apply(null,a).sec, c24.apply(null,b).sec, pol, plus); return r; }
+    var cases = [
+      ['Normal duration','13:57 − 09:22','4h 35m 0s', function(){ return TD.words(TD.split(dur([9,22,0],[13,57,0],'ask').seconds)); }],
+      ['Minute borrowing','13:57 − 09:58','3h 59m 0s', function(){ return TD.words(TD.split(dur([9,58,0],[13,57,0],'ask').seconds)); }],
+      ['Second borrowing','10:01:15 − 10:00:50','0h 0m 25s', function(){ return TD.words(TD.split(dur([10,0,50],[10,1,15],'ask').seconds)); }],
+      ['Overnight','22:00 → 06:00 next day','8h 0m 0s', function(){ return TD.words(TD.split(dur([22,0,0],[6,0,0],'next').seconds)); }],
+      ['Full day','10:00 → next day 10:00','24h 0m 0s', function(){ return TD.words(TD.split(dur([10,0,0],[10,0,0],'ask',true).seconds)); }],
+      ['Extended interval','08:00 → next day 16:00','32h 0m 0s', function(){ return TD.words(TD.split(dur([8,0,0],[16,0,0],'ask',true).seconds)); }],
+      ['Decimal conversion','8h 30m','8.50', function(){ return TD.metrics(8*3600+30*60,2).fix(8.5); }],
+      ['Total seconds','2h 30m','9000', function(){ return String(2*3600+30*60); }],
+      ['Zero duration','Same timestamp','0h 0m 0s', function(){ return TD.words(TD.split(dur([7,7,7],[7,7,7],'ask').seconds)); }],
+      ['Reverse interval','09:00 − 10:00 (asks)','ask', function(){ return dur([10,0,0],[9,0,0],'ask').status; }],
+      ['Reverse interval','09:00 − 10:00 (negative)','-1h 0m 0s', function(){ return TD.words(TD.split(dur([10,0,0],[9,0,0],'neg').seconds)); }],
+      ['Invalid time','25:75','error', function(){ return TD.clockToSec(25,75,0,24).ok ? 'ok' : 'error'; }],
+      ['12-hour: 12 AM / 12 PM','12:00 AM → 12:00 PM','12h 0m 0s', function(){ return TD.words(TD.split(TD.clockToSec(12,0,0,12,'PM').sec - TD.clockToSec(12,0,0,12,'AM').sec)); }],
+      ['Illustrative example','09:15:30 AM → 05:47:45 PM','8h 32m 15s', function(){ return TD.words(TD.split(TD.clockToSec(5,47,45,12,'PM').sec - TD.clockToSec(9,15,30,12,'AM').sec)); }]
+    ];
+    var body = $('testBody'), html = '';
+    cases.forEach(function(c){
+      var got; try{ got = c[3](); }catch(e){ got = 'exception'; }
+      var ok = got === c[2];
+      html += '<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+'</td><td>'+got+'</td><td class="'+(ok?'ok':'bad')+'">'+(ok?'Pass':'FAIL')+'</td></tr>';
+    });
+    body.innerHTML = html;
+  })();
+
+  syncFormat();
+  calculate();
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

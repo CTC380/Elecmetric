@@ -1,0 +1,1344 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Interlocks, Permissives and Cause-and-Effect Matrices | Elecmetric</title><meta name="description" content="Learn how interlocks, permissives and trips differ, and how to build and read cause-and-effect matrices, with Boolean logic, 2oo3 voting, response-time checks and five worked examples."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/interlocks-permissives-and-cause-and-effect-matrices.html"><meta property="og:title" content="Interlocks, Permissives and Cause-and-Effect Matrices | Elecmetric"><meta property="og:description" content="Learn how interlocks, permissives and trips differ, and how to build and read cause-and-effect matrices, with Boolean logic, 2oo3 voting, response-time checks and five worked examples."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/interlocks-permissives-and-cause-and-effect-matrices.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Interlocks, Permissives and Cause-and-Effect Matrices | Elecmetric"><meta name="twitter:description" content="Learn how interlocks, permissives and trips differ, and how to build and read cause-and-effect matrices, with Boolean logic, 2oo3 voting, response-time checks and five worked examples."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Interlocks, Permissives and Cause-and-Effect Matrices", "description": "Learn how interlocks, permissives and trips differ, and how to build and read cause-and-effect matrices, with Boolean logic, 2oo3 voting, response-time checks and five worked examples.", "dateModified": "2026-12-17", "inLanguage": "en", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/interlocks-permissives-and-cause-and-effect-matrices.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Interlocks, Permissives and Cause-and-Effect Matrices", "item": "https://elecmetric.com/technical-library/technical-articles/interlocks-permissives-and-cause-and-effect-matrices.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between an interlock and a permissive?", "acceptedAnswer": {"@type": "Answer", "text": "A permissive allows an operation only when specified conditions are satisfied, usually before starting. An interlock prevents or changes operation when a defined condition is present. A permissive can be one type of interlock function."}}, {"@type": "Question", "name": "What is a cause-and-effect matrix?", "acceptedAnswer": {"@type": "Answer", "text": "It is an engineering document that maps initiating conditions (causes) to required system responses (effects). It is used to document and verify control and protective logic."}}, {"@type": "Question", "name": "Is a cause-and-effect matrix the same as a logic diagram?", "acceptedAnswer": {"@type": "Answer", "text": "No. A C&E matrix provides a tabular mapping of causes to effects. A logic diagram or program describes how the logic is implemented, including Boolean conditions, sequence, timing and state behaviour."}}, {"@type": "Question", "name": "What does an X mark mean in a C&E matrix?", "acceptedAnswer": {"@type": "Answer", "text": "It usually indicates that the cause initiates the associated effect. The project legend must define the exact meaning, particularly where multiple symbols represent immediate, delayed, conditional or latched actions."}}, {"@type": "Question", "name": "Can one cause initiate several effects?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A high-high tank level could, depending on the design, stop a transfer pump, close an inlet valve, generate an alarm and latch a shutdown."}}, {"@type": "Question", "name": "Can several causes initiate the same effect?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A motor may be stopped by low suction pressure, high discharge pressure, motor overload or an emergency-stop command. The logic must define whether these causes are combined using OR logic or more complex conditions."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}.tl-main .panel h3.h4{padding-top:0;border-top:0;text-transform:none}h3.h4+p{margin:0 0 12px;max-width:none}.tl-main .panel h3.h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}.example h3.h4.ex{color:var(--ink);font-size:17px;margin-top:0}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Industrial Automation</p><h1>Interlocks, Permissives and Cause-and-Effect Matrices</h1><p class="lede">A practical engineering guide to interlock and permissive design, Boolean logic, cause-and-effect matrices, latching and reset, bypass control, testing and documentation.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-110</span><span class="tl-badge b-id">Automation Design</span><span class="tl-badge b-id">Diploma to advanced</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 17 Dec 2026 (Rahul Sharma).</strong><p>All Boolean logic, truth tables, worked examples, figures and cause-and-effect examples were checked. The logic shown is illustrative: real interlocks must follow the project risk assessment, the applicable standards and the equipment documentation.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. What is an interlock</a></li><li><a href="#s4">4. What is a permissive</a></li><li><a href="#s5">5. Key differences</a></li><li><a href="#s6">6. Interlock classification</a></li><li><a href="#s7">7. Control architecture</a></li><li><a href="#s8">8. Boolean logic</a></li><li><a href="#s9">9. NO, NC and healthy state</a></li><li><a href="#s10">10. Start permissives</a></li><li><a href="#s11">11. Running interlocks and trips</a></li><li><a href="#s12">12. What is a C&E matrix</a></li><li><a href="#s13">13. Reading a C&E matrix</a></li><li><a href="#s14">14. Developing a C&E matrix</a></li><li><a href="#s15">15. Example 1: start permissive</a></li><li><a href="#s16">16. Example 2: trip logic</a></li><li><a href="#s17">17. Example 3: reading a matrix</a></li><li><a href="#s18">18. Example 4: 2oo3 voting</a></li><li><a href="#s19">19. Example 5: response time</a></li><li><a href="#s20">20. Timers and validation</a></li><li><a href="#s21">21. Latching and reset</a></li><li><a href="#s22">22. Bypass and override</a></li><li><a href="#s23">23. BPCS vs SIS</a></li><li><a href="#s24">24. SIL and PL</a></li><li><a href="#s25">25. Failure states</a></li><li><a href="#s26">26. Machine interlocks</a></li><li><a href="#s27">27. Process plant interlocks</a></li><li><a href="#s28">28. PLC programming</a></li><li><a href="#s29">29. Design documents</a></li><li><a href="#s30">30. FAT</a></li><li><a href="#s31">31. SAT and commissioning</a></li><li><a href="#s32">32. Proof testing</a></li><li><a href="#s33">33. Common mistakes</a></li><li><a href="#s34">34. Design checklist</a></li><li><a href="#s35">35. FAQ</a></li><li><a href="#s36">36. Related tools</a></li><li><a href="#s37">37. Key takeaways</a></li><li><a href="#refs">References</a></li></ol></details>
+<section class="tl-panel panel" id="s0">
+<h2 class="nonum" id="key-takeaways-at-a-glance">Key takeaways</h2>
+<p>A permissive decides whether an operation may begin. An interlock stops or changes an operation when a defined condition exists. A cause-and-effect matrix records which causes produce which effects, but it does not define timing, reset or integrity.</p>
+<div class="qgrid">
+<div class="qcard"><p><strong>Permissive</strong> <span class="sym">AND</span> Every required condition must be healthy before a start is accepted.</p></div>
+<div class="qcard"><p><strong>Trip</strong> <span class="sym">OR</span> Any one defined cause can demand the protective action.</p></div>
+<div class="qcard"><p><strong>2oo3 voting</strong> <span class="sym">2 of 3</span> One channel alone does not trip. Any two channels do.</p></div>
+<div class="qcard"><p><strong>Integrity</strong> <span class="sym">SIL / PL</span> A matrix does not set it. The risk assessment does.</p></div>
+</div>
+<ul>
+<li>Example 1: with seven healthy conditions P<sub>START</sub> = 1, and one low-level condition makes it 0, so the start is inhibited.</li>
+<li>Example 5: 0.35 + 0.05 + 0.02 + 0.10 + 1.80 = 2.32 s against a 5.00 s process safety time leaves 2.68 s of margin.</li>
+<li>Latched trips need a deliberate reset, and every bypass needs authorisation, indication and a time limit.</li>
+<li>An ordinary PLC interlock is not automatically a safety instrumented function.</li>
+</ul>
+</section>
+<section class="tl-panel panel" id="s1"><h2 id="introduction">1. Introduction</h2><p>Industrial equipment rarely operates safely through a simple start and stop command. A pump may require sufficient suction pressure, an open discharge path and a healthy motor protection circuit before starting. A conveyor may need its guards closed and downstream equipment available. A compressor may need adequate lubrication pressure, cooling-water flow and acceptable vibration before it can remain in operation.</p><p>Automation systems use <strong>permissives, interlocks and protective trips</strong> to control these conditions.</p><p>A permissive determines whether an operation is allowed to begin. An interlock prevents or changes an operation when a defined condition is not satisfied. A trip initiates a predetermined response when a dangerous or unacceptable condition is detected.</p><p>A <strong>cause-and-effect matrix</strong> documents the relationship between abnormal conditions and the actions that the control or safety system must perform. It provides a structured way for process engineers, instrumentation engineers, electrical engineers, PLC programmers, commissioning teams and operators to agree on the intended response.</p><p>These concepts are related, but they are not interchangeable. A start permissive is not automatically a safety function. An ordinary PLC interlock is not automatically a Safety Instrumented Function (SIF). A completed cause-and-effect matrix does not, by itself, demonstrate a required Safety Integrity Level (SIL) or Performance Level (PL).</p><p>This article explains the engineering principles, Boolean expressions, practical design process, worked examples, documentation requirements and verification activities involved in designing these systems.</p></section>
+<section class="tl-panel panel" id="s2"><h2 id="learning-objectives">2. Learning objectives</h2><p>After studying this article, the reader should be able to:</p><ol type="1">
+<li><p>Distinguish permissives, interlocks, trips, alarms and emergency-stop functions.</p></li>
+<li><p>Explain how permissive and trip logic is represented using Boolean expressions.</p></li>
+<li><p>Develop a basic cause-and-effect matrix from defined process conditions.</p></li>
+<li><p>Interpret normally open, normally closed, healthy, fault and trip states correctly.</p></li>
+<li><p>Understand basic voting arrangements such as 1oo2 and 2oo3.</p></li>
+<li><p>Calculate an illustrative end-to-end protective response time.</p></li>
+<li><p>Identify latching, reset, bypass and override requirements.</p></li>
+<li><p>Understand the difference between a basic process control system and a safety instrumented system.</p></li>
+<li><p>Prepare an engineering specification for an interlock or C&amp;E matrix.</p></li>
+<li><p>Plan practical FAT, SAT, commissioning and proof-test activities.</p></li>
+</ol></section>
+<section class="tl-panel panel" id="s3"><h2 id="what-is-an-interlock">3. What is an interlock?</h2><p>An <strong>interlock</strong> is a control arrangement that prevents an operation, restricts equipment movement or initiates an action when one or more specified conditions exist.</p><p>Interlocks are used to prevent incorrect operating sequences, protect equipment and implement defined protective responses.</p><p>Examples include:</p><ul>
+<li><p>Preventing a pump from starting when its source tank level is too low.</p></li>
+<li><p>Preventing a motor from starting while an equipment guard is open.</p></li>
+<li><p>Stopping a conveyor when a belt misalignment switch operates.</p></li>
+<li><p>Preventing a compressor from starting when lubrication pressure is insufficient.</p></li>
+<li><p>Preventing a valve from opening unless a defined upstream or downstream condition is satisfied.</p></li>
+</ul><p>An interlock can be implemented using hardwired relays, safety relays, a standard PLC, a safety PLC, a DCS or a combination of technologies. The correct architecture depends on the function, risk assessment, required integrity and applicable design requirements.</p><h3 id="s3_1">3.1 Main characteristics</h3><p>An interlock normally has:</p><ul>
+<li><p>One or more input conditions.</p></li>
+<li><p>A defined logic relationship.</p></li>
+<li><p>One or more output actions.</p></li>
+<li><p>A specified response time, where relevant.</p></li>
+<li><p>Defined operating, reset and failure behaviour.</p></li>
+<li><p>An assigned owner and documented verification method.</p></li>
+</ul><p>An interlock should not be described only as “the PLC will stop the motor”. The engineering definition should identify exactly which input causes the stop, the state that represents a fault, the output that is operated, whether the trip latches and how the equipment is returned to service.</p></section>
+<section class="tl-panel panel" id="s4"><h2 id="what-is-a-permissive">4. What is a permissive?</h2><p>A <strong>permissive</strong> is a condition or combination of conditions that must be satisfied before an operation is allowed.</p><p>A permissive normally grants permission to start, open, close, energise or enter a sequence step. It is often evaluated before an operating command is accepted.</p><p>For example, a motor-operated pump may be allowed to start only when:</p><ul>
+<li><p>The emergency-stop circuit is healthy.</p></li>
+<li><p>Motor overload protection is healthy.</p></li>
+<li><p>The suction isolation valve is open.</p></li>
+<li><p>The source tank level is above the low-low limit.</p></li>
+<li><p>The discharge path is available.</p></li>
+<li><p>The selected operating mode allows remote starting.</p></li>
+<li><p>No previous trip remains latched.</p></li>
+</ul><p>The operator can request a start, but the control system should only accept that request when all required permissives are satisfied.</p><h3 id="s4_1">4.1 Start permissive versus run permissive</h3><p>A start permissive is checked before starting. A run permissive is monitored during operation and may be required to remain healthy.</p><p>For example:</p><div class="tw"><table class="eqt"><caption class="sr">Start permissive versus run permissive</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Condition</strong></th>
+<th scope="col"><strong>Before starting</strong></th>
+<th scope="col"><strong>During operation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Emergency-stop circuit healthy</th>
+<td>Required</td>
+<td>Continuously monitored</td>
+</tr>
+<tr>
+<th scope="row">Motor protection healthy</th>
+<td>Required</td>
+<td>Continuously monitored</td>
+</tr>
+<tr>
+<th scope="row">Source tank level adequate</th>
+<td>Required</td>
+<td>Continuously monitored</td>
+</tr>
+<tr>
+<th scope="row">Lubrication pressure adequate</th>
+<td>May be required</td>
+<td>May be continuously monitored</td>
+</tr>
+<tr>
+<th scope="row">Discharge path available</th>
+<td>Required as specified</td>
+<td>Monitored as specified</td>
+</tr>
+<tr>
+<th scope="row">Remote mode selected</th>
+<td>Required for remote start</td>
+<td>Depends on control philosophy</td>
+</tr>
+</tbody>
+</table></div><p>The same instrument can participate in both start permissive and running protection logic. The design documents should explicitly state what happens when the condition becomes false after the equipment has started.</p></section>
+<section class="tl-panel panel" id="s5"><h2 id="interlock-permissive-trip-and-alarm-key-differences">5. Interlock, permissive, trip and alarm: key differences</h2><div class="tw"><table class="eqt"><caption class="sr">Key differences</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Term</strong></th>
+<th scope="col"><strong>Main purpose</strong></th>
+<th scope="col"><strong>Typical response</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Permissive</th>
+<td>Allow an operation only when conditions are acceptable</td>
+<td>Inhibit start or sequence step</td>
+</tr>
+<tr>
+<th scope="row">Interlock</th>
+<td>Prevent or change an operation under a defined condition</td>
+<td>Block, stop, close, open or hold</td>
+</tr>
+<tr>
+<th scope="row">Protective trip</th>
+<td>Initiate a defined protective action</td>
+<td>De-energise or move equipment to its specified safe state</td>
+</tr>
+<tr>
+<th scope="row">Alarm</th>
+<td>Notify the operator of an abnormal condition</td>
+<td>Display and annunciate a message</td>
+</tr>
+<tr>
+<th scope="row">Emergency stop</th>
+<td>Provide a defined emergency stopping function</td>
+<td>Stop the relevant machinery in accordance with its safety design</td>
+</tr>
+<tr>
+<th scope="row">Override / bypass</th>
+<td>Temporarily suppress a specified function under controlled conditions</td>
+<td>Permit operation or maintenance with defined safeguards</td>
+</tr>
+</tbody>
+</table></div><p>These terms should be used consistently in the project’s control philosophy, functional design specification and operating procedures.</p><p>An alarm is not a substitute for automatic protective action where the required response time or risk reduction cannot rely on an operator.</p></section>
+<section class="tl-panel panel" id="s6"><h2 id="interlock-classification">6. Interlock classification</h2><p>Interlocks can be grouped according to their purpose and the system in which they are implemented.</p><h3 id="s6_1">6.1 Process interlocks</h3><p>These prevent the process from entering an undesirable condition.</p><p>Examples:</p><ul>
+<li><p>Inhibit a transfer pump when tank level is too low.</p></li>
+<li><p>Prevent a heater from energising when required airflow is unavailable.</p></li>
+<li><p>Prevent a valve sequence from proceeding when the previous valve has not reached its required position.</p></li>
+</ul><h3 id="s6_2">6.2 Equipment protection interlocks</h3><p>These protect motors, pumps, compressors, conveyors and other equipment.</p><p>Examples:</p><ul>
+<li><p>Stop a motor on a protection relay trip.</p></li>
+<li><p>Stop a pump on low-low suction pressure.</p></li>
+<li><p>Prevent a compressor start when the lubrication system is not ready.</p></li>
+<li><p>Stop a conveyor on a belt pull-cord operation.</p></li>
+</ul><h3 id="s6_3">6.3 Operational and sequencing interlocks</h3><p>These ensure that equipment operates in the correct order.</p><p>Examples:</p><ul>
+<li><p>Start downstream conveyor equipment before upstream feed equipment.</p></li>
+<li><p>Verify a valve’s open feedback before starting a pump.</p></li>
+<li><p>Prevent two incompatible operating modes from being selected simultaneously.</p></li>
+</ul><h3 id="s6_4">6.4 Safety-related interlocks</h3><p>These perform functions intended to reduce risk to people, the environment or assets. A safety-related function may be implemented using a safety relay, safety PLC or another appropriately designed system.</p><p>The required level of integrity must be determined through the applicable risk assessment and safety lifecycle. The word “interlock” alone does not establish that the function is safety-rated.</p></section>
+<section class="tl-panel panel" id="s7"><h2 id="basic-control-architecture">7. Basic control architecture</h2><p>A typical interlock arrangement contains a field input, a logic solver and a final output or final element.</p><figure class="fig"><pre aria-label="Interlock control architecture diagram" class="diag" role="img" style="margin:0;padding:14px 18px;overflow-x:auto;white-space:pre;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:transparent">    FIELD INPUTS
+┌───────────────────┐
+│ Pressure switch   │
+│ Level transmitter │
+│ Motor protection  │
+│ Valve feedback    │
+│ Emergency stop    │
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│ INPUT INTERFACE   │
+│ PLC / DCS /       │
+│ Safety PLC / Relay│
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│ LOGIC SOLVER      │
+│ Permissive checks │
+│ Interlock logic   │
+│ Timers and voting │
+│ Trip latch / reset│
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│ OUTPUT INTERFACE  │
+│ Relay / Contactor │
+│ Solenoid / Drive  │
+└─────────┬─────────┘
+          │
+          ▼
+    FINAL ACTION
+┌───────────────────┐
+│ Stop motor        │
+│ Move valve        │
+│ Activate alarm    │
+│ Initiate shutdown │
+└───────────────────┘</pre><figcaption>Figure 1. Basic interlock control architecture: field inputs, input interface, logic solver, output interface and final elements.</figcaption></figure><p>The diagram represents a general control arrangement. A safety function may require additional independence, diagnostics, redundancy, fault response and validation measures that are not shown.</p></section>
+<section class="tl-panel panel" id="s8"><h2 id="boolean-logic-fundamentals">8. Boolean logic fundamentals</h2><p>Interlock design commonly uses Boolean logic. Each condition is represented by a binary state, typically 1 or 0.</p><p>For a documented logic model:</p><ul>
+<li><p>1 = condition true or healthy.</p></li>
+<li><p>0 = condition false or unhealthy.</p></li>
+</ul><p>These logical values must be distinguished from the electrical state of a field contact. A normally closed contact, for example, may be used to represent a healthy circuit, but its actual electrical state depends on wiring and device design.</p><h3 id="s8_1">8.1 AND logic</h3><p>An AND operation is true only when every required input is true.</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>A</mi><mo>∧</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">Y = A \land B</annotation></semantics></math></p><div class="tw"><table class="eqt"><caption class="sr">AND logic</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>A</strong></th>
+<th scope="col"><strong>B</strong></th>
+<th scope="col"><strong>Y</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0</th>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><p>Example: A pump start may require both adequate suction level and an available discharge path.</p><h3 id="s8_2">8.2 OR logic</h3><p>An OR operation is true when at least one input is true.</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>A</mi><mo>∨</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">Y = A \vee B</annotation></semantics></math></p><div class="tw"><table class="eqt"><caption class="sr">OR logic</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>A</strong></th>
+<th scope="col"><strong>B</strong></th>
+<th scope="col"><strong>Y</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0</th>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><p>Example: A pump trip demand may be generated by low-low suction pressure OR motor overload.</p><h3 id="s8_3">8.3 NOT logic</h3><p>A NOT operation reverses the input state.</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mover><mi>A</mi><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">Y = \overline{A}</annotation></semantics></math></p><div class="tw"><table class="eqt"><caption class="sr">NOT logic</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>A</strong></th>
+<th scope="col"><strong>Y</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0</th>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>0</td>
+</tr>
+</tbody>
+</table></div><p>Example: A start command can be inhibited when a trip is latched.</p><h3 id="s8_4">8.4 Combined logic</h3><p>Practical logic combines AND, OR and NOT operations.</p><p>For example:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>O</mi><mi>K</mi></mrow></msub><mo>∧</mo><msub><mi>M</mi><mrow><mi>O</mi><mi>K</mi></mrow></msub><mo>∧</mo><msub><mi>L</mi><mrow><mi>O</mi><mi>K</mi></mrow></msub><mo>∧</mo><msub><mi>V</mi><mrow><mi>O</mi><mi>P</mi><mi>E</mi><mi>N</mi></mrow></msub><mo>∧</mo><msub><mi>R</mi><mrow><mi>M</mi><mi>O</mi><mi>D</mi><mi>E</mi></mrow></msub><mo>∧</mo><mover><msub><mi>T</mi><mrow><mi>L</mi><mi>A</mi><mi>T</mi><mi>C</mi><mi>H</mi></mrow></msub><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">P_{START} = E_{OK} \land M_{OK} \land L_{OK} \land V_{OPEN} \land R_{MODE} \land \overline{T_{LATCH}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub><annotation encoding="application/x-tex">P_{START}</annotation></semantics></math> = start permissive.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>O</mi><mi>K</mi></mrow></msub><annotation encoding="application/x-tex">E_{OK}</annotation></semantics></math> = emergency-stop circuit healthy.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>O</mi><mi>K</mi></mrow></msub><annotation encoding="application/x-tex">M_{OK}</annotation></semantics></math> = motor protection healthy.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>O</mi><mi>K</mi></mrow></msub><annotation encoding="application/x-tex">L_{OK}</annotation></semantics></math> = source level acceptable.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>O</mi><mi>P</mi><mi>E</mi><mi>N</mi></mrow></msub><annotation encoding="application/x-tex">V_{OPEN}</annotation></semantics></math> = required valve open feedback confirmed.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>M</mi><mi>O</mi><mi>D</mi><mi>E</mi></mrow></msub><annotation encoding="application/x-tex">R_{MODE}</annotation></semantics></math> = remote operating mode selected.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>L</mi><mi>A</mi><mi>T</mi><mi>C</mi><mi>H</mi></mrow></msub><annotation encoding="application/x-tex">T_{LATCH}</annotation></semantics></math> = trip latch active.</p></li>
+</ul><p>This equation represents one illustrative operating philosophy. The project design must define whether each input is required for starting, running or both.</p>
+<figure class="fig"><svg aria-label="Basic AND, OR and NOT logic gates" role="img" viewBox="0 0 540 195" xmlns="http://www.w3.org/2000/svg"><title>Basic AND, OR and NOT logic gates</title><desc>Standard symbols for AND, OR and NOT gates with their one-line meanings.</desc><path class="wire" d="M10.0 65.0L40.0 65.0" style=";fill:none"></path><path class="wire" d="M10.0 95.0L40.0 95.0" style=";fill:none"></path><path class="part bg" d="M40 50H78A30 30 0 0 1 78 110H40Z"></path><path class="wire" d="M108.0 80.0L138.0 80.0" style=";fill:none"></path><text class="lbl s" text-anchor="middle" x="24.0" y="59.0">A</text><text class="lbl s" text-anchor="middle" x="24.0" y="89.0">B</text><text class="lbl b" text-anchor="middle" x="90.0" y="140.0">AND</text><text class="lbl s" text-anchor="middle" x="90.0" y="160.0">output 1 only if</text><text class="lbl s" text-anchor="middle" x="90.0" y="176.0">all inputs are 1</text><text class="lbl s" text-anchor="start" x="146.0" y="84.0">Y</text><path class="wire" d="M190.0 65.0L222.0 65.0" style=";fill:none"></path><path class="wire" d="M190.0 95.0L222.0 95.0" style=";fill:none"></path><path class="part bg" d="M210 50Q235 80 210 110Q260 110 290 80Q260 50 210 50Z"></path><path class="wire" d="M290.0 80.0L320.0 80.0" style=";fill:none"></path><text class="lbl b" text-anchor="middle" x="250.0" y="140.0">OR</text><text class="lbl s" text-anchor="middle" x="250.0" y="160.0">output 1 if</text><text class="lbl s" text-anchor="middle" x="250.0" y="176.0">any input is 1</text><path class="wire" d="M375.0 80.0L400.0 80.0" style=";fill:none"></path><path class="part bg" d="M400 50L400 110L455 80Z"></path><circle class="part bg" cx="461" cy="80" r="6"></circle><path class="wire" d="M467.0 80.0L500.0 80.0" style=";fill:none"></path><text class="lbl b" text-anchor="middle" x="440.0" y="140.0">NOT</text><text class="lbl s" text-anchor="middle" x="440.0" y="160.0">output is the</text><text class="lbl s" text-anchor="middle" x="440.0" y="176.0">inverse of input</text></svg><figcaption>Figure 2. The three basic logic gates (Section 8): AND requires every input to be true, OR requires at least one, and NOT inverts its input. Start permissives are usually AND logic, while trip demands from several causes are usually OR logic.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s9"><h2 id="normally-open-normally-closed-and-healthy-state-definitions">9. Normally open, normally closed and healthy-state definitions</h2><p>A common design and commissioning error is to confuse the physical contact state with the logical state used by the controller.</p><p><strong>Normally open (NO)</strong> and <strong>normally closed (NC)</strong> describe the contact condition in the device’s defined normal, unactuated state. They do not automatically mean that the PLC should interpret the signal as healthy or unhealthy.</p><p>An input specification should identify:</p><ol type="1">
+<li><p>Device normal condition.</p></li>
+<li><p>Contact arrangement or output type.</p></li>
+<li><p>Electrical signal when the field condition is healthy.</p></li>
+<li><p>Electrical signal when the field condition is abnormal.</p></li>
+<li><p>PLC or safety logic interpretation.</p></li>
+<li><p>Behaviour on broken wire, short circuit and loss of power, where relevant.</p></li>
+</ol><p>For example, a de-energise-to-trip circuit may use a closed healthy circuit and detect an open circuit as a fault. This can help detect certain wiring failures, but it does not eliminate every possible fault or prove that the complete function is safe.</p><p>Use explicit labels such as MOTOR_PROTECTION_OK rather than ambiguous labels such as MOTOR_TRIP_INPUT when the tag represents a healthy-state signal. The signal convention must be documented consistently.</p></section>
+<section class="tl-panel panel" id="s10"><h2 id="start-permissive-design">10. Start permissive design</h2><p>A start permissive is developed by listing all conditions that must be satisfied before accepting an operating command.</p><p>Consider a fictional transfer pump P-101.</p><div class="tw"><table class="eqt"><caption class="sr">Start permissives</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Input</strong></th>
+<th scope="col"><strong>Description</strong></th>
+<th scope="col"><strong>Required state</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">ESD_OK</th>
+<td>Emergency-stop circuit healthy</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">OL_OK</th>
+<td>Motor overload protection healthy</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">LSL_OK</th>
+<td>Source level above low-low limit</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">XV101_OPEN</th>
+<td>Suction isolation valve open feedback</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">PATH_OK</th>
+<td>Discharge path available</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">REMOTE</th>
+<td>Remote mode selected</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">TRIP_RESET</th>
+<td>No active trip latch</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><p>The start permissive becomes:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub><mo>=</mo><mtext mathvariant="normal">ESD_OK</mtext><mo>∧</mo><mtext mathvariant="normal">OL_OK</mtext><mo>∧</mo><mtext mathvariant="normal">LSL_OK</mtext><mo>∧</mo><mtext mathvariant="normal">XV101_OPEN</mtext><mo>∧</mo><mtext mathvariant="normal">PATH_OK</mtext><mo>∧</mo><mtext mathvariant="normal">REMOTE</mtext><mo>∧</mo><mtext mathvariant="normal">TRIP_RESET</mtext></mrow><annotation encoding="application/x-tex">P_{START} = \text{ESD\_OK} \land \text{OL\_OK} \land \text{LSL\_OK} \land \text{XV101\_OPEN} \land \text{PATH\_OK} \land \text{REMOTE} \land \text{TRIP\_RESET}</annotation></semantics></math></p><p>The motor start command is accepted only when the start request and all required permissives are true:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><msub><mi>T</mi><mrow><mi>A</mi><mi>C</mi><mi>C</mi><mi>E</mi><mi>P</mi><mi>T</mi><mi>E</mi><mi>D</mi></mrow></msub><mo>=</mo><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><msub><mi>T</mi><mrow><mi>R</mi><mi>E</mi><mi>Q</mi><mi>U</mi><mi>E</mi><mi>S</mi><mi>T</mi></mrow></msub><mo>∧</mo><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub></mrow><annotation encoding="application/x-tex">START_{ACCEPTED} = START_{REQUEST} \land P_{START}</annotation></semantics></math></p><p>A start request should not be treated as an automatic restart command after a permissive returns. Restart philosophy must be deliberately specified.</p>
+<figure class="fig"><svg aria-label="Pump P-101 start permissive logic" role="img" viewBox="0 0 560 235" xmlns="http://www.w3.org/2000/svg"><title>Pump P-101 start permissive logic</title><desc>Seven permissive inputs feeding an AND block to give P_START, which is combined with the start request to accept the start.</desc><text class="lbl s" text-anchor="end" x="176" y="46">ESD_OK</text><path class="wire" d="M182.0 42.0L230.0 42.0" style=";fill:none"></path><text class="lbl s" text-anchor="end" x="176" y="73">OL_OK</text><path class="wire" d="M182.0 69.0L230.0 69.0" style=";fill:none"></path><text class="lbl s" text-anchor="end" x="176" y="100">LSL_OK</text><path class="wire" d="M182.0 96.0L230.0 96.0" style=";fill:none"></path><text class="lbl s" text-anchor="end" x="176" y="127">XV101_OPEN</text><path class="wire" d="M182.0 123.0L230.0 123.0" style=";fill:none"></path><text class="lbl s" text-anchor="end" x="176" y="154">PATH_OK</text><path class="wire" d="M182.0 150.0L230.0 150.0" style=";fill:none"></path><text class="lbl s" text-anchor="end" x="176" y="181">REMOTE</text><path class="wire" d="M182.0 177.0L230.0 177.0" style=";fill:none"></path><text class="lbl s" text-anchor="end" x="176" y="208">TRIP_RESET</text><path class="wire" d="M182.0 204.0L230.0 204.0" style=";fill:none"></path><rect class="part bg" x="230" y="25" width="60" height="196" rx="3"></rect><text class="lbl b" text-anchor="middle" x="260.0" y="128.0">&amp;</text><path class="wire" d="M290.0 123.0L380.0 123.0" style=";fill:none"></path><text class="lbl s" text-anchor="middle" x="335" y="113">P_START</text><rect class="part bg" x="380" y="100" width="50" height="70" rx="3"></rect><text class="lbl b" text-anchor="middle" x="405.0" y="140.0">&amp;</text><path class="wire" d="M376.0 157.0L380.0 157.0" style=";fill:none"></path><text class="lbl s" text-anchor="end" x="370" y="153">START_</text><text class="lbl s" text-anchor="end" x="370" y="167">REQUEST</text><path class="wire" d="M430.0 135.0L470.0 135.0" style=";fill:none"></path><text class="lbl s" text-anchor="start" x="476" y="128">START_</text><text class="lbl s" text-anchor="start" x="476" y="144">ACCEPTED</text></svg><figcaption>Figure 3. Start permissive for the fictional pump P-101 (Section 10): all seven conditions must be 1 to give P_START, and the start is accepted only when P_START and the start request are both true. A permissive returning to 1 does not restart the pump by itself.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s11"><h2 id="running-interlocks-and-protective-trips">11. Running interlocks and protective trips</h2><p>Running interlocks are monitored while equipment is operating. If a required condition becomes unacceptable, the control system may stop the equipment or initiate another defined response.</p><p>For P-101, illustrative trip demands could be:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>D</mi><mi>E</mi><mi>M</mi><mi>A</mi><mi>N</mi><mi>D</mi></mrow></msub><mo>=</mo><mtext mathvariant="normal">LSLL</mtext><mo>∨</mo><mtext mathvariant="normal">PSHH</mtext><mo>∨</mo><mtext mathvariant="normal">MOTOR_FAULT</mtext></mrow><annotation encoding="application/x-tex">T_{DEMAND} = \text{LSLL} \vee \text{PSHH} \vee \text{MOTOR\_FAULT}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p>(LSLL) = source tank low-low level detected.</p></li>
+<li><p>(PSHH) = discharge pressure high-high detected.</p></li>
+<li><p>(MOTOR_FAULT) = motor protection fault.</p></li>
+</ul><p>The exact trip actions depend on the process and equipment. For example, a pump’s discharge pressure high-high event may require a motor trip, but whether an isolation valve should also close must be established by the hydraulic and process design. Closing a valve in the wrong sequence can create an additional hazard or equipment problem.</p><p>The interlock specification should identify whether a condition:</p><ul>
+<li><p>Blocks starting only.</p></li>
+<li><p>Stops equipment after it is running.</p></li>
+<li><p>Initiates a sequence.</p></li>
+<li><p>Generates an alarm only.</p></li>
+<li><p>Latches until manual reset.</p></li>
+<li><p>Clears automatically when the abnormal condition disappears.</p></li>
+</ul></section>
+<section class="tl-panel panel" id="s12"><h2 id="what-is-a-cause-and-effect-matrix">12. What is a cause-and-effect matrix?</h2><p>A <strong>cause-and-effect matrix</strong> is a structured engineering document that maps defined input conditions (causes) to required system responses (effects).</p><p>Causes are commonly listed as rows and effects as columns. A marked intersection indicates that a particular cause initiates the corresponding effect.</p><p>A simplified matrix might look like this:</p><div class="tw"><table class="eqt"><caption class="sr">What is a C&amp;E matrix</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Cause</strong></th>
+<th scope="col"><strong>Stop pump</strong></th>
+<th scope="col"><strong>Close inlet valve</strong></th>
+<th scope="col"><strong>HMI alarm</strong></th>
+<th scope="col"><strong>Latch trip</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Tank high-high level</th>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">Tank low-low level</th>
+<td>X</td>
+<td>–</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">Motor overload</th>
+<td>X</td>
+<td>–</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">Discharge pressure high-high</th>
+<td>X</td>
+<td>–</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">Local emergency stop</th>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+</tbody>
+</table></div><p>This is an illustrative example, not an approved shutdown philosophy. A real project must define the instrument tags, trip settings, action sequence, timing, reset conditions, bypass rules and failure response.</p><h3 id="s12_1">12.1 Why a C&amp;E matrix is important</h3><p>A C&amp;E matrix can help teams:</p><ul>
+<li><p>Identify which conditions initiate each action.</p></li>
+<li><p>Compare the required response with the programmed logic.</p></li>
+<li><p>Detect omitted or inconsistent actions.</p></li>
+<li><p>Support design reviews and HAZOP/LOPA action close-out.</p></li>
+<li><p>Prepare PLC/DCS logic requirements.</p></li>
+<li><p>Plan FAT, SAT and functional testing.</p></li>
+<li><p>Establish traceability between requirements and test records.</p></li>
+<li><p>Communicate operating responses to commissioning and plant personnel.</p></li>
+</ul><p>It is a requirements and verification aid. It is not a replacement for the logic narrative, safety requirements specification, detailed logic diagrams, risk assessment or validated software.</p></section>
+<section class="tl-panel panel" id="s13"><h2 id="how-to-read-a-cause-and-effect-matrix">13. How to read a cause-and-effect matrix</h2><p>A reader should interpret a C&amp;E matrix in a controlled sequence.</p><p><strong>Step 1 — Read the cause definition.</strong> Identify the instrument or event, tag number, description and abnormal condition.</p><p><strong>Step 2 — Check the trigger criterion.</strong> Confirm the setpoint, state, direction, timer, voting arrangement or operator action that makes the cause true.</p><p><strong>Step 3 — Identify the effect.</strong> Move across the same row to determine the action required for each output.</p><p><strong>Step 4 — Read the matrix legend.</strong> An X may mean immediate action, while another symbol may represent a timed, delayed or conditional action. Never assume the legend.</p><p><strong>Step 5 — Review the logic notes.</strong> Check whether the effect is latched, whether a manual reset is required, and whether a sequence or priority rule applies.</p><p><strong>Step 6 — Check the associated documents.</strong> Verify the logic narrative, I/O list, instrument index, setpoint schedule, equipment data and safety requirements specification where applicable.</p><p>A matrix should not be interpreted from its symbols alone. Its notation and operating assumptions must be clear.</p></section>
+<section class="tl-panel panel" id="s14"><h2 id="developing-a-c-e-matrix-step-by-step">14. Developing a C&amp;E matrix step by step</h2><h3 id="s14-step1" class="h4">Step 1 — Establish the design basis</h3><p>Identify the equipment, process boundaries, operating modes and hazards covered by the matrix.</p><p>Collect the relevant:</p><ul>
+<li><p>Process flow diagrams and P&amp;IDs.</p></li>
+<li><p>Equipment and instrument data sheets.</p></li>
+<li><p>Control philosophy.</p></li>
+<li><p>Operating procedures.</p></li>
+<li><p>Hazard and risk assessment results.</p></li>
+<li><p>Functional and safety requirements.</p></li>
+<li><p>Applicable statutory and project requirements.</p></li>
+</ul><h3 id="s14-step2" class="h4">Step 2 — Identify the causes</h3><p>Prepare a cause register. Each cause should have a unique reference and a clear definition.</p><div class="tw"><table class="eqt"><caption class="sr">Developing a C&amp;E matrix</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Cause ID</strong></th>
+<th scope="col"><strong>Example tag</strong></th>
+<th scope="col"><strong>Cause description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">C-01</th>
+<td>LSHH-101</td>
+<td>Source tank high-high level</td>
+</tr>
+<tr>
+<th scope="row">C-02</th>
+<td>LSLL-101</td>
+<td>Source tank low-low level</td>
+</tr>
+<tr>
+<th scope="row">C-03</th>
+<td>PSL-102</td>
+<td>Low suction pressure</td>
+</tr>
+<tr>
+<th scope="row">C-04</th>
+<td>PSHH-103</td>
+<td>High-high discharge pressure</td>
+</tr>
+<tr>
+<th scope="row">C-05</th>
+<td>F-TRIP-101</td>
+<td>Motor protection trip</td>
+</tr>
+<tr>
+<th scope="row">C-06</th>
+<td>ES-101</td>
+<td>Local emergency stop</td>
+</tr>
+</tbody>
+</table></div><p>Use the actual instrument tag and the actual trigger state. Do not leave terms such as “pressure abnormal” or “motor fault” undefined.</p><h3 id="s14-step3" class="h4">Step 3 — Identify the effects</h3><p>List every required output action.</p><p>Typical effects include:</p><ul>
+<li><p>Motor stop.</p></li>
+<li><p>Valve close or open.</p></li>
+<li><p>Drive inhibit.</p></li>
+<li><p>Pump trip.</p></li>
+<li><p>Alarm annunciation.</p></li>
+<li><p>Sequence hold.</p></li>
+<li><p>Fuel or material feed isolation.</p></li>
+<li><p>Shutdown request to another system.</p></li>
+<li><p>Trip latch.</p></li>
+<li><p>Operator indication.</p></li>
+</ul><p>Do not add an action just because it appears common in other projects. Every action needs a documented design reason.</p><h3 id="s14-step4" class="h4">Step 4 — Define trigger logic</h3><p>Identify whether the cause is activated by a single input, combined inputs, voting, a timer, a sequence state or an operator action.</p><p>For example, a high-high pressure trip might be:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mtext mathvariant="normal">PT101</mtext><mo>≥</mo><msub><mi>P</mi><mrow><mi>H</mi><mi>H</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{1} = \text{PT101} \geq P_{HH}</annotation></semantics></math></p><p>A two-out-of-three arrangement needs a separate voting expression and clear treatment of channel faults.</p><h3 id="s14-step5" class="h4">Step 5 — Populate the matrix</h3><p>Mark each cause-effect relationship using the approved legend.</p><p>For every marked cell, confirm that the effect is required and that its action is unambiguous. For unmarked cells, confirm that the absence of action is intentional rather than an omission.</p><h3 id="s14-step6" class="h4">Step 6 — Define timing and sequencing</h3><p>Specify any:</p><ul>
+<li><p>On-delay or off-delay.</p></li>
+<li><p>Debounce or signal validation.</p></li>
+<li><p>Start sequence delay.</p></li>
+<li><p>Valve travel time.</p></li>
+<li><p>Motor stop response.</p></li>
+<li><p>Reset delay.</p></li>
+<li><p>Inhibit period.</p></li>
+</ul><p>Do not introduce a delay into a protective trip solely to prevent nuisance trips. Any delay must be justified against the hazard response time and the relevant safety requirements.</p><h3 id="s14-step7" class="h4">Step 7 — Define latching and reset</h3><p>Specify whether a cause clears automatically, whether the trip remains latched and what conditions must be satisfied before reset.</p><p>Reset must not create an unintended start. A reset should normally restore readiness, while a separate valid start command initiates operation.</p><h3 id="s14-step8" class="h4">Step 8 — Review bypasses and overrides</h3><p>Define who can apply a bypass, what indication is required, how long it can remain active, what compensating measures are needed and how it is removed.</p><h3 id="s14-step9" class="h4">Step 9 — Verify against the source requirements</h3><p>Cross-check the matrix against the risk assessment, design basis, P&amp;IDs, control philosophy and safety requirements specification. Record unresolved differences instead of silently changing the logic.</p><h3 id="s14-step10" class="h4">Step 10 — Control the revision</h3><p>Assign a document number, revision, date, preparer, checker, approver and change description. Logic, matrix and test procedure revisions must remain aligned.</p></section>
+<section class="tl-panel panel" id="s15"><h2 id="worked-example-1-pump-start-permissive-calculation">15. Worked example 1: Pump start permissive calculation</h2><div class="example"><p>A fictional water transfer pump P-101 has seven required start conditions. Each condition is represented by 1 when healthy and 0 when not healthy.</p><div class="tw"><table class="eqt"><caption class="sr">Example 1: start permissive</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Input</strong></th>
+<th scope="col"><strong>Condition</strong></th>
+<th scope="col"><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">ESD_OK</th>
+<td>Emergency-stop circuit healthy</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">OL_OK</th>
+<td>Motor overload protection healthy</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">LEVEL_OK</th>
+<td>Source tank level acceptable</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">SUCTION_OPEN</th>
+<td>Suction valve open feedback</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">DISCHARGE_OK</th>
+<td>Discharge path available</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">REMOTE_MODE</th>
+<td>Remote mode selected</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">TRIP_CLEAR</th>
+<td>No active trip latch</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><p>The permissive equation is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P_{START} = 1 \land 1 \land 1 \land 1 \land 1 \land 1 \land 1</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{START} = 1}</annotation></semantics></math></p><p>The start permissive is satisfied. If the operator issues a valid start request, the control system may accept it, subject to all other specified conditions.</p><p>Now assume the source tank level falls below its required start limit:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">LEVEL_OK</mtext><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\text{LEVEL\_OK} = 0</annotation></semantics></math></p><p>Then:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>0</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn><mo>∧</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P_{START} = 1 \land 1 \land 0 \land 1 \land 1 \land 1 \land 1</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>T</mi><mi>A</mi><mi>R</mi><mi>T</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{START} = 0}</annotation></semantics></math></p><div class="callout"><p><strong>Result:</strong> The start request must be inhibited. The HMI should identify the failed permissive, for example, P-101 START INHIBITED – SOURCE LEVEL LOW.</p></div><p>The indication should identify the actual blocking condition rather than displaying only a generic “Start failed” message.</p></div></section>
+<section class="tl-panel panel" id="s16"><h2 id="worked-example-2-pump-trip-logic">16. Worked example 2: Pump trip logic</h2><div class="example"><p>Assume P-101 has three independent trip causes for this simplified logic example:</p><ul>
+<li><p><em>A</em>: source tank low-low level.</p></li>
+<li><p><em>B</em>: discharge pressure high-high.</p></li>
+<li><p><em>C</em>: motor protection fault.</p></li>
+</ul><p>The trip demand is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><mo>∨</mo><mi>B</mi><mo>∨</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">T = A \vee B \vee C</annotation></semantics></math></p><p>Consider the following conditions:</p><div class="tw"><table class="eqt"><caption class="sr">Example 2: trip logic</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>A</strong></th>
+<th scope="col"><strong>B</strong></th>
+<th scope="col"><strong>C</strong></th>
+<th scope="col"><strong>Trip demand</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><p>When none of the trip causes is active, the trip demand is 0.</p><p>When any one or more trip causes are active, the trip demand becomes 1.</p><div class="callout"><p><strong>Engineering result:</strong> The motor stop command is generated when at least one defined trip cause is active. The project must still specify the output architecture, trip latching, reset behaviour, failure state and required response time.</p></div></div></section>
+<section class="tl-panel panel" id="s17"><h2 id="worked-example-3-reading-a-c-e-matrix">17. Worked example 3: Reading a C&amp;E matrix</h2><div class="example"><p>Consider this illustrative matrix for a transfer-pump skid.</p><p><strong>Legend:</strong> X = action initiated; – = no direct action specified in this example.</p><div class="tw"><table class="eqt"><caption class="sr">Example 3: reading a matrix</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Cause</strong></th>
+<th scope="col"><strong>Stop P-101</strong></th>
+<th scope="col"><strong>Close inlet XV-101</strong></th>
+<th scope="col"><strong>HMI alarm</strong></th>
+<th scope="col"><strong>Latch shutdown</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">C-01 Tank high-high level</th>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">C-02 Tank low-low level</th>
+<td>X</td>
+<td>–</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">C-03 Motor overload</th>
+<td>X</td>
+<td>–</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">C-04 Discharge pressure high-high</th>
+<td>X</td>
+<td>–</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<th scope="row">C-05 Local emergency stop</th>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+</tbody>
+</table></div><div class="callout"><p><strong>Interpretation:</strong></p></div><ul>
+<li><p>C-01 stops the transfer pump, closes the specified inlet valve, generates an HMI alarm and latches the shutdown.</p></li>
+<li><p>C-02 stops the pump and generates an alarm. It does not directly command inlet valve closure in this example.</p></li>
+<li><p>C-03 stops the pump and generates a motor fault alarm.</p></li>
+<li><p>C-04 stops the pump and generates a high discharge pressure alarm.</p></li>
+<li><p>C-05 initiates the defined emergency-stop response and indicates the event.</p></li>
+</ul><p>This matrix does not define valve travel time, motor contactor response, reset conditions, feedback monitoring or the detailed sequence between actions. These requirements must be specified separately.</p><p>A real design review should ask whether the source tank high-high level should also stop an upstream transfer source, whether the inlet valve’s fail position is suitable, and whether the emergency-stop action is implemented by an appropriately designed safety function.</p></div></section>
+<section class="tl-panel panel" id="s18"><h2 id="worked-example-4-two-out-of-three-voting-logic">18. Worked example 4: Two-out-of-three voting logic</h2><div class="example"><p>Some applications use multiple measurement channels to reduce the effect of a single channel fault or spurious signal.</p><p>A <strong>two-out-of-three (2oo3)</strong> voting arrangement generates a trip when at least two of three channels indicate the trip condition.</p><p>Let:</p><ul>
+<li><p><em>A</em> = transmitter A indicates high-high pressure.</p></li>
+<li><p><em>B</em> = transmitter B indicates high-high pressure.</p></li>
+<li><p><em>C</em> = transmitter C indicates high-high pressure.</p></li>
+</ul><p>The Boolean equation is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mn>2</mn><mi>o</mi><mi>o</mi><mn>3</mn></mrow></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>A</mi><mo>∧</mo><mi>B</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∨</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>B</mi><mo>∧</mo><mi>C</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∨</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>A</mi><mo>∧</mo><mi>C</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_{2oo3} = (A \land B) \vee (B \land C) \vee (A \land C)</annotation></semantics></math></p><div class="tw"><table class="eqt"><caption class="sr">Example 4: 2oo3 voting</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>A</strong></th>
+<th scope="col"><strong>B</strong></th>
+<th scope="col"><strong>C</strong></th>
+<th scope="col"><strong>2oo3 trip</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">0</th>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><div class="callout"><p><strong>Interpretation:</strong> One channel alone does not initiate the 2oo3 trip, but any two channels indicating the trip condition do.</p></div><p>Voting is not a substitute for a reliability assessment. Channel independence, common-cause failures, diagnostics, sensor location, maintenance practices, proof-test coverage and the logic solver architecture all affect the achieved safety performance. A faulty channel must also be handled according to the approved safety requirements; it must not simply be ignored without evaluating the resulting degraded mode.</p></div>
+<figure class="fig"><svg aria-label="Two-out-of-three voting logic" role="img" viewBox="0 0 560 235" xmlns="http://www.w3.org/2000/svg"><title>Two-out-of-three voting logic</title><desc>Three channels combined in pairs by AND gates and then an OR gate to produce a 2oo3 trip.</desc><text class="lbl b" text-anchor="end" x="60.0" y="51.0">A</text><path class="wire" d="M65.0 47.0L110.0 47.0" style=";fill:none"></path><text class="lbl b" text-anchor="end" x="60.0" y="67.0">B</text><path class="wire" d="M65.0 63.0L130.0 63.0" style=";fill:none"></path><text class="lbl b" text-anchor="end" x="60.0" y="132.0">C</text><path class="wire" d="M65.0 128.0L150.0 128.0" style=";fill:none"></path><path class="wire" d="M110.0 47.0L110.0 177.0" style=";fill:none"></path><path class="wire" d="M130.0 63.0L130.0 112.0" style=";fill:none"></path><path class="wire" d="M150.0 128.0L150.0 193.0" style=";fill:none"></path><circle class="fill-ink" cx="130" cy="63" r="3.5"></circle><circle class="fill-ink" cx="130" cy="112" r="3.5"></circle><circle class="fill-ink" cx="150" cy="128" r="3.5"></circle><circle class="fill-ink" cx="150" cy="193" r="3.5"></circle><circle class="fill-ink" cx="110" cy="177" r="3.5"></circle><path class="wire" d="M110.0 47.0L180.0 47.0" style=";fill:none"></path><path class="wire" d="M130.0 63.0L180.0 63.0" style=";fill:none"></path><rect class="part bg" x="180" y="35" width="50" height="40" rx="3"></rect><text class="lbl s" text-anchor="middle" x="205.0" y="59.0">A∧B</text><path class="wire" d="M130.0 112.0L180.0 112.0" style=";fill:none"></path><path class="wire" d="M150.0 128.0L180.0 128.0" style=";fill:none"></path><rect class="part bg" x="180" y="100" width="50" height="40" rx="3"></rect><text class="lbl s" text-anchor="middle" x="205.0" y="124.0">B∧C</text><path class="wire" d="M110.0 177.0L180.0 177.0" style=";fill:none"></path><path class="wire" d="M150.0 193.0L180.0 193.0" style=";fill:none"></path><rect class="part bg" x="180" y="165" width="50" height="40" rx="3"></rect><text class="lbl s" text-anchor="middle" x="205.0" y="189.0">A∧C</text><path class="wire" d="M230.0 55.0L265.0 55.0" style=";fill:none"></path><path class="wire" d="M265.0 55.0L265.0 100.0" style=";fill:none"></path><path class="wire" d="M265.0 100.0L300.0 100.0" style=";fill:none"></path><path class="wire" d="M230.0 120.0L300.0 120.0" style=";fill:none"></path><path class="wire" d="M230.0 185.0L265.0 185.0" style=";fill:none"></path><path class="wire" d="M265.0 185.0L265.0 140.0" style=";fill:none"></path><path class="wire" d="M265.0 140.0L300.0 140.0" style=";fill:none"></path><rect class="part bg" x="300" y="80" width="50" height="80" rx="3"></rect><text class="lbl b" text-anchor="middle" x="325.0" y="125.0">≥1</text><path class="wire" d="M350.0 120.0L400.0 120.0" style=";fill:none"></path><text class="lbl s" text-anchor="start" x="406.0" y="116.0">2oo3</text><text class="lbl s" text-anchor="start" x="406.0" y="132.0">trip</text><text class="lbl s" text-anchor="middle" x="280.0" y="222.0">Trip when any two of the three channels show the trip condition</text></svg><figcaption>Figure 4. 2oo3 voting (Section 18): T = (A∧B) ∨ (B∧C) ∨ (A∧C). One channel alone cannot trip, and any two channels can. The figure shows the Boolean logic only; independence, common-cause failure and diagnostics still need separate assessment.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s19"><h2 id="worked-example-5-protective-response-time">19. Worked example 5: Protective response time</h2><div class="example"><p>The time between detection of a dangerous condition and completion of the required final action is an important design consideration.</p><p>An illustrative response-time model is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>l</mi><mi>o</mi><mi>g</mi><mi>i</mi><mi>c</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>f</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_{total} = t_{sensor} + t_{input} + t_{logic} + t_{output} + t_{final}</annotation></semantics></math></p><p>Assume the following example values:</p><div class="tw"><table class="eqt"><caption class="sr">Example 5: response time</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Element</strong></th>
+<th scope="col"><strong>Response time</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Sensor response</th>
+<td>0.35 s</td>
+</tr>
+<tr>
+<th scope="row">Input interface</th>
+<td>0.05 s</td>
+</tr>
+<tr>
+<th scope="row">Logic solver</th>
+<td>0.02 s</td>
+</tr>
+<tr>
+<th scope="row">Output interface</th>
+<td>0.10 s</td>
+</tr>
+<tr>
+<th scope="row">Final element movement</th>
+<td>1.80 s</td>
+</tr>
+</tbody>
+</table></div><p>Therefore:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>0.35</mn><mo>+</mo><mn>0.05</mn><mo>+</mo><mn>0.02</mn><mo>+</mo><mn>0.10</mn><mo>+</mo><mn>1.80</mn></mrow><annotation encoding="application/x-tex">t_{total} = 0.35 + 0.05 + 0.02 + 0.10 + 1.80</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>t</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>2.32</mn><mspace width="0.222em"></mspace><mi>s</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{t_{total} = 2.32\ s}</annotation></semantics></math></p><p>Assume a hypothetical process safety time of 5.00 s:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>5.00</mn><mo>−</mo><mn>2.32</mn></mrow><annotation encoding="application/x-tex">t_{margin} = 5.00 - 2.32</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>t</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>2.68</mn><mspace width="0.222em"></mspace><mi>s</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{t_{margin} = 2.68\ s}</annotation></semantics></math></p><p>The calculated response time is below the assumed process safety time. This is an initial engineering check, not proof that the function is safe or that the design is compliant.</p><p>The assessment must use appropriate worst-case response times, operating and environmental conditions, sensor filtering, logic execution, communications, actuator behaviour and uncertainty. The process safety time must be established for the actual hazard scenario.</p></div><figure class="fig"><svg aria-labelledby="gt5 gd5" role="img" viewBox="0 0 540 230" xmlns="http://www.w3.org/2000/svg"><title id="gt5">Protective response-time budget</title><desc id="gd5">A horizontal bar showing the response time of 2.32 seconds built from sensor 0.35, input 0.05, logic 0.02, output 0.10 and final element 1.80 seconds, against an assumed process safety time of 5.00 seconds. The remaining margin is 2.68 seconds.</desc><rect height="40" style="fill:var(--cyan)" width="30.8" x="40.0" y="70"></rect><rect height="40" style="fill:var(--ink)" width="4.4" x="70.8" y="70"></rect><rect height="40" style="fill:var(--line)" width="1.8" x="75.2" y="70"></rect><rect height="40" style="fill:var(--ink)" width="8.8" x="77.0" y="70"></rect><rect height="40" style="fill:var(--orange)" width="158.4" x="85.8" y="70"></rect><rect height="40" style="fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4" width="235.8" x="244.2" y="70"></rect><rect height="40" style="fill:none;stroke:var(--ink);stroke-width:1.5" width="440.0" x="40" y="70"></rect><text class="lbl" style="fill:#fff" text-anchor="middle" x="165.0" y="95">1.80 s</text><text class="lbl s" text-anchor="middle" x="362.1" y="95">Margin 2.68 s</text><line style="stroke:var(--ink);stroke-width:1.5" x1="40.0" x2="40.0" y1="110" y2="116"></line><text class="lbl s" text-anchor="middle" x="40.0" y="130">0</text><line style="stroke:var(--ink);stroke-width:1.5" x1="128.0" x2="128.0" y1="110" y2="116"></line><text class="lbl s" text-anchor="middle" x="128.0" y="130">1</text><line style="stroke:var(--ink);stroke-width:1.5" x1="216.0" x2="216.0" y1="110" y2="116"></line><text class="lbl s" text-anchor="middle" x="216.0" y="130">2</text><line style="stroke:var(--ink);stroke-width:1.5" x1="304.0" x2="304.0" y1="110" y2="116"></line><text class="lbl s" text-anchor="middle" x="304.0" y="130">3</text><line style="stroke:var(--ink);stroke-width:1.5" x1="392.0" x2="392.0" y1="110" y2="116"></line><text class="lbl s" text-anchor="middle" x="392.0" y="130">4</text><line style="stroke:var(--ink);stroke-width:1.5" x1="480.0" x2="480.0" y1="110" y2="116"></line><text class="lbl s" text-anchor="middle" x="480.0" y="130">5</text><text class="lbl" text-anchor="middle" x="260.0" y="152">Time (s)</text><line style="stroke:var(--ink);stroke-width:2" x1="480.0" x2="480.0" y1="52" y2="110"></line><text class="lbl s" text-anchor="end" x="480.0" y="44">Process safety time 5.00 s</text><line style="stroke:var(--orange);stroke-width:2" x1="244.2" x2="244.2" y1="52" y2="70"></line><text class="lbl s" text-anchor="start" x="48.8" y="44">t<tspan baseline-shift="sub" font-size="10">total</tspan> = 2.32 s</text><rect height="12" style="fill:var(--cyan);stroke:var(--line)" width="12" x="40" y="180"></rect><text class="lbl s" x="58" y="191">Sensor 0.35 s</text><rect height="12" style="fill:var(--ink);stroke:var(--line)" width="12" x="200" y="180"></rect><text class="lbl s" x="218" y="191">Input 0.05 s</text><rect height="12" style="fill:var(--line);stroke:var(--line)" width="12" x="360" y="180"></rect><text class="lbl s" x="378" y="191">Logic 0.02 s</text><rect height="12" style="fill:var(--ink);stroke:var(--line)" width="12" x="40" y="202"></rect><text class="lbl s" x="58" y="213">Output 0.10 s</text><rect height="12" style="fill:var(--orange);stroke:var(--line)" width="12" x="200" y="202"></rect><text class="lbl s" x="218" y="213">Final element 1.80 s</text></svg><figcaption>Figure 5. Response-time budget from Worked Example 5. The check passes against the assumed 5.00 s process safety time, but it is an initial engineering check only.</figcaption></figure></section>
+<section class="tl-panel panel" id="s20"><h2 id="timers-filters-and-signal-validation">20. Timers, filters and signal validation</h2><p>Timers and filters can prevent spurious operation caused by short-duration disturbances, contact bounce or unstable measurements.</p><p>Typical functions include:</p><ul>
+<li><p>On-delay: output becomes true after the input has remained true for the specified time.</p></li>
+<li><p>Off-delay: output remains true for a specified time after the input becomes false.</p></li>
+<li><p>Pulse timer: output is active for a defined duration.</p></li>
+<li><p>Debounce: suppresses very short contact transitions.</p></li>
+<li><p>Signal validation: checks signal quality, plausibility or persistence.</p></li>
+</ul><p>For example, a non-safety process alarm might require a low-pressure input to remain active for 2 seconds before annunciation.</p><p>However, a delayed trip must never be added without checking the hazard response time and the safety requirements. An unnecessary delay can allow a hazardous condition to develop further.</p><p>For safety-related functions, filtering and delay behaviour must be included in the safety requirements and verified as part of the complete function.</p></section>
+<section class="tl-panel panel" id="s21"><h2 id="trip-latching-and-manual-reset">21. Trip latching and manual reset</h2><p>Some protective trips should remain active even after the original abnormal condition disappears.</p><p>A latched trip helps prevent unexpected automatic restarting and preserves the event until it is investigated.</p><p>A simplified sequence is:</p><figure class="fig"><pre aria-label="Trip latch logic example" class="diag" role="img" style="margin:0;padding:14px 18px;overflow-x:auto;white-space:pre;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:transparent">IF TRIP_DEMAND = TRUE THEN
+    TRIP_LATCHED := TRUE;
+ELSIF RESET_REQUEST = TRUE
+  AND ALL_TRIP_CAUSES_CLEAR = TRUE
+  AND RESET_PERMISSIVES_OK = TRUE THEN
+    TRIP_LATCHED := FALSE;
+END_IF;</pre><figcaption>Simplified trip-latch logic in structured-text style. Syntax and reset conditions depend on the PLC platform and the project specification.</figcaption></figure><p>The reset permissive should confirm that all required reset conditions are satisfied. The reset action should clear the latch; it should not automatically start the equipment.</p><h3 id="s21_1">21.1 Typical reset requirements</h3><p>A reset philosophy may require:</p><ul>
+<li><p>The initiating cause has cleared.</p></li>
+<li><p>The equipment is in a safe condition.</p></li>
+<li><p>The required field devices have been checked.</p></li>
+<li><p>The operator is authorised to reset.</p></li>
+<li><p>No other blocking interlock remains active.</p></li>
+<li><p>The reset command is deliberate and separately identified.</p></li>
+</ul><p>Whether reset is local, remote, supervised or restricted to authorised personnel should be defined by the project and applicable safety requirements.</p>
+<figure class="fig"><svg aria-label="Trip latch and reset timing" role="img" viewBox="0 0 560 265" xmlns="http://www.w3.org/2000/svg"><title>Trip latch and reset timing</title><desc>Timing of a trip cause, reset requests and the latched trip showing the latch holding until a valid reset.</desc><text class="lbl s" text-anchor="end" x="142" y="50">Trip cause</text><path class="dash" d="M150.0 60.0L520.0 60.0" style="stroke:var(--muted);stroke-width:1.8;fill:none"></path><text class="lbl s" text-anchor="end" x="142" y="125">Reset request</text><path class="dash" d="M150.0 135.0L520.0 135.0" style="stroke:var(--muted);stroke-width:1.8;fill:none"></path><text class="lbl s" text-anchor="end" x="142" y="200">TRIP_LATCHED</text><path class="dash" d="M150.0 210.0L520.0 210.0" style="stroke:var(--muted);stroke-width:1.8;fill:none"></path><path d="M150.0 60.0 L200.0 60.0 L200.0 28.0 L280.0 28.0 L280.0 60.0 L520.0 60.0" style="fill:none;stroke:var(--cyan);stroke-width:3;stroke-linejoin:round"></path><path d="M150.0 135.0 L240.0 135.0 L240.0 103.0 L265.0 103.0 L265.0 135.0 L340.0 135.0 L340.0 103.0 L365.0 103.0 L365.0 135.0 L520.0 135.0" style="fill:none;stroke:var(--gold);stroke-width:3;stroke-linejoin:round"></path><path d="M150.0 210.0 L200.0 210.0 L200.0 178.0 L340.0 178.0 L340.0 210.0 L520.0 210.0" style="fill:none;stroke:var(--orange);stroke-width:3.5;stroke-linejoin:round"></path><text class="lbl s" text-anchor="middle" x="252.0" y="160.0">ignored:</text><text class="lbl s" text-anchor="middle" x="252.0" y="172.0">cause active</text><text class="lbl s" text-anchor="middle" x="352.0" y="160.0">accepted:</text><text class="lbl s" text-anchor="middle" x="352.0" y="172.0">cause clear</text><text class="lbl s" text-anchor="middle" x="270.0" y="242.0">latch holds after the cause clears; only a valid reset releases it</text><text class="lbl s" text-anchor="end" x="520.0" y="254.0">Time →</text></svg><figcaption>Figure 6. Trip latch behaviour (Section 21): the latch sets when the trip demand occurs and stays set after the cause clears. A reset request while the cause is still active is ignored; a reset after the cause has cleared and the reset conditions are met releases the latch, without starting the equipment.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s22"><h2 id="bypass-and-override-management">22. Bypass and override management</h2><p>A bypass or override temporarily suppresses a defined condition or action. It may be needed during maintenance, testing, fault diagnosis or controlled operation with an instrument unavailable.</p><p>It also creates additional risk because a protective or operating function may be impaired.</p><p>A bypass-management procedure should define:</p><ol type="1">
+<li><p>Authorised personnel and approval level.</p></li>
+<li><p>Reason for applying the bypass.</p></li>
+<li><p>Exact function and equipment affected.</p></li>
+<li><p>Start time, expiry time and removal criteria.</p></li>
+<li><p>HMI indication and event logging.</p></li>
+<li><p>Compensating measures and operating restrictions.</p></li>
+<li><p>Rules for multiple simultaneous bypasses.</p></li>
+<li><p>Independent review where required.</p></li>
+<li><p>Restoration and post-restoration testing.</p></li>
+</ol><p>A bypass should not be hidden from the operator. It should not remain indefinitely because the original fault has not been resolved.</p><p>Guidance from the UK Health and Safety Executive identifies authorisation, security, recording, monitoring, review and reset requirements as important elements of override management for protective systems. See the HSE’s <a href="https://www.hse.gov.uk/comah/sragtech/techmeascontsyst.htm"><u>Control systems guidance</u></a>.</p></section>
+<section class="tl-panel panel" id="s23"><h2 id="basic-process-control-system-versus-safety-instrumented-system">23. Basic process control system versus safety instrumented system</h2><p>A <strong>Basic Process Control System (BPCS)</strong> performs normal process monitoring and control. It commonly includes a PLC, DCS, field instruments, control valves, motor controls and operator interfaces.</p><p>A <strong>Safety Instrumented System (SIS)</strong> performs one or more safety instrumented functions intended to achieve or maintain a defined safe state when specified conditions occur.</p><p>A SIF typically includes:</p><ul>
+<li><p>Sensor or initiating element.</p></li>
+<li><p>Logic solver.</p></li>
+<li><p>Final element or elements.</p></li>
+</ul><p>The complete function must meet its specified requirements, including response time and required risk reduction.</p><div class="tw"><table class="eqt"><caption class="sr">BPCS vs SIS</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Aspect</strong></th>
+<th scope="col"><strong>BPCS</strong></th>
+<th scope="col"><strong>SIS</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Main purpose</th>
+<td>Normal operation and process control</td>
+<td>Defined risk-reduction functions</td>
+</tr>
+<tr>
+<th scope="row">Typical logic platform</th>
+<td>Standard PLC or DCS</td>
+<td>Appropriately selected safety logic solver or architecture</td>
+</tr>
+<tr>
+<th scope="row">Design basis</th>
+<td>Control and operational requirements</td>
+<td>Safety requirements derived from risk assessment</td>
+</tr>
+<tr>
+<th scope="row">Integrity requirement</th>
+<td>According to process and equipment needs</td>
+<td>Required SIL or other applicable safety target</td>
+</tr>
+<tr>
+<th scope="row">Testing</th>
+<td>Maintenance and functional testing</td>
+<td>Planned verification, validation and proof testing</td>
+</tr>
+<tr>
+<th scope="row">Change control</th>
+<td>Controlled engineering changes</td>
+<td>Functional-safety lifecycle and formal change control</td>
+</tr>
+</tbody>
+</table></div><p>The separation shown in the table is conceptual. The actual architecture and independence requirements must be established by the functional safety design.</p><div class="callout warn"><p><strong>Important:</strong> An ordinary PLC trip, a C&amp;E matrix entry or a red alarm on an HMI does not establish that a SIF has been achieved. Where risk reduction is credited to an SIS, its sensors, logic solver, final elements, diagnostics, proof testing and lifecycle controls must be assessed as a complete function.</p></div><p>The HSE’s functional-safety overview describes the SIS lifecycle as including hazard and risk assessment, specification, design, installation, commissioning, operation, maintenance, modification and decommissioning. It also distinguishes the roles of SIS, alarm systems and BPCS. See <a href="https://www.hse.gov.uk/eci/functional.htm"><u>HSE – Functional safety</u></a>.</p></section>
+<section class="tl-panel panel" id="s24"><h2 id="sil-and-pl-why-a-matrix-does-not-determine-integrity">24. SIL and PL: why a matrix does not determine integrity</h2><p>Two terms frequently encountered in safety-related automation are:</p><ul>
+<li><p><strong>SIL — Safety Integrity Level</strong>, used in the IEC 61508 and IEC 61511 functional-safety framework.</p></li>
+<li><p><strong>PL — Performance Level</strong>, used in the ISO 13849 machinery-safety framework.</p></li>
+</ul><p>The required integrity level is determined from the risk assessment and applicable sector methodology. It is not selected from the number of rows, columns, inputs or cross-marks in a C&amp;E matrix.</p><p>For process-industry SIS applications, IEC 61511 provides the sector-specific framework. For machinery, IEC 62061 or ISO 13849-1 may be applicable depending on the design route and project requirements.</p><p>The detailed assessment considers factors such as dangerous failure rates, architecture, diagnostics, common-cause failures, systematic capability, hardware constraints and testing arrangements.</p><p>Do not assign a SIL or PL in the matrix merely because a trip is described as “critical” or “emergency”. The safety requirements and verification evidence must support the claimed integrity.</p></section>
+<section class="tl-panel panel" id="s25"><h2 id="failure-states-and-fault-response">25. Failure states and fault response</h2><p>Interlock design must consider more than a healthy input and an abnormal process value. Signals and components can fail.</p><p>Examples include:</p><ul>
+<li><p>Open-circuit field wiring.</p></li>
+<li><p>Short circuit or cross-circuit.</p></li>
+<li><p>Sensor power failure.</p></li>
+<li><p>Instrument failure or out-of-range signal.</p></li>
+<li><p>Loss of PLC or safety PLC power.</p></li>
+<li><p>Communication loss.</p></li>
+<li><p>Output relay failure.</p></li>
+<li><p>Contactor or actuator failure.</p></li>
+<li><p>Valve position feedback disagreement.</p></li>
+<li><p>Controller restart or memory/configuration fault.</p></li>
+</ul><p>The design should specify whether each failure is detected, what alarm is displayed, whether operation is inhibited, whether equipment trips and whether any redundant channel is available.</p><p>A typical design review should consider at least:</p><div class="tw"><table class="eqt"><caption class="sr">Failure states</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Failure</strong></th>
+<th scope="col"><strong>Possible design concern</strong></th>
+<th scope="col"><strong>Required engineering decision</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Broken input wire</th>
+<td>Incorrect healthy-state indication</td>
+<td>Define line monitoring and fault response</td>
+</tr>
+<tr>
+<th scope="row">Sensor power loss</th>
+<td>Lost measurement</td>
+<td>Define bad-signal response</td>
+</tr>
+<tr>
+<th scope="row">Communication loss</th>
+<td>Stale or missing remote data</td>
+<td>Define timeout and safe state</td>
+</tr>
+<tr>
+<th scope="row">Contactor fails to open</th>
+<td>Motor may continue running</td>
+<td>Define feedback and secondary isolation measures</td>
+</tr>
+<tr>
+<th scope="row">Valve fails to move</th>
+<td>Required isolation not achieved</td>
+<td>Define position monitoring and response</td>
+</tr>
+<tr>
+<th scope="row">PLC restart</th>
+<td>Unintended state transition</td>
+<td>Define restart and output-state behaviour</td>
+</tr>
+</tbody>
+</table></div><p>“Fail-safe” is not a universal instruction to de-energise every output. A pump, valve, damper or brake may require a different safe state depending on the hazard. The safe state must be derived from the actual process or machine risk assessment.</p></section>
+<section class="tl-panel panel" id="s26"><h2 id="interlock-design-for-machines">26. Interlock design for machines</h2><p>Machine interlocks often protect people from hazardous movement and access to dangerous areas.</p><p>Typical examples include:</p><ul>
+<li><p>Guard-door interlocking.</p></li>
+<li><p>Machine access gates.</p></li>
+<li><p>Conveyor pull-cord systems.</p></li>
+<li><p>Two-hand control functions.</p></li>
+<li><p>Safe stopping and restart prevention.</p></li>
+<li><p>Protective device monitoring.</p></li>
+</ul><p>The required design may be governed by machinery safety requirements such as IEC 62061 and ISO 13849-1. Emergency-stop design is also addressed by ISO 13850 and the electrical equipment requirements in IEC 60204-1.</p><p>A standard PLC input showing “guard closed” is not, by itself, evidence that a guard interlocking safety function has the required PL or SIL. The selected switch, wiring, logic solver, output devices, diagnostics, architecture and validation all matter.</p><p>For machine design, distinguish:</p><ul>
+<li><p>A process permissive that prevents a machine cycle from starting.</p></li>
+<li><p>A protective interlocking function that prevents hazardous access or movement.</p></li>
+<li><p>An emergency-stop function intended to bring the machine to a defined emergency stop state.</p></li>
+</ul><p>These functions may interact, but they should not be casually combined into one undocumented rung.</p></section>
+<section class="tl-panel panel" id="s27"><h2 id="interlock-design-for-process-plants">27. Interlock design for process plants</h2><p>Process-plant interlocks commonly protect vessels, pumps, compressors, heaters, boilers, pipelines and transfer systems.</p><p>Examples include:</p><div class="tw"><table class="eqt"><caption class="sr">Process plant interlocks</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Equipment</strong></th>
+<th scope="col"><strong>Example initiating condition</strong></th>
+<th scope="col"><strong>Possible response to assess</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Transfer pump</th>
+<td>Low-low source level</td>
+<td>Stop pump</td>
+</tr>
+<tr>
+<th scope="row">Compressor</th>
+<td>Low lubrication pressure</td>
+<td>Trip compressor</td>
+</tr>
+<tr>
+<th scope="row">Storage tank</th>
+<td>High-high level</td>
+<td>Stop incoming transfer and close defined inlet valve</td>
+</tr>
+<tr>
+<th scope="row">Heater</th>
+<td>Insufficient combustion airflow</td>
+<td>Inhibit firing or initiate defined fuel trip</td>
+</tr>
+<tr>
+<th scope="row">Boiler</th>
+<td>Low-low drum level</td>
+<td>Initiate the specified protective response</td>
+</tr>
+<tr>
+<th scope="row">Conveyor</th>
+<td>Belt misalignment or pull-cord operation</td>
+<td>Stop the relevant conveyor section</td>
+</tr>
+</tbody>
+</table></div><p>These examples are not universal trip schedules. Each action must be based on the equipment manufacturer’s requirements, process hazard evaluation and applicable codes.</p></section>
+<section class="tl-panel panel" id="s28"><h2 id="plc-programming-considerations">28. PLC programming considerations</h2><p>The logic representation should be consistent with the approved functional design specification and C&amp;E matrix.</p><p>Good programming practice includes:</p><ul>
+<li><p>Using descriptive tag names.</p></li>
+<li><p>Separating raw input state from validated process state.</p></li>
+<li><p>Showing permissive status and individual blocking conditions.</p></li>
+<li><p>Separating alarm logic from trip logic.</p></li>
+<li><p>Implementing trip latching and reset deliberately.</p></li>
+<li><p>Applying timers only where justified.</p></li>
+<li><p>Documenting voting and channel-fault behaviour.</p></li>
+<li><p>Avoiding hidden bypasses and undocumented forcing.</p></li>
+<li><p>Recording software version and configuration changes.</p></li>
+<li><p>Providing diagnostic status for critical inputs and outputs.</p></li>
+</ul><p>A readable logic structure is generally easier to test and maintain than a compact collection of nested conditions.</p><p>For a safety-related function, the programming language, development environment, software lifecycle and verification activities must comply with the applicable safety standard and system requirements. A code review alone does not replace functional-safety validation.</p></section>
+<section class="tl-panel panel" id="s29"><h2 id="functional-design-specification-and-supporting-documents">29. Functional design specification and supporting documents</h2><p>A C&amp;E matrix must fit into a controlled engineering document set.</p><div class="tw"><table class="eqt"><caption class="sr">Design documents</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Document</strong></th>
+<th scope="col"><strong>Main purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Control philosophy</th>
+<td>Explains normal operation and control modes</td>
+</tr>
+<tr>
+<th scope="row">P&amp;ID</th>
+<td>Shows equipment, process lines and instrumentation</td>
+</tr>
+<tr>
+<th scope="row">Instrument index</th>
+<td>Lists instrument tags and service details</td>
+</tr>
+<tr>
+<th scope="row">I/O list</th>
+<td>Defines controller input and output channels</td>
+</tr>
+<tr>
+<th scope="row">Setpoint register</th>
+<td>Records trip, alarm and control setpoints</td>
+</tr>
+<tr>
+<th scope="row">Interlock narrative</th>
+<td>Describes each interlock in words</td>
+</tr>
+<tr>
+<th scope="row">C&amp;E matrix</th>
+<td>Maps initiating conditions to required effects</td>
+</tr>
+<tr>
+<th scope="row">Logic diagrams / software design</th>
+<td>Describes implementation</td>
+</tr>
+<tr>
+<th scope="row">Safety requirements specification</th>
+<td>Defines the required safety functions and constraints, where SIS is involved</td>
+</tr>
+<tr>
+<th scope="row">FAT/SAT procedures</th>
+<td>Define acceptance and commissioning tests</td>
+</tr>
+<tr>
+<th scope="row">Proof-test procedure</th>
+<td>Defines periodic testing of safety functions</td>
+</tr>
+<tr>
+<th scope="row">Bypass register</th>
+<td>Records active and historical bypasses</td>
+</tr>
+<tr>
+<th scope="row">Revision register</th>
+<td>Controls design changes and traceability</td>
+</tr>
+</tbody>
+</table></div><p>For control software documentation, ISA-5.06.01-2007 is a useful reference for functional requirements documentation. It should be applied within the project’s contractual and standards framework rather than treated as a complete replacement for a safety requirements specification.</p></section>
+<section class="tl-panel panel" id="s30"><h2 id="factory-acceptance-testing-fat">30. Factory acceptance testing (FAT)</h2><p>FAT should demonstrate that the implemented logic behaves as specified before installation or site commissioning.</p><p>Typical checks include:</p><ol type="1">
+<li><p>Verify all input and output tag references.</p></li>
+<li><p>Simulate every initiating condition.</p></li>
+<li><p>Confirm the corresponding effect.</p></li>
+<li><p>Verify AND, OR and voting logic.</p></li>
+<li><p>Verify trip latching and reset conditions.</p></li>
+<li><p>Check alarm text and operator indications.</p></li>
+<li><p>Verify timers and delay settings.</p></li>
+<li><p>Check bypass status and event records.</p></li>
+<li><p>Confirm restart behaviour after power or controller interruption, as required.</p></li>
+<li><p>Record expected and actual results.</p></li>
+</ol><p>A test should include both positive and negative cases. For example, verify that a pump start is accepted when all permissives are healthy and inhibited when each blocking permissive is individually removed.</p></section>
+<section class="tl-panel panel" id="s31"><h2 id="site-acceptance-testing-and-commissioning">31. Site acceptance testing and commissioning</h2><p>SAT confirms that the installed system functions correctly with field devices, wiring, power supplies, actuators and actual equipment.</p><p>A practical sequence is:</p><ul>
+<li><p>Verify approved drawings and software versions.</p></li>
+<li><p>Confirm device tags and field wiring.</p></li>
+<li><p>Check instrument <a href="instrument-calibration-range-span-accuracy-and-traceability.html">calibration</a> and configuration.</p></li>
+<li><p>Confirm input state and fault detection.</p></li>
+<li><p>Test each interlock from field input to final action.</p></li>
+<li><p>Verify valve and motor feedback.</p></li>
+<li><p>Check local, remote, manual and automatic modes.</p></li>
+<li><p>Verify alarm display and event recording.</p></li>
+<li><p>Test reset, restart and recovery behaviour.</p></li>
+<li><p>Record deficiencies and obtain closure approval.</p></li>
+</ul><p>For safety instrumented functions, validation should demonstrate that the complete installed function meets the approved safety requirements. Testing only the PLC logic or only the HMI indication is insufficient to demonstrate the whole sensor-to-final-element function.</p></section>
+<section class="tl-panel panel" id="s32"><h2 id="proof-testing-and-maintenance">32. Proof testing and maintenance</h2><p>A safety instrumented function may contain dangerous failures that are not revealed during normal operation. Periodic proof testing is used to identify specified hidden failures.</p><p>A proof-test procedure should define:</p><ul>
+<li><p>Test scope and affected equipment.</p></li>
+<li><p>Preconditions and operating restrictions.</p></li>
+<li><p>Safe bypass or impairment arrangements.</p></li>
+<li><p>Test method for each element.</p></li>
+<li><p>Expected results and acceptance criteria.</p></li>
+<li><p>Treatment of detected faults.</p></li>
+<li><p>Restoration and reinstatement checks.</p></li>
+<li><p>Test records and any required recalculation or reassessment.</p></li>
+</ul><p>The proof-test interval and coverage should be established through the safety analysis and maintenance strategy. A generic annual interval should not be assumed for every function.</p><p>The HSE guidance on control systems notes that proof-test frequency and the ability to reveal previously undetected failures influence protective-system reliability. It also stresses safe test procedures, operating restrictions and competent personnel. See <a href="https://www.hse.gov.uk/comah/sragtech/techmeascontsyst.htm"><u>HSE – Control systems</u></a>.</p></section>
+<section class="tl-panel panel" id="s33"><h2 id="common-interlock-design-mistakes">33. Common interlock design mistakes</h2><div class="tw"><table class="eqt"><caption class="sr">Common mistakes</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Mistake</strong></th>
+<th scope="col"><strong>Why it matters</strong></th>
+<th scope="col"><strong>Better engineering practice</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Treating every interlock as a safety function</th>
+<td>Misrepresents the required integrity</td>
+<td>Classify the function from the risk assessment</td>
+</tr>
+<tr>
+<th scope="row">Writing vague causes</th>
+<td>Different engineers may implement different logic</td>
+<td>Define tag, state, setpoint and trigger</td>
+</tr>
+<tr>
+<th scope="row">Confusing NO/NC with healthy/faulty</th>
+<td>Can reverse the intended logic</td>
+<td>Document electrical and logical states separately</td>
+</tr>
+<tr>
+<th scope="row">Omitting reset conditions</th>
+<td>Can permit unsafe or inconsistent recovery</td>
+<td>Define reset permissives and restart behaviour</td>
+</tr>
+<tr>
+<th scope="row">Adding arbitrary delays</th>
+<td>Can increase response time</td>
+<td>Justify filtering against hazard timing</td>
+</tr>
+<tr>
+<th scope="row">Hiding bypass status</th>
+<td>Operators may believe protection is available</td>
+<td>Annunciate, log and control bypasses</td>
+</tr>
+<tr>
+<th scope="row">Using a matrix without a logic narrative</th>
+<td>Timing and sequence details may be missing</td>
+<td>Maintain complementary documents</td>
+</tr>
+<tr>
+<th scope="row">Ignoring final-element failure</th>
+<td>Output command may not achieve the required action</td>
+<td>Monitor feedback and test the complete path</td>
+</tr>
+<tr>
+<th scope="row">Failing to test negative cases</th>
+<td>Incorrect permissives can go unnoticed</td>
+<td>Test both allowed and inhibited conditions</td>
+</tr>
+<tr>
+<th scope="row">Editing logic without revision control</th>
+<td>Approved matrix and installed logic can diverge</td>
+<td>Apply formal change management</td>
+</tr>
+<tr>
+<th scope="row">Assuming 2oo3 automatically means safer</th>
+<td>Common-cause and systematic failures remain</td>
+<td>Verify the complete architecture and lifecycle</td>
+</tr>
+<tr>
+<th scope="row">Automatically restarting after reset</th>
+<td>Can expose people or equipment to unexpected movement</td>
+<td>Separate reset from start and apply restart prevention</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="tl-panel panel" id="s34"><h2 id="practical-engineering-design-checklist">34. Practical engineering design checklist</h2><p>Use this checklist during design review and before commissioning.</p><h3 id="s34-design-basis" class="h4">Design basis</h3><ul style="list-style:none;padding-left:4px"><li>☐ Equipment and process boundaries are defined.</li><li>☐ Operating modes are identified.</li><li>☐ Hazard and risk assessment references are available.</li><li>☐ Required statutory and project standards are identified.</li></ul><h3 id="s34-causes-and-effects" class="h4">Causes and effects</h3><ul style="list-style:none;padding-left:4px"><li>☐ Every cause has a unique ID and tag.</li><li>☐ Trigger state and setpoint are defined.</li><li>☐ Every effect is unambiguous.</li><li>☐ Matrix symbols and timing codes are defined in a legend.</li><li>☐ Sequence and priority requirements are documented.</li><li>☐ Unmarked cause-effect combinations have been reviewed.</li></ul><h3 id="s34-logic-and-failure-respon" class="h4">Logic and failure response</h3><ul style="list-style:none;padding-left:4px"><li>☐ Boolean expressions have been checked.</li><li>☐ Healthy and fault states are defined.</li><li>☐ Input failure response is defined.</li><li>☐ Voting and channel faults are addressed.</li><li>☐ Trip latching and reset requirements are defined.</li><li>☐ Restart behaviour is documented.</li><li>☐ Response time is checked where required.</li></ul><h3 id="s34-safety-and-operations" class="h4">Safety and operations</h3><ul style="list-style:none;padding-left:4px"><li>☐ Safety-related functions are identified separately.</li><li>☐ Required SIL or PL is based on the applicable risk assessment.</li><li>☐ Bypasses have authorisation and monitoring controls.</li><li>☐ Alarm and operator response requirements are specified.</li><li>☐ Proof-test requirements are documented where applicable.</li></ul><h3 id="s34-verification-and-documen" class="h4">Verification and document control</h3><ul style="list-style:none;padding-left:4px"><li>☐ C&amp;E matrix matches the logic narrative.</li><li>☐ Matrix matches the approved I/O and instrument lists.</li><li>☐ FAT and SAT test cases cover all causes and effects.</li><li>☐ Final elements are included in relevant tests.</li><li>☐ Software and document revisions are aligned.</li><li>☐ Review, approval and last-reviewed dates are recorded.</li></ul></section>
+<section class="tl-panel panel" id="s35"><h2 id="frequently-asked-questions">35. Frequently asked questions</h2><p>Answers to common questions about interlocks, permissives and cause-and-effect matrices.</p><div class="faq"><details><summary>What is the difference between an interlock and a permissive?</summary><p>A permissive allows an operation only when specified conditions are satisfied, usually before starting. An interlock prevents or changes operation when a defined condition is present. A permissive can be one type of interlock function.</p></details><details><summary>What is a cause-and-effect matrix?</summary><p>It is an engineering document that maps initiating conditions (causes) to required system responses (effects). It is used to document and verify control and protective logic.</p></details><details><summary>Is a cause-and-effect matrix the same as a logic diagram?</summary><p>No. A C&amp;E matrix provides a tabular mapping of causes to effects. A logic diagram or program describes how the logic is implemented, including Boolean conditions, sequence, timing and state behaviour.</p></details><details><summary>What does an X mark mean in a C&amp;E matrix?</summary><p>It usually indicates that the cause initiates the associated effect. The project legend must define the exact meaning, particularly where multiple symbols represent immediate, delayed, conditional or latched actions.</p></details><details><summary>Can one cause initiate several effects?</summary><p>Yes. A high-high tank level could, depending on the design, stop a transfer pump, close an inlet valve, generate an alarm and latch a shutdown.</p></details><details><summary>Can several causes initiate the same effect?</summary><p>Yes. A motor may be stopped by low suction pressure, high discharge pressure, motor overload or an emergency-stop command. The logic must define whether these causes are combined using OR logic or more complex conditions.</p></details><details><summary>Does a permissive always use AND logic?</summary><p>No. A permissive often uses AND logic where all conditions are required, but it can contain OR groups. For example, a system may be allowed to operate when either of two approved discharge paths is available.</p></details><details><summary>What is a trip latch?</summary><p>A trip latch preserves the trip state after the initiating condition has disappeared. It normally requires a deliberate reset after defined recovery conditions are satisfied.</p></details><details><summary>Why should reset and start be separate commands?</summary><p>Separating reset from start helps prevent unexpected equipment movement. Reset restores the control system to a ready condition; a separate valid start command should initiate operation.</p></details><details><summary>What is the difference between an alarm and a trip?</summary><p>An alarm notifies the operator of an abnormal condition. A trip initiates a defined automatic action. An alarm alone should not be relied upon where an automatic protective response is required.</p></details><details><summary>What does 2oo3 voting mean?</summary><p>It means that at least two out of three channels must indicate the defined condition for the voting result to become true. The complete arrangement still needs reliability and common-cause assessment.</p></details><details><summary>Is a PLC interlock a safety instrumented function?</summary><p>Not automatically. A function becomes a SIF when it is specified as a safety instrumented function within the applicable functional-safety lifecycle and designed, verified and validated to meet its requirements.</p></details><details><summary>Does a C&amp;E matrix determine SIL?</summary><p>No. SIL is determined through the appropriate hazard and risk assessment method. The matrix documents cause-effect requirements; it does not establish the required or achieved integrity by itself.</p></details><details><summary>What is the difference between SIL and PL?</summary><p>SIL is used in the IEC 61508/61511 functional-safety framework, while PL is used by ISO 13849 for safety-related parts of machinery control systems. The applicable design route depends on the application and governing requirements.</p></details><details><summary>What is a bypass in an interlock system?</summary><p>A bypass temporarily suppresses a specified input or function. It requires authorisation, indication, recording, monitoring, operating restrictions and controlled restoration.</p></details><details><summary>Should every interlock be fail-safe?</summary><p>Every interlock should have a defined response to relevant faults, but the safe state is application-specific. The correct response may be to stop, isolate, open, close, hold position or take another engineered action.</p></details><details><summary>Why is valve feedback important?</summary><p>An output command does not prove that the valve moved. Position feedback can reveal failure to reach the commanded position and support sequence verification or further action.</p></details><details><summary>What is an interlock narrative?</summary><p>It is a written description of the operating condition, trigger, logic, action, timing, latching, reset and abnormal behaviour of an interlock.</p></details><details><summary>What is the purpose of FAT?</summary><p>FAT verifies the configured logic against approved requirements before equipment is installed or accepted at site. It should include both expected operation and blocking or fault cases.</p></details><details><summary>What is the purpose of SAT?</summary><p>SAT verifies the installed system with actual field devices, wiring, actuators and equipment. It helps demonstrate that the complete configured arrangement operates as intended at site.</p></details><details><summary>How often should a safety interlock be proof-tested?</summary><p>The interval should be established from the safety analysis, component data, proof-test coverage, operating experience and required risk reduction. There is no universal interval appropriate for every application.</p></details><details><summary>Can a C&amp;E matrix be used for a machine safety system?</summary><p>Yes, as a supporting requirements and verification document. The machine safety functions must still be designed and validated using the applicable machinery safety framework.</p></details><details><summary>What happens if a sensor fails?</summary><p>The response depends on the instrument, its signal architecture, diagnostics and the safety requirements. The design may inhibit operation, initiate a trip, use redundant channels or announce a fault.</p></details><details><summary>Why must bypasses be recorded?</summary><p>An active bypass changes the protection available to the plant or machine. Recording and monitoring help operators understand the impaired function and ensure that it is restored under controlled conditions.</p></details></div></section>
+<section class="tl-panel panel" id="s36">
+<h2 id="related-elecmetric-calculators-and-learning-resources">36. Related Elecmetric Calculators and Learning Resources</h2>
+<p>Browse the full set of Elecmetric tools, or continue learning in the Technical Library:</p>
+<div class="rgrid">
+<p><a class="rcard" href="../../calculators/all-tools/"><strong>All Tools</strong> The searchable catalogue of Elecmetric calculators and converters.</a></p>
+</div>
+<p><strong>Read first</strong></p>
+<div class="rgrid">
+<p><a class="rcard" href="plc-architecture-scan-cycle-and-input-output-modules.html"><strong>PLC Architecture, Scan Cycle and Input-Output Modules</strong> The controller and I/O behind interlock logic and response time.</a></p>
+</div>
+<p><strong>Related articles</strong></p>
+<div class="rgrid">
+<p><a class="rcard" href="open-loop-and-closed-loop-control-systems.html"><strong>Open-Loop and Closed-Loop Control Systems</strong> Feedback control compared with interlock and trip logic.</a> <a class="rcard" href="motor-starting-methods-and-starting-current.html"><strong>Motor Starting Methods and Starting Current</strong> Start conditions and protection for motor starters.</a></p>
+</div>
+</section>
+<section class="tl-panel panel" id="s37"><h2 id="key-engineering-takeaways">37. Key Engineering Takeaways</h2><ul>
+<li><p>A permissive determines whether an operation is allowed to begin.</p></li>
+<li><p>An interlock prevents or changes an operation when a defined condition exists.</p></li>
+<li><p>A protective trip initiates a specified action when its trigger condition is met.</p></li>
+<li><p>Boolean logic provides a structured method for expressing the relationship between input conditions.</p></li>
+<li><p>A C&amp;E matrix maps causes to effects but does not fully define timing, sequence, reset or implementation.</p></li>
+<li><p>Voting arrangements require careful consideration of channel faults and common-cause failures.</p></li>
+<li><p>Response time must be checked against the applicable process or machine safety requirements.</p></li>
+<li><p>Reset, bypass and restart behaviour must be deliberately specified.</p></li>
+<li><p>An ordinary PLC interlock is not automatically a SIF.</p></li>
+<li><p>SIL and PL requirements must come from the applicable risk assessment and safety framework.</p></li>
+<li><p>FAT, SAT, validation and proof testing should verify the required function and final action.</p></li>
+<li><p>Document control is essential to keeping the approved matrix, program and test records aligned.</p></li>
+</ul></section>
+<div class="panel" id="refs" role="list"><h2 class="nonum" id="technical-references-and-standards">Technical References and Standards</h2><p>The following references provide the standards framework and supporting guidance for this subject. The edition and publication status stated below are based on the publisher or standards-body catalogue information checked on <strong>12 November 2026</strong>. Project teams must confirm the applicable national adoption, amendments, corrections and contractual requirements before design or procurement.</p><div class="tw"><table class="eqt"><caption class="sr">Standards and their application</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Reference</strong></th>
+<th scope="col"><strong>Application</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>IEC 61511-1:2016 + AMD1:2017, Edition 2.1</strong></th>
+<td>Process-industry SIS framework, definitions, system, hardware and application-programming requirements.</td>
+</tr>
+<tr>
+<th scope="row"><strong>IEC 61511-2:2016, Edition 2.0</strong></th>
+<td>Guidance for applying IEC 61511-1.</td>
+</tr>
+<tr>
+<th scope="row"><strong>IEC 61511-3:2016, Edition 2.0</strong></th>
+<td>Guidance for determining required SIL; it does not prescribe a universal SIL for a specific application.</td>
+</tr>
+<tr>
+<th scope="row"><strong>IEC 61508 series</strong></th>
+<td>Generic functional-safety framework for electrical, electronic and programmable electronic safety-related systems.</td>
+</tr>
+<tr>
+<th scope="row"><strong>IEC 62061:2021 + AMD1:2024 + AMD2:2026</strong></th>
+<td>Functional safety of safety-related control systems for machinery.</td>
+</tr>
+<tr>
+<th scope="row"><strong>ISO 13849-1:2023, Edition 4</strong></th>
+<td>Design and integration of safety-related parts of machinery control systems, including software.</td>
+</tr>
+<tr>
+<th scope="row"><strong>IEC 60204-1:2016 + AMD1:2021, Edition 6.1</strong></th>
+<td>Electrical equipment of machines, including control circuits and relevant safety-related control requirements.</td>
+</tr>
+<tr>
+<th scope="row"><strong>IEC 60947-5-1:2024, Edition 5</strong></th>
+<td>Electromechanical control circuit devices and switching elements used for control, signalling and interlocking.</td>
+</tr>
+<tr>
+<th scope="row"><strong>ISO 13850:2015, Edition 3</strong></th>
+<td>Emergency-stop function principles for machinery.</td>
+</tr>
+<tr>
+<th scope="row"><strong>IEC 62682:2022, Edition 2</strong></th>
+<td>Management of alarm systems for process industries.</td>
+</tr>
+<tr>
+<th scope="row"><strong>ISA-5.06.01-2007</strong></th>
+<td>Functional requirements documentation for control software applications.</td>
+</tr>
+<tr>
+<th scope="row"><strong>ISA-TR84.00.04-2020 – Part 1</strong></th>
+<td>Guidance for implementing ANSI/ISA-61511-1 in process industries.</td>
+</tr>
+<tr>
+<th scope="row"><strong>ISA-TR84.00.03-2023</strong></th>
+<td>Guidance on automation asset integrity of SIS, including inspection, testing and maintenance.</td>
+</tr>
+</tbody>
+</table></div><div class="callout warn"><p><strong>Important 2026 edition note:</strong> On 12 November 2026, IEC’s catalogue listed IEC 61508-1:2010, Edition 2, as valid. IEC 61508-1:2026 PRV, Edition 3, was available as a pre-release Final Draft International Standard, with its voting period ending on 13 November 2026. Sources checked in late November 2026 still showed Edition 2 as the published edition, with Edition 3 publication forecast for around early 2027. Edition 3 should not be represented as an ordinary final published edition unless the IEC catalogue lists it as published. Recheck the IEC catalogue before publication or use.</p></div><div class="callout warn"><p><strong>Machinery-standard status note:</strong> ISO lists ISO 13849-1:2023 as its published fourth edition. ISO 13850:2015 remains the published edition identified by ISO, while a replacement working draft is under development. A working draft is not a substitute for the published standard.</p></div><h3 style="margin:18px 0 6px">Official reference links</h3><ul>
+<li><p>IEC 61511-1: <a href="https://webstore.iec.ch/en/publication/61289"><u>IEC Webstore – IEC 61511-1 consolidated edition</u></a></p></li>
+<li><p>IEC 61511-2: <a href="https://webstore.iec.ch/en/publication/25510"><u>IEC Webstore – IEC 61511-2</u></a></p></li>
+<li><p>IEC 61511-3: <a href="https://webstore.iec.ch/en/publication/25480"><u>IEC Webstore – IEC 61511-3</u></a></p></li>
+<li><p>IEC 61508-1: <a href="https://webstore.iec.ch/en/publication/5515"><u>IEC Webstore – IEC 61508-1:2010</u></a></p></li>
+<li><p>IEC 61508-1:2026 pre-release: <a href="https://webstore.iec.ch/en/publication/117296"><u>IEC Webstore – IEC 61508-1:2026 PRV</u></a></p></li>
+<li><p>IEC 62061 consolidated amendments: <a href="https://webstore.iec.ch/en/publication/112847"><u>IEC Webstore – IEC 62061:2021 + AMD1:2024 + AMD2:2026</u></a></p></li>
+<li><p>ISO 13849-1: <a href="https://www.iso.org/standard/73481.html"><u>ISO – ISO 13849-1:2023</u></a></p></li>
+<li><p>IEC 60204-1: <a href="https://webstore.iec.ch/en/publication/71256"><u>IEC Webstore – IEC 60204-1:2016 + AMD1:2021</u></a></p></li>
+<li><p>IEC 60947-5-1: <a href="https://webstore.iec.ch/en/publication/65935"><u>IEC Webstore – IEC 60947-5-1:2024</u></a></p></li>
+<li><p>ISO 13850: <a href="https://www.iso.org/standard/59970.html"><u>ISO – ISO 13850:2015</u></a></p></li>
+<li><p>IEC 62682: <a href="https://webstore.iec.ch/en/publication/65543"><u>IEC Webstore – IEC 62682:2022</u></a></p></li>
+<li><p>ISA-5 series: <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-5-standard"><u>ISA – ISA-5 Standards</u></a></p></li>
+<li><p>ISA-84 series: <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-84-standards"><u>ISA – ISA-84 Standards</u></a></p></li>
+<li><p>HSE: <a href="https://www.hse.gov.uk/eci/functional.htm"><u>Functional safety</u></a></p></li>
+<li><p>HSE: <a href="https://www.hse.gov.uk/comah/sragtech/techmeascontsyst.htm"><u>Control systems, proof testing and override management</u></a></p></li>
+</ul><p>For projects in India, confirm the current BIS-adopted IS editions and amendments as well as applicable CEA, electrical, factory, machinery and project-specific requirements. Do not assume that an IEC edition and its Indian adoption have identical publication dates or amendment status.</p></div><p>The explanations, examples and diagrams on this page are original Elecmetric material.</p>
+<nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="ladder-logic-fundamentals-contacts-coils-and-timers.html">Ladder Logic Fundamentals: Contacts, Coils and Timers</a></li><li><a href="instrument-loop-diagrams-tags-and-loop-checking.html">Instrument Loop Diagrams, Tags and Loop Checking</a></li><li><a href="logic-gates-boolean-algebra-and-truth-tables.html">Logic Gates, Boolean Algebra and Truth Tables</a></li><li><a href="electrical-fat-sat-and-site-commissioning-documentation.html">Electrical FAT, SAT and Site Commissioning Documentation</a></li><li><a href="electrical-installation-testing-before-energisation.html">Electrical Installation Testing Before Energisation</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. What is an interlock</a></li><li><a href="#s4">4. What is a permissive</a></li><li><a href="#s5">5. Key differences</a></li><li><a href="#s6">6. Interlock classification</a></li><li><a href="#s7">7. Control architecture</a></li><li><a href="#s8">8. Boolean logic</a></li><li><a href="#s9">9. NO, NC and healthy state</a></li><li><a href="#s10">10. Start permissives</a></li><li><a href="#s11">11. Running interlocks and trips</a></li><li><a href="#s12">12. What is a C&E matrix</a></li><li><a href="#s13">13. Reading a C&E matrix</a></li><li><a href="#s14">14. Developing a C&E matrix</a></li><li><a href="#s15">15. Example 1: start permissive</a></li><li><a href="#s16">16. Example 2: trip logic</a></li><li><a href="#s17">17. Example 3: reading a matrix</a></li><li><a href="#s18">18. Example 4: 2oo3 voting</a></li><li><a href="#s19">19. Example 5: response time</a></li><li><a href="#s20">20. Timers and validation</a></li><li><a href="#s21">21. Latching and reset</a></li><li><a href="#s22">22. Bypass and override</a></li><li><a href="#s23">23. BPCS vs SIS</a></li><li><a href="#s24">24. SIL and PL</a></li><li><a href="#s25">25. Failure states</a></li><li><a href="#s26">26. Machine interlocks</a></li><li><a href="#s27">27. Process plant interlocks</a></li><li><a href="#s28">28. PLC programming</a></li><li><a href="#s29">29. Design documents</a></li><li><a href="#s30">30. FAT</a></li><li><a href="#s31">31. SAT and commissioning</a></li><li><a href="#s32">32. Proof testing</a></li><li><a href="#s33">33. Common mistakes</a></li><li><a href="#s34">34. Design checklist</a></li><li><a href="#s35">35. FAQ</a></li><li><a href="#s36">36. Related tools</a></li><li><a href="#s37">37. Key takeaways</a></li><li><a href="#refs">References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-110</dd><dt>Division</dt><dd>Industrial Automation</dd><dt>Subject</dt><dd>Automation design</dd><dt>Level</dt><dd>Diploma to advanced</dd><dt>Reading time</dt><dd>25 to 30 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>30 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 17 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="plc-architecture-scan-cycle-and-input-output-modules.html"><span>Before: PLC Architecture and I/O</span><span aria-hidden="true">&larr;</span></a><a href="open-loop-and-closed-loop-control-systems.html"><span>Related: Open-Loop and Closed-Loop Control</span><span aria-hidden="true">&rarr;</span></a><a href="motor-starting-methods-and-starting-current.html"><span>Related: Motor Starting Methods</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Tools</h3><div class="tl-cta"><a class="primary" href="../../calculators/all-tools/"><span>All Tools</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

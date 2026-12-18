@@ -46,7 +46,7 @@ K(/if \(ready\) window\.Elecmetric = E;/.test(idx), 'window.Elecmetric must be t
   K(ids.length === 6 && ids.every((id) => { const r = H.calcs.find((x) => x[0] === id); return r && r[3] && E.BY_ID[id] && E.BY_ID[id].purpose; }), 'the six engine-powered popular cards must have purpose lines in home-data.js and the engine');
   const staticPop = /\.join\(''\) \+ \[([\s\S]*?)\]\.map\(function \(x\) \{ return '<a href=\"' \+ x\[0\]/.exec(idx);
   const staticPurposes = staticPop ? [...staticPop[1].matchAll(/\['[^']+',\s*'[^']+',\s*'[^']+',\s*'([^']+)'\]/g)].map((m) => m[1]) : [];
-  K(staticPurposes.length === 6 && staticPurposes.every((p) => p.trim()), 'the six standalone popular cards include their own purpose descriptions');
+  K(staticPurposes.length === 10 && staticPurposes.every((p) => p.trim()), 'the ten standalone popular cards (16 with the six engine-powered ones) include their own purpose descriptions');
   K(fs.statSync(path.join(root, 'home-data.js')).size < 40000, 'home-data.js should stay small (under 40 KB)');
 }
 { const swSrc = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), wf = fs.readFileSync(path.join(root, '.github', 'workflows', 'pages.yml'), 'utf8'), dep = fs.readFileSync(path.join(root, 'DEPLOY.md'), 'utf8');

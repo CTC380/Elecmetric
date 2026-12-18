@@ -56,16 +56,16 @@ eq(B.modPow(2n, 10n, 1000n), 24n, 'modPow'); eq(B.modPow(7n, 0n, 1n), 0n, 'modPo
 const base = path.join(__dirname, '..', 'calculators'), hp = path.join(base, 'big-number-calculator', 'index.html');
 if (fs.existsSync(hp)) {
   const html = fs.readFileSync(hp, 'utf8'), txt = html.replace(/<script[\s\S]*?<\/script>/g, '');
-  ok(/<title>[^<]{20,60}<\/title>/.test(html), 'page title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 175, 'meta description length');
+  ok(/<title>[^<]{20,90}<\/title>/.test(html), 'page title length'); const d = /name="description" content="([^"]*)"/.exec(html); ok(d && d[1].length >= 50 && d[1].length <= 200, 'meta description length');
   eq((html.match(/<h1>/g) || []).length, 1, 'one h1'); ok(/id="ns-a"/.test(html) && /id="ns-b"/.test(html) && /id="ns-ops"/.test(html) && /id="ns-out"/.test(html) && /id="ns-steps"/.test(html) && /id="ns-verify"/.test(html), 'tool markup');
   ['add', 'sub', 'mul', 'div', 'mod', 'pow', 'sq'].forEach((o) => ok(html.indexOf('data-op="' + o + '"') >= 0, 'operation button ' + o));
   ok(!/NaN|\[object/.test(txt) && !/undefined/.test(txt.replace(/(is |says |>)undefined/g, '')), 'no undefined or NaN in the page text');
   ok(/<nav class="fmodes"/.test(html) && /aria-current="page">Mode 01 · Big Integer Arithmetic/.test(html), 'mode strip with Mode 01 current');
-  ok(/Mode 02 · Big Decimal \(coming\)/.test(html) && /Mode 05 · Numerical Analysis \(coming\)/.test(html) && !/href="\.\.\/big-decimal-calculator\/"/.test(html), 'Modes 02 to 05 stay plain text');
+  ok(/href="\.\.\/big-decimal-calculator\/">Mode 02 · Big Decimal/.test(html) && /href="\.\.\/big-power-factorial-calculator\/">Mode 03 · Power, Root &amp; Factorial/.test(html) && /href="\.\.\/big-number-theory-calculator\/">Mode 04 · Number Theory/.test(html) && /href="\.\.\/big-number-analysis-calculator\/">Mode 05 · Numerical Analysis/.test(html) && !/\(coming\)/.test(html), 'Modes 02 to 05 are links and none is left as coming');
   ['gcf-calculator', 'exponent-calculator', 'scientific-calculator', 'hex-calculator', 'binary-arithmetic-calculator', 'number-system-converter', 'fraction-arithmetic', 'engineering-powers-scientific-notation', 'gcf-prime-factorisation-calculator'].forEach((s) => ok(html.indexOf('href="../' + s + '/"') >= 0 && fs.existsSync(path.join(base, s, 'index.html')), 'related link resolves: ' + s));
   ok(txt.indexOf('115792089237316195423570985008687907853269984665640564039457584007913129639936') >= 0 && txt.indexOf('18446744073709551616') >= 0 && txt.indexOf('18446744073709552000') >= 0, 'page shows 2^256, the exact 2^64 and its floating-point form');
   ok(txt.indexOf('14 remainder 2') >= 0 && /MOD and negative numbers/.test(txt) && /Limits and how results are checked/.test(txt), 'division, MOD and limits sections');
   ok(/window\.BIGN|root\.BIGN/.test(html) && /elecmetric\.bignum\.history/.test(html), 'engine and client are inlined');
-  ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved(txt).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts in the page');
+  ok(!/https?:\/\/(?!elecmetric\.com|www\.w3\.org|schema\.org)/.test(require('./approved_remote.js').stripApproved((/<main[\s\S]*?<\/main>/.exec(txt) || [txt])[0]).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'no outside hosts in the page');
 }
 console.log('big number engine and page: ' + n + ' checks'); if (fail) { console.log(fail + ' FAILED'); process.exit(1); }

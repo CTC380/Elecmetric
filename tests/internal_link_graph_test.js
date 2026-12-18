@@ -19,6 +19,13 @@ Object.keys(dep.cats.pages).forEach((k) => { map['/categories/' + (k === 'index'
 Object.keys(dep.lib.pages).forEach((k) => { map['/technical-library/' + k.replace(/index\.html$/, '')] = dep.lib.pages[k]; });
 Object.keys(dep.lessons.pages).forEach((k) => { map['/lessons/' + k + '/'] = dep.lessons.pages[k]; });
 Object.keys(dep.info.pages).forEach((k) => { map['/' + k + '/'] = dep.info.pages[k]; });
+/* Hand-written pages are passed through by the build and are not in the in-memory build output: add them from disk
+   (the 200 technical articles, and standalone calculator pages that no generator writes), so the sitemap and link checks see what visitors get. */
+{
+  const fs = require('fs'), root = path.join(__dirname, '..'), art = path.join(root, 'technical-library', 'technical-articles');
+  fs.readdirSync(art).filter((f) => f.endsWith('.html') && f !== 'index.html').forEach((f) => { const u = '/technical-library/technical-articles/' + f; if (!map[u]) map[u] = fs.readFileSync(path.join(art, f), 'utf8'); });
+  fs.readdirSync(path.join(root, 'calculators'), { withFileTypes: true }).filter((d) => d.isDirectory()).forEach((d) => { const f = path.join(root, 'calculators', d.name, 'index.html'), u = '/calculators/' + d.name + '/'; if (!map[u] && fs.existsSync(f)) map[u] = fs.readFileSync(f, 'utf8'); });
+}
 const P = G.fromMap(map, BASE), urls = Object.keys(P), idx = urls.filter((u) => !P[u].noindex);
 const inb = G.inbound(P, 'ctx'), depth = G.depths(P, 'ctx', '/');
 const sitemap = [...dep.root['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(BASE, '').replace(/index\.html$/, '') || '/');
@@ -39,7 +46,7 @@ ok(SITE.pages.filter((p) => p.includeInAllTools).every((p) => listed(p.url)), 'a
 const hubOf = (def) => CATS.find((k) => k.divisions.indexOf(def.division.slice(0, 2)) >= 0).slug;
 const noHub = bp.CALC_DATA.filter((c) => !P['/calculators/' + hubOf(E.BY_ID[c.calc]) + '/'].ctx.has('/calculators/' + c.slug + '/'));
 ok(noHub.length === 0, 'every calculator page is linked from its primary category hub; missing: ' + noHub.map((c) => c.slug).join(', '));
-SITE.pages.forEach((p) => ok(P['/calculators/' + p.primaryCategory + '/'].ctx.has(p.url), p.id + ' is linked from its primary category hub'));
+SITE.pages.forEach((p) => { const h = P['/calculators/' + p.primaryCategory + '/'] || P['/categories/' + p.primaryCategory + '/']; ok(!!h && h.ctx.has(p.url), p.id + ' is linked from its primary category page'); });
 { /* a hub lists a standalone page only where the registry says it belongs */
   const wrong = []; CATS.forEach((k) => SITE.pages.forEach((p) => { if (p.id === 'scientific-calculator') return; const should = p.primaryCategory === k.slug || p.secondaryCategories.indexOf(k.slug) >= 0, has = P['/calculators/' + k.slug + '/'].ctx.has(p.url); if (should !== has) wrong.push(k.slug + ':' + p.id); }));
   ok(wrong.length === 0, 'category hubs list standalone tools exactly as the registry assigns them; mismatches: ' + wrong.slice(0, 6).join(', ')); }

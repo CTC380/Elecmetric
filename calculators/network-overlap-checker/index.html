@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Network Overlap Checker | Do Two CIDR Blocks Overlap? | Elecmetric</title>
+<meta name="description" content="Check whether two IPv4 or IPv6 network prefixes overlap, or check a whole address plan for conflicts. Shows which block contains which, how many addresses overlap and whether neighbours can be merged.">
+<meta property="og:title" content="Network Overlap Checker"><meta property="og:description" content="Check whether two IPv4 or IPv6 network prefixes overlap, or check a whole address plan for conflicts. Shows which block contains which, how many addresses overlap and whether neighbours can be merged."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Network Overlap Checker"><meta name="twitter:description" content="Check whether two IPv4 or IPv6 network prefixes overlap, or check a whole address plan for conflicts. Shows which block contains which, how many addresses overlap and whether neighbours can be merged.">
+<meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}
+a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}
+a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}
+a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}
+a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}
+a.chip:active{box-shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}}
+:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0 0 26px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.mf-logo{display:block;flex:none;line-height:0;border-radius:12px}
+.mf-logo img{display:block;height:46px;width:auto;max-width:100%;background:#fff;border-radius:10px;padding:5px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
+.mf-logo:hover img{transform:translateY(-1px);box-shadow:0 5px 16px rgba(2,16,42,.5),0 0 0 1px rgba(255,255,255,.7)}
+.mf-tag{margin:0;flex:1 1 260px;max-width:56ch;color:#DCE5F5;font-size:14px;line-height:1.5}
+.mf-tag b{display:block;margin-bottom:2px;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}
+@media(max-width:600px){.mf-brand{gap:12px;margin-bottom:22px;padding-bottom:20px}.mf-logo img{height:42px}}
+.mf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid,.mf-brand{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:static}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style><style>:root{--ok:#0B6B3A;--b0:#8FB8F2;--b1:#7CCB9A;--b2:#F2C46B;--b3:#F0A060;--b4:#E57A5C;--b5:#C75470}
+@media(prefers-color-scheme:dark){:root{--ok:#6FD39A;--b0:#3F6FB5;--b1:#2F8F5B;--b2:#B8892B;--b3:#B8692F;--b4:#B04A33;--b5:#8F3350}}
+.kicker{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label,.lab{display:block;font:600 13px var(--body);margin-bottom:5px}
+.pair{display:flex;gap:8px}
+.pair>*{min-width:0}
+input,select{width:100%;font:15px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+.unit{flex:0 0 118px}
+.hide{display:none!important}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font:600 13px var(--body);margin-bottom:6px;padding:0}
+.refs{display:grid;gap:8px}
+.refs label{display:flex;gap:10px;align-items:flex-start;font:400 14px var(--body);margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer}
+.refs input{width:auto;margin-top:3px}
+.refs small{display:block;color:var(--muted)}
+button{font:600 15px var(--body);padding:11px 22px;border-radius:10px;border:0;background:var(--navy);color:var(--on-navy);cursor:pointer;margin-top:16px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.errs{margin:14px 0 0;padding:10px 14px;border-radius:10px;border:1px solid var(--err);color:var(--err);background:transparent}
+.errs ul{margin:0;padding-left:18px}
+.notice{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--gold-fill);color:var(--ink);border:1px solid var(--line)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:4px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--field)}
+.tile .k{font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:600 30px/1.15 var(--display);color:var(--num)}
+.tile .s{font-size:13px;color:var(--muted)}
+tr.cur td{background:var(--gold-fill);font-weight:600}
+.scroll{overflow-x:auto}
+.steps{font-family:var(--mono);font-size:13px;margin:0;padding-left:22px}
+.steps li{margin:4px 0}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink);font:600 12px var(--body)}
+.muted{color:var(--muted)}
+ul.lim{padding-left:20px}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tag{display:inline-block;font:600 11px var(--body);letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+tr.selrow td{background:var(--gold-fill);font-weight:600}</style>
+<style>.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}</style><style>.hint2{color:var(--muted);font-size:13px;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+.actions button{margin:0}
+.actions button.sec{margin-left:0}
+.exs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.exs .lab{margin:0 4px 0 0;color:var(--muted)}
+.exs button{margin:0;padding:6px 13px;font:600 13px var(--body);border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.exs button:hover{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}
+input.bad{border-color:var(--err)}
+.sum{margin:0 0 12px;font-weight:600}
+#notes .notice{margin:0 0 10px}
+.ans2{box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+.big .tile .v{font-size:26px;overflow-wrap:anywhere}
+#gwrap svg{max-width:100%}
+#gwrap .pt:focus{outline:none;stroke:var(--cyan);stroke-width:4}
+.note{color:var(--muted);font-size:13px}
+.f{white-space:pre;font-size:13.5px}
+@media(max-width:560px){.big .tile .v{font-size:22px}}
+.gfig{width:100%;height:auto;display:block}
+</style>
+<style>.bits{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.nb{color:var(--num);font-weight:700}.hb{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+.tw table{border-collapse:collapse;width:100%;font-size:14px}
+.tw th,.tw td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tw th{font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tw td.n,.tw th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw .mono{white-space:nowrap}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--err);font-weight:600}.na{color:var(--muted)}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.reqs .rq{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;margin:0 0 8px;align-items:end}
+.reqs .rq button{margin:0;padding:10px 14px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:14px}
+.chk{display:flex;gap:8px;align-items:flex-start;font:400 14px var(--body);margin:0}
+.chk input{width:auto;margin-top:4px}
+textarea.big-ta{width:100%;min-height:120px;font:14px/1.5 var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}
+.bar{height:14px;border-radius:7px;background:var(--field);border:1px solid var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:6px}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.stack{display:grid;gap:10px}
+.tile .v.sm{font-size:19px}
+.tile .v.xs{font-size:15px;font-family:var(--mono);font-weight:600}
+@media(max-width:560px){.reqs .rq{grid-template-columns:1fr 1fr auto}}
+</style>
+<script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/network-overlap-checker/" data-pin-n="Network Overlap Checker"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a></li><li><a href="../../categories/computer-science-it/#networking">Networking</a></li><li><span aria-current="page">Network Overlap Checker</span></li></ol></nav>
+<style>textarea.big-ta{width:100%;min-height:130px;font:14px/1.5 var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical;max-width:100%;box-sizing:border-box}textarea.big-ta:focus{outline:2px solid var(--gold);outline-offset:1px}.ok2{color:var(--ok,#1B7F4B);font-weight:600}.bad2{color:var(--err);font-weight:600}</style>
+
+<p class="kicker">Elecmetric Networking &amp; Communication · IP Addressing &amp; Network Engineering · Network planning tool</p>
+<h1>Network Overlap Checker</h1>
+<p class="lede">Find out whether two networks share addresses, or paste a whole address plan and list every conflicting pair. CIDR blocks either nest or do not touch at all, and the tool tells you which. IPv4 and IPv6, calculated in your browser.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#how-the-check-works">How the check works</a><a class="chip" href="#faq">FAQ</a><a class="chip" href="#limits-of-this-calculator">Limits of this calculator</a><a class="chip" href="#related">Related Calculators and Tools</a></nav>
+<nav class="fmodes" aria-label="IP addressing modes"><span class="ns-l">IP Addressing &amp; Network Engineering</span><a class="chip" href="../ip-subnet-calculator/">Mode 01 · IPv4 Subnet Calculator</a><a class="chip" href="../ipv6-subnet-calculator/">Mode 02 · IPv6 Subnet Calculator</a><a class="chip" href="../cidr-subnet-mask-converter/">Mode 03 · CIDR &amp; Subnet Mask Converter</a><a class="chip" href="../vlsm-calculator/">Mode 04 · VLSM Calculator</a><a class="chip" href="../subnet-splitter/">Mode 05 · Subnet Splitter</a><a class="chip" href="../ip-address-classification/">Mode 06 · IP Address Classification</a><a class="chip" href="../ip-range-to-cidr/">IP Range to CIDR</a><a class="chip" href="../supernet-calculator/">Supernet Calculator</a><a class="chip on" href="../network-overlap-checker/" aria-current="page">Network Overlap Checker</a></nav>
+<form class="card" id="f" novalidate autocomplete="off">
+  <div class="row">
+    <div><label for="mode">Check</label><select id="mode"><option value="pair">Two networks</option><option value="list">A list of networks (address plan)</option></select></div>
+  </div>
+  <div id="wpair" class="row">
+    <div><label for="a">Network A</label><input id="a" value="10.0.0.0/16" placeholder="10.0.0.0/16 or 2001:db8::/32" spellcheck="false"></div>
+    <div><label for="b">Network B</label><input id="b" value="10.0.5.0/24" placeholder="10.0.5.0/24" spellcheck="false"></div>
+  </div>
+  <div id="wlist" class="hide">
+    <label for="list">Networks, one per line (optional label first: Control, 10.1.0.0/24)</label>
+    <textarea id="list" class="big-ta" spellcheck="false">Control, 10.1.0.0/24
+Monitoring, 10.1.1.0/25
+Maintenance, 10.1.1.64/26
+Router link, 10.1.2.0/30</textarea>
+    <div class="hint2">A line without a prefix length is a single host (/32 or /128), so duplicate device addresses are caught too. Up to 500 lines. IPv4 and IPv6 lines are compared only with their own kind.</div>
+  </div>
+  <div id="errs" class="errs hide" role="alert"></div>
+  <p class="actions"><button type="submit">Check</button><button type="button" class="sec" id="reset">Reset</button></p>
+  <div class="exs" role="group" aria-label="Examples"><span class="lab">Try an example</span>
+    <button type="button" data-ex="pair|10.0.0.0/16|10.0.5.0/24">Nested</button>
+    <button type="button" data-ex="pair|192.168.1.0/24|192.168.2.0/24">Neighbours</button>
+    <button type="button" data-ex="pair|10.0.0.0/24|172.16.0.0/24">Unrelated</button>
+    <button type="button" data-ex="pair|2001:db8::/32|2001:db8:1::/48">IPv6 nested</button>
+    <button type="button" data-ex="list">Plan with a conflict</button>
+  </div>
+</form>
+
+<section id="out" class="hide" aria-live="polite" aria-labelledby="res-h">
+  <h2 id="res-h">Result</h2>
+  <div class="card ans2">
+    <p id="summary" class="sum"></p>
+    <div id="notes"></div>
+    <div class="big" id="tiles"></div>
+    <p class="actions"><button type="button" id="copy">Copy results</button><button type="button" class="sec" id="csv">Download CSV</button><span class="note" id="copy-n"></span></p>
+  </div>
+  <div id="tbl"></div>
+</section>
+
+<section id="how-the-check-works"><h2>How the check works</h2>
+<div class="f">Block range      first = network,  last = network OR wildcard
+Overlap          A.first &lt;= B.last  and  B.first &lt;= A.last
+Nested           the block with the longer prefix lies inside the shorter one
+Overlap size     the size of the smaller (inner) block</div>
+<h3>Worked example</h3>
+<p>10.0.0.0/16 and 10.0.5.0/24: the /24 lies inside the /16, so they overlap and all 256 addresses of the /24 are shared. 192.168.1.0/24 and 192.168.2.0/24 do not overlap, and they are neighbours, but they cannot merge into one block because 192.168.1.0 is not on a /23 boundary.</p></section>
+<section id="conventions-used-by-this-checker"><h2>Conventions used by this checker</h2>
+<ul class="lim">
+  <li><strong>Nest or separate.</strong> Two CIDR blocks can never overlap partially. They are identical, one contains the other, or they share nothing.</li>
+  <li><strong>Host bits.</strong> A block such as 10.1.1.5/24 is moved to its network address and you are told.</li>
+  <li><strong>Address plans.</strong> Every pair of lines of the same version is compared. Identical lines are reported as duplicates.</li>
+  <li><strong>Scope.</strong> This checks address arithmetic only. It does not know about VRFs, NAT or VLANs that may legitimately reuse the same addresses.</li>
+  <li><strong>Privacy.</strong> Nothing leaves your browser.</li>
+</ul></section>
+<section id="faq"><h2>Frequently Asked Questions</h2>
+<h3>Can two networks partly overlap?</h3><p>Not when both are CIDR blocks. Each block is a power-of-two aligned run of addresses, so any overlap means one block sits entirely inside the other.</p>
+<h3>Why does it say neighbours cannot merge?</h3><p>Two adjacent blocks of equal size merge only when the first one starts on the boundary of the combined, larger block.</p>
+<h3>Can I check device addresses for duplicates?</h3><p>Yes. Paste the addresses without prefixes in list mode. Each is treated as a single host, and any repeated address is reported as a duplicate.</p></section>
+<section id="limits-of-this-calculator"><h2>Limits of this calculator</h2>
+<div class="notice">This is address arithmetic. Whether a plan suits your network, provider allocation or equipment is for the people who design and approve it. It is a network-planning aid, not a security assessment.</div></section>
+<section id="related"><h2>Related Calculators and Tools</h2>
+<p><a class="chip" href="../supernet-calculator/">Supernet Calculator</a><a class="chip" href="../ip-range-to-cidr/">IP Range to CIDR</a><a class="chip" href="../vlsm-calculator/">VLSM Calculator</a><a class="chip" href="../ip-subnet-calculator/">IPv4 Subnet Calculator</a><a class="chip" href="../subnet-splitter/">Subnet Splitter</a><a class="chip" href="../cidr-subnet-mask-converter/">CIDR &amp; Subnet Mask Converter</a><a class="chip" href="../ip-address-classification/">IP Address Classification</a></p></section>
+</main>
+<section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+<script id="engine">
+/* ELECMETRIC IP Addressing Engine v1.1.0
+ * Shared by the IP Addressing & Network Engineering modes (IPv4, IPv6, CIDR/mask, VLSM, splitter, classification).
+ * Exact BigInt arithmetic only. No floating point is used for any address or count.
+ * Registry data: IANA IPv4 / IPv6 Special-Purpose Address Registries, last updated 2025-10-09. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.NETC = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var REGISTRY_DATE = '2025-10-09';
+  function nbits(v) { return v === 4 ? 32 : 128; }
+  function full(v) { return (1n << BigInt(nbits(v))) - 1n; }
+  function maskOf(v, p) { return p === 0 ? 0n : ((1n << BigInt(p)) - 1n) << BigInt(nbits(v) - p); }
+  function wildOf(v, p) { return maskOf(v, p) ^ full(v); }
+  function sizeOf(v, p) { return 1n << BigInt(nbits(v) - p); }
+
+  /* ---------- parsing ---------- */
+  function parseV4(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { ok: false, error: 'Enter an IPv4 address.' };
+    var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);
+    if (!m) return { ok: false, error: '"' + s + '" is not a valid IPv4 address. Use four decimal numbers separated by dots, such as 192.168.1.10.' };
+    var v = 0n;
+    for (var i = 1; i <= 4; i++) {
+      var o = m[i];
+      if (o.length > 1 && o[0] === '0') return { ok: false, error: 'Octet "' + o + '" has a leading zero. Some systems read that as octal, so it is rejected. Write ' + parseInt(o, 10) + ' instead.' };
+      var n = parseInt(o, 10);
+      if (n > 255) return { ok: false, error: 'Octet ' + n + ' is greater than 255.' };
+      v = (v << 8n) | BigInt(n);
+    }
+    return { ok: true, value: v, version: 4 };
+  }
+  function parseV6(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { ok: false, error: 'Enter an IPv6 address.' };
+    if (s[0] === '[' && s[s.length - 1] === ']') s = s.slice(1, -1);
+    if (s.indexOf('%') >= 0) return { ok: false, error: 'Zone identifiers (such as %eth0) are not part of the address. Remove the % part.' };
+    s = s.toLowerCase();
+    if (!/^[0-9a-f:.]+$/.test(s)) return { ok: false, error: '"' + s + '" contains characters that are not allowed in an IPv6 address.' };
+    if (s.indexOf('.') >= 0) {
+      var i = s.lastIndexOf(':');
+      if (i < 0) return { ok: false, error: 'Not a valid IPv6 address.' };
+      var r = parseV4(s.slice(i + 1));
+      if (!r.ok) return { ok: false, error: 'The embedded IPv4 part is not valid. ' + r.error };
+      s = s.slice(0, i + 1) + (r.value >> 16n).toString(16) + ':' + (r.value & 0xffffn).toString(16);
+    }
+    var groups;
+    var dc = s.split('::').length - 1;
+    if (dc > 1) return { ok: false, error: 'An IPv6 address can contain "::" only once.' };
+    if (dc === 1) {
+      var ab = s.split('::');
+      var left = ab[0] ? ab[0].split(':') : [], right = ab[1] ? ab[1].split(':') : [];
+      if (left.length + right.length > 7) return { ok: false, error: '"::" must stand for at least one group of zeros, but this address already has 8 groups.' };
+      groups = left.concat(new Array(8 - left.length - right.length).fill('0'), right);
+    } else {
+      groups = s.split(':');
+      if (groups.length !== 8) return { ok: false, error: 'An IPv6 address without "::" needs exactly 8 groups; this one has ' + groups.length + '.' };
+    }
+    var v = 0n;
+    for (var k = 0; k < 8; k++) {
+      if (!/^[0-9a-f]{1,4}$/.test(groups[k])) return { ok: false, error: 'Group "' + groups[k] + '" is not valid. Each group is 1 to 4 hexadecimal digits.' };
+      v = (v << 16n) | BigInt(parseInt(groups[k], 16));
+    }
+    return { ok: true, value: v, version: 6 };
+  }
+  function parseIP(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { ok: false, error: 'Enter an IP address.' };
+    if (s.indexOf(':') >= 0) return parseV6(s);
+    return parseV4(s);
+  }
+  /* "addr/len" -> {ok, version, value, prefix|null} */
+  function parseCidr(s) {
+    s = String(s == null ? '' : s).trim();
+    var i = s.indexOf('/');
+    var a = i >= 0 ? s.slice(0, i) : s, ps = i >= 0 ? s.slice(i + 1).trim() : null;
+    var r = parseIP(a);
+    if (!r.ok) return r;
+    if (ps === null) return { ok: true, version: r.version, value: r.value, prefix: null };
+    if (!/^\d{1,3}$/.test(ps)) return { ok: false, error: 'The prefix length "' + ps + '" is not a whole number.' };
+    var p = parseInt(ps, 10);
+    if (p > nbits(r.version)) return { ok: false, error: 'The prefix length /' + p + ' is too large for IPv' + r.version + ' (maximum /' + nbits(r.version) + ').' };
+    return { ok: true, version: r.version, value: r.value, prefix: p };
+  }
+
+  /* ---------- formatting ---------- */
+  function fmtV4(v) { return [24n, 16n, 8n, 0n].map(function (s) { return String((v >> s) & 255n); }).join('.'); }
+  function groups6(v) { var g = []; for (var i = 7; i >= 0; i--) g.push(Number((v >> BigInt(16 * i)) & 0xffffn)); return g; }
+  function fmtV6(v) { /* RFC 5952 */
+    var g = groups6(v), bs = -1, bl = 0, cs = -1, cl = 0, i;
+    for (i = 0; i < 8; i++) {
+      if (g[i] === 0) { if (cs < 0) { cs = i; cl = 0; } cl++; if (cl > bl) { bl = cl; bs = cs; } } else { cs = -1; cl = 0; }
+    }
+    if (v >> 32n === 0xffffn) return '::ffff:' + fmtV4(v & 0xffffffffn); /* RFC 5952 sec. 5: IPv4-mapped shown in dotted form */
+    var h = g.map(function (x) { return x.toString(16); });
+    if (bl < 2) return h.join(':');
+    return h.slice(0, bs).join(':') + '::' + h.slice(bs + bl).join(':');
+  }
+  function expandV6(v) { return groups6(v).map(function (x) { return ('0000' + x.toString(16)).slice(-4); }).join(':'); }
+  function fmtIP(ver, v) { return ver === 4 ? fmtV4(v) : fmtV6(v); }
+  function binStr(ver, v, group) {
+    var n = nbits(ver), s = v.toString(2); while (s.length < n) s = '0' + s;
+    var g = group || (ver === 4 ? 8 : 16), out = [];
+    for (var i = 0; i < n; i += g) out.push(s.slice(i, i + g));
+    return out.join(ver === 4 ? '.' : ' ');
+  }
+  function commas(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pow2(k) { return '2^' + k; }
+  function sci(n) { /* short human form of a big integer */
+    var s = n.toString(); if (s.length <= 15) return commas(n);
+    return s[0] + '.' + s.slice(1, 4) + ' × 10^' + (s.length - 1);
+  }
+  function ptr(ver, v) {
+    if (ver === 4) return fmtV4(v).split('.').reverse().join('.') + '.in-addr.arpa';
+    return expandV6(v).replace(/:/g, '').split('').reverse().join('.') + '.ip6.arpa';
+  }
+
+  /* ---------- masks ---------- */
+  function prefixToMask(p) { return fmtV4(maskOf(4, p)); }
+  /* Parse a prefix or mask field for IPv4: "/26", "26", "255.255.255.192", "0xFFFFFFC0".
+     Returns {ok, prefix, via} or {ok:false, error, detail} */
+  function parseMask(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { ok: false, error: 'Enter a prefix length (such as /24) or a subnet mask (such as 255.255.255.0).' };
+    var m = /^\/?(\d{1,2})$/.exec(s);
+    if (m) { var p = parseInt(m[1], 10); if (p > 32) return { ok: false, error: 'The prefix length /' + p + ' is too large for IPv4 (maximum /32).' }; return { ok: true, prefix: p, via: 'prefix' }; }
+    var val = null, via = 'mask';
+    if (/^0x[0-9a-f]{1,8}$/i.test(s)) { val = BigInt(s); via = 'hex mask'; }
+    else if (s.indexOf('.') >= 0) { var r = parseV4(s); if (!r.ok) return { ok: false, error: r.error.replace('IPv4 address', 'subnet mask') }; val = r.value; }
+    else return { ok: false, error: '"' + s + '" is not a prefix length or a subnet mask.' };
+    return maskToPrefix(val, via);
+  }
+  function maskToPrefix(val, via) {
+    var ones = 0, i;
+    for (i = 31; i >= 0; i--) { if ((val >> BigInt(i)) & 1n) ones++; else break; }
+    var p = ones;
+    if (maskOf(4, p) !== val) {
+      var b = binStr(4, val);
+      return { ok: false, error: fmtV4(val) + ' is not a valid subnet mask. A mask must be a run of 1 bits followed only by 0 bits, and here a 1 appears after a 0.', detail: b, via: via };
+    }
+    return { ok: true, prefix: p, via: via || 'mask' };
+  }
+  function wildcardToPrefix(s) {
+    var r = parseV4(s);
+    if (!r.ok) return { ok: false, error: r.error.replace('IPv4 address', 'wildcard mask') };
+    var inv = r.value ^ full(4);
+    var res = maskToPrefix(inv, 'wildcard');
+    if (!res.ok) { res.error = fmtV4(r.value) + ' is not a contiguous wildcard mask. The 0 bits must come first, then only 1 bits.'; res.detail = binStr(4, r.value); }
+    return res;
+  }
+
+  /* ---------- subnet info ---------- */
+  function legacyClass(v) {
+    var o = Number(v >> 24n);
+    if (o < 128) return { c: 'A', note: 'Class A (0–127), default /8' };
+    if (o < 192) return { c: 'B', note: 'Class B (128–191), default /16' };
+    if (o < 224) return { c: 'C', note: 'Class C (192–223), default /24' };
+    if (o < 240) return { c: 'D', note: 'Class D (224–239), multicast' };
+    return { c: 'E', note: 'Class E (240–255), reserved' };
+  }
+  function v4Info(ip, p) {
+    var m = maskOf(4, p), w = wildOf(4, p), net = ip & m, bc = net | w, total = sizeOf(4, p), kind, first, last, usable;
+    if (p === 32) { kind = 'host'; first = last = net; usable = 1n; }
+    else if (p === 31) { kind = 'p2p'; first = net; last = bc; usable = 2n; }
+    else { kind = 'std'; first = net + 1n; last = bc - 1n; usable = total - 2n; }
+    return { version: 4, ip: ip, prefix: p, mask: m, wildcard: w, network: net, broadcast: bc, first: first, last: last,
+      total: total, usable: usable, kind: kind, netBits: p, hostBits: 32 - p, ipIsNetwork: ip === net, ipIsBroadcast: ip === bc && p < 31,
+      cls: legacyClass(ip) };
+  }
+  function v6Info(ip, p) {
+    var m = maskOf(6, p), w = wildOf(6, p), net = ip & m, last = net | w;
+    return { version: 6, ip: ip, prefix: p, mask: m, wildcard: w, network: net, first: net, last: last, total: sizeOf(6, p),
+      netBits: p, hostBits: 128 - p, ipIsNetwork: ip === net };
+  }
+  function info(ver, ip, p) { return ver === 4 ? v4Info(ip, p) : v6Info(ip, p); }
+  function v4Table() {
+    var rows = [];
+    for (var p = 0; p <= 32; p++) {
+      var t = sizeOf(4, p), u = p === 32 ? 1n : (p === 31 ? 2n : t - 2n);
+      rows.push({ prefix: p, mask: fmtV4(maskOf(4, p)), wildcard: fmtV4(wildOf(4, p)), total: t, usable: u,
+        hex: '0x' + ('00000000' + maskOf(4, p).toString(16).toUpperCase()).slice(-8), note: p === 32 ? 'single host route' : (p === 31 ? 'point-to-point (RFC 3021)' : (p === 0 ? 'whole IPv4 space' : '')) });
+    }
+    return rows;
+  }
+
+  /* ---------- blocks, ranges, splitting ---------- */
+  function overlaps(a, ap, b, bp, v) { /* two CIDR blocks of the same version */
+    var as = a & maskOf(v, ap), ae = as | wildOf(v, ap), bs = b & maskOf(v, bp), be = bs | wildOf(v, bp);
+    return as <= be && bs <= ae;
+  }
+  function contains(outer, op, inner, ip, v) { return ip >= op && (inner & maskOf(v, op)) === (outer & maskOf(v, op)); }
+  function rangeToCidr(v, start, end) {
+    var out = [], n = nbits(v);
+    if (start > end) return out;
+    while (start <= end) {
+      var maxAlign = start === 0n ? (1n << BigInt(n)) : (start & -start);
+      var remaining = end - start + 1n, sz = maxAlign;
+      while (sz > remaining) sz >>= 1n;
+      var k = 0; while ((1n << BigInt(k)) < sz) k++;
+      out.push({ network: start, prefix: n - k });
+      start += sz;
+    }
+    return out;
+  }
+  /* split parent (net,p) into children of prefix q, returning at most `limit` children starting at `offset` */
+  function splitBlocks(v, net, p, q, limit, offset) {
+    var count = 1n << BigInt(q - p), step = sizeOf(v, q), out = [], i = BigInt(offset || 0), end = count;
+    var lim = BigInt(limit == null ? 1024 : limit);
+    var stop = i + lim < end ? i + lim : end;
+    for (; i < stop; i++) out.push({ index: i, network: net + i * step, prefix: q });
+    return { count: count, blocks: out };
+  }
+
+
+  /* ---------- aggregation and relations (Phase 3) ---------- */
+  /* blocks: [{network, prefix}] of ONE version. Returns the minimal exact CIDR list covering exactly the union (no gaps added). */
+  function aggregate(v, blocks) {
+    var iv = blocks.map(function (b) { var s = b.network & maskOf(v, b.prefix); return { s: s, e: s | wildOf(v, b.prefix) }; });
+    iv.sort(function (a, b) { return a.s < b.s ? -1 : a.s > b.s ? 1 : (a.e > b.e ? -1 : a.e < b.e ? 1 : 0); });
+    var merged = [];
+    iv.forEach(function (x) {
+      var last = merged[merged.length - 1];
+      if (last && x.s <= last.e + 1n) { if (x.e > last.e) last.e = x.e; } else merged.push({ s: x.s, e: x.e });
+    });
+    var out = [];
+    merged.forEach(function (m) { rangeToCidr(v, m.s, m.e).forEach(function (c) { out.push(c); }); });
+    return out;
+  }
+  /* smallest single CIDR block that contains every input block (may include addresses that are in none of them) */
+  function coverBlock(v, blocks) {
+    var lo = null, hi = null, n = nbits(v);
+    blocks.forEach(function (b) {
+      var s = b.network & maskOf(v, b.prefix), e = s | wildOf(v, b.prefix);
+      if (lo === null || s < lo) lo = s; if (hi === null || e > hi) hi = e;
+    });
+    var p = n; while (p > 0 && (lo & maskOf(v, p)) !== (hi & maskOf(v, p))) p--;
+    return { network: lo & maskOf(v, p), prefix: p };
+  }
+  /* relation of CIDR block A to block B (same version): identical | a-contains-b | b-contains-a | disjoint */
+  function relation(v, a, ap, b, bp) {
+    var as = a & maskOf(v, ap), bs = b & maskOf(v, bp);
+    if (as === bs && ap === bp) return 'identical';
+    if (ap <= bp && (bs & maskOf(v, ap)) === as) return 'a-contains-b';
+    if (bp <= ap && (as & maskOf(v, bp)) === bs) return 'b-contains-a';
+    return 'disjoint';
+  }
+
+  /* ---------- VLSM ---------- */
+  /* parent {version:4, network, prefix}; reqs [{name, hosts}]; opts {reserved, p2p31, host32} */
+  function blockFor(hosts, reserved, opts) {
+    var need = hosts + reserved, k;
+    if (opts.host32 && need === 1) return 32;
+    if (opts.p2p31 && need === 2) return 31;
+    for (k = 2; k <= 32; k++) if (Math.pow(2, k) - 2 >= need) break;
+    return 32 - k;
+  }
+  function vlsm(parentNet, parentP, reqs, opts) {
+    opts = opts || {}; var reserved = opts.reserved || 0;
+    var pStart = parentNet & maskOf(4, parentP), pEnd = pStart | wildOf(4, parentP);
+    var items = reqs.map(function (r, i) {
+      var q = blockFor(r.hosts, reserved, opts);
+      return { order: i, name: r.name, hosts: r.hosts, prefix: q, size: sizeOf(4, q) };
+    });
+    var sorted = items.slice().sort(function (a, b) { return a.prefix - b.prefix || a.order - b.order; });
+    var cur = pStart, allocated = [], failed = [];
+    sorted.forEach(function (it) {
+      var sz = it.size, a = cur % sz === 0n ? cur : cur + (sz - cur % sz);
+      if (a + sz - 1n > pEnd) { failed.push(it); return; }
+      var inf = v4Info(a, it.prefix);
+      allocated.push({ order: it.order, name: it.name, hosts: it.hosts, prefix: it.prefix, network: a, info: inf,
+        gatewayCandidate: inf.kind === 'std' ? inf.first : null, spare: inf.usable - BigInt(it.hosts) - BigInt(reserved) });
+      cur = a + sz;
+    });
+    var free = [];
+    if (cur <= pEnd) free = rangeToCidr(4, cur, pEnd);
+    // gaps left by alignment (none with sorted-descending allocation, kept for safety)
+    var used = allocated.reduce(function (s, a) { return s + a.info.total; }, 0n);
+    var need = failed.reduce(function (s, f) { return s + f.size; }, 0n);
+    return { parent: { network: pStart, prefix: parentP, total: sizeOf(4, parentP) }, allocated: allocated, failed: failed, free: free,
+      used: used, freeCount: sizeOf(4, parentP) - used, shortfall: need };
+  }
+
+  /* ---------- classification ---------- */
+  var T = 1, F = 0, NA = 'na', NB = null;
+  /* [block, name, rfc, source, destination, forwardable, global, reserved-by-protocol, category] */
+  var V4REG = [
+    ['0.0.0.0/8', '"This network"', 'RFC 791, Sec. 3.2', T, F, F, F, T, 'This network'],
+    ['0.0.0.0/32', '"This host on this network"', 'RFC 1122, Sec. 3.2.1.3', T, F, F, F, T, 'This network'],
+    ['10.0.0.0/8', 'Private-Use', 'RFC 1918', T, T, T, F, F, 'Private'],
+    ['100.64.0.0/10', 'Shared Address Space', 'RFC 6598', T, T, T, F, F, 'Shared address space'],
+    ['127.0.0.0/8', 'Loopback', 'RFC 1122, Sec. 3.2.1.3', F, F, F, F, T, 'Loopback'],
+    ['169.254.0.0/16', 'Link Local', 'RFC 3927', T, T, F, F, T, 'Link-local'],
+    ['172.16.0.0/12', 'Private-Use', 'RFC 1918', T, T, T, F, F, 'Private'],
+    ['192.0.0.0/24', 'IETF Protocol Assignments', 'RFC 6890, Sec. 2.1', F, F, F, F, F, 'Protocol assignment'],
+    ['192.0.0.0/29', 'IPv4 Service Continuity Prefix', 'RFC 7335', T, T, T, F, F, 'Protocol assignment'],
+    ['192.0.0.8/32', 'IPv4 dummy address', 'RFC 7600', T, F, F, F, F, 'Protocol assignment'],
+    ['192.0.0.9/32', 'Port Control Protocol Anycast', 'RFC 7723', T, T, T, T, F, 'Protocol assignment'],
+    ['192.0.0.10/32', 'Traversal Using Relays around NAT Anycast', 'RFC 8155', T, T, T, T, F, 'Protocol assignment'],
+    ['192.0.0.170/32', 'NAT64/DNS64 Discovery', 'RFC 8880; RFC 7050, Sec. 2.2', F, F, F, F, T, 'Protocol assignment'],
+    ['192.0.0.171/32', 'NAT64/DNS64 Discovery', 'RFC 8880; RFC 7050, Sec. 2.2', F, F, F, F, T, 'Protocol assignment'],
+    ['192.0.2.0/24', 'Documentation (TEST-NET-1)', 'RFC 5737', F, F, F, F, F, 'Documentation'],
+    ['192.31.196.0/24', 'AS112-v4', 'RFC 7535', T, T, T, T, F, 'Protocol assignment'],
+    ['192.52.193.0/24', 'AMT', 'RFC 7450', T, T, T, T, F, 'Protocol assignment'],
+    ['192.88.99.0/24', 'Deprecated (6to4 Relay Anycast)', 'RFC 7526', NB, NB, NB, NB, NB, 'Deprecated'],
+    ['192.88.99.2/32', '6a44-relay anycast address', 'RFC 6751', T, T, T, F, F, 'Protocol assignment'],
+    ['192.168.0.0/16', 'Private-Use', 'RFC 1918', T, T, T, F, F, 'Private'],
+    ['192.175.48.0/24', 'Direct Delegation AS112 Service', 'RFC 7534', T, T, T, T, F, 'Protocol assignment'],
+    ['198.18.0.0/15', 'Benchmarking', 'RFC 2544', T, T, T, F, F, 'Benchmarking'],
+    ['198.51.100.0/24', 'Documentation (TEST-NET-2)', 'RFC 5737', F, F, F, F, F, 'Documentation'],
+    ['203.0.113.0/24', 'Documentation (TEST-NET-3)', 'RFC 5737', F, F, F, F, F, 'Documentation'],
+    ['240.0.0.0/4', 'Reserved', 'RFC 1112, Sec. 4', F, F, F, F, T, 'Reserved (Class E)'],
+    ['255.255.255.255/32', 'Limited Broadcast', 'RFC 8190; RFC 919, Sec. 7', F, T, F, F, T, 'Limited broadcast']
+  ];
+  var V6REG = [
+    ['::1/128', 'Loopback Address', 'RFC 4291', F, F, F, F, T, 'Loopback'],
+    ['::/128', 'Unspecified Address', 'RFC 4291', T, F, F, F, T, 'Unspecified'],
+    ['::ffff:0:0/96', 'IPv4-mapped Address', 'RFC 4291', F, F, F, F, T, 'IPv4-mapped'],
+    ['64:ff9b::/96', 'IPv4-IPv6 Translat.', 'RFC 6052', T, T, T, T, F, 'Translation'],
+    ['64:ff9b:1::/48', 'IPv4-IPv6 Translat.', 'RFC 8215', T, T, T, F, F, 'Translation'],
+    ['100::/64', 'Discard-Only Address Block', 'RFC 6666', T, T, T, F, F, 'Discard-only'],
+    ['100:0:0:1::/64', 'Dummy IPv6 Prefix', 'RFC 9780', T, F, F, F, F, 'Protocol assignment'],
+    ['2001::/23', 'IETF Protocol Assignments', 'RFC 2928', F, F, F, F, F, 'Protocol assignment'],
+    ['2001::/32', 'TEREDO', 'RFC 4380; RFC 8190', T, T, T, NA, F, 'Teredo'],
+    ['2001:1::1/128', 'Port Control Protocol Anycast', 'RFC 7723', T, T, T, T, F, 'Protocol assignment'],
+    ['2001:1::2/128', 'Traversal Using Relays around NAT Anycast', 'RFC 8155', T, T, T, T, F, 'Protocol assignment'],
+    ['2001:1::3/128', 'DNS-SD Service Registration Protocol Anycast', 'RFC 9665', T, T, T, T, F, 'Protocol assignment'],
+    ['2001:2::/48', 'Benchmarking', 'RFC 5180; RFC Errata 1752', T, T, T, F, F, 'Benchmarking'],
+    ['2001:3::/32', 'AMT', 'RFC 7450', T, T, T, T, F, 'Protocol assignment'],
+    ['2001:4:112::/48', 'AS112-v6', 'RFC 7535', T, T, T, T, F, 'Protocol assignment'],
+    ['2001:10::/28', 'Deprecated (previously ORCHID)', 'RFC 4843', NB, NB, NB, NB, NB, 'Deprecated'],
+    ['2001:20::/28', 'ORCHIDv2', 'RFC 7343', T, T, T, T, F, 'Protocol assignment'],
+    ['2001:30::/28', 'Drone Remote ID Protocol Entity Tags (DETs) Prefix', 'RFC 9374', T, T, T, T, F, 'Protocol assignment'],
+    ['2001:db8::/32', 'Documentation', 'RFC 3849', F, F, F, F, F, 'Documentation'],
+    ['2002::/16', '6to4', 'RFC 3056', T, T, T, NA, F, '6to4'],
+    ['2620:4f:8000::/48', 'Direct Delegation AS112 Service', 'RFC 7534', T, T, T, T, F, 'Protocol assignment'],
+    ['3fff::/20', 'Documentation', 'RFC 9637', F, F, F, F, F, 'Documentation'],
+    ['5f00::/16', 'Segment Routing (SRv6) SIDs', 'RFC 9602', T, T, T, F, F, 'Protocol assignment'],
+    ['fc00::/7', 'Unique-Local', 'RFC 4193; RFC 8190', T, T, T, F, F, 'Unique local'],
+    ['fe80::/10', 'Link-Local Unicast', 'RFC 4291', T, T, F, F, T, 'Link-local']
+  ];
+  function compile(list, v) {
+    return list.map(function (r) {
+      var c = parseCidr(r[0]);
+      if (!c.ok) throw new Error('bad registry row ' + r[0]);
+      return { block: r[0], version: v, network: c.value & maskOf(v, c.prefix), prefix: c.prefix, name: r[1], rfc: r[2], src: r[3], dst: r[4], fwd: r[5], glob: r[6], rbp: r[7], category: r[8] };
+    });
+  }
+  var REG4 = compile(V4REG, 4), REG6 = compile(V6REG, 6);
+  function regMatches(v, val) {
+    var reg = v === 4 ? REG4 : REG6, hits = reg.filter(function (e) { return (val & maskOf(v, e.prefix)) === e.network; });
+    hits.sort(function (a, b) { return b.prefix - a.prefix; });
+    return hits;
+  }
+  function mcastV4(val) {
+    var o1 = Number(val >> 24n), o2 = Number((val >> 16n) & 255n);
+    if ((val >> 8n) === 0xE00000n) return 'Local network control block (224.0.0.0/24): not forwarded by routers';
+    if ((val >> 8n) === 0xE00001n) return 'Internetwork control block (224.0.1.0/24)';
+    if (o1 === 232) return 'Source-specific multicast (232.0.0.0/8)';
+    if (o1 === 233) return 'GLOP addressing (233.0.0.0/8)';
+    if (o1 === 239) return 'Administratively scoped (239.0.0.0/8): private multicast, RFC 2365';
+    return 'Multicast (224.0.0.0/4)';
+  }
+  var SCOPES = { 1: 'interface-local', 2: 'link-local', 3: 'realm-local', 4: 'admin-local', 5: 'site-local', 8: 'organization-local', 14: 'global' };
+  /* classify one address. Returns {version, address, category, name, block, rfc, flags{}, extra[], legacy, specific[]} */
+  function classify(v, val) {
+    var hits = regMatches(v, val), r = { version: v, value: val, address: fmtIP(v, val), registry: REGISTRY_DATE, extra: [] };
+    if (v === 4) { r.legacy = legacyClass(val); }
+    var top = hits[0] || null;
+    if (top) {
+      r.entry = top; r.category = top.category; r.name = top.name; r.block = top.block; r.rfc = top.rfc;
+      r.flags = { source: top.src, destination: top.dst, forwardable: top.fwd, global: top.glob, reserved: top.rbp };
+      r.parents = hits.slice(1);
+    }
+    if (v === 4 && (val >> 28n) === 14n) {
+      r.category = 'Multicast'; r.name = 'Multicast'; r.block = '224.0.0.0/4'; r.rfc = 'RFC 5771'; r.flags = null; r.extra.push(mcastV4(val));
+    } else if (v === 6 && (val >> 120n) === 255n) {
+      var sc = Number((val >> 112n) & 15n), fl = Number((val >> 116n) & 15n);
+      r.category = 'Multicast'; r.name = 'Multicast'; r.block = 'ff00::/8'; r.rfc = 'RFC 4291, Sec. 2.7'; r.flags = null;
+      r.extra.push('Scope: ' + (SCOPES[sc] || ('scope value ' + sc)) + (fl & 1 ? '; transient (dynamically assigned) group' : '; permanently assigned group'));
+    } else if (!top) {
+      if (v === 4) { r.category = 'Public (not special-purpose)'; r.name = 'Not in any IANA special-purpose block'; r.flags = null; }
+      else if ((val >> 125n) === 1n) { r.category = 'Global unicast'; r.name = 'Global Unicast (2000::/3)'; r.block = '2000::/3'; r.rfc = 'RFC 4291; IANA IPv6 address space'; r.flags = null; }
+      else { r.category = 'Reserved by IETF (unassigned)'; r.name = 'Outside 2000::/3 and not a listed special-purpose block'; r.flags = null; }
+    }
+    if (v === 6 && top && top.category === 'IPv4-mapped') { r.extra.push('Embeds IPv4 address ' + fmtV4(val & 0xffffffffn)); }
+    if (v === 6 && top && top.category === 'Translation' && top.prefix === 96) { r.extra.push('Embeds IPv4 address ' + fmtV4(val & 0xffffffffn)); }
+    if (v === 6 && top && top.category === '6to4') { r.extra.push('Embeds IPv4 address ' + fmtV4((val >> 80n) & 0xffffffffn)); }
+    return r;
+  }
+  /* classify a whole block: does it sit inside one special block, contain several, or none? */
+  function classifyBlock(v, net, p) {
+    var a = classify(v, net), b = classify(v, net | wildOf(v, p));
+    var reg = v === 4 ? REG4 : REG6, inside = reg.filter(function (e) { return e.prefix > p && (e.network & maskOf(v, p)) === net; });
+    var multi = a.block !== b.block || inside.length > 0;
+    return { first: a, last: b, spans: multi, inside: inside };
+  }
+
+  return {
+    REGISTRY_DATE: REGISTRY_DATE, REG4: REG4, REG6: REG6,
+    nbits: nbits, maskOf: maskOf, wildOf: wildOf, sizeOf: sizeOf, full: full,
+    parseV4: parseV4, parseV6: parseV6, parseIP: parseIP, parseCidr: parseCidr, parseMask: parseMask, maskToPrefix: maskToPrefix, wildcardToPrefix: wildcardToPrefix,
+    fmtV4: fmtV4, fmtV6: fmtV6, expandV6: expandV6, fmtIP: fmtIP, binStr: binStr, commas: commas, pow2: pow2, sci: sci, ptr: ptr, groups6: groups6,
+    prefixToMask: prefixToMask, legacyClass: legacyClass, v4Info: v4Info, v6Info: v6Info, info: info, v4Table: v4Table,
+    overlaps: overlaps, contains: contains, rangeToCidr: rangeToCidr, aggregate: aggregate, coverBlock: coverBlock, relation: relation, splitBlocks: splitBlocks, blockFor: blockFor, vlsm: vlsm,
+    classify: classify, classifyBlock: classifyBlock
+  };
+});
+</script>
+<script id="ui">
+
+(function(){
+"use strict";
+var N = NETC;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function tile(k, v, s, cls) { return '<div class="tile"><div class="k">' + esc(k) + '</div><div class="v' + (cls ? ' ' + cls : '') + '">' + esc(v) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div>'; }
+function showErr(list) { var e = $('errs'); if (!list || !list.length) { e.classList.add('hide'); e.innerHTML = ''; return; } e.innerHTML = '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; e.classList.remove('hide'); }
+function noteBox(list) { return list.map(function (x) { return '<div class="notice">' + x + '</div>'; }).join(''); }
+function table(head, rows, opts) {
+  opts = opts || {};
+  var h = '<div class="tw"><table' + (opts.id ? ' id="' + opts.id + '"' : '') + '><thead><tr>' + head.map(function (c, i) { return '<th' + (opts.num && opts.num.indexOf(i) >= 0 ? ' class="n"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function (r) {
+    var cls = r.cls ? ' class="' + r.cls + '"' : '';
+    h += '<tr' + cls + '>' + r.cells.map(function (c, i) { var isn = opts.num && opts.num.indexOf(i) >= 0, mono = opts.mono && opts.mono.indexOf(i) >= 0; return '<td' + (isn || mono ? ' class="' + (isn ? 'n ' : '') + (mono ? 'mono' : '') + '"' : '') + '>' + (c && c.html != null ? c.html : esc(c)) + '</td>'; }).join('') + '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function copyText(text, noteId) {
+  var n = $(noteId);
+  function done(m) { if (n) n.textContent = m; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done('Copied.'); }, function () { done('Copy blocked by the browser. Select the results and copy them by hand.'); });
+  else done('Copy is not available in this browser. Select the results and copy them by hand.');
+}
+function csvCell(x) { x = String(x == null ? '' : x); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+function downloadCsv(name, rows) {
+  var text = '﻿' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  var a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(text); a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function bitSpans(ver, val, netBits) {
+  var n = N.nbits(ver), s = val.toString(2); while (s.length < n) s = '0' + s;
+  var g = ver === 4 ? 8 : 16, out = '';
+  for (var i = 0; i < n; i++) {
+    if (i && i % g === 0) out += ver === 4 ? '.' : ' ';
+    out += (i < netBits ? '<span class="nb">' : '<span class="hb">') + s[i] + '</span>';
+  }
+  return out;
+}
+if (typeof BigInt === 'undefined') { document.addEventListener('DOMContentLoaded', function () { var e = $('errs'); if (e) { e.textContent = 'This calculator needs a browser with BigInt support (any current Chrome, Edge, Firefox or Safari).'; e.classList.remove('hide'); } }); }
+function hex32(v) { return '0x' + ('00000000' + v.toString(16).toUpperCase()).slice(-8); }
+function flagCell(f) { if (f === 1) return { html: '<span class="yes">Yes</span>' }; if (f === 0) return { html: '<span class="no">No</span>' }; if (f === 'na') return { html: '<span class="na">N/A (see RFC)</span>' }; return { html: '<span class="na">Not stated</span>' }; }
+
+var st = null, MAXL = 500;
+function syncMode() { var m = $('mode').value; $('wpair').classList.toggle('hide', m !== 'pair'); $('wlist').classList.toggle('hide', m !== 'list'); }
+$('mode').addEventListener('change', syncMode);
+function one(text, label, errs, notes) {
+  var c = N.parseCidr(text);
+  if (!c.ok) { errs.push(label + ': ' + c.error); return null; }
+  var p = c.prefix === null ? N.nbits(c.version) : c.prefix, net = c.value & N.maskOf(c.version, p);
+  if (c.prefix === null) notes.push(label + ' has no prefix length, so it is taken as a single host (/' + p + ').');
+  else if (net !== c.value) notes.push(label + ' ' + text.trim() + ' has host bits set, so it was moved to ' + N.fmtIP(c.version, net) + '/' + p + '.');
+  return { v: c.version, network: net, prefix: p, text: N.fmtIP(c.version, net) + '/' + p };
+}
+function sz(v, x) { return v === 6 ? N.sci(x) : N.commas(x); }
+function lastOf(x) { return x.network | N.wildOf(x.v, x.prefix); }
+var RELTXT = { 'identical': 'Identical blocks', 'a-contains-b': 'A contains B', 'b-contains-a': 'B contains A', 'disjoint': 'No overlap' };
+function runPair() {
+  var errs = [], notes = [], A = one($('a').value, 'Network A', errs, notes), B = one($('b').value, 'Network B', errs, notes);
+  if (!errs.length && A.v !== B.v) errs.push('One network is IPv4 and the other is IPv6. They can never overlap, but the tool compares like with like.');
+  showErr(errs); if (errs.length) { $('out').classList.add('hide'); st = null; return; }
+  var v = A.v, rel = N.relation(v, A.network, A.prefix, B.network, B.prefix), overlap = rel === 'disjoint' ? 0n : (A.prefix >= B.prefix ? N.sizeOf(v, A.prefix) : N.sizeOf(v, B.prefix));
+  var ov = rel === 'disjoint' ? null : (A.prefix >= B.prefix ? A : B);
+  $('summary').textContent = rel === 'disjoint' ? A.text + ' and ' + B.text + ' do not overlap.' : (rel === 'identical' ? A.text + ' and ' + B.text + ' are the same block.' : (rel === 'a-contains-b' ? A.text + ' contains ' + B.text + '.' : B.text + ' contains ' + A.text + '.'));
+  if (rel === 'disjoint') {
+    var agg = N.aggregate(v, [A, B]);
+    if (agg.length === 1) notes.push('The two blocks are neighbours and merge exactly into ' + N.fmtIP(v, agg[0].network) + '/' + agg[0].prefix + '.');
+    else {
+      var lo = A.network < B.network ? A : B, hi = lo === A ? B : A, between = hi.network - lastOf(lo) - 1n;
+      notes.push(between === 0n ? 'The two blocks touch end to end, but they cannot merge into one block because they do not line up on a larger block boundary.' : 'There are ' + sz(v, between) + ' addresses between the two blocks.');
+    }
+  }
+  $('notes').innerHTML = noteBox(notes.map(esc));
+  $('tiles').innerHTML = tile('Relationship', RELTXT[rel], '', 'sm') + tile('Overlapping addresses', sz(v, overlap), ov ? ov.text : 'none', rel === 'disjoint' ? 'ok2' : 'bad2') + tile('Network A', String(sz(v, N.sizeOf(v, A.prefix))), 'addresses', 'sm') + tile('Network B', String(sz(v, N.sizeOf(v, B.prefix))), 'addresses', 'sm');
+  var rows = [A, B].map(function (x, i) { return { cells: [i ? 'B' : 'A', x.text, N.fmtIP(v, x.network), N.fmtIP(v, lastOf(x)), sz(v, N.sizeOf(v, x.prefix))] }; });
+  $('tbl').innerHTML = '<h2>Address ranges</h2>' + table(['', 'Network', 'First address', 'Last address', 'Addresses'], rows, { mono: [1, 2, 3], num: [4] });
+  st = { head: ['Network', 'CIDR', 'First address', 'Last address', 'Addresses'], rows: rows.map(function (r) { return r.cells; }), extra: [['Relationship', RELTXT[rel], '', '', sz(v, overlap)]] };
+  $('out').classList.remove('hide');
+}
+function runList() {
+  var errs = [], notes = [], items = [], lines = $('list').value.split(/\r?\n/), n = 0;
+  lines.forEach(function (ln, i) {
+    ln = ln.trim(); if (!ln) return; n++;
+    var label = '', txt = ln, k = ln.indexOf(','); if (k >= 0) { label = ln.slice(0, k).trim(); txt = ln.slice(k + 1).trim(); }
+    var x = one(txt, 'Line ' + (i + 1), errs, notes); if (x) { x.label = label || ('Line ' + (i + 1)); items.push(x); }
+  });
+  if (n > MAXL) errs.push('Too many lines (' + n + '). The limit is ' + MAXL + '.');
+  if (!n) errs.push('Enter at least one network.');
+  showErr(errs); if (errs.length) { $('out').classList.add('hide'); st = null; return; }
+  var conflicts = [], i, j;
+  for (i = 0; i < items.length; i++) for (j = i + 1; j < items.length; j++) {
+    if (items[i].v !== items[j].v) continue;
+    var r = N.relation(items[i].v, items[i].network, items[i].prefix, items[j].network, items[j].prefix);
+    if (r !== 'disjoint') conflicts.push({ a: items[i], b: items[j], rel: r, size: items[i].prefix >= items[j].prefix ? N.sizeOf(items[i].v, items[i].prefix) : N.sizeOf(items[i].v, items[j].prefix), v: items[i].v });
+  }
+  $('summary').textContent = conflicts.length ? conflicts.length + ' conflicting pair' + (conflicts.length === 1 ? '' : 's') + ' found among ' + items.length + ' networks.' : 'No overlaps found among ' + items.length + ' networks.';
+  $('notes').innerHTML = noteBox(notes.map(esc));
+  $('tiles').innerHTML = tile('Networks checked', String(items.length), '') + tile('Pairs compared', N.commas(BigInt(items.length) * BigInt(items.length - 1) / 2n), '') + tile('Conflicts', String(conflicts.length), conflicts.length ? 'review below' : 'plan is clean', conflicts.length ? 'bad2' : 'ok2');
+  var head = ['A', 'Network A', 'B', 'Network B', 'Relationship', 'Overlapping addresses'];
+  var rows = conflicts.map(function (c) { return { cells: [c.a.label, c.a.text, c.b.label, c.b.text, c.rel === 'identical' ? 'Duplicate (identical)' : (c.rel === 'a-contains-b' ? 'A contains B' : 'B contains A'), sz(c.v, c.size)] }; });
+  $('tbl').innerHTML = conflicts.length ? '<h2>Conflicts</h2>' + table(head, rows, { mono: [1, 3], num: [5] }) : '';
+  st = { head: head, rows: rows.map(function (r) { return r.cells; }), extra: [] };
+  $('out').classList.remove('hide');
+}
+function run() { if ($('mode').value === 'pair') runPair(); else runList(); }
+$('f').addEventListener('submit', function (e) { e.preventDefault(); run(); });
+$('reset').addEventListener('click', function () { $('mode').value = 'pair'; $('a').value = '10.0.0.0/16'; $('b').value = '10.0.5.0/24'; syncMode(); run(); });
+$('copy').addEventListener('click', function () { if (st) copyText([st.head].concat(st.rows, st.extra).map(function (r) { return r.join('\t'); }).join('\n'), 'copy-n'); });
+$('csv').addEventListener('click', function () { if (st) downloadCsv('network-overlap-check.csv', [st.head].concat(st.rows, st.extra)); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (b) { b.addEventListener('click', function () {
+  var p = b.getAttribute('data-ex').split('|');
+  if (p[0] === 'pair') { $('mode').value = 'pair'; $('a').value = p[1]; $('b').value = p[2]; }
+  else { $('mode').value = 'list'; $('list').value = 'Control, 10.1.0.0/24\nMonitoring, 10.1.1.0/25\nMaintenance, 10.1.0.128/26\nRouter link, 10.1.2.0/30\nGateway, 10.1.0.1'; }
+  syncMode(); run(); }); });
+syncMode(); run();
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

@@ -484,8 +484,8 @@ const CATS = [
     faq: [['Can I convert kVA to kW with a factor?', 'Not with a fixed factor. kVA is apparent power and kW is real power, and the ratio is the power factor of the load. Use the kVA to kW calculator and enter the power factor.']]
   },
   {
-    slug: 'energy-converter', h1: 'Energy Converter', dims: ['energy'],
-    desc: 'Convert J, kJ, MJ, Wh, kWh, MWh, kcal, BTU and eV with the factor shown, a worked example and a note on kW versus kWh.',
+    slug: 'energy-converter', h1: 'Energy Conversion Table and Factors', dims: ['energy'],
+    desc: 'Energy unit conversion factors and common values for J, kJ, MJ, Wh, kWh, MWh, kcal, BTU and eV, with a worked example and a note on kW versus kWh.',
     lede: 'Convert energy units with the factor behind each answer. Energy is power over time, so kWh is a quantity of energy and kW is a rate.',
     def: { energy: ['kWh', 'MJ'] }, val: 2, dim: 'energy',
     pairs: [['J', 'kWh'], ['kWh', 'J'], ['kWh', 'MJ'], ['Wh', 'kWh'], ['MWh', 'kWh'], ['kcal', 'kJ'], ['BTU', 'kJ']],
@@ -494,7 +494,7 @@ const CATS = [
       ['Why 1 kWh is 3.6 million joules', 'One kilowatt is 1,000 joules per second, and one hour is 3,600 seconds, so 1 kWh = 1,000 × 3,600 J = 3,600,000 J = 3.6 MJ.'],
       ['Thermal and particle units', 'kcal and BTU are used for heat, and eV for particle energies. The factors here are the International Table values.']
     ],
-    links: [['kw-to-kwh', 'kW to kWh (needs time)'], ['kwh-to-kw', 'kWh to kW (needs time)'], ['energy-cost', 'Energy cost of one appliance'], ['electricity-bill', 'Electricity bill with tariff slabs']],
+    links: [['../calculators/energy-converter/', 'Energy Unit Converter calculator'], ['kw-to-kwh', 'kW to kWh (needs time)'], ['kwh-to-kw', 'kWh to kW (needs time)'], ['energy-cost', 'Energy cost of one appliance'], ['electricity-bill', 'Electricity bill with tariff slabs']],
     faq: [['How do I convert kW to kWh?', 'Multiply the power in kW by the running time in hours. There is no fixed factor, because kW is a rate and kWh is an amount. The kW to kWh calculator does this for you.']]
   },
   {
@@ -518,7 +518,10 @@ const CATS = [
     pairs: [['A', 'mA'], ['mA', 'A'], ['kA', 'A'], ['A', 'kA'], ['µA', 'mA']],
     notes: [
       ['Amps to kW is not a unit conversion', 'Current and power are different quantities. You need the voltage, and for AC the power factor and the number of phases. Use the amps to kW calculator, which covers DC, single-phase and three-phase.'],
-      ['Where each unit is used', 'µA and mA appear in instrument and leakage readings, A in circuits and cables, and kA in fault levels and breaker short-circuit ratings.']
+      ['Where each unit is used', 'µA and mA appear in instrument and leakage readings, A in circuits and cables, and kA in fault levels and breaker short-circuit ratings.'],
+      ['Worked examples', '0.25 A = 250 mA. 4.7 kA = 4,700 A. 30 mA (a typical RCD trip rating) = 0.03 A. 850 µA = 0.85 mA = 0.00085 A. Each step is a factor of 1,000, so move the decimal point three places per prefix.'],
+      ['Prefix table', '1 kA = 1,000 A. 1 A = 1,000 mA. 1 mA = 1,000 µA. 1 MA = 1,000,000 A. Going from a larger unit to a smaller one multiplies the number; the reverse divides it.'],
+      ['Reading a result correctly', 'Keep the unit with the number. A leakage current of 30 mA and a load current of 30 A differ by a factor of 1,000, and mixing them up in a protection setting is a common error.']
     ],
     links: [['amps-to-kw', 'Amps to kW'], ['kw-to-amps', 'kW to amps'], ['amps-to-kva', 'Amps to kVA'], ['amps-to-watts', 'Amps to watts']],
     faq: []
@@ -847,7 +850,7 @@ function build(H) {
       (aff ? '<h2>Formulas</h2><div class="f">' + esc(['°C>°F', '°F>°C', '°C>K', 'K>°C'].map((k) => L2.AFFINE_FORMULA[k][0]).join('     ')) + '</div><h2>Scales and reference points</h2>' : '<h2>Unit factors</h2><p class="note">Every unit in terms of the base unit shown. To convert, multiply by the factor of the unit you have and divide by the factor of the unit you want.</p>') + unitsBlocks +
       (DIRS.some((d) => d.cat === c.slug) ? '<h2>Conversion pages</h2><p>' + DIRS.filter((d) => d.cat === c.slug).map((d) => chip(d.slug + '.html', d.from + ' to ' + d.to)).join('') + '</p>' : '') +
       faqHtml(faq) +
-      '<h2>Related</h2><p>' + c.links.map(([s, t]) => chip('../pages/' + s + '.html', t)).join('') + chip('index.html', 'Conversion Centre') + CATS.filter((o) => o !== c).map((o) => chip(o.slug + '.html', o.h1)).join('') + '</p></main>' + FOOT('../');
+      '<h2>Related</h2><p>' + c.links.map(([s, t]) => chip(/^\.\.\//.test(s) ? s : '../pages/' + s + '.html', t)).join('') + chip('index.html', 'Conversion Centre') + CATS.filter((o) => o !== c).map((o) => chip(o.slug + '.html', o.h1)).join('') + '</p></main>' + FOOT('../');
     pages[c.slug + '.html'] = page(c.slug, c.h1, c.desc, body, ld(c.h1, c.slug, c.desc, faq) + styleHead, script(cfg), { url: BASE ? url(c.slug) : '', prefix: '../' });
     meta.push({ slug: c.slug, title: c.h1 + ' | Elecmetric', desc: c.desc, kind: 'category', dims: c.dims });
   });
@@ -877,7 +880,7 @@ function build(H) {
       '<h2>Common values</h2>' + table([d.from, d.to], d.vals.map((v) => [convNum(v), convNum(convert(d.dim, v, d.from, d.to))])) +
       '<h2>Unit definitions</h2>' + unitTable(d.dim, [d.from, d.to]) +
       faqHtml(faq) +
-      '<h2>Related</h2><p>' + (rev ? 'Opposite direction: ' + chip(rev.slug + '.html', rev.from + ' to ' + rev.to) + '<br>' : '') + chip(cat.slug + '.html', cat.h1) + d.links.map(([s, t]) => chip('../pages/' + s + '.html', t)).join('') + chip('index.html', 'Conversion Centre') + '</p></main>' + FOOT('../');
+      '<h2>Related</h2><p>' + (rev ? 'Opposite direction: ' + chip(rev.slug + '.html', rev.from + ' to ' + rev.to) + '<br>' : '') + chip(cat.slug + '.html', cat.h1) + d.links.map(([s, t]) => chip(/^\.\.\//.test(s) ? s : '../pages/' + s + '.html', t)).join('') + chip('index.html', 'Conversion Centre') + '</p></main>' + FOOT('../');
     pages[d.slug + '.html'] = page(d.slug, h1, desc, body, ld(h1, d.slug, desc, faq) + styleHead, script(cfg), { url: BASE ? url(d.slug) : '', prefix: '../' });
     meta.push({ slug: d.slug, title: h1 + ' | Elecmetric', desc, kind: 'direction', from: d.from, to: d.to, dim: d.dim, rev: d.rev });
   });
@@ -996,7 +999,7 @@ function build(H) {
         '<h2>Common values</h2>' + table(['dB', 'Power ratio', 'Voltage ratio'], common.map((x) => { const q = dbRatio(String(x), 'dB'); return [String(x), q.tP, q.tA]; })) +
         '<h2>Formulas</h2><p>dB = 10 × log10(power ratio)<br>dB = 20 × log10(voltage ratio)<br>power ratio = 10^(dB / 10)<br>voltage ratio = 10^(dB / 20)</p>' +
         '<h2>When to use 10 and when to use 20</h2><p>Use 10 × log10 for power. Use 20 × log10 for voltage, current or sound pressure when both values are across the same impedance, because power goes with the square. A level in dB always compares two quantities of the same kind. A gain of 20 dB is a power ratio of 100 and a voltage ratio of 10.</p>' +
-        '<h2>Related</h2><p>' + chip('dbm-converter.html', 'dBm to Watts') + chip('ratio-converter.html', 'Percent and PPM Converter') + chip('power-converter.html', 'Power Converter') + chip('index.html', 'Conversion Centre') + '</p>' +
+        '<h2>Related</h2><p>' + chip('dbm-converter.html', 'dBm to Watts') + chip('ratio-converter.html', 'Ratio, Percent & PPM Converter') + chip('power-converter.html', 'Power Converter') + chip('index.html', 'Conversion Centre') + '</p>' +
         faqHtml(faq) + '</main>' + FOOT('../');
       pages[slug + '.html'] = page(slug, h1, desc, body, ld(h1, slug, desc, faq) + styleHead, numScript(), { url: BASE ? url(slug) : '', prefix: '../' });
       meta.push({ slug, title: h1 + ' | Elecmetric', desc, kind: 'number' });
@@ -1154,7 +1157,7 @@ function build(H) {
     pages['index.html'] = page('index', h1, desc, body, ld(h1, 'index', desc, faq) + styleHead + hubStyle, script(cfg) + filterJs + cableScript, { url: BASE ? url('index') : '', prefix: '../' });
     meta.push({ slug: 'index', title: h1 + ' | Elecmetric', desc, kind: 'hub', dims });
   }
-  return { pages, meta, moved: REF.moved, slugs: Object.keys(pages).map((f) => f.replace(/\.html$/, '')) };
+  return { pages, meta, lt: REF.lt, moved: REF.moved, slugs: Object.keys(pages).map((f) => f.replace(/\.html$/, '')) };
 }
 
 module.exports = { get CEO_GROUPS() { return CEO_GROUPS; }, build, cableInit, baseConvert, sciNotation, dmsToDec, decToDms, powerLevel, dbRatio, binaryCalc, siPrefix, numInit, convNum, convInit, CATS, DIRS, DIM_LABEL, NOTE };

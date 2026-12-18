@@ -40,7 +40,7 @@ const rel = [['surface-area-calculator', 'Surface Area Calculator (23 solids)'],
 rel.forEach((x) => { if (!fs.existsSync(path.join(root, 'calculators', x[0], 'index.html'))) throw new Error('related page missing: ' + x[0]); });
 const page = {
   dir: 'open-closed-container-surface-area', name: 'Open and Closed Container Surface Area Calculator',
-  title: 'Open & Closed Container Surface Area Calculator | Tank, Drum, Bowl',
+  title: 'Container Surface Area Calculator | Open & Closed Tanks',
   desc: 'Surface area of open and closed tanks, drums, hoppers and bowls. Choose the faces present, inside or outside, wall thickness, liquid level and sheet allowance.',
   h1: 'Open and Closed Container Surface Area Calculator',
   lede: 'A tank is rarely a closed solid. This calculator lets you say which faces are present and which are open, then keeps four different quantities apart: the outside surface, the inside surface, the wetted surface at a liquid level and the sheet material to make it. Give a wall thickness and it also finds the rim and the whole wall boundary. Cylinders (upright or lying down), rectangular tanks, hoppers, buckets and bowls.',

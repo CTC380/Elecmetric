@@ -120,7 +120,7 @@ function articles(ctx) {
         ['Why does a long cable need a larger conductor?', 'Resistance grows with length and falls with cross-section, so a longer run needs more copper to keep the drop within the limit.'],
         ['Does the reactance matter?', 'For small cables it is minor. For large cables, roughly 150 mm² and above, it becomes a large share of the drop, so include it.'],
         ['Should I use the cold or the hot resistance?', 'Use the value at operating temperature. A copper conductor at 90 °C has about 27% more resistance than at 20 °C.']],
-      related: [['../pages/voltage-drop.html', 'Voltage Drop Calculator'], ['../calculators/ac-voltage-drop/', 'AC Voltage Drop Calculator'], ['three-phase-power-formulas.html', 'Three-Phase Power Formulas'], ['wire-gauge-converter.html', 'Wire Gauge Converter']]
+      related: [['../pages/voltage-drop.html', 'DC Cable Voltage Drop'], ['../calculators/ac-voltage-drop/', 'AC Voltage Drop from Conductor Size'], ['../calculators/voltage-drop/', 'Voltage Drop from Cable R and X'], ['three-phase-power-formulas.html', 'Three-Phase Power Formulas'], ['wire-gauge-converter.html', 'Wire Gauge Converter']]
     });
     A[A.length - 1].check = { per, Vd, pc, Vd1 };
   }

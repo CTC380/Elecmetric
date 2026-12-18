@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Skewness, Kurtosis &amp; Normality Test Calculator | Distribution Shape</title>
+<meta name="description" content="Free distribution shape calculator. Skewness and excess kurtosis (sample and population), standard errors, z-scores, and Shapiro-Wilk, Jarque-Bera and D'Agostino-Pearson normality tests with plain-language interpretation and working.">
+<meta property="og:title" content="Skewness, Kurtosis &amp; Normality Test Calculator | Distribution Shape">
+<meta property="og:description" content="Free distribution shape calculator. Skewness and excess kurtosis (sample and population), standard errors, z-scores, and Shapiro-Wilk, Jarque-Bera and D'Agostino-Pearson normality tests with plain-language interpretation and working.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skewness, Kurtosis &amp; Normality Test Calculator | Distribution Shape">
+<meta name="twitter:description" content="Free distribution shape calculator. Skewness and excess kurtosis (sample and population), standard errors, z-scores, and Shapiro-Wilk, Jarque-Bera and D'Agostino-Pearson normality tests with plain-language interpretation and working.">
+
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#0f2a4a;--mut:#51627a;--line:#c9d6e8;--navy:#0b3a75;--acc:#e8700a;--accfg:#fff;--ok:#0a7a3d;--bad:#b3261e;--warn:#7a5200;--warnbg:#fff4d6;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1626;--card:#142238;--ink:#e6edf8;--mut:#9fb2cc;--line:#2a3f5f;--navy:#7fb2ff;--acc:#f28c2e;--accfg:#1a1206;--ok:#4cd68a;--bad:#ff8a80;--warn:#ffd88a;--warnbg:#3a2e12}}
+:root[data-theme="dark"]{--bg:#0d1626;--card:#142238;--ink:#e6edf8;--mut:#9fb2cc;--line:#2a3f5f;--navy:#7fb2ff;--acc:#f28c2e;--accfg:#1a1206;--ok:#4cd68a;--bad:#ff8a80;--warn:#ffd88a;--warnbg:#3a2e12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}main{padding:20px 0 48px}h1{font-size:28px;line-height:1.15;margin:0 0 6px}h2{font-size:19px;margin:0 0 10px}.lede{color:var(--mut);max-width:70ch;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px var(--mono);padding:10px}textarea{min-height:92px;resize:vertical}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:12px 0}.opts>div{min-width:150px}.radio{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.radio label{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button.b,button.g{min-height:42px;padding:8px 16px;border-radius:8px;font:600 15px system-ui;cursor:pointer;border:1px solid var(--navy)}button.b{background:var(--acc);color:var(--accfg);border-color:var(--acc)}button.g{background:var(--card);color:var(--ink)}button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.ex{font-size:14px;color:var(--mut);margin-top:8px}.ex button{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;padding:2px 4px}
+.err{border:1px solid var(--bad);color:var(--bad);border-radius:8px;padding:10px 12px;margin:12px 0;font-weight:600}.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}td.v{font-family:var(--mono);font-weight:700;white-space:nowrap}td.n{color:var(--mut);font-size:13px}.gh td{background:var(--bg);font-weight:700;color:var(--navy);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.tw{overflow-x:auto}
+.hl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.hl div{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}.hl small{display:block;color:var(--mut);font-size:12px}.hl b{font:700 20px var(--mono);word-break:break-all}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
+.sorted{font:14px var(--mono);overflow-wrap:anywhere;color:var(--mut)}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.note{color:var(--mut);font-size:13px}
+ol#hist{padding-left:20px;margin:6px 0;font-size:14px}ol#hist li{margin:3px 0;overflow-wrap:anywhere}
+.sr{position:absolute;left:-9999px}.tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-left:6px;background:var(--warnbg);color:var(--warn)}mark{background:var(--warnbg);color:var(--warn);border-radius:4px;padding:0 3px;font-weight:700}select{font-family:system-ui}.cmp td,.cmp th{font-size:13px}.cmp tr.sel td{background:var(--bg);font-weight:700}@media print{header,.btns,.ex,#inputs,#histcard,.noprint{display:none}body{background:#fff;color:#000}.card{border:0;padding:0}}
+</style>
+<style id="st-theme">:root{--surface:var(--card);--gold:var(--acc);--gold-fill:#FFF3D6;--cyan:#0062DE}:root[data-theme="dark"]{--gold-fill:#3D2410;--cyan:#4DA3FF}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold-fill:#3D2410;--cyan:#4DA3FF}}</style><style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/distribution-shape-calculator/" data-pin-n="Distribution Shape Calculator (Statistics Calculator, Mode 06)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#data-analysis">Data Analysis</a></li><li><span aria-current="page">Skewness, Kurtosis &amp; Normality Test Calculator</span></li></ol></nav>
+<h1>Skewness, Kurtosis &amp; Normality Test Calculator</h1>
+<p class="lede">Enter a dataset to see how its shape compares with a normal distribution: skewness, excess kurtosis, their standard errors, the z-score of every observation, and three normality tests, each with a plain-language reading.</p><nav class="fmodes" aria-label="Statistics modes"><span class="ns-l">Statistics</span><a class="chip" href="../standard-deviation-calculator/">Mode 01 · Standard Deviation &amp; Variance</a><a class="chip" href="../descriptive-statistics-calculator/">Mode 02 · Descriptive Statistics</a><a class="chip" href="../frequency-grouped-data-calculator/">Mode 03 · Frequency &amp; Grouped Data</a><a class="chip" href="../means-and-averages-calculator/">Mode 04 · Means &amp; Averages</a><a class="chip" href="../quartile-percentile-outlier-calculator/">Mode 05 · Quartiles, Percentiles &amp; Outliers</a><a class="chip on" href="../distribution-shape-calculator/" aria-current="page">Mode 06 · Distribution Shape</a><a class="chip" href="../statistical-charts/">Mode 07 · Charts &amp; Visualisation</a><a class="chip" href="../engineering-statistics/">Mode 08 · Engineering Statistical Analysis</a></nav>
+<p class="note">Elecmetric · Statistics Calculator · Mode 06 · Distribution Shape</p>
+<section class="card" id="inputs" aria-labelledby="in-h">
+<h2 id="in-h">Your data</h2>
+<label for="vals">Values</label><textarea id="vals" spellcheck="false" placeholder="10, 2, 38, 23, 38, 23, 21, 23"></textarea><div class="note">Separate with commas, spaces, tabs or new lines. Use a dot as the decimal point. Negatives, 1e-3 and 3/2 are accepted. <span id="vcount" aria-live="polite"></span></div>
+<div class="opts">
+<div><label for="conv">Headline convention</label><select id="conv"><option value="sample" selected>Sample (G1, G2, s with n − 1)</option><option value="population">Population (g1, g2, s with n)</option></select></div>
+<div><label for="alpha">Significance level α</label><select id="alpha"><option value="0.01">0.01</option><option value="0.05" selected>0.05</option><option value="0.10">0.10</option></select></div>
+<div><label for="dp">Decimal places</label><select id="dp"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></div>
+</div>
+<div class="btns"><button type="button" class="b" id="go">Calculate</button><button type="button" class="g" id="reset">Reset</button></div>
+<div class="ex">Try: <button type="button" data-ex="a">Calculator.net example</button><button type="button" data-ex="b">Right-skewed</button><button type="button" data-ex="c">Symmetric</button><button type="button" data-ex="d">Heavy tails (one far value)</button><button type="button" data-ex="e">30 near-normal readings</button></div>
+<div id="msg" role="alert"></div>
+</section>
+<section class="card" id="out" hidden aria-labelledby="out-h" aria-live="polite">
+<h2 id="out-h">Results</h2>
+<div class="hl" id="hl"></div><div id="warns"></div>
+<h2>In plain language</h2><ul id="interp"></ul>
+<div class="tw"><table><thead><tr><th>Statistic</th><th>Value</th><th>Exact / note</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2 style="margin-top:18px">Normality tests</h2>
+<div class="tw"><table><thead><tr><th>Test</th><th>Statistic</th><th>p-value</th><th>Reading at α</th></tr></thead><tbody id="tt"></tbody></table></div>
+<p class="note">A large p-value is only a lack of evidence against normality, not proof of it. Small samples have little power; very large samples can flag trivial departures. Judge shape from the coefficients above as well.</p>
+<h2 style="margin-top:18px">Z-scores</h2><p class="note" id="zinfo"></p>
+<div class="tw"><table class="cmp"><thead><tr><th>Position</th><th>Value</th><th>z</th><th></th></tr></thead><tbody id="zt"></tbody></table></div>
+<div class="btns noprint"><button type="button" class="g" id="zall" hidden>Show all z-scores</button></div>
+<div class="btns noprint"><button type="button" class="g" id="copy">Copy results</button><button type="button" class="g" id="csv">Download CSV</button><button type="button" class="g" id="print">Print</button></div>
+<h2 style="margin-top:18px">Working</h2><div id="steps"></div>
+<p class="note">Moments, skewness, kurtosis, standard errors and z-scores use exact arithmetic and are rounded only for display. The normality tests use double-precision floating point. All results describe the data you entered; p-values assume it is a random sample.</p>
+</section>
+<section class="card" id="histcard"><h2>Recent calculations</h2><ol id="hist"></ol><div class="btns"><button type="button" class="g" id="hclear">Clear history</button></div><p class="note">Kept only in this browser, on this device.</p></section>
+<section class="card" id="reading-the-shape"><h2>Reading the shape</h2>
+<ul><li><b>Skewness:</b> below 0.5 in size is roughly symmetric, 0.5 to 1 moderate, above 1 high. Positive means a longer right tail.</li><li><b>Excess kurtosis:</b> 0 matches a normal distribution; positive means heavier tails (more extreme values), negative lighter tails.</li><li><b>z-score:</b> how many standard deviations a value is from the mean. Beyond 2 is uncommon, beyond 3 rare for normal data.</li><li><b>Normality tests:</b> a small p-value is evidence against normality; a large one is not proof of normality.</li></ul></section>
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 06 of the Elecmetric Statistics Calculator. The other modes are linked in the mode strip at the top of this page.<a class="chip" href="../quartile-percentile-outlier-calculator/">Quartile, Percentile and Outlier Calculator (Statistics Calculator, Mode 05)</a><a class="chip" href="../statistical-charts/">Statistical Charts Calculator (Statistics Calculator, Mode 07)</a><a class="chip" href="../descriptive-statistics-calculator/">Descriptive Statistics Calculator (Mode 02)</a><a class="chip" href="../standard-deviation-calculator/">Standard Deviation Calculator (Sample, Population and Variance, Mode 01)</a><a class="chip" href="../z-score-calculator/">Z-Score Calculator (Mode 01)</a><a class="chip" href="../outlier-detection-calculator/">Z-Score and Outlier Analysis Calculator (Standard Deviation Calculator, Mode 04)</a><a class="chip" href="../probability-calculator/">Probability</a></p></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+<script>
+/* Elecmetric Statistics Calculator, Mode 06: Distribution Shape Analysis (engine, global SH).
+   Skewness (g1 population, G1 sample-adjusted), excess and ordinary kurtosis (g2, G2), their standard errors, z-scores of every observation,
+   and three normality tests (Shapiro-Wilk, Jarque-Bera, D'Agostino-Pearson K2). Moments, skewness, kurtosis, standard errors and z-scores are
+   exact rational arithmetic (BigInt) with correctly rounded square roots; the normality tests are float64. Node (module.exports) and browser (global SH). */
+(function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.SH = factory(); }(typeof self !== 'undefined' ? self : this, function () {
+'use strict';
+var VERSION = '1.0', MAXN = 5000;
+function gcd(a, b) { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) { var t = a % b; a = b; b = t; } return a; }
+function mk(n, d) { if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d); if (g > 1n) { n /= g; d /= g; } return { n: n, d: d }; }
+function sgn(a) { return a.n < 0n ? -1 : a.n > 0n ? 1 : 0; }
+function big(k) { return { n: BigInt(k), d: 1n }; }
+function mul(a, b) { return mk(a.n * b.n, a.d * b.d); }
+function div(a, b) { return mk(a.n * b.d, a.d * b.n); }
+function add(a, b) { return mk(a.n * b.d + b.n * a.d, a.d * b.d); }
+function sub(a, b) { return mk(a.n * b.d - b.n * a.d, a.d * b.d); }
+function cmp(a, b) { var l = a.n * b.d, r = b.n * a.d; return l < r ? -1 : l > r ? 1 : 0; }
+var P10c = {}; function p10(k) { return P10c[k] || (P10c[k] = 10n ** BigInt(k)); }
+function bits(x) { return (x < 0n ? -x : x).toString(2).length; }
+function isqrt(n) { if (n < 2n) return n; var x = 1n << BigInt(Math.ceil(bits(n) / 2)); for (;;) { var y = (x + n / x) >> 1n; if (y >= x) return x; x = y; } }
+
+function parseToken(t) {
+  t = t.replace(/\u2212/g, '-');
+  if (t.length > 60) return { err: 'is too long (limit 60 characters)' };
+  var m = /^([+-]?)(\d+)\/(\d+)$/.exec(t), r;
+  if (m) { var d = BigInt(m[3]); if (d === 0n) return { err: 'has a zero denominator' }; r = mk(BigInt(m[2]) * (m[1] === '-' ? -1n : 1n), d); }
+  else {
+    m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(t);
+    if (!m || (m[2] === '' && !m[3])) return { err: 'is not a number' };
+    var ip = m[2] || '', fp = m[3] || '', ex = m[4] ? parseInt(m[4], 10) : 0;
+    if (Math.abs(ex) > 300) return { err: 'has an exponent outside the range -300 to 300' };
+    var digits = BigInt((ip + fp) || '0'), e10 = ex - fp.length;
+    r = e10 >= 0 ? { n: digits * p10(e10), d: 1n } : mk(digits, p10(-e10));
+    if (m[1] === '-') r = { n: -r.n, d: r.d };
+  }
+  if (r.n !== 0n) { var e = bits(r.n) - bits(r.d); if (e > 1000 || e < -1000) return { err: 'is outside the range 1e-300 to 1e300' }; }
+  return { r: r };
+}
+function parseList(text, what) {
+  var raw = String(text == null ? '' : text).trim();
+  if (raw === '') return { error: what + ' are empty. Enter at least one number.' };
+  var toks = raw.split(/[\s,;]+/).filter(Boolean);
+  if (toks.length > MAXN) return { error: what + ': ' + toks.length + ' items entered; the limit is ' + MAXN + '.' };
+  var out = [];
+  for (var i = 0; i < toks.length; i++) {
+    var p = parseToken(toks[i]);
+    if (p.err) return { error: what + ': item ' + (i + 1) + ' ("' + toks[i].slice(0, 30) + '") ' + p.err + '. Use a dot as the decimal point; commas, spaces, tabs and new lines separate values.' };
+    out.push({ r: p.r, t: toks[i], i: i + 1 });
+  }
+  return { items: out };
+}
+function scaled(q, dp, neg) { var s = q.toString(); if (dp > 0) { s = s.padStart(dp + 1, '0'); s = s.slice(0, s.length - dp) + '.' + s.slice(s.length - dp); } return (neg && q !== 0n ? '-' : '') + s; }
+function fmtDec(r, dp) { var neg = r.n < 0n, n = neg ? -r.n : r.n; return scaled((n * p10(dp) * 2n + r.d) / (2n * r.d), dp, neg); }
+function sqrtQ(r, dp) { var m = isqrt(4n * r.n * p10(2 * dp) / r.d); return (m + 1n) >> 1n; } /* round(sqrt(r) * 10^dp) */
+function canon(r) { var d = r.d, a = 0, b = 0; while (d % 2n === 0n) { d /= 2n; a++; } while (d % 5n === 0n) { d /= 5n; b++; } if (d !== 1n) return null; var k = Math.max(a, b), q = r.n * p10(k) / r.d; return scaled(q < 0n ? -q : q, k, q < 0n); }
+function fracText(r) { if (r.d === 1n) return null; var s = r.n.toString() + '/' + r.d.toString(); return s.length <= 28 ? s : null; }
+function dataText(r, dp) { var c = canon(r); if (c !== null && c.length <= 40) return c; return '\u2248 ' + fmtDec(r, Math.max(dp, 6)); }
+function showRat(r, dp) { var s = fmtDec(r, dp); return s; }
+/* signed square root of a rational r2 given its sign: value = sign * sqrt(r2) */
+function showSigned(r2, negative, dp) { var q = sqrtQ(r2, dp); return scaled(q, dp, negative); }
+function sciFloat(v, sig) { return v.toExponential(sig - 1).replace('e', ' \u00d7 10^').replace('^+', '^'); }
+function fdiv(x, y) { if (x === 0n) return 0; var neg = x < 0n, ax = neg ? -x : x, k = 64 - (bits(ax) - bits(y)), q = k >= 0 ? (ax << BigInt(k)) / y : ax / (y << BigInt(-k)), v = Number(q) * Math.pow(2, -k); return neg ? -v : v; }
+function toF(r) { return fdiv(r.n, r.d); }
+function pText(p) { if (!(p >= 0)) return 'n/a'; if (p < 1e-4) return p === 0 ? '< 1e-99' : sciFloat(p, 3); return String(Number(p.toPrecision(4))); }
+
+/* ---------- normal distribution helpers (float64) ---------- */
+function erfcPos(x) { /* erfc for x >= 0, ~1e-14 relative */
+  if (x < 2.5) { var s = x, t = x, n = 0; for (;;) { n++; t *= -x * x / n; var u = t / (2 * n + 1); s += u; if (Math.abs(u) < 1e-18 * Math.abs(s)) break; if (n > 200) break; } return 1 - 2 / Math.sqrt(Math.PI) * s; }
+  var f = 0; for (var k = 60; k >= 1; k--) f = k / 2 / (x + f); return Math.exp(-x * x) / Math.sqrt(Math.PI) / (x + f);
+}
+function pnorm(z, upper) { var x = Math.abs(z) / Math.SQRT2, c = 0.5 * erfcPos(x), lowerTail = z < 0 ? c : 1 - c; return upper ? (z < 0 ? 1 - c : c) : lowerTail; }
+function qnorm(p) { /* Acklam start + Halley refinement */
+  var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00],
+    b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01],
+    c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00],
+    d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00], x, q, r;
+  if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  else if (p > 1 - 0.02425) { q = Math.sqrt(-2 * Math.log(1 - p)); x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  else { q = p - 0.5; r = q * q; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+  for (var i = 0; i < 3; i++) { var e = (x < 0 ? pnorm(x, false) : 1 - pnorm(x, true)) - p, u = e * Math.sqrt(2 * Math.PI) * Math.exp(x * x / 2); x = x - u / (1 + x * u / 2); }
+  return x;
+}
+
+/* ---------- Shapiro-Wilk (Royston 1995, algorithm AS R94) ---------- */
+function poly(cc, x) { var ret = cc[0]; if (cc.length > 1) { var p = x * cc[cc.length - 1]; for (var j = cc.length - 2; j >= 1; j--) p = (p + cc[j]) * x; ret += p; } return ret; }
+function shapiroWilk(xs) {
+  var n = xs.length, x = xs.slice().sort(function (a, b) { return a - b; }), range = x[n - 1] - x[0];
+  if (n < 3) return { ok: false, error: 'needs n \u2265 3' }; if (n > 5000) return { ok: false, error: 'limited to n \u2264 5000' }; if (!(range > 0)) return { ok: false, error: 'all values are equal' };
+  var nn2 = Math.floor(n / 2), a = new Array(nn2 + 1), i;
+  if (n === 3) a[1] = Math.SQRT1_2;
+  else {
+    var an25 = n + 0.25, summ2 = 0, m = new Array(nn2 + 1);
+    for (i = 1; i <= nn2; i++) { m[i] = qnorm((i - 0.375) / an25); summ2 += m[i] * m[i]; }
+    summ2 *= 2; var ssumm2 = Math.sqrt(summ2), rsn = 1 / Math.sqrt(n), c1 = [0, 0.221157, -0.147981, -2.07119, 4.434685, -2.706056], c2 = [0, 0.042981, -0.293762, -1.752461, 5.682633, -3.582633];
+    var a1 = poly(c1, rsn) - m[1] / ssumm2, i1, fac;
+    if (n > 5) { i1 = 3; var a2 = -m[2] / ssumm2 + poly(c2, rsn); fac = Math.sqrt((summ2 - 2 * m[1] * m[1] - 2 * m[2] * m[2]) / (1 - 2 * a1 * a1 - 2 * a2 * a2)); a[2] = a2; }
+    else { i1 = 2; fac = Math.sqrt((summ2 - 2 * m[1] * m[1]) / (1 - 2 * a1 * a1)); }
+    a[1] = a1; for (i = i1; i <= nn2; i++) a[i] = -m[i] / fac;
+  }
+  /* coefficient vector: a_(n+1-k) = a[k], a_(k) = -a[k], middle 0 */
+  var mean = 0, ssd = 0, num = 0; for (i = 0; i < n; i++) mean += x[i]; mean /= n;
+  for (i = 0; i < n; i++) ssd += (x[i] - mean) * (x[i] - mean);
+  for (i = 1; i <= nn2; i++) num += a[i] * (x[n - i] - x[i - 1]);
+  var w = num * num / ssd; if (w > 1) w = 1;
+  var pw;
+  if (n === 3) { pw = 1.90985931710274 * (Math.asin(Math.sqrt(w)) - 1.04719755119660); if (pw < 0) pw = 0; }
+  else {
+    var w1 = 1 - w, y = Math.log(w1), xx = Math.log(n), mm, s;
+    if (n <= 11) { var gamma = -2.273 + 0.459 * n; if (y >= gamma) return { ok: true, w: w, p: 1e-99 }; y = -Math.log(gamma - y); mm = poly([0.544, -0.39978, 0.025054, -6.714e-4], n); s = Math.exp(poly([1.3822, -0.77857, 0.062767, -0.0020322], n)); }
+    else { mm = poly([-1.5861, -0.31082, -0.083751, 0.0038915], xx); s = Math.exp(poly([-0.4803, -0.082676, 0.0030302], xx)); }
+    pw = pnorm((y - mm) / s, true);
+  }
+  return { ok: true, w: w, p: pw };
+}
+
+/* ---------- main analysis ---------- */
+function fail(msg) { return { ok: false, error: msg }; }
+function analyse(opts) {
+  opts = opts || {};
+  var dp = parseInt(opts.decimals, 10); if (!(dp >= 0 && dp <= 12)) dp = 6;
+  var conv = opts.convention === 'population' ? 'population' : 'sample', alpha = parseFloat(opts.alpha); if (!(alpha > 0 && alpha < 1)) alpha = 0.05;
+  var vp = parseList(opts.values, 'Values'); if (vp.error) return fail(vp.error);
+  var items = vp.items, n = items.length, i, N = BigInt(n);
+  var rows = [], steps = [], warnings = [], tests = [];
+  function row(g, l, v, e, nt) { rows.push({ group: g, label: l, value: v, exact: e || null, note: nt || '' }); }
+  /* integer scaling: X_i = x_i * D, d_i = n X_i - S = n D (x_i - mean) */
+  var D = 1n; items.forEach(function (it) { D = D / gcd(D, it.r.d) * it.r.d; });
+  var X = items.map(function (it) { return it.r.n * (D / it.r.d); }), S = X.reduce(function (a, b) { return a + b; }, 0n);
+  var dd = X.map(function (v) { return N * v - S; }), nD = N * D;
+  var s2 = 0n, s3 = 0n, s4 = 0n; dd.forEach(function (v) { var v2 = v * v; s2 += v2; s3 += v2 * v; s4 += v2 * v2; });
+  var mean = mk(S, nD), m2 = mk(s2, N * nD * nD), m3 = mk(s3, N * nD * nD * nD), m4 = mk(s4, N * nD * nD * nD * nD);
+  var sorted = items.slice().sort(function (a, b) { return cmp(a.r, b.r); }), xs = sorted.map(function (s) { return s.r; });
+  var med = n % 2 ? xs[(n - 1) / 2] : div(add(xs[n / 2 - 1], xs[n / 2]), big(2));
+  var varPop = m2, varSam = n > 1 ? mk(s2, nD * nD * (N - 1n)) : null, flat = s2 === 0n;
+  row('Data', 'Count (n)', String(n)); row('Data', 'Mean', showRat(mean, dp), fracText(mean));
+  row('Data', 'Median', dataText(med, dp));
+  var useSam = conv === 'sample', sdV = useSam ? varSam : varPop;
+  row('Data', useSam ? 'Standard deviation (sample, n \u2212 1)' : 'Standard deviation (population, n)', sdV ? (flat ? '0' : (function () { return scaled(sqrtQ(sdV, dp), dp, false); })()) : 'Not defined', null, sdV ? '' : 'A sample standard deviation needs n \u2265 2.');
+  var R = { n: n, mean: mean, median: med, m2: m2, m3: m3, m4: m4 };
+  var g1sq = null, g1neg = false, g2 = null, G1sq = null, G2 = null, one = big(1);
+  if (flat) warnings.push('All values are equal, so the standard deviation is 0 and skewness, kurtosis and z-scores are not defined.');
+  else {
+    g1sq = div(mul(m3, m3), mul(m2, mul(m2, m2))); g1neg = m3.n < 0n; g2 = sub(div(m4, mul(m2, m2)), big(3));
+    if (n >= 3) G1sq = mul(g1sq, div(mul(N === 0n ? one : big(n), big(n - 1)), mul(big(n - 2), big(n - 2))));
+    if (n >= 4) G2 = mul(div(big(n - 1), mul(big(n - 2), big(n - 3))), add(mul(big(n + 1), g2), big(6)));
+  }
+  R.g1sq = g1sq; R.g1neg = g1neg; R.g2 = g2; R.G1sq = G1sq; R.G2 = G2;
+  var NA = 'Not defined', nz = 0;
+  function sk(sq, neg, need, label) { if (flat) return NA; if (sq === null) return NA + ' (needs n \u2265 ' + need + ')'; return showSigned(sq, neg, dp); }
+  var skewHead = useSam ? sk(G1sq, g1neg, 3) : sk(g1sq, g1neg, 1);
+  row('Skewness', 'Sample skewness G1 (adjusted; Excel SKEW)', sk(G1sq, g1neg, 3), null, 'g1 \u00d7 \u221a(n(n\u22121)) / (n\u22122); needs n \u2265 3.');
+  row('Skewness', 'Population skewness g1 (moment coefficient)', sk(g1sq, g1neg, 1), null, 'm3 / m2^(3/2), with moments divided by n.');
+  var kurtOrd = function (v) { return v === null ? null : add(v, big(3)); };
+  row('Kurtosis', 'Sample excess kurtosis G2 (adjusted; Excel KURT)', flat ? NA : G2 === null ? NA + ' (needs n \u2265 4)' : showRat(G2, dp), G2 ? fracText(G2) : null, '(n\u22121)/((n\u22122)(n\u22123)) \u00b7 ((n+1)g2 + 6); needs n \u2265 4.');
+  row('Kurtosis', 'Population excess kurtosis g2', flat ? NA : showRat(g2, dp), g2 ? fracText(g2) : null, 'm4 / m2\u00b2 \u2212 3. Normal distribution = 0.');
+  row('Kurtosis', 'Ordinary kurtosis (g2 + 3, population)', flat ? NA : showRat(kurtOrd(g2), dp), g2 ? fracText(kurtOrd(g2)) : null, 'Normal distribution = 3.');
+  row('Kurtosis', 'Ordinary kurtosis (G2 + 3, sample)', flat || G2 === null ? NA : showRat(kurtOrd(G2), dp), G2 ? fracText(kurtOrd(G2)) : null);
+  /* standard errors and z */
+  var SES2 = null, SEK2 = null;
+  if (n >= 3) SES2 = div(mul(big(6), mul(big(n), big(n - 1))), mul(big(n - 2), mul(big(n + 1), big(n + 3))));
+  if (n >= 4) SEK2 = mul(mul(big(4), SES2), div(big(n * n - 1), mul(big(n - 3), big(n + 5))));
+  row('Standard errors', 'Standard error of skewness (SES)', SES2 ? showSigned(SES2, false, dp) : NA + ' (needs n \u2265 3)', null, '\u221a(6n(n\u22121) / ((n\u22122)(n+1)(n+3)))');
+  row('Standard errors', 'Standard error of kurtosis (SEK)', SEK2 ? showSigned(SEK2, false, dp) : NA + ' (needs n \u2265 4)', null, '2\u00b7SES\u00b7\u221a((n\u00b2\u22121) / ((n\u22123)(n+5)))');
+  var zS = null, zK = null;
+  if (!flat && G1sq && SES2) { zS = { sq: div(G1sq, SES2), neg: g1neg }; row('Standard errors', 'Skewness z (G1 / SES)', showSigned(zS.sq, zS.neg, dp), null, '|z| above about 2 suggests skewness that sampling noise alone is unlikely to explain, if the data are a random sample.'); }
+  if (!flat && G2 && SEK2) { zK = { sq: div(mul(G2, G2), SEK2), neg: G2.n < 0n }; row('Standard errors', 'Kurtosis z (G2 / SEK)', showSigned(zK.sq, zK.neg, dp), null, 'Same reading as the skewness z.'); }
+  R.zS = zS; R.zK = zK;
+  /* symmetry checks */
+  var pear = null, bow = null;
+  if (!flat && varSam) { var pd = sub(mean, med); pear = { sq: div(mul(big(9), mul(pd, pd)), varSam), neg: pd.n < 0n }; row('Symmetry checks', 'Pearson median skewness 3(mean \u2212 median) / s', pd.n === 0n ? scaled(0n, dp, false) : showSigned(pear.sq, pear.neg, dp), null, 'Positive when the mean is above the median.'); }
+  if (n >= 2) {
+    function lin(p) { var h = add(one, mul(big(n - 1), p)), lo = h.n / h.d; if (lo >= BigInt(n)) return xs[n - 1]; var L = Number(lo), f = sub(h, big(lo)); return add(xs[L - 1], mul(f, sub(xs[L], xs[L - 1]))); }
+    var q1 = lin(mk(1n, 4n)), q3 = lin(mk(3n, 4n)), q2 = lin(mk(1n, 2n));
+    if (cmp(q3, q1) !== 0) { bow = div(sub(add(q3, q1), mul(big(2), q2)), sub(q3, q1)); row('Symmetry checks', 'Bowley quartile skewness (Q3 + Q1 \u2212 2Q2) / (Q3 \u2212 Q1)', showRat(bow, dp), fracText(bow), 'Quartiles by linear interpolation (as Excel QUARTILE.INC); ranges from \u22121 to 1.'); }
+    else row('Symmetry checks', 'Bowley quartile skewness', NA, null, 'Q1 equals Q3.');
+  }
+  row('Symmetry checks', 'Mean minus median', showRat(sub(mean, med), dp), fracText(sub(mean, med)));
+  R.pear = pear; R.bow = bow;
+  /* interpretation */
+  var interp = [];
+  if (!flat) {
+    var gs = useSam ? (G1sq ? { sq: G1sq, neg: g1neg } : null) : { sq: g1sq, neg: g1neg }, absS = gs ? Math.sqrt(toF(gs.sq)) : null;
+    if (absS !== null) {
+      var lvl = absS < 0.5 ? 'approximately symmetric' : absS < 1 ? 'moderately skewed' : 'highly skewed', dir = absS < 0.5 ? '' : (gs.neg ? ', with a longer left tail (negative skew)' : ', with a longer right tail (positive skew)');
+      interp.push('Skewness (' + (useSam ? 'G1' : 'g1') + ' = ' + (gs.neg ? '-' : '') + absS.toFixed(3) + '): ' + lvl + dir + '. Common rule of thumb: |skew| < 0.5 approximately symmetric, 0.5 to 1 moderate, above 1 high. A skewness near 0 does not by itself prove symmetry.');
+    } else interp.push('Skewness needs at least 3 observations for the adjusted coefficient G1.');
+    var ek = useSam ? G2 : g2;
+    if (ek) { var ev = toF(ek); interp.push('Excess kurtosis (' + (useSam ? 'G2' : 'g2') + ' = ' + ev.toFixed(3) + '): ' + (Math.abs(ev) < 0.5 ? 'tails close to those of a normal distribution' : ev > 0 ? 'heavier tails than a normal distribution (more extreme values than expected)' : 'lighter tails than a normal distribution (fewer extreme values than expected)') + '. Kurtosis describes tail weight, not "peakedness".'); }
+    else interp.push('Kurtosis needs at least 4 observations for the adjusted coefficient G2.');
+    if (n < 30) interp.push('With n = ' + n + ', skewness and kurtosis are very noisy; treat these readings as descriptive of this sample only.');
+  }
+  /* normality tests */
+  function verdict(p) { return p < alpha ? 'Evidence against normality (p < ' + alpha + ')' : 'No evidence against normality (p \u2265 ' + alpha + ')'; }
+  var xf = items.map(function (it) { return toF(it.r); });
+  var sw = flat ? { ok: false, error: 'all values are equal' } : shapiroWilk(xf);
+  tests.push(sw.ok ? { name: 'Shapiro\u2013Wilk', stat: 'W = ' + sw.w.toFixed(6), p: sw.p, pText: pText(sw.p), verdict: verdict(sw.p), note: 'Best power for small and medium samples (n \u2264 5000). Royston (1995) approximation of the p-value.' } : { name: 'Shapiro\u2013Wilk', stat: 'Not available', p: null, pText: 'n/a', verdict: '', note: sw.error });
+  var jb = null;
+  if (!flat && n >= 4) { var JB = mul(div(big(n), big(6)), add(g1sq, div(mul(g2, g2), big(4)))); jb = { stat: toF(JB), p: Math.exp(-toF(JB) / 2) }; tests.push({ name: 'Jarque\u2013Bera', stat: 'JB = ' + jb.stat.toPrecision(6), p: jb.p, pText: pText(jb.p), verdict: verdict(jb.p), note: 'Based on skewness and excess kurtosis; the p-value is asymptotic (chi-square, 2 df) and unreliable below roughly n = 30.' }); }
+  else tests.push({ name: 'Jarque\u2013Bera', stat: 'Not available', p: null, pText: 'n/a', verdict: '', note: flat ? 'all values are equal' : 'needs n \u2265 4' });
+  var kk = null;
+  if (!flat && n >= 20) {
+    var g1f = (g1neg ? -1 : 1) * Math.sqrt(toF(g1sq)), b2 = toF(g2) + 3, nf = n;
+    var y = g1f * Math.sqrt((nf + 1) * (nf + 3) / (6 * (nf - 2))), beta2 = 3 * (nf * nf + 27 * nf - 70) * (nf + 1) * (nf + 3) / ((nf - 2) * (nf + 5) * (nf + 7) * (nf + 9)), W2 = -1 + Math.sqrt(2 * (beta2 - 1)), delta = 1 / Math.sqrt(0.5 * Math.log(W2)), alp = Math.sqrt(2 / (W2 - 1)), zs = delta * Math.log(y / alp + Math.sqrt((y / alp) * (y / alp) + 1));
+    var E = 3 * (nf - 1) / (nf + 1), varb2 = 24 * nf * (nf - 2) * (nf - 3) / ((nf + 1) * (nf + 1) * (nf + 3) * (nf + 5)), xk = (b2 - E) / Math.sqrt(varb2), sqb1 = 6 * (nf * nf - 5 * nf + 2) / ((nf + 7) * (nf + 9)) * Math.sqrt(6 * (nf + 3) * (nf + 5) / (nf * (nf - 2) * (nf - 3))), A = 6 + 8 / sqb1 * (2 / sqb1 + Math.sqrt(1 + 4 / (sqb1 * sqb1))), t1 = 1 - 2 / (9 * A), den = 1 + xk * Math.sqrt(2 / (A - 4)), t2 = den === 0 ? NaN : (den < 0 ? -1 : 1) * Math.pow((1 - 2 / A) / Math.abs(den), 1 / 3), zk = (t1 - t2) / Math.sqrt(2 / (9 * A));
+    var K2 = zs * zs + zk * zk; kk = { stat: K2, p: Math.exp(-K2 / 2), zs: zs, zk: zk };
+    tests.push({ name: 'D\u2019Agostino\u2013Pearson K\u00b2', stat: 'K\u00b2 = ' + K2.toPrecision(6) + ' (z skew ' + zs.toFixed(3) + ', z kurt ' + zk.toFixed(3) + ')', p: kk.p, pText: pText(kk.p), verdict: verdict(kk.p), note: 'Omnibus test combining skewness and kurtosis; chi-square with 2 df; the kurtosis part needs n \u2265 20.' });
+  } else tests.push({ name: 'D\u2019Agostino\u2013Pearson K\u00b2', stat: 'Not available', p: null, pText: 'n/a', verdict: '', note: flat ? 'all values are equal' : 'needs n \u2265 20' });
+  R.sw = sw.ok ? { w: sw.w, p: sw.p } : null; R.jb = jb; R.k2 = kk;
+  /* z-scores of the observations */
+  var zrows = [], z2 = 0, z3 = 0;
+  if (!flat && sdV) {
+    var nDsq = nD * nD;
+    items.forEach(function (it, k) { var zsq = mk(dd[k] * dd[k], nDsq * 1n); zsq = div(zsq, sdV); var neg = dd[k] < 0n, v = showSigned(zsq, neg, dp), f2 = cmp(zsq, big(4)) > 0, f3 = cmp(zsq, big(9)) > 0; if (f2) z2++; if (f3) z3++; zrows.push({ pos: it.i, value: dataText(it.r, dp), z: v, beyond2: f2, beyond3: f3, zsq: zsq, neg: neg }); });
+    row('Z-scores', 'Observations with |z| > 2', String(z2), null, 'About 5% of a normal sample is expected beyond 2.'); row('Z-scores', 'Observations with |z| > 3', String(z3), null, 'About 0.3% of a normal sample is expected beyond 3.');
+    if (z3) warnings.push(z3 + ' observation' + (z3 === 1 ? ' has' : 's have') + ' |z| > 3. Treat this as a prompt to check the value, not as a reason to delete it.');
+  } else if (!flat) warnings.push('Z-scores with the sample standard deviation need n \u2265 2.');
+  R.zrows = zrows;
+  /* working */
+  steps.push({ title: 'Moments', text: 'n = ' + n + '; mean = ' + showRat(mean, dp) + '. Central moments (divided by n): m2 = ' + (flat ? '0' : showRat(m2, Math.max(dp, 6))) + ', m3 = ' + showRat(m3, Math.max(dp, 6)) + ', m4 = ' + showRat(m4, Math.max(dp, 6)) + '. All computed exactly from the data.' });
+  steps.push({ title: 'Skewness', text: 'g1 = m3 / m2^(3/2). Sample-adjusted G1 = g1 \u00d7 \u221a(n(n\u22121)) / (n\u22122). Positive: longer right tail; negative: longer left tail; near 0: roughly symmetric.' });
+  steps.push({ title: 'Kurtosis', text: 'Population excess kurtosis g2 = m4/m2\u00b2 \u2212 3. Sample excess kurtosis G2 = (n\u22121)/((n\u22122)(n\u22123)) \u00b7 ((n+1)g2 + 6). Ordinary kurtosis = excess + 3. The normal distribution has excess kurtosis 0.' });
+  steps.push({ title: 'Standard errors', text: 'SES = \u221a(6n(n\u22121) / ((n\u22122)(n+1)(n+3))); SEK = 2\u00b7SES\u00b7\u221a((n\u00b2\u22121) / ((n\u22123)(n+5))). The z values G1/SES and G2/SEK compare the coefficients with what sampling noise alone would give.' });
+  steps.push({ title: 'Z-scores', text: 'z = (x \u2212 mean) / s, with s the ' + (useSam ? 'sample (n \u2212 1)' : 'population (n)') + ' standard deviation. z says how many standard deviations a value lies from the mean.' });
+  steps.push({ title: 'Normality tests', text: 'A normality test asks whether the data are consistent with a normal distribution. A small p-value is evidence against normality; a large p-value is only a lack of evidence against it and does not prove the data are normal, especially for small samples. With very large samples, trivial departures can give small p-values. Shapiro\u2013Wilk is usually the most powerful of the three for n \u2264 5000.' });
+  return { ok: true, version: VERSION, n: n, decimals: dp, convention: conv, alpha: alpha, rows: rows, tests: tests, zrows: zrows, interp: interp, steps: steps, warnings: warnings, headline: { skew: skewHead, kurt: flat ? NA : (useSam ? (G2 ? showRat(G2, dp) : NA + ' (n \u2265 4)') : showRat(g2, dp)) }, raw: R, sorted: sorted.map(function (s) { return dataText(s.r, dp); }), flat: flat };
+}
+return { VERSION: VERSION, MAXN: MAXN, analyse: analyse, shapiroWilk: shapiroWilk, pnorm: pnorm, qnorm: qnorm, parseList: parseList, mk: mk };
+}));
+
+</script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, last = null, HK = 'elecmetric-sh-hist', ZMAX = 100;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var rnd = (function () { var s = 12345; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; })();
+  var near = []; for (var i = 0; i < 30; i++) near.push((50 + 10 * ((rnd() + rnd() + rnd() + rnd() - 2) * 1.7320508)).toFixed(1));
+  var EX = { a: '10, 2, 38, 23, 38, 23, 21, 23', b: '1 1 2 2 2 3 3 4 5 8 13 21 40', c: '2 3 4 5 6 7 8 9 10', d: '12 13 13 14 14 14 15 15 16 17 60', e: near.join(' ') };
+  function opts() { return { values: $('vals').value, convention: $('conv').value, alpha: $('alpha').value, decimals: $('dp').value }; }
+  function count() { var t = $('vals').value.trim(); $('vcount').textContent = t ? (t.split(/[\s,;]+/).filter(Boolean).length + ' values detected') : ''; }
+  function drawHist() {
+    var ol = $('hist'); ol.textContent = ''; var h = []; try { h = JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) {}
+    if (!h.length) { ol.appendChild(el('li', null, 'No calculations yet.')); return; }
+    h.forEach(function (x) { var li = el('li'), b = el('button', null, x.v.length > 50 ? x.v.slice(0, 50) + '\u2026' : x.v); b.type = 'button'; b.style.cssText = 'background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;padding:0;text-align:left'; b.onclick = function () { $('vals').value = x.v; $('conv').value = x.c; $('alpha').value = x.a; $('dp').value = x.d; count(); run(); }; li.appendChild(b); li.appendChild(document.createTextNode(' \u2192 skew ' + x.s + ', kurtosis ' + x.k)); ol.appendChild(li); });
+  }
+  function hist(o, r) { try { var h = JSON.parse(localStorage.getItem(HK) || '[]'); h.unshift({ v: o.values.slice(0, 200), c: o.convention, a: o.alpha, d: o.decimals, s: r.headline.skew, k: r.headline.kurt }); localStorage.setItem(HK, JSON.stringify(h.slice(0, 10))); } catch (e) {} drawHist(); }
+  function zfill(all) { var tb = $('zt'); tb.textContent = ''; var rows = last.zrows, m = all ? rows.length : Math.min(rows.length, ZMAX); for (var i = 0; i < m; i++) { var z = rows[i], tr = el('tr'); tr.appendChild(el('td', null, String(z.pos))); tr.appendChild(el('td', 'v', z.value)); var c = el('td', 'v'); if (z.beyond2) c.appendChild(el('mark', null, z.z)); else c.textContent = z.z; tr.appendChild(c); tr.appendChild(el('td', 'n', z.beyond3 ? '|z| > 3' : z.beyond2 ? '|z| > 2' : '')); tb.appendChild(tr); } $('zall').hidden = all || rows.length <= ZMAX; }
+  function run() {
+    var o = opts(), r = SH.analyse(o), msg = $('msg'); msg.textContent = ''; msg.className = '';
+    if (!r.ok) { msg.className = 'err'; msg.textContent = r.error; $('out').hidden = true; last = null; return; }
+    last = r; $('out').hidden = false;
+    var hl = $('hl'); hl.textContent = '';
+    var sw = r.tests[0], cards = [['n', String(r.n)], [r.convention === 'sample' ? 'Skewness (G1)' : 'Skewness (g1)', r.headline.skew], [r.convention === 'sample' ? 'Excess kurtosis (G2)' : 'Excess kurtosis (g2)', r.headline.kurt], ['Shapiro\u2013Wilk p', sw.pText]];
+    cards.forEach(function (c) { var d = el('div'); d.appendChild(el('small', null, c[0])); d.appendChild(el('b', null, c[1])); hl.appendChild(d); });
+    var w = $('warns'); w.textContent = ''; r.warnings.forEach(function (t) { w.appendChild(el('div', 'warn', t)); });
+    var ul = $('interp'); ul.textContent = ''; r.interp.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+    var tb = $('tb'); tb.textContent = ''; var g = '';
+    r.rows.forEach(function (x) { if (x.group !== g) { g = x.group; var gr = el('tr', 'gh'), c = el('td', null, g); c.colSpan = 3; gr.appendChild(c); tb.appendChild(gr); } var tr = el('tr'); tr.appendChild(el('td', null, x.label)); tr.appendChild(el('td', 'v', x.value)); tr.appendChild(el('td', 'n', (x.exact ? 'Exact: ' + x.exact + (x.note ? '. ' : '') : '') + x.note)); tb.appendChild(tr); });
+    var tt = $('tt'); tt.textContent = '';
+    r.tests.forEach(function (t) { var tr = el('tr'); tr.appendChild(el('td', null, t.name)); tr.appendChild(el('td', 'v', t.stat)); tr.appendChild(el('td', 'v', t.pText)); tr.appendChild(el('td', 'n', t.p === null ? t.note : t.verdict + '. ' + t.note)); tt.appendChild(tr); });
+    $('zinfo').textContent = r.zrows.length ? 'z = (x \u2212 mean) / s using the ' + (r.convention === 'sample' ? 'sample' : 'population') + ' standard deviation. Highlighted: |z| > 2. Positions refer to your input order.' : 'Z-scores are not available for this data.';
+    zfill(false);
+    var st = $('steps'); st.textContent = ''; r.steps.forEach(function (s, i) { var d = el('details'); if (i === 0) d.open = true; d.appendChild(el('summary', null, s.title)); d.appendChild(el('p', null, s.text)); st.appendChild(d); });
+    hist(o, r);
+  }
+  function text() { if (!last) return ''; var L = ['Elecmetric Distribution Shape (Mode 06)', 'Values: ' + $('vals').value.trim().replace(/\s+/g, ' ')]; last.rows.forEach(function (x) { L.push(x.label + ': ' + x.value); }); last.tests.forEach(function (t) { L.push(t.name + ': ' + t.stat + ', p = ' + t.pText); }); return L.join('\n'); }
+  function csvq(s) { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  $('go').onclick = run; $('vals').addEventListener('input', count);
+  $('vals').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
+  $('zall').onclick = function () { zfill(true); };
+  $('reset').onclick = function () { $('vals').value = ''; $('conv').value = 'sample'; $('alpha').value = '0.05'; $('dp').value = '6'; $('msg').textContent = ''; $('msg').className = ''; $('out').hidden = true; last = null; count(); $('vals').focus(); };
+  [].forEach.call(document.querySelectorAll('[data-ex]'), function (b) { b.onclick = function () { $('vals').value = EX[b.getAttribute('data-ex')]; count(); run(); }; });
+  $('copy').onclick = function () { var t = text(), b = $('copy'); function done() { var o = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1500); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {}); else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); } };
+  $('csv').onclick = function () { if (!last) return; var L = ['Statistic,Value,Exact,Note']; last.rows.forEach(function (x) { L.push([x.label, x.value, x.exact || '', x.note].map(csvq).join(',')); }); L.push(''); L.push('Test,Statistic,p-value,Reading'); last.tests.forEach(function (t) { L.push([t.name, t.stat, t.pText, t.verdict || t.note].map(csvq).join(',')); }); L.push(''); L.push('Position,Value,z,Beyond 2,Beyond 3'); last.zrows.forEach(function (z) { L.push([z.pos, z.value, z.z, z.beyond2 ? 'yes' : '', z.beyond3 ? 'yes' : ''].map(csvq).join(',')); }); L.push(''); L.push('Values,' + csvq($('vals').value.trim().replace(/\s+/g, ' '))); var a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'elecmetric-distribution-shape.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  $('print').onclick = function () { window.print(); };
+  $('hclear').onclick = function () { try { localStorage.removeItem(HK); } catch (e) {} drawHist(); };
+  ($('theme') || {}).onclick = function () { var r = document.documentElement, dark = r.getAttribute('data-theme') ? r.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; r.setAttribute('data-theme', dark ? 'light' : 'dark'); };
+  drawHist(); count();
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

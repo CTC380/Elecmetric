@@ -1,7 +1,8 @@
 /* Validates tools/review_records.json. A record is allowed only if it names a real calculator and carries the full evidence
    (standard name, edition and date; reviewer name, qualification and date). Pure function so the test suite can drive it. */
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const PLACEHOLDER = /^(full name|e\.g\.|tbd|todo|n\/a|name|\.\.\.|x+|_+)/i;
+/* a placeholder is a template word, or a string made only of x or _ characters; a real formula may start with x or X */
+const PLACEHOLDER = /^(full name|e\.g\.|tbd|todo|n\/a|name|\.\.\.)|^(x+|_+)$/i;
 function validate(records, ids, today) {
   const problems = [];
   const t = today || new Date().toISOString().slice(0, 10);
@@ -36,7 +37,8 @@ function validate(records, ids, today) {
       }
     }
     if (r.reference != null) {
-      if (!txt(r.reference.formula_source)) problems.push(id + ': reference.formula_source missing (textbook or standard)');
+      /* formula_source is optional here: the verification register lists a missing source as evidence still needed, so nothing is marked Verified without it */
+      if (r.reference.formula_source != null && !txt(r.reference.formula_source)) problems.push(id + ': reference.formula_source must be text when given (textbook or standard)');
       if (!txt(r.reference.exact)) problems.push(id + ': reference.exact missing (chapter, equation, clause or table)');
       if (r.reference.author != null && !txt(r.reference.author)) problems.push(id + ': reference.author must be a real name');
     }

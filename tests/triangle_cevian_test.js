@@ -71,5 +71,5 @@ const page = path.join(__dirname, '..', 'calculators', 'heights-medians-bisector
 if (fs.existsSync(page)) { const h = fs.readFileSync(page, 'utf8');
   ok(/<h1>Heights, Medians &amp; Angle Bisectors Calculator<\/h1>/.test(h) && (h.match(/<h1/g) || []).length === 1, 'one h1'); ok(/Content-Security-Policy/.test(h), 'CSP kept');
   ok(h.indexOf(fs.readFileSync(path.join(__dirname, '..', 'tools', 'triangle_engine.js'), 'utf8').slice(0, 200)) > 0, 'engine inlined unchanged');
-  ok(!/https?:\/\/(?!www\.googletagmanager|www\.google-analytics|www\.w3\.org|region1|analytics\.google)/.test(h.replace(/<a [^>]*href="https?:[^"]*"/g, '')), 'no remote resources'); }
+  ok(!/https?:\/\/(?!www\.googletagmanager|www\.google-analytics|www\.w3\.org|region1|analytics\.google|translate\.google\.com|translate\.googleapis\.com|translate-pa\.googleapis\.com|www\.gstatic\.com)/.test(h.replace(/<a [^>]*href="https?:[^"]*"/g, '')), 'no remote resources'); }
 console.log((fail ? 'FAILED ' + fail + ' of ' : 'ok: ') + n + ' cevian checks'); process.exit(fail ? 1 : 0);

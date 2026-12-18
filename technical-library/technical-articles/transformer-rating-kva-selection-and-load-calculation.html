@@ -1,0 +1,1324 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Transformer Rating, kVA Selection and Load Calculation | Elecmetric</title><meta name="description" content="Learn how to calculate transformer kVA from kW, power factor, current and motor loads, build a load schedule, apply demand and diversity factors, check starting, harmonics and derating, and select a standard rating, with worked examples and a practice quiz."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/transformer-rating-kva-selection-and-load-calculation.html"><meta property="og:title" content="Transformer Rating, kVA Selection and Load Calculation | Elecmetric"><meta property="og:description" content="Learn how to calculate transformer kVA from kW, power factor, current and motor loads, build a load schedule, apply demand and diversity factors, check starting, harmonics and derating, and select a standard rating, with worked examples and a practice quiz."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/transformer-rating-kva-selection-and-load-calculation.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Transformer Rating, kVA Selection and Load Calculation | Elecmetric"><meta name="twitter:description" content="Learn how to calculate transformer kVA from kW, power factor, current and motor loads, build a load schedule, apply demand and diversity factors, check starting, harmonics and derating, and select a standard rating, with worked examples and a practice quiz."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Transformer Rating, kVA Selection and Load Calculation", "description": "Learn how to calculate transformer kVA from kW, power factor, current and motor loads, build a load schedule, apply demand and diversity factors, check starting, harmonics and derating, and select a standard rating, with worked examples and a practice quiz.", "dateModified": "2026-12-15", "inLanguage": "en", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/transformer-rating-kva-selection-and-load-calculation.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Transformer Rating, kVA Selection and Load Calculation", "item": "https://elecmetric.com/technical-library/technical-articles/transformer-rating-kva-selection-and-load-calculation.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is transformer capacity rated in kVA and not in kW?", "acceptedAnswer": {"@type": "Answer", "text": "Transformer losses depend on voltage and current, not on the power factor of the load. The core loss depends on the voltage and the copper loss on the current, so the heating limit sets the permitted kVA. The kW a transformer can deliver depends on the load power factor, and the same transformer can supply fewer kW at a low power factor."}}, {"@type": "Question", "name": "How is the required transformer kVA calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a three-phase system, kVA = √3 × V × I / 1000, where V is the line voltage and I is the line current. For a load schedule, determine the maximum demand in kW, divide by the overall power factor to get kVA, then add an allowance for future growth. The rated line current of the selected transformer is I = kVA × 1000 / (√3 × V)."}}, {"@type": "Question", "name": "What is the difference between connected load and maximum demand?", "acceptedAnswer": {"@type": "Answer", "text": "Connected load is the total rating of all the equipment that could be connected. Maximum demand is the highest load actually expected at one time, which is lower because not all loads run together or at full load. Demand factor and diversity factor are used to convert connected load into maximum demand, and the transformer is sized on maximum demand."}}, {"@type": "Question", "name": "How should motor starting and future growth be considered?", "acceptedAnswer": {"@type": "Answer", "text": "Starting a large motor draws several times its rated current for a short time, which causes a voltage dip that depends on the transformer impedance and kVA. The transformer should be checked for the starting kVA of the largest motor, and a soft starter or drive can be used to reduce the dip. A margin for future expansion should be included, and the result rounded up to the next preferred standard rating, such as 630, 800, 1000 or 1250 kVA."}}, {"@type": "Question", "name": "What factors reduce the usable capacity of a transformer?", "acceptedAnswer": {"@type": "Answer", "text": "Harmonic currents from non-linear loads such as drives and rectifiers increase eddy-current losses, so a standard transformer must be derated or a K-rated unit selected. Ambient temperature above the design value, high altitude and unbalanced loading also reduce capacity. Oversizing wastes money and raises no-load losses, while undersizing causes overheating, high voltage drop and shortened insulation life."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}</style><style>pre.plate{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0;overflow-x:auto;font:14px/1.5 var(--mono);color:var(--ink)}</style><style>.eq .w{stroke:var(--ink);stroke-width:2;fill:none}.eq .bx{stroke:var(--ink);stroke-width:2;fill:var(--field)}.eq .win{fill:var(--orange);fill-opacity:.55;stroke:var(--ink);stroke-width:1.5}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Transformers</p><h1>Transformer Rating, kVA Selection and Load Calculation</h1><p class="lede">How to calculate the apparent power a transformer must carry, from load schedules, demand and power factor to motor starting, harmonics and derating, and how to select a suitable standard kVA rating.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-042</span><span class="tl-badge b-id">Transformer Sizing</span><span class="tl-badge b-id">Diploma to practising engineers</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0 — Technically reviewed.</strong><p>Technical review completed 15 Dec 2026 (Rahul Sharma).</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Understanding transformer kVA rating</a></li><li><a href="#s4">4. Why transformer capacity is expressed in…</a></li><li><a href="#s5">5. Transformer kVA calculation formulas</a></li><li><a href="#s6">6. Understanding connected load and maximum…</a></li><li><a href="#s7">7. Power factor and total transformer demand</a></li><li><a href="#s8">8. Preparing a transformer load schedule</a></li><li><a href="#s9">9. Example 1: load calculation</a></li><li><a href="#s10">10. Example 2: kVA from current</a></li><li><a href="#s11">11. Example 3: motor load</a></li><li><a href="#s12">12. Transformer rated current calculation</a></li><li><a href="#s13">13. Understanding load factor and operating…</a></li><li><a href="#s14">14. Transformer selection and future…</a></li><li><a href="#s15">15. Practical transformer selection checks</a></li><li><a href="#s16">16. Motor starting and transformer sizing</a></li><li><a href="#s17">17. Harmonic loads and transformer capacity</a></li><li><a href="#s18">18. Unbalanced three-phase loads</a></li><li><a href="#s19">19. Transformer thermal loading and derating</a></li><li><a href="#s20">20. Transformer oversizing and undersizing</a></li><li><a href="#s21">21. Transformer selection workflow</a></li><li><a href="#s22">22. Related tools</a></li><li><a href="#s23">23. Common transformer sizing mistakes</a></li><li><a href="#s24">24. Practice questions</a></li><li><a href="#s25">25. FAQ</a></li><li><a href="#s26">26. Conclusion</a></li><li><a href="#s27">27. References</a></li></ol></details><section class="tl-panel panel" id="s0">
+<h2 class="nonum" id="key-takeaways">Key takeaways</h2>
+<p>Sizing a transformer means turning a load schedule into a design kVA, then choosing a standard rating that still works under real operating conditions.</p>
+<div class="qgrid">
+<div class="qcard"><p><span class="sym">kVA</span> Transformers are rated in kVA because the limit is voltage and current, and load power factor can vary.</p></div>
+<div class="qcard"><p><span class="sym">√3VI</span> Three-phase: S (kVA) = √3 V<sub>L</sub> I<sub>L</sub> / 1000. From kW, S = P / PF.</p></div>
+<div class="qcard"><p><span class="sym">P + Q</span> Add active and reactive power over the load schedule, then find total S. Individual kVA values should not always be added directly.</p></div>
+<div class="qcard"><p><span class="sym">I<sub>r</sub></span> Rated current is S × 1000 / (√3 V<sub>L</sub>), for example 695.6 A on the 415 V side of a 500 kVA transformer.</p></div>
+</div>
+<ul>
+<li>Convert motor output kW to input using efficiency, then to kVA using power factor.</li>
+<li>A generic 20% spare-capacity allowance is not mandatory. Growth and reserve must be justified by the project design basis.</li>
+<li>Check motor starting, harmonics, ambient temperature, altitude and cooling before settling on a rating.</li>
+</ul>
+</section>
+<section class="tl-panel panel" id="s1">
+<h2 id="introduction">1. Introduction</h2>
+<p>A transformer is selected according to its required electrical capacity, voltage, phase configuration, operating conditions and application.</p>
+<p>One of the most important design decisions is choosing the correct transformer rating in kilovolt-amperes (kVA).</p>
+<p>Selecting an undersized transformer can lead to:</p>
+<ul>
+<li><p>Excessive winding and insulation temperatures.</p></li>
+<li><p>Reduced transformer service life.</p></li>
+<li><p>Poor voltage performance.</p></li>
+<li><p>Overloading during peak demand.</p></li>
+<li><p>Limited capacity for future loads.</p></li>
+<li><p>Unwanted operation of protective devices.</p></li>
+</ul>
+<p>Selecting an unnecessarily large transformer can also create problems:</p>
+<ul>
+<li><p>Higher initial purchase cost.</p></li>
+<li><p>Increased space and installation requirements.</p></li>
+<li><p>Higher no-load losses.</p></li>
+<li><p>Unnecessary operating expenses.</p></li>
+<li><p>Different short-circuit and protection characteristics.</p></li>
+<li><p>Poor economic utilisation of installed capacity.</p></li>
+</ul>
+<p>The objective is not to select the largest available transformer. It is to select a transformer that can safely and reliably supply the expected demand under the actual installation and operating conditions.</p>
+<p>Transformer selection therefore starts with a correct load assessment.</p>
+<p>The designer must understand the difference between connected load, maximum demand, apparent power, demand factor, diversity, power factor and future expansion.</p>
+<p>This article develops a systematic method for transformer kVA calculation and selection, supported by worked examples and practical engineering checks.</p>
+
+</section>
+<section class="tl-panel panel" id="s2">
+<h2 id="learning-objectives">2. Learning objectives</h2>
+<p>After studying this article, the reader should be able to:</p>
+<ul>
+<li><p>Explain transformer kVA ratings.</p></li>
+<li><p>Differentiate between kW, kVA and kVAr.</p></li>
+<li><p>Calculate single-phase and three-phase apparent power.</p></li>
+<li><p>Determine transformer current from its rated kVA.</p></li>
+<li><p>Convert equipment kW into kVA using power factor.</p></li>
+<li><p>Account for motor efficiency when the rating is mechanical output.</p></li>
+<li><p>Prepare a practical electrical load schedule.</p></li>
+<li><p>Understand connected load, maximum demand and diversity.</p></li>
+<li><p>Calculate total demand using real and reactive power.</p></li>
+<li><p>Include a justified future-growth allowance.</p></li>
+<li><p>Select an appropriate transformer rating.</p></li>
+<li><p>Identify the effects of harmonics, motor starting and unbalanced loading.</p></li>
+<li><p>Evaluate ambient temperature, altitude and cooling conditions.</p></li>
+<li><p>Understand practical transformer selection and design limitations.</p></li>
+</ul>
+
+</section>
+<section class="tl-panel panel" id="s3">
+<h2 id="understanding-transformer-kva-rating">3. Understanding transformer kVA rating</h2>
+<p>A transformer is generally rated in kilovolt-amperes rather than kilowatts.</p>
+<p>The reason is that transformer winding capacity is associated with voltage and current, while the actual current and losses depend on the load characteristics.</p>
+<p>The apparent power of an AC circuit is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S = VI</annotation></semantics></math></p>
+<p>For a single-phase system:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S = VI</annotation></semantics></math></p>
+<p>For a balanced three-phase system:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">S = \sqrt{3}V_{L}I_{L}</annotation></semantics></math></p>
+<p>In kilovolt-amperes:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>V</mi><mi>I</mi></mrow><mn>1000</mn></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{kVA} = \frac{VI}{1000}}</annotation></semantics></math></p>
+<p>For a balanced three-phase transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><mn>1000</mn></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{kVA} = \frac{\sqrt{3}V_{L}I_{L}}{1000}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><annotation encoding="application/x-tex">S_{kVA}</annotation></semantics></math> = apparent power in kVA.</p></li>
+<li><p>(V) = voltage in volts.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>L</mi></msub><annotation encoding="application/x-tex">V_{L}</annotation></semantics></math> = three-phase line-to-line voltage in volts.</p></li>
+<li><p>(I) = current in amperes.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>L</mi></msub><annotation encoding="application/x-tex">I_{L}</annotation></semantics></math> = three-phase line current in amperes.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mo>≈</mo><mn>1.732</mn></mrow><annotation encoding="application/x-tex">\sqrt{3} \approx 1.732</annotation></semantics></math>.</p></li>
+</ul>
+<p>The voltage and current must refer to the same system boundary and measurement basis.</p>
+<h3 id="difference-between-kw-kva-and-kvar">Difference between kW, kVA and kVAr</h3>
+<p>These three quantities describe different aspects of AC power.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Quantity</strong></th>
+<th scope="col"><strong>Meaning</strong></th>
+<th scope="col"><strong>Unit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active power (P)</td>
+<td>Power converted into useful work, heat, light or other real energy</td>
+<td>kW</td>
+</tr>
+<tr>
+<td>Reactive power (Q)</td>
+<td>Power associated with alternating electric and magnetic fields</td>
+<td>kVAr</td>
+</tr>
+<tr>
+<td>Apparent power (S)</td>
+<td>Combined voltage-current loading represented by the apparent-power magnitude</td>
+<td>kVA</td>
+</tr>
+</tbody>
+</table></div>
+<p>For sinusoidal operation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S^{2} = P^{2} + Q^{2}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>S</mi><mo>=</mo><msqrt><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow></msqrt></mrow></mrow><annotation encoding="application/x-tex">\boxed{S = \sqrt{P^{2} + Q^{2}}}</annotation></semantics></math></p>
+<p>And:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>S</mi><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">P = S\cos\phi</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>(P) = active power.</p></li>
+<li><p>(Q) = reactive power.</p></li>
+<li><p>(S) = apparent power.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\cos\phi</annotation></semantics></math> = displacement power factor for the sinusoidal case.</p></li>
+</ul>
+<p>Power factor is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>P</mi><mi>F</mi><mo>=</mo><mfrac><mi>P</mi><mi>S</mi></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{PF = \frac{P}{S}}</annotation></semantics></math></p>
+<p>For the simplified sinusoidal load model:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>k</mi><mi>W</mi></mrow></msub><mrow><mi>P</mi><mi>F</mi></mrow></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{kVA} = \frac{P_{kW}}{PF}}</annotation></semantics></math></p>
+<p>This is why a transformer must not be selected from kW alone unless the power factor is also known or appropriately specified.</p>
+<p><strong>Important:</strong> For distorted waveforms, true power factor is not necessarily equal to displacement power factor. Harmonics can increase RMS current and transformer heating. A harmonic-rich load therefore requires more than the basic (kW/PF) calculation.</p>
+
+</section>
+<section class="tl-panel panel" id="s4">
+<h2 id="why-transformer-capacity-is-expressed-in-kva">4. Why transformer capacity is expressed in kVA</h2>
+<p>Consider a transformer supplying two loads with the same active power but different power factors.</p>
+<p><strong>Load A</strong></p>
+<ul>
+<li><p>Active power = 100 kW.</p></li>
+<li><p>Power factor = 1.0.</p></li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mn>100</mn><mn>1.0</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{100}{1.0}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S = 100\text{ kVA}</annotation></semantics></math></p>
+<p><strong>Load B</strong></p>
+<ul>
+<li><p>Active power = 100 kW.</p></li>
+<li><p>Power factor = 0.80.</p></li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mn>100</mn><mn>0.80</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{100}{0.80}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>125</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S = 125\text{ kVA}</annotation></semantics></math></p>
+<p>Both loads consume 100 kW of active power, but Load B requires 25% more apparent power.</p>
+<p>For the same supply voltage, the lower-power-factor load requires more current.</p>
+<p>Higher current affects:</p>
+<ul>
+<li><p>Winding copper loss.</p></li>
+<li><p>Conductor heating.</p></li>
+<li><p>Voltage drop.</p></li>
+<li><p>Transformer capacity utilisation.</p></li>
+<li><p>Protective-device and distribution-system requirements.</p></li>
+</ul>
+<p>The transformer must therefore be selected according to the required kVA and actual operating conditions.</p>
+
+</section>
+<section class="tl-panel panel" id="s5">
+<h2 id="transformer-kva-calculation-formulas">5. Transformer kVA calculation formulas</h2>
+<h3 id="single-phase-transformer">Single-phase transformer</h3>
+<p>For a single-phase transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S = VI</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>V</mi><mi>I</mi></mrow><mn>1000</mn></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{kVA} = \frac{VI}{1000}}</annotation></semantics></math></p>
+<p>Example:</p>
+<p>A single-phase load operates at 230 V and draws 100 A.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mn>230</mn><mo>×</mo><mn>100</mn></mrow><mn>1000</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{230 \times 100}{1000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>S</mi><mo>=</mo><mn>23</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S = 23\text{ kVA}}</annotation></semantics></math></p>
+<p>The calculated load is 23 kVA.</p>
+<h3 id="three-phase-transformer">Three-phase transformer</h3>
+<p>For a balanced three-phase transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">S = \sqrt{3}V_{L}I_{L}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1.732</mn><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><mn>1000</mn></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{kVA} = \frac{1.732V_{L}I_{L}}{1000}}</annotation></semantics></math></p>
+<p>Example:</p>
+<p>A balanced three-phase load operates at 415 V and draws 200 A.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mn>1.732</mn><mo>×</mo><mn>415</mn><mo>×</mo><mn>200</mn></mrow><mn>1000</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{1.732 \times 415 \times 200}{1000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>S</mi><mo>=</mo><mn>143.86</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S = 143.86\text{ kVA}}</annotation></semantics></math></p>
+<p>The apparent load is approximately 143.9 kVA.</p>
+<h3 id="when-power-is-supplied-in-kw">When power is supplied in kW</h3>
+<p>If the load is stated in electrical input kW:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>k</mi><mi>W</mi></mrow></msub><mrow><mi>P</mi><mi>F</mi></mrow></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{kVA} = \frac{P_{kW}}{PF}}</annotation></semantics></math></p>
+<p>Example:</p>
+<p>A load consumes 80 kW at a power factor of 0.90.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mn>80</mn><mn>0.90</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{80}{0.90}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>S</mi><mo>=</mo><mn>88.89</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S = 88.89\text{ kVA}}</annotation></semantics></math></p>
+<h3 id="when-the-load-is-a-motor-rated-in-mechanical-output-kw">When the load is a motor rated in mechanical output kW</h3>
+<p>Motor nameplate kW often represents the mechanical output power at the shaft.</p>
+<p>The transformer must supply the motor's electrical input power.</p>
+<p>Therefore, motor efficiency must be considered.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mi>η</mi></mfrac></mrow><annotation encoding="application/x-tex">P_{input} = \frac{P_{output}}{\eta}</annotation></semantics></math></p>
+<p>Then:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>k</mi><mi>V</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mrow><mi>η</mi><mo>×</mo><mi>P</mi><mi>F</mi></mrow></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{kVA} = \frac{P_{output}}{\eta \times PF}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">P_{output}</annotation></semantics></math> = rated mechanical output in kW.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> = motor efficiency as a decimal.</p></li>
+<li><p>(PF) = motor power factor.</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<p>A motor has:</p>
+<ul>
+<li><p>Rated output = 55 kW.</p></li>
+<li><p>Efficiency = 93%.</p></li>
+<li><p>Power factor = 0.86.</p></li>
+</ul>
+<p>Convert efficiency:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.93</mn></mrow><annotation encoding="application/x-tex">\eta = 0.93</annotation></semantics></math></p>
+<p>Electrical input power:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mn>55</mn><mn>0.93</mn></mfrac></mrow><annotation encoding="application/x-tex">P_{input} = \frac{55}{0.93}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>59.14</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{input} = 59.14\text{ kW}</annotation></semantics></math></p>
+<p>Required apparent power:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mn>59.14</mn><mn>0.86</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{59.14}{0.86}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>S</mi><mo>=</mo><mn>68.77</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S = 68.77\text{ kVA}}</annotation></semantics></math></p>
+<p>The transformer must account for approximately 68.77 kVA of steady-state motor demand at these operating conditions.</p>
+<p>The actual motor starting requirement must be evaluated separately.</p>
+
+</section>
+<section class="tl-panel panel" id="s6">
+<h2 id="understanding-connected-load-and-maximum-demand">6. Understanding connected load and maximum demand</h2>
+<p>A building or industrial facility normally contains many electrical loads.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>Motors.</p></li>
+<li><p>Pumps.</p></li>
+<li><p>Compressors.</p></li>
+<li><p>HVAC equipment.</p></li>
+<li><p>Lighting.</p></li>
+<li><p>Socket outlets.</p></li>
+<li><p>Welding equipment.</p></li>
+<li><p>Elevators.</p></li>
+<li><p>Conveyors.</p></li>
+<li><p>Production machinery.</p></li>
+<li><p>Battery chargers.</p></li>
+<li><p>UPS systems.</p></li>
+<li><p>Variable-frequency drives.</p></li>
+</ul>
+<p>The sum of all equipment ratings is called the connected load.</p>
+<p>However, every load does not necessarily operate at full rating at the same time.</p>
+<p>The transformer should be selected using a justified design demand rather than an unexamined addition of every equipment nameplate.</p>
+<h3 id="connected-load">Connected load</h3>
+<p>Connected load is the total installed electrical load available for use.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>n</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>P</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P_{connected} = \sum P_{rated}</annotation></semantics></math></p>
+<p>For example:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Equipment</strong></th>
+<th scope="col"><strong>Connected load</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motors</td>
+<td>60 kW</td>
+</tr>
+<tr>
+<td>HVAC</td>
+<td>40 kW</td>
+</tr>
+<tr>
+<td>Lighting</td>
+<td>20 kW</td>
+</tr>
+<tr>
+<td>General sockets</td>
+<td>30 kW</td>
+</tr>
+<tr>
+<td>Process equipment</td>
+<td>50 kW</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>200 kW</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The connected load is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>n</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{connected} = 200\text{ kW}}</annotation></semantics></math></p>
+<p>This does not automatically mean the facility will demand 200 kW continuously or simultaneously.</p>
+<h3 id="maximum-demand">Maximum demand</h3>
+<p>Maximum demand is the highest demand expected or measured over a specified demand interval.</p>
+<p>It is important because transformer capacity must accommodate the relevant peak operating condition.</p>
+<p>Maximum demand can be estimated from:</p>
+<ul>
+<li><p>Equipment schedules.</p></li>
+<li><p>Operating plans.</p></li>
+<li><p>Demand factors.</p></li>
+<li><p>Coincidence studies.</p></li>
+<li><p>Historical demand records.</p></li>
+<li><p>Measured load profiles.</p></li>
+<li><p>Process operating sequences.</p></li>
+</ul>
+<p>Where actual interval-meter data is available, it is often more useful than relying only on theoretical connected-load assumptions.</p>
+<h3 id="demand-factor">Demand factor</h3>
+<p>Demand factor is defined as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">Demand Factor</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Maximum Demand</mtext><mtext mathvariant="normal">Connected Load</mtext></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{Demand Factor} = \frac{\text{Maximum Demand}}{\text{Connected Load}}}</annotation></semantics></math></p>
+<p>It is normally less than or equal to 1 when both quantities are defined on the same basis.</p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">Maximum Demand</mtext><mo>=</mo><mtext mathvariant="normal">Connected Load</mtext><mo>×</mo><mtext mathvariant="normal">Demand Factor</mtext></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{Maximum Demand} = \text{Connected Load} \times \text{Demand Factor}}</annotation></semantics></math></p>
+<p>Example:</p>
+<p>Connected load = 200 kW.</p>
+<p>Demand factor = 0.75.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>d</mi><mi>e</mi><mi>m</mi><mi>a</mi><mi>n</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>200</mn><mo>×</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">P_{demand} = 200 \times 0.75</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>d</mi><mi>e</mi><mi>m</mi><mi>a</mi><mi>n</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>150</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{demand} = 150\text{ kW}}</annotation></semantics></math></p>
+<p>The estimated maximum demand is 150 kW.</p>
+<p>The demand factor must come from an appropriate code, project requirement, operating study or justified engineering assumption. It should not be selected arbitrarily.</p>
+<h3 id="diversity-factor">Diversity factor</h3>
+<p>Diversity factor considers that individual loads may reach their maximum demand at different times.</p>
+<p>It is defined as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">Diversity Factor</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Sum of Individual Maximum Demands</mtext><mtext mathvariant="normal">Maximum Coincident Group Demand</mtext></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{Diversity Factor} = \frac{\text{Sum of Individual Maximum Demands}}{\text{Maximum Coincident Group Demand}}}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">Maximum Coincident Group Demand</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Sum of Individual Maximum Demands</mtext><mtext mathvariant="normal">Diversity Factor</mtext></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{Maximum Coincident Group Demand} = \frac{\text{Sum of Individual Maximum Demands}}{\text{Diversity Factor}}}</annotation></semantics></math></p>
+<p>A diversity factor is generally greater than or equal to 1 for the same group and measurement basis.</p>
+<p>For example:</p>
+<p>The sum of the individual maximum demands of three groups is 180 kW.</p>
+<p>The diversity factor is 1.20.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>c</mi><mi>o</mi><mi>i</mi><mi>n</mi><mi>c</mi><mi>i</mi><mi>d</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mn>180</mn><mn>1.20</mn></mfrac></mrow><annotation encoding="application/x-tex">P_{coincident} = \frac{180}{1.20}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>c</mi><mi>o</mi><mi>i</mi><mi>n</mi><mi>c</mi><mi>i</mi><mi>d</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>150</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{coincident} = 150\text{ kW}}</annotation></semantics></math></p>
+<p>The estimated maximum coincident group demand is 150 kW.</p>
+<p><strong>Important distinction:</strong> Demand factor and diversity factor are not interchangeable. Applying both without understanding their definitions can result in an incorrect design demand.</p>
+
+</section>
+<section class="tl-panel panel" id="s7">
+<h2 id="power-factor-and-total-transformer-demand">7. Power factor and total transformer demand</h2>
+<p>When different loads operate at different power factors, simply adding their kW values and dividing by an arbitrary average power factor may give a misleading result.</p>
+<p>A more rigorous sinusoidal calculation adds active and reactive power separately.</p>
+<p>For each load:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>P</mi><mo>tan</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">Q = P\tan\phi</annotation></semantics></math></p>
+<p>Where:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi = \cos^{- 1}(PF)</annotation></semantics></math></p>
+<p>Then:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_{total} = \sum P_{i}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>Q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Q_{total} = \sum Q_{i}</annotation></semantics></math></p>
+<p>Finally:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Q</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{total} = \sqrt{P_{total}^{2} + Q_{total}^{2}}}</annotation></semantics></math></p>
+<p>And:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>P</mi><msub><mi>F</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{PF_{total} = \frac{P_{total}}{S_{total}}}</annotation></semantics></math></p>
+<p>This approach is appropriate for a consistent sinusoidal, balanced load model. Actual installations with significant harmonic distortion or unbalanced phase loading require additional assessment.</p>
+<h3 id="why-individual-kva-values-should-not-always-be-added-directly">Why individual kVA values should not always be added directly</h3>
+<p>Consider two loads:</p>
+<ul>
+<li><p>Load A: 50 kW at PF 0.90.</p></li>
+<li><p>Load B: 50 kW at PF 0.80.</p></li>
+</ul>
+<p>Load A:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>A</mi></msub><mo>=</mo><mn>50</mn><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn>0.90</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_{A} = 50\tan\left( \cos^{- 1}0.90 \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>A</mi></msub><mo>=</mo><mn>24.22</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow><annotation encoding="application/x-tex">Q_{A} = 24.22\text{ kVAr}</annotation></semantics></math></p>
+<p>Load B:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>B</mi></msub><mo>=</mo><mn>50</mn><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn>0.80</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_{B} = 50\tan\left( \cos^{- 1}0.80 \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>B</mi></msub><mo>=</mo><mn>37.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow><annotation encoding="application/x-tex">Q_{B} = 37.50\text{ kVAr}</annotation></semantics></math></p>
+<p>Total active power:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>50</mn><mo>+</mo><mn>50</mn><mo>=</mo><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{total} = 50 + 50 = 100\text{ kW}</annotation></semantics></math></p>
+<p>Total reactive power:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>24.22</mn><mo>+</mo><mn>37.50</mn><mo>=</mo><mn>61.72</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow><annotation encoding="application/x-tex">Q_{total} = 24.22 + 37.50 = 61.72\text{ kVAr}</annotation></semantics></math></p>
+<p>Total apparent power:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><msqrt><mrow><msup><mn>100</mn><mn>2</mn></msup><mo>+</mo><msup><mn>61.72</mn><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">S_{total} = \sqrt{100^{2} + {61.72}^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>≈</mo><mn>117.51</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{total} \approx 117.51\text{ kVA}}</annotation></semantics></math></p>
+<p>The individual apparent powers are:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>A</mi></msub><mo>=</mo><mfrac><mn>50</mn><mn>0.90</mn></mfrac><mo>=</mo><mn>55.56</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{A} = \frac{50}{0.90} = 55.56\text{ kVA}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>B</mi></msub><mo>=</mo><mfrac><mn>50</mn><mn>0.80</mn></mfrac><mo>=</mo><mn>62.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{B} = \frac{50}{0.80} = 62.50\text{ kVA}</annotation></semantics></math></p>
+<p>Their simple arithmetic sum is approximately 118.06 kVA.</p>
+<p>The vector-based aggregate calculation is approximately 117.51 kVA.</p>
+<p>The difference occurs because the individual kVA values represent different combinations of active and reactive power.</p>
+<p>For actual transformer demand, use the relevant coincident operating condition and correctly aggregate real and reactive power.</p>
+
+</section>
+<section class="tl-panel panel" id="s8">
+<h2 id="preparing-a-transformer-load-schedule">8. Preparing a transformer load schedule</h2>
+<p>A load schedule provides the basic information required to determine the transformer capacity.</p>
+<p>A useful load schedule should include:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Field</strong></th>
+<th scope="col"><strong>Purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load description</td>
+<td>Identifies the equipment</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td>Number of installed units</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Single-phase or three-phase</td>
+</tr>
+<tr>
+<td>Rated voltage</td>
+<td>Operating voltage</td>
+</tr>
+<tr>
+<td>Rated power</td>
+<td>kW, kVA or current</td>
+</tr>
+<tr>
+<td>Power factor</td>
+<td>Needed when converting kW to kVA</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Required when motor kW represents shaft output</td>
+</tr>
+<tr>
+<td>Demand factor</td>
+<td>Estimates expected demand from connected load</td>
+</tr>
+<tr>
+<td>Operating duty</td>
+<td>Continuous, intermittent or standby</td>
+</tr>
+<tr>
+<td>Simultaneous operation</td>
+<td>Indicates operating relationships</td>
+</tr>
+<tr>
+<td>Starting characteristics</td>
+<td>Important for motors and other high-inrush loads</td>
+</tr>
+<tr>
+<td>Harmonic characteristics</td>
+<td>Important for nonlinear loads</td>
+</tr>
+<tr>
+<td>Phase allocation</td>
+<td>Required for unbalanced systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>A good schedule should clearly distinguish equipment nameplate data from engineering demand assumptions.</p>
+<h3 id="example-load-schedule">Example load schedule</h3>
+<p>The following example uses electrical input kW values and stated demand factors. The demand assumptions are illustrative and are not universal values for buildings or industrial installations.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Load group</strong></th>
+<th scope="col"><strong>Connected electrical input</strong></th>
+<th scope="col"><strong>Demand factor</strong></th>
+<th scope="col"><strong>Demand kW</strong></th>
+<th scope="col"><strong>PF</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motors</td>
+<td>40 kW</td>
+<td>0.75</td>
+<td>30.00</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>HVAC</td>
+<td>50 kW</td>
+<td>0.80</td>
+<td>40.00</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>Lighting</td>
+<td>15 kW</td>
+<td>1.00</td>
+<td>15.00</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>General sockets</td>
+<td>25 kW</td>
+<td>0.50</td>
+<td>12.50</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>Process equipment</td>
+<td>60 kW</td>
+<td>0.70</td>
+<td>42.00</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>190 kW</strong></td>
+<td>—</td>
+<td><strong>139.50 kW</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>The connected electrical input load is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>n</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>190</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{connected} = 190\text{ kW}</annotation></semantics></math></p>
+<p>The estimated demand after applying the stated group assumptions is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>d</mi><mi>e</mi><mi>m</mi><mi>a</mi><mi>n</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>139.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{demand} = 139.50\text{ kW}</annotation></semantics></math></p>
+<p>This calculation assumes that the demand factors have been selected on a consistent and justified basis and that the resulting demands represent the intended design condition.</p>
+<p>The reactive power of each group must also be considered.</p>
+
+</section>
+<section class="tl-panel panel" id="s9">
+<h2 id="worked-example-1-complete-transformer-load-calculation-and-kva-selection">9. Worked Example 1: Complete transformer load calculation and kVA selection</h2>
+<div class="example"><p>A commercial-industrial facility requires a new three-phase distribution transformer.</p>
+<p>The following load information is available:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Load group</strong></th>
+<th scope="col"><strong>Demand kW</strong></th>
+<th scope="col"><strong>Power factor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motors</td>
+<td>30.00</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>HVAC</td>
+<td>40.00</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>Lighting</td>
+<td>15.00</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>General sockets</td>
+<td>12.50</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>Process equipment</td>
+<td>42.00</td>
+<td>0.88</td>
+</tr>
+</tbody>
+</table></div>
+<p>The load data represents the design demand after applying the stated group demand assumptions.</p>
+<p>The design team has approved a 20% allowance for a defined future expansion plan.</p>
+<p>The proposed transformer voltage is 11 kV/415 V, three-phase.</p>
+<p><strong>Step 1: Calculate total active power</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>30</mn><mo>+</mo><mn>40</mn><mo>+</mo><mn>15</mn><mo>+</mo><mn>12.5</mn><mo>+</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">P_{total} = 30 + 40 + 15 + 12.5 + 42</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>139.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{total} = 139.50\text{ kW}}</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate reactive power of each load group</strong></p>
+<p>The equation is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>P</mi><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>P</mi><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q = P\tan\left( \cos^{- 1}PF \right)</annotation></semantics></math></p>
+<p><strong>Motors:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>30</mn><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn>0.85</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_{1} = 30\tan\left( \cos^{- 1}0.85 \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>18.59</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{Q_{1} = 18.59\text{ kVAr}}</annotation></semantics></math></p>
+<p><strong>HVAC:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub><mo>=</mo><mn>40</mn><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn>0.90</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_{2} = 40\tan\left( \cos^{- 1}0.90 \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Q</mi><mn>2</mn></msub><mo>=</mo><mn>19.37</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{Q_{2} = 19.37\text{ kVAr}}</annotation></semantics></math></p>
+<p><strong>Lighting:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mn>15</mn><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn>0.95</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_{3} = 15\tan\left( \cos^{- 1}0.95 \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mn>4.93</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{Q_{3} = 4.93\text{ kVAr}}</annotation></semantics></math></p>
+<p><strong>General sockets:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>4</mn></msub><mo>=</mo><mn>12.5</mn><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn>0.95</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_{4} = 12.5\tan\left( \cos^{- 1}0.95 \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Q</mi><mn>4</mn></msub><mo>=</mo><mn>4.11</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{Q_{4} = 4.11\text{ kVAr}}</annotation></semantics></math></p>
+<p><strong>Process equipment:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>5</mn></msub><mo>=</mo><mn>42</mn><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>cos</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn>0.88</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_{5} = 42\tan\left( \cos^{- 1}0.88 \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Q</mi><mn>5</mn></msub><mo>=</mo><mn>22.67</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{Q_{5} = 22.67\text{ kVAr}}</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate total reactive power</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>18.59</mn><mo>+</mo><mn>19.37</mn><mo>+</mo><mn>4.93</mn><mo>+</mo><mn>4.11</mn><mo>+</mo><mn>22.67</mn></mrow><annotation encoding="application/x-tex">Q_{total} = 18.59 + 19.37 + 4.93 + 4.11 + 22.67</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Q</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>69.67</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVAr</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{Q_{total} = 69.67\text{ kVAr}}</annotation></semantics></math></p>
+<p><strong>Step 4: Calculate total apparent power</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Q</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">S_{total} = \sqrt{P_{total}^{2} + Q_{total}^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><msqrt><mrow><msup><mn>139.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>69.67</mn><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">S_{total} = \sqrt{{139.5}^{2} + {69.67}^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>155.93</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{total} = 155.93\text{ kVA}}</annotation></semantics></math></p>
+<p><strong>Step 5: Calculate aggregate power factor</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>F</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">PF_{total} = \frac{P_{total}}{S_{total}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>F</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mfrac><mn>139.5</mn><mn>155.93</mn></mfrac></mrow><annotation encoding="application/x-tex">PF_{total} = \frac{139.5}{155.93}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>P</mi><msub><mi>F</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>0.895</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{PF_{total} = 0.895}</annotation></semantics></math></p>
+<p>The estimated aggregate power factor is approximately 0.895.</p>
+<p><strong>Step 6: Apply the approved future-growth allowance</strong></p>
+<p>The project has approved a 20% future-growth allowance.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>155.93</mn><mo>×</mo><mn>1.20</mn></mrow><annotation encoding="application/x-tex">S_{design} = 155.93 \times 1.20</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>187.12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{design} = 187.12\text{ kVA}}</annotation></semantics></math></p>
+<p>The design requirement, including the specified growth allowance, is approximately 187.12 kVA.</p>
+<p><strong>Step 7: Select a suitable transformer rating</strong></p>
+<p>Assuming a suitable 200 kVA transformer is available from the selected manufacturer for the required voltage, frequency, insulation, cooling and installation conditions:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S_{selected} = 200\text{ kVA}</annotation></semantics></math></p>
+<p>The selected transformer rating is above the calculated 187.12 kVA requirement.</p>
+<p><strong>Step 8: Calculate expected loading</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Loading</mtext><mo>=</mo><mfrac><mn>187.12</mn><mn>200</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\text{Loading} = \frac{187.12}{200} \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">Loading</mtext><mo>=</mo><mn>93.56</mn><mi>%</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{Loading} = 93.56\%}</annotation></semantics></math></p>
+<p>The selected transformer would operate at approximately 93.56% of its rated kVA under the projected design condition, assuming no additional <a href="cable-derating-factors-ambient-temperature-grouping-and-installation.html">derating</a> or constraint applies.</p>
+<p><strong>Step 9: Calculate rated LV current</strong></p>
+<p>For a three-phase transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mfrac><mi>S</mi><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{L} = \frac{S}{\sqrt{3}V_{L}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mn>200</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>1.732</mn><mo>×</mo><mn>415</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{L} = \frac{200,000}{1.732 \times 415}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>278.24</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{LV} = 278.24\text{ A}}</annotation></semantics></math></p>
+<p><strong>Step 10: Calculate rated HV current</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>200</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>1.732</mn><mo>×</mo><mn>11</mn><mo>,</mo><mn>000</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{HV} = \frac{200,000}{1.732 \times 11,000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>10.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{HV} = 10.50\text{ A}}</annotation></semantics></math></p>
+<p><strong>Final selection summary</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Calculated value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total active demand</td>
+<td>139.50 kW</td>
+</tr>
+<tr>
+<td>Total reactive demand</td>
+<td>69.67 kVAr</td>
+</tr>
+<tr>
+<td>Calculated apparent demand</td>
+<td>155.93 kVA</td>
+</tr>
+<tr>
+<td>Aggregate power factor</td>
+<td>0.895</td>
+</tr>
+<tr>
+<td>Approved growth allowance</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Design apparent demand</td>
+<td>187.12 kVA</td>
+</tr>
+<tr>
+<td>Selected transformer</td>
+<td>200 kVA</td>
+</tr>
+<tr>
+<td>Projected loading</td>
+<td>93.56%</td>
+</tr>
+<tr>
+<td>Rated LV current at 415 V</td>
+<td>278.24 A</td>
+</tr>
+<tr>
+<td>Rated HV current at 11 kV</td>
+<td>10.50 A</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Engineering conclusion:</strong> A 200 kVA transformer is a reasonable preliminary selection for this illustrative load schedule, subject to confirmation of motor-starting performance, harmonics, actual demand coincidence, thermal conditions, voltage regulation, protection and manufacturer availability.</p>
+<p>The 20% allowance is a project assumption, not a universal transformer-sizing requirement.</p>
+</div>
+<figure class="fig eq"><svg viewBox="0 0 560 290" role="img" aria-labelledby="pt pd" xmlns="http://www.w3.org/2000/svg"><title id="pt">Power triangle, Example 1</title><desc id="pd">139.50 kW active and 69.67 kVAr reactive give 155.93 kVA.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Power triangle, Example 1</text><path class="w" d="M100 230H420V70Z"/><path class="w" d="M404 230V214H420"/><text class="lbl" x="260" y="254" text-anchor="middle">P = 139.50 kW</text><text class="lbl s" x="430" y="155" text-anchor="start">Q = 69.67 kVAr</text><text class="lbl" x="220" y="135" text-anchor="middle">S = 155.93 kVA</text><text class="lbl s" x="180" y="222" text-anchor="middle">φ  (PF 0.895)</text></svg><figcaption>Figure 1. Power triangle for Worked Example 1, before the 20% growth allowance.</figcaption></figure></section>
+<section class="tl-panel panel" id="s10">
+<h2 id="worked-example-2-transformer-kva-from-a-three-phase-load-current">10. Worked Example 2: Transformer kVA from a three-phase load current</h2>
+<div class="example"><p>A facility has a balanced three-phase load operating at:</p>
+<ul>
+<li><p>Line voltage = 415 V.</p></li>
+<li><p>Line current = 250 A.</p></li>
+<li><p>Power factor = 0.90.</p></li>
+</ul>
+<p>Calculate the apparent power and active power.</p>
+<p><strong>Step 1: Calculate apparent power</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><mn>1000</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{\sqrt{3}V_{L}I_{L}}{1000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mn>1.732</mn><mo>×</mo><mn>415</mn><mo>×</mo><mn>250</mn></mrow><mn>1000</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{1.732 \times 415 \times 250}{1000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>S</mi><mo>=</mo><mn>179.70</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S = 179.70\text{ kVA}}</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate active power</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>S</mi><mo>×</mo><mi>P</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">P = S \times PF</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>179.70</mn><mo>×</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">P = 179.70 \times 0.90</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>P</mi><mo>=</mo><mn>161.73</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P = 161.73\text{ kW}}</annotation></semantics></math></p>
+<p><strong>Answer:</strong> The calculated load is approximately 179.70 kVA and 161.73 kW.</p>
+<p>If this is the actual coincident peak demand, the designer must select a transformer rating that can accommodate the load after considering the other project requirements.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s11">
+<h2 id="worked-example-3-selecting-a-transformer-for-a-motor-load">11. Worked Example 3: Selecting a transformer for a motor load</h2>
+<div class="example"><p>A motor-driven installation contains a motor with:</p>
+<ul>
+<li><p>Mechanical output = 75 kW.</p></li>
+<li><p>Efficiency = 94%.</p></li>
+<li><p>Power factor = 0.88.</p></li>
+</ul>
+<p>Determine the approximate steady-state kVA demand.</p>
+<p><strong>Step 1: Convert efficiency into decimal form</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.94</mn></mrow><annotation encoding="application/x-tex">\eta = 0.94</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate electrical input power</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mn>75</mn><mn>0.94</mn></mfrac></mrow><annotation encoding="application/x-tex">P_{input} = \frac{75}{0.94}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>79.79</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kW</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{input} = 79.79\text{ kW}}</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate apparent power</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mn>79.79</mn><mn>0.88</mn></mfrac></mrow><annotation encoding="application/x-tex">S = \frac{79.79}{0.88}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>S</mi><mo>=</mo><mn>90.67</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S = 90.67\text{ kVA}}</annotation></semantics></math></p>
+<p><strong>Answer:</strong> The motor requires approximately 90.67 kVA under the stated operating assumptions.</p>
+<p><strong>Engineering consideration:</strong> This is a steady-state calculation. The motor starting current, starting method, acceleration time and acceptable voltage dip must be evaluated separately before the transformer is finalised.</p>
+</div>
+<figure class="fig eq"><svg viewBox="0 0 560 162" role="img" aria-labelledby="mt md" xmlns="http://www.w3.org/2000/svg"><title id="mt">Motor load to kVA</title><desc id="md">75 kW shaft output becomes 79.79 kW input and 90.67 kVA.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Motor load to kVA</text><rect class="bx" x="14" y="54" width="132" height="66" rx="4"/><text class="lbl s" x="80" y="80" text-anchor="middle">Shaft output</text><text class="lbl" x="80" y="104" text-anchor="middle">75 kW</text><rect class="bx" x="214" y="54" width="132" height="66" rx="4"/><text class="lbl s" x="280" y="80" text-anchor="middle">Electrical input</text><text class="lbl" x="280" y="104" text-anchor="middle">79.79 kW</text><rect class="bx" x="414" y="54" width="132" height="66" rx="4"/><text class="lbl s" x="480" y="80" text-anchor="middle">Apparent power</text><text class="lbl" x="480" y="104" text-anchor="middle">90.67 kVA</text><path class="w" d="M146 87H214M205 82L214 87L205 92"/><path class="w" d="M346 87H414M405 82L414 87L405 92"/><text class="lbl s" x="180" y="76" text-anchor="middle">÷ 0.94</text><text class="lbl s" x="380" y="76" text-anchor="middle">÷ 0.88</text><text class="lbl s" x="280" y="146" text-anchor="middle">Divide by efficiency, then by power factor</text></svg><figcaption>Figure 2. Worked Example 3: steady-state demand only. Motor starting is assessed separately.</figcaption></figure></section>
+<section class="tl-panel panel" id="s12">
+<h2 id="transformer-rated-current-calculation">12. Transformer rated current calculation</h2>
+<p>Transformer rated current is useful for selecting associated conductors, switchgear, protection and checking the transformer loading.</p>
+<p>These calculations do not by themselves determine conductor size or protective-device ratings.</p>
+<h3 id="single-phase-rated-current">Single-phase rated current</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">S = VI</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>S</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>×</mo><mn>1000</mn></mrow><msub><mi>V</mi><mi>r</mi></msub></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{r} = \frac{S_{rated} \times 1000}{V_{r}}}</annotation></semantics></math></p>
+<p>Example:</p>
+<p>A 50 kVA, 230 V single-phase transformer has:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><mn>50</mn><mo>,</mo><mn>000</mn></mrow><mn>230</mn></mfrac></mrow><annotation encoding="application/x-tex">I_{r} = \frac{50,000}{230}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mi>r</mi></msub><mo>=</mo><mn>217.39</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{r} = 217.39\text{ A}}</annotation></semantics></math></p>
+<h3 id="three-phase-rated-current">Three-phase rated current</h3>
+<p>For a balanced three-phase transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">S = \sqrt{3}V_{L}I_{L}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>S</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>×</mo><mn>1000</mn></mrow><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub></mrow></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{r} = \frac{S_{rated} \times 1000}{\sqrt{3}V_{L}}}</annotation></semantics></math></p>
+<p>Example:</p>
+<p>A 500 kVA transformer has a rated LV voltage of 415 V.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>V</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>500</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>1.732</mn><mo>×</mo><mn>415</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{LV} = \frac{500,000}{1.732 \times 415}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>695.60</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{LV} = 695.60\text{ A}}</annotation></semantics></math></p>
+<p>If the HV voltage is 11 kV:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>500</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>1.732</mn><mo>×</mo><mn>11</mn><mo>,</mo><mn>000</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{HV} = \frac{500,000}{1.732 \times 11,000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>26.24</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{HV} = 26.24\text{ A}}</annotation></semantics></math></p>
+<p>Rated current should be calculated separately for each winding using its rated line voltage.</p>
+
+</section>
+<section class="tl-panel panel" id="s13">
+<h2 id="understanding-load-factor-and-operating-profile">13. Understanding load factor and operating profile</h2>
+<p>Load factor is the ratio of average demand to maximum demand over a defined period.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">Load Factor</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Average Demand</mtext><mtext mathvariant="normal">Maximum Demand</mtext></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{Load Factor} = \frac{\text{Average Demand}}{\text{Maximum Demand}}}</annotation></semantics></math></p>
+<p>It is useful for understanding how a transformer is utilised over time.</p>
+<p>For example:</p>
+<ul>
+<li><p>Maximum demand = 200 kW.</p></li>
+<li><p>Average demand over the selected period = 120 kW.</p></li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>F</mi><mo>=</mo><mfrac><mn>120</mn><mn>200</mn></mfrac></mrow><annotation encoding="application/x-tex">LF = \frac{120}{200}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>L</mi><mi>F</mi><mo>=</mo><mn>0.60</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{LF = 0.60}</annotation></semantics></math></p>
+<p>The load factor is 60%.</p>
+<p>A transformer with a low average load but a high short-duration peak may have different thermal and operational characteristics from a transformer carrying a steady load close to its rating.</p>
+<p>The load profile is therefore important for:</p>
+<ul>
+<li><p>Operating-temperature assessment.</p></li>
+<li><p>Loss-of-life assessment.</p></li>
+<li><p>Overload evaluation.</p></li>
+<li><p>Demand management.</p></li>
+<li><p>Future-capacity planning.</p></li>
+<li><p>Economic transformer selection.</p></li>
+</ul>
+<p>A load factor must not be applied as an automatic reduction to the maximum-demand kVA used for basic transformer rating selection.</p>
+<p>The actual loading sequence and duration must be considered when assessing thermal performance.</p>
+
+<figure class="fig eq"><svg viewBox="0 0 560 260" role="img" aria-labelledby="lt ld" xmlns="http://www.w3.org/2000/svg"><title id="lt">Load factor 0.60</title><desc id="ld">A daily load profile with 200 kW maximum and 120 kW average demand.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Load factor 0.60</text><path class="ax" d="M70 50V220H500"/><rect class="win" x="70" y="175.0" width="52" height="45.0" rx="4"/><rect class="win" x="122" y="175.0" width="52" height="45.0" rx="4"/><rect class="win" x="174" y="145.0" width="52" height="75.0" rx="4"/><rect class="win" x="226" y="100.0" width="52" height="120.0" rx="4"/><rect class="win" x="278" y="70.0" width="52" height="150.0" rx="4"/><rect class="win" x="330" y="85.0" width="52" height="135.0" rx="4"/><rect class="win" x="382" y="130.0" width="52" height="90.0" rx="4"/><rect class="win" x="434" y="160.0" width="52" height="60.0" rx="4"/><path class="cv" d="M70 70H500"/><text class="lbl s" x="76" y="64.0" text-anchor="start">Maximum 200 kW</text><path class="cv2" d="M70 130H500"/><text class="lbl s" x="76" y="124.0" text-anchor="start">Average 120 kW</text><text class="lbl s" x="70.0" y="238" text-anchor="middle">0</text><text class="lbl s" x="174.0" y="238" text-anchor="middle">6</text><text class="lbl s" x="278.0" y="238" text-anchor="middle">12</text><text class="lbl s" x="382.0" y="238" text-anchor="middle">18</text><text class="lbl s" x="486.0" y="238" text-anchor="middle">24</text><text class="lbl s" x="286" y="256" text-anchor="middle">Hours (illustrative profile)</text></svg><figcaption>Figure 3. Load factor is average demand divided by maximum demand: 120 / 200 = 0.60.</figcaption></figure></section>
+<section class="tl-panel panel" id="s14">
+<h2 id="transformer-selection-and-future-expansion">14. Transformer selection and future expansion</h2>
+<p>The transformer should be selected for the expected demand over the intended design period.</p>
+<p>Future expansion should be based on a realistic assessment of:</p>
+<ul>
+<li><p>Additional machinery.</p></li>
+<li><p>Building extensions.</p></li>
+<li><p>New production lines.</p></li>
+<li><p>HVAC expansion.</p></li>
+<li><p>Electric vehicle charging.</p></li>
+<li><p>UPS and data-processing loads.</p></li>
+<li><p>Additional electrical services.</p></li>
+<li><p>Planned changes to the operating schedule.</p></li>
+</ul>
+<p>The future allowance can be expressed as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>f</mi><mi>u</mi><mi>t</mi><mi>u</mi><mi>r</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>s</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{future} = S_{present} \times (1 + g)</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>s</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">S_{present}</annotation></semantics></math> = present design demand.</p></li>
+<li><p>(g) = approved future-growth fraction.</p></li>
+</ul>
+<p>Example:</p>
+<p>Present design demand = 400 kVA.</p>
+<p>Approved growth allowance = 15%.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>f</mi><mi>u</mi><mi>t</mi><mi>u</mi><mi>r</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>400</mn><mo>×</mo><mn>1.15</mn></mrow><annotation encoding="application/x-tex">S_{future} = 400 \times 1.15</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>f</mi><mi>u</mi><mi>t</mi><mi>u</mi><mi>r</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>460</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{future} = 460\text{ kVA}}</annotation></semantics></math></p>
+<p>The designer should select an available transformer rating that can accommodate this demand after all applicable corrections and operating constraints.</p>
+<p>There is no single spare-capacity percentage that is suitable for every installation.</p>
+<p>Excessive oversizing increases purchase and operating costs, while insufficient capacity can restrict future operation and increase thermal stress.</p>
+<p><strong>Avoid double-counting:</strong> If the load schedule already includes a defined expansion allowance, do not add another general margin unless the project design basis explicitly requires it.</p>
+
+</section>
+<section class="tl-panel panel" id="s15">
+<h2 id="practical-transformer-selection-checks">15. Practical transformer selection checks</h2>
+<p>A kVA calculation is the starting point, not the complete transformer specification.</p>
+<p>Before selecting a transformer, the engineer must verify the following.</p>
+<h3 id="voltage-rating">Voltage rating</h3>
+<p>Check:</p>
+<ul>
+<li><p>Primary rated voltage.</p></li>
+<li><p>Secondary rated voltage.</p></li>
+<li><p>System maximum voltage.</p></li>
+<li><p>Voltage regulation requirement.</p></li>
+<li><p>Tap range and tap-changer arrangement.</p></li>
+<li><p>Frequency.</p></li>
+</ul>
+<p>The selected transformer must match the electrical system and the intended voltage-control arrangement.</p>
+<h3 id="phase-and-winding-connection">Phase and winding connection</h3>
+<p>Confirm:</p>
+<ul>
+<li><p>Single-phase or three-phase.</p></li>
+<li><p>Star or delta connections.</p></li>
+<li><p>Neutral terminal requirements.</p></li>
+<li><p>Vector group.</p></li>
+<li><p>System grounding arrangement.</p></li>
+</ul>
+<p>The selected vector group must be compatible with the existing network and any planned parallel operation.</p>
+<p>See related article:</p>
+<p><strong>TA-042 – Three-Phase Transformer Connections and Vector Groups.</strong></p>
+<h3 id="percentage-impedance">Percentage impedance</h3>
+<p>Percentage impedance affects:</p>
+<ul>
+<li><p>Prospective secondary fault current.</p></li>
+<li><p>Voltage drop under load.</p></li>
+<li><p>Voltage regulation.</p></li>
+<li><p>Parallel load sharing.</p></li>
+<li><p>Protection coordination.</p></li>
+</ul>
+<p>A transformer should not be selected purely from its kVA rating without checking its impedance against the available system fault level and connected equipment requirements.</p>
+<h3 id="efficiency-and-losses">Efficiency and losses</h3>
+<p>Transformer losses include:</p>
+<ul>
+<li><p>No-load or <a href="transformer-losses-core-loss-copper-loss-and-stray-loss.html">core loss</a>.</p></li>
+<li><p>Load loss.</p></li>
+<li><p>Other losses included in the applicable test and rating basis.</p></li>
+</ul>
+<p>The chosen transformer should be evaluated on both initial cost and expected operating losses.</p>
+<p>A larger transformer may offer more headroom but can also have higher no-load losses.</p>
+<p>Loss evaluation should use guaranteed manufacturer data at the stated rating, tap, temperature and test basis.</p>
+<h3 id="cooling-arrangement">Cooling arrangement</h3>
+<p>Transformer cooling affects its permissible operating conditions.</p>
+<p>Common cooling designations include:</p>
+<ul>
+<li><p>ONAN – Oil Natural Air Natural.</p></li>
+<li><p>ONAF – Oil Natural Air Forced.</p></li>
+<li><p>AN – Air Natural, for applicable dry-type designs.</p></li>
+<li><p>AF – Air Forced, for applicable dry-type designs.</p></li>
+</ul>
+<p>The meaning and applicability of cooling designations depend on the transformer construction.</p>
+<p>The designer must ensure that the selected transformer can operate at the required load with its specified cooling arrangement available.</p>
+<h3 id="installation-environment">Installation environment</h3>
+<p>Assess:</p>
+<ul>
+<li><p>Indoor or outdoor installation.</p></li>
+<li><p>Ambient temperature.</p></li>
+<li><p>Altitude.</p></li>
+<li><p>Ventilation.</p></li>
+<li><p>Dust and moisture.</p></li>
+<li><p>Corrosive or polluted atmosphere.</p></li>
+<li><p>Fire protection.</p></li>
+<li><p>Noise limits.</p></li>
+<li><p>Seismic conditions.</p></li>
+<li><p>Enclosure and access requirements.</p></li>
+</ul>
+<p>An installation outside the manufacturer's normal service conditions may require special design provisions or a lower usable capacity.</p>
+<h3 id="transformer-technology">Transformer technology</h3>
+<p>Confirm whether the application requires:</p>
+<ul>
+<li><p>Mineral-oil-immersed transformer.</p></li>
+<li><p>Dry-type transformer.</p></li>
+<li><p>Hermetically sealed transformer.</p></li>
+<li><p>Special-purpose transformer.</p></li>
+<li><p>Rectifier or converter transformer.</p></li>
+<li><p>Traction transformer.</p></li>
+<li><p>Furnace or welding transformer.</p></li>
+</ul>
+<p>Different applications can have distinct thermal, harmonic, duty and standard requirements.</p>
+
+</section>
+<section class="tl-panel panel" id="s16">
+<h2 id="motor-starting-and-transformer-sizing">16. Motor starting and transformer sizing</h2>
+<p>Motor loads require particular attention because starting current can be considerably higher than normal running current.</p>
+<p>When an <a href="induction-motor-working-principle-and-slip.html">induction motor</a> starts, the initial current depends on the motor design, applied voltage and starting method.</p>
+<p>Common starting methods include:</p>
+<ul>
+<li><p>Direct-on-line (DOL).</p></li>
+<li><p>Star-delta.</p></li>
+<li><p>Autotransformer starting.</p></li>
+<li><p>Soft starter.</p></li>
+<li><p>Variable-frequency drive (VFD).</p></li>
+</ul>
+<p>The starting method influences:</p>
+<ul>
+<li><p>Starting current.</p></li>
+<li><p>Starting torque.</p></li>
+<li><p>Acceleration time.</p></li>
+<li><p>Voltage dip.</p></li>
+<li><p>Effect on other connected loads.</p></li>
+</ul>
+<h3 id="why-motor-starting-affects-transformer-selection">Why motor starting affects transformer selection</h3>
+<p>A transformer with sufficient steady-state kVA may still be unsuitable if a large motor causes an unacceptable voltage drop during starting.</p>
+<p>A proper starting assessment considers:</p>
+<ol type="1">
+<li><p>Motor rated current.</p></li>
+<li><p>Motor starting-current characteristics.</p></li>
+<li><p>Starting method.</p></li>
+<li><p>Transformer percentage impedance.</p></li>
+<li><p>Upstream source impedance.</p></li>
+<li><p>Feeder and cable impedance.</p></li>
+<li><p>Motor acceleration time.</p></li>
+<li><p>Mechanical load torque.</p></li>
+<li><p>Other loads connected to the bus.</p></li>
+<li><p>Permissible voltage dip.</p></li>
+</ol>
+<p>For significant motors, a voltage-dip calculation or motor-starting study should be completed.</p>
+<p>The transformer should not be oversized by an arbitrary factor without first evaluating the complete starting system.</p>
+<h3 id="multiple-motor-starting">Multiple motor starting</h3>
+<p>If several motors can start simultaneously, the combined starting demand may be much larger than the steady-state demand.</p>
+<p>A suitable operating sequence or interlock may reduce the required starting capacity.</p>
+<p>The designer should check:</p>
+<ul>
+<li><p>Simultaneous starting.</p></li>
+<li><p>Sequential starting.</p></li>
+<li><p>Restart after supply restoration.</p></li>
+<li><p>Automatic process restart.</p></li>
+<li><p>Emergency operating conditions.</p></li>
+</ul>
+<p>The actual plant-control philosophy is therefore part of transformer sizing.</p>
+
+</section>
+<section class="tl-panel panel" id="s17">
+<h2 id="harmonic-loads-and-transformer-capacity">17. Harmonic loads and transformer capacity</h2>
+<p>Modern electrical installations may contain nonlinear loads such as:</p>
+<ul>
+<li><p>Variable-frequency drives.</p></li>
+<li><p>UPS systems.</p></li>
+<li><p>Rectifiers.</p></li>
+<li><p>Battery chargers.</p></li>
+<li><p>Switched-mode power supplies.</p></li>
+<li><p>LED drivers.</p></li>
+<li><p>Electronic equipment.</p></li>
+<li><p>Data-centre power systems.</p></li>
+</ul>
+<p>These loads can produce current harmonics.</p>
+<p>Harmonic currents increase RMS current and can increase transformer losses and heating.</p>
+<p>The effect depends on the harmonic spectrum, winding arrangement, neutral current, transformer construction and other system characteristics.</p>
+<h3 id="why-total-kw-and-fundamental-power-factor-are-not-enough">Why total kW and fundamental power factor are not enough</h3>
+<p>A transformer may carry a load whose fundamental active power is within its nominal rating while the actual RMS current and harmonic losses create additional thermal stress.</p>
+<p>The designer should assess:</p>
+<ul>
+<li><p>Total harmonic distortion of current.</p></li>
+<li><p>Individual harmonic magnitudes.</p></li>
+<li><p>Harmonic phase relationships.</p></li>
+<li><p>Neutral current.</p></li>
+<li><p>Winding eddy-current losses.</p></li>
+<li><p>Stray losses.</p></li>
+<li><p>Transformer thermal capability.</p></li>
+</ul>
+<h3 id="harmonic-assessment">Harmonic assessment</h3>
+<p>For suitable two-winding liquid-immersed and dry-type transformers, IEEE C57.110-2018 provides methods for evaluating capability under nonsinusoidal load currents.</p>
+<p>A harmonic-rich installation may require:</p>
+<ul>
+<li><p>Manufacturer assessment.</p></li>
+<li><p>Harmonic load-flow study.</p></li>
+<li><p>Thermal evaluation.</p></li>
+<li><p>A suitable transformer design.</p></li>
+<li><p>An engineered derating or capacity selection.</p></li>
+</ul>
+<p>Do not apply a generic harmonic derating percentage without the relevant load spectrum and transformer data.</p>
+
+</section>
+<section class="tl-panel panel" id="s18">
+<h2 id="unbalanced-three-phase-loads">18. Unbalanced three-phase loads</h2>
+<p>A three-phase transformer may supply both three-phase and single-phase loads.</p>
+<p>If the load is unevenly distributed between phases, the total three-phase kVA alone may not reveal the most heavily loaded winding or phase.</p>
+<p>For example:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Phase</strong></th>
+<th scope="col"><strong>Apparent load</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>60 kVA</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>40 kVA</td>
+</tr>
+<tr>
+<td>B</td>
+<td>35 kVA</td>
+</tr>
+</tbody>
+</table></div>
+<p>The total arithmetic phase load is 135 kVA.</p>
+<p>However, the individual phase loading is not balanced.</p>
+<p>The designer must also consider:</p>
+<ul>
+<li><p>Maximum phase current.</p></li>
+<li><p>Neutral current.</p></li>
+<li><p>Winding thermal limits.</p></li>
+<li><p>Voltage unbalance.</p></li>
+<li><p>Load redistribution.</p></li>
+<li><p>Single-phase load growth.</p></li>
+</ul>
+<p>A balanced three-phase formula should not be used as the sole verification for a significantly unbalanced system.</p>
+<p>For unbalanced installations, analyse the individual phase currents and neutral loading using the actual winding and supply arrangement.</p>
+
+<figure class="fig eq"><svg viewBox="0 0 560 254" role="img" aria-labelledby="ut ud" xmlns="http://www.w3.org/2000/svg"><title id="ut">Unbalanced phase loading</title><desc id="ud">Phase R carries 60 kVA, Y 40 kVA and B 35 kVA.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Unbalanced phase loading</text><path class="ax" d="M80 50V220H480"/><rect class="win" x="130" y="70.0" width="70" height="150.0" rx="4"/><text class="lbl" x="165" y="62.0" text-anchor="middle">60 kVA</text><text class="lbl s" x="165" y="240" text-anchor="middle">Phase R</text><rect class="win" x="250" y="120.0" width="70" height="100.0" rx="4"/><text class="lbl" x="285" y="112.0" text-anchor="middle">40 kVA</text><text class="lbl s" x="285" y="240" text-anchor="middle">Phase Y</text><rect class="win" x="370" y="132.5" width="70" height="87.5" rx="4"/><text class="lbl" x="405" y="124.5" text-anchor="middle">35 kVA</text><text class="lbl s" x="405" y="240" text-anchor="middle">Phase B</text><path class="cv2" d="M80 107.5H480"/><text class="lbl s" x="484" y="111" text-anchor="start">avg 45</text></svg><figcaption>Figure 4. The total is 135 kVA, but phase R carries well above the 45 kVA average, so check it individually.</figcaption></figure></section>
+<section class="tl-panel panel" id="s19">
+<h2 id="transformer-thermal-loading-and-derating">19. Transformer thermal loading and derating</h2>
+<p>The rated kVA on the nameplate is linked to specified cooling and service conditions.</p>
+<p>The actual usable capacity can be affected by:</p>
+<ul>
+<li><p>Ambient temperature.</p></li>
+<li><p>Altitude.</p></li>
+<li><p>Cooling-system performance.</p></li>
+<li><p>Enclosure design.</p></li>
+<li><p>Harmonic current.</p></li>
+<li><p>Load-cycle duration.</p></li>
+<li><p>Previous loading history.</p></li>
+<li><p>Winding and oil temperature.</p></li>
+<li><p>Installation ventilation.</p></li>
+</ul>
+<h3 id="ambient-temperature">Ambient temperature</h3>
+<p>A higher ambient temperature reduces the temperature margin available for the transformer to dissipate losses.</p>
+<p>A transformer installed in a poorly ventilated room may experience higher cooling-air temperature than the general outdoor environment.</p>
+<p>The design must therefore consider the temperature of the actual cooling medium around the transformer.</p>
+<h3 id="altitude">Altitude</h3>
+<p>At higher altitudes, air density is lower.</p>
+<p>This can affect cooling performance, particularly for air-cooled equipment.</p>
+<p>Insulation and external-clearance requirements may also need special consideration depending on transformer type and specified installation conditions.</p>
+<h3 id="loading-guide">Loading guide</h3>
+<p>For mineral-oil-immersed transformers, IEC 60076-7 provides guidance on the relationship between loading, ambient temperature, operating temperature and insulation ageing.</p>
+<p>For dry-type transformers, IEC 60076-11 provides the relevant product-standard framework, including environmental and thermal considerations.</p>
+<p>The load capability of a transformer should be based on the applicable standard and manufacturer data.</p>
+<h3 id="derating-factor">Derating factor</h3>
+<p>Where the manufacturer supplies a verified derating factor (D), the preliminary selection can be expressed as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>r</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>i</mi><mi>r</mi><mi>e</mi><mi>d</mi><mo>,</mo><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>d</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>g</mi><mi>n</mi></mrow></msub><mi>D</mi></mfrac></mrow><annotation encoding="application/x-tex">S_{required,rated} = \frac{S_{design}}{D}</annotation></semantics></math></p>
+<p>For example:</p>
+<ul>
+<li><p>Design demand = 180 kVA.</p></li>
+<li><p>Manufacturer-approved derating factor = 0.90.</p></li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>r</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>i</mi><mi>r</mi><mi>e</mi><mi>d</mi><mo>,</mo><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>180</mn><mn>0.90</mn></mfrac></mrow><annotation encoding="application/x-tex">S_{required,rated} = \frac{180}{0.90}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>S</mi><mrow><mi>r</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>i</mi><mi>r</mi><mi>e</mi><mi>d</mi><mo>,</mo><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kVA</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{S_{required,rated} = 200\text{ kVA}}</annotation></semantics></math></p>
+<p>The required nameplate capacity is at least 200 kVA under this simplified derating model.</p>
+<p>This equation should only be used when the manufacturer or applicable technical method supports the factor. Not every ambient, altitude or harmonic condition can be represented by one independent multiplier.</p>
+
+</section>
+<section class="tl-panel panel" id="s20">
+<h2 id="transformer-oversizing-and-undersizing">20. Transformer oversizing and undersizing</h2>
+<h3 id="consequences-of-undersizing">Consequences of undersizing</h3>
+<p>An undersized transformer may experience:</p>
+<ul>
+<li><p>Excessive loading.</p></li>
+<li><p>Higher winding temperature.</p></li>
+<li><p>Reduced insulation life.</p></li>
+<li><p>Poor voltage regulation.</p></li>
+<li><p>Limited motor-starting performance.</p></li>
+<li><p>Inadequate future capacity.</p></li>
+<li><p>Unacceptable operating conditions.</p></li>
+</ul>
+<p>An overload should not be considered acceptable simply because the transformer continues to operate.</p>
+<h3 id="consequences-of-oversizing">Consequences of oversizing</h3>
+<p>Oversizing may cause:</p>
+<ul>
+<li><p>Higher purchase cost.</p></li>
+<li><p>Higher no-load losses.</p></li>
+<li><p>More installation space.</p></li>
+<li><p>Greater <a href="transformer-inrush-current-causes-effects-and-mitigation.html">inrush current</a>.</p></li>
+<li><p>Changes in available fault current.</p></li>
+<li><p>Different protective-device requirements.</p></li>
+<li><p>Lower utilisation of installed capacity.</p></li>
+</ul>
+<p>The best solution is an appropriately sized transformer with sufficient justified design headroom.</p>
+
+</section>
+<section class="tl-panel panel" id="s21">
+<h2 id="transformer-selection-workflow">21. Transformer selection workflow</h2>
+<p>The following workflow provides a practical design sequence.</p>
+<figure class="fig eq"><svg viewBox="0 0 560 390" role="img" aria-labelledby="wt wd" xmlns="http://www.w3.org/2000/svg"><title id="wt">Selection workflow</title><desc id="wd">Twelve steps from collecting equipment data to verification with the manufacturer.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Selection workflow</text><rect class="bx" x="20" y="46" width="240" height="38" rx="4"/><text class="lbl s" x="140" y="70" text-anchor="middle">1. Collect equipment data</text><path class="w" d="M140 84v20m-5 -8l5 8l5 -8"/><rect class="bx" x="20" y="104" width="240" height="38" rx="4"/><text class="lbl s" x="140" y="128" text-anchor="middle">2. Prepare load schedule</text><path class="w" d="M140 142v20m-5 -8l5 8l5 -8"/><rect class="bx" x="20" y="162" width="240" height="38" rx="4"/><text class="lbl s" x="140" y="186" text-anchor="middle">3. Identify connected load</text><path class="w" d="M140 200v20m-5 -8l5 8l5 -8"/><rect class="bx" x="20" y="220" width="240" height="38" rx="4"/><text class="lbl s" x="140" y="244" text-anchor="middle">4. Establish coincident demand</text><path class="w" d="M140 258v20m-5 -8l5 8l5 -8"/><rect class="bx" x="20" y="278" width="240" height="38" rx="4"/><text class="lbl s" x="140" y="302" text-anchor="middle">5. Convert demand into kW and kVAr</text><path class="w" d="M140 316v20m-5 -8l5 8l5 -8"/><rect class="bx" x="20" y="336" width="240" height="38" rx="4"/><text class="lbl s" x="140" y="360" text-anchor="middle">6. Calculate total kVA</text><rect class="bx" x="300" y="46" width="240" height="38" rx="4"/><text class="lbl s" x="420" y="70" text-anchor="middle">7. Add approved future growth</text><path class="w" d="M420 84v20m-5 -8l5 8l5 -8"/><rect class="bx" x="300" y="104" width="240" height="38" rx="4"/><text class="lbl s" x="420" y="128" text-anchor="middle">8. Check motors and harmonics</text><path class="w" d="M420 142v20m-5 -8l5 8l5 -8"/><rect class="bx" x="300" y="162" width="240" height="38" rx="4"/><text class="lbl s" x="420" y="186" text-anchor="middle">9. Check ambient, altitude, cooling</text><path class="w" d="M420 200v20m-5 -8l5 8l5 -8"/><rect class="bx" x="300" y="220" width="240" height="38" rx="4"/><text class="lbl s" x="420" y="244" text-anchor="middle">10. Check voltage, vector group, losses</text><path class="w" d="M420 258v20m-5 -8l5 8l5 -8"/><rect class="bx" x="300" y="278" width="240" height="38" rx="4"/><text class="lbl s" x="420" y="302" text-anchor="middle">11. Select available rating</text><path class="w" d="M420 316v20m-5 -8l5 8l5 -8"/><rect class="bx" x="300" y="336" width="240" height="38" rx="4"/><text class="lbl s" x="420" y="360" text-anchor="middle">12. Verify with manufacturer</text><path class="w" d="M260 355H280V65H298M290 60L299 65L290 70"/></svg><figcaption>Figure 5. Transformer selection sequence. Read down the left column, then the right.</figcaption></figure>
+<p>A preliminary kVA selection should be followed by a complete technical specification and design verification.</p>
+
+</section>
+<section class="tl-panel panel" id="s22">
+<h2 id="related-elecmetric-tools-and-learning-resources">22. Related Elecmetric Tools and Learning Resources</h2>
+<p>These Elecmetric tools help with the calculations around three-phase transformer connections:</p><div class="rgrid"><p><a href="../../calculators/transformer-sizing/" class="rcard"><strong>Transformer Sizing</strong> Rated kVA and line currents for a three-phase transformer.</a> <a href="../../calculators/three-phase-power/" class="rcard"><strong>Three-Phase Power</strong> Relate line voltage, line current and power for balanced loads.</a> <a href="../../calculators/motor-current/" class="rcard"><strong>Motor Current</strong> Rated full-load current from power, voltage, efficiency and power factor.</a> <a href="../../calculators/voltage-drop/" class="rcard"><strong>Voltage Drop</strong> Estimate voltage drop, including during motor starting.</a></p></div><p>Continue learning in the Technical Library:</p>
+<p><strong>Read first</strong></p>
+<div class="rgrid">
+<p><a href="power-factor-calculation-causes-and-correction.html" class="rcard"><strong>Power Factor: Calculation, Causes and Correction</strong> Calculating power factor, its causes and correction.</a></p>
+</div>
+<p><strong>Go deeper</strong></p>
+<div class="rgrid">
+<p><a href="motor-starting-methods-and-starting-current.html" class="rcard"><strong>Motor Starting Methods and Starting Current</strong> Starting current and its effect on the supply.</a></p>
+</div>
+<p><strong>Related articles</strong></p>
+<div class="rgrid">
+<p><a href="three-phase-transformer-connections-and-vector-groups.html" class="rcard"><strong>Three-Phase Transformer Connections and Vector Groups</strong> Star, delta and zigzag windings and vector groups.</a> <a href="single-phase-vs-three-phase-electrical-systems.html" class="rcard"><strong>Single-Phase vs Three-Phase Electrical Systems</strong> Single-phase and three-phase supply compared.</a></p>
+</div>
+</section>
+<section class="tl-panel panel" id="s23">
+<h2 id="common-transformer-sizing-mistakes">23. Common transformer sizing mistakes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Mistake</strong></th>
+<th scope="col"><strong>Correct engineering approach</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selecting a transformer using connected kW only</td>
+<td>Convert demand into apparent power using power factor.</td>
+</tr>
+<tr>
+<td>Ignoring motor efficiency</td>
+<td>Use efficiency when the nameplate kW represents shaft output.</td>
+</tr>
+<tr>
+<td>Adding all equipment kW without assessing coincidence</td>
+<td>Establish the expected maximum demand.</td>
+</tr>
+<tr>
+<td>Treating demand factor and diversity factor as the same</td>
+<td>Apply each according to its definition and system boundary.</td>
+</tr>
+<tr>
+<td>Using one arbitrary average power factor for all loads</td>
+<td>Aggregate active and reactive power using an appropriate operating condition.</td>
+</tr>
+<tr>
+<td>Applying future growth twice</td>
+<td>Separate present demand from the approved expansion allowance.</td>
+</tr>
+<tr>
+<td>Selecting the nearest rating without checking manufacturer availability</td>
+<td>Verify the rating, voltage and construction in the current product catalogue.</td>
+</tr>
+<tr>
+<td>Ignoring motor starting</td>
+<td>Perform a starting-current and voltage-dip assessment.</td>
+</tr>
+<tr>
+<td>Ignoring nonlinear loads</td>
+<td>Assess the harmonic spectrum and thermal capability.</td>
+</tr>
+<tr>
+<td>Ignoring unbalanced single-phase loads</td>
+<td>Check phase currents and neutral loading.</td>
+</tr>
+<tr>
+<td>Assuming nameplate kVA is always available at every site condition</td>
+<td>Check cooling, ambient, altitude and manufacturer limitations.</td>
+</tr>
+<tr>
+<td>Assuming transformer sizing also determines cable and breaker sizes</td>
+<td>Complete these as separate design calculations.</td>
+</tr>
+<tr>
+<td>Oversizing by an arbitrary percentage</td>
+<td>Use a documented design basis and realistic growth plan.</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+<section class="tl-panel panel" id="s24">
+<h2 id="knowledge-assessment">24. Knowledge Assessment</h2>
+<p>Test your understanding of transformer rating and kVA selection. Choose one answer for each multiple-choice question, then press <b>Check answers</b>. Questions 6 to 9 are calculation or short-answer questions, answered in the key below them.</p><form class="quiz" id="quiz" novalidate><fieldset class="q" data-correct="B"><legend><span class="qn">Question 1</span>Why are transformers generally rated in kVA instead of kW?</legend><label class="opt"><input type="radio" name="q1" value="A"><span class="ol">A</span><span class="ot">Because power factor is always unity</span></label><label class="opt"><input type="radio" name="q1" value="B"><span class="ol">B</span><span class="ot">Because transformer capacity depends on voltage and current</span></label><label class="opt"><input type="radio" name="q1" value="C"><span class="ol">C</span><span class="ot">Because transformers do not carry reactive power</span></label><label class="opt"><input type="radio" name="q1" value="D"><span class="ol">D</span><span class="ot">Because kW is not an electrical unit</span></label><p class="qx" hidden><b></b> The transformer must carry voltage and current; load power factor can vary.</p></fieldset><fieldset class="q" data-correct="C"><legend><span class="qn">Question 2</span>Which formula is used for the apparent power of a balanced three-phase load?</legend><label class="opt"><input type="radio" name="q2" value="A"><span class="ol">A</span><span class="ot">S = VI</span></label><label class="opt"><input type="radio" name="q2" value="B"><span class="ol">B</span><span class="ot">S = V/I</span></label><label class="opt"><input type="radio" name="q2" value="C"><span class="ol">C</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">S = \sqrt{3}V_{L}I_{L}</annotation></semantics></math></span></label><label class="opt"><input type="radio" name="q2" value="D"><span class="ol">D</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3</mn><msub><mi>V</mi><mi>L</mi></msub><msubsup><mi>I</mi><mi>L</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">S = 3V_{L}I_{L}^{2}</annotation></semantics></math></span></label><p class="qx" hidden><b></b> The balanced three-phase apparent-power equation uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt{3}V_{L}I_{L}</annotation></semantics></math>.</p></fieldset><fieldset class="q" data-correct="C"><legend><span class="qn">Question 3</span>A 100 kW load operates at a power factor of 0.80. Calculate its apparent power.</legend><label class="opt"><input type="radio" name="q3" value="A"><span class="ol">A</span><span class="ot">80 kVA</span></label><label class="opt"><input type="radio" name="q3" value="B"><span class="ol">B</span><span class="ot">100 kVA</span></label><label class="opt"><input type="radio" name="q3" value="C"><span class="ol">C</span><span class="ot">125 kVA</span></label><label class="opt"><input type="radio" name="q3" value="D"><span class="ol">D</span><span class="ot">150 kVA</span></label><p class="qx" hidden><b></b> 100/0.8 = 125 kVA.</p></fieldset><fieldset class="q" data-correct="C"><legend><span class="qn">Question 4</span>A motor rated at 75 kW has an efficiency of 90%. What is its electrical input power?</legend><label class="opt"><input type="radio" name="q4" value="A"><span class="ol">A</span><span class="ot">67.5 kW</span></label><label class="opt"><input type="radio" name="q4" value="B"><span class="ol">B</span><span class="ot">75 kW</span></label><label class="opt"><input type="radio" name="q4" value="C"><span class="ol">C</span><span class="ot">83.33 kW</span></label><label class="opt"><input type="radio" name="q4" value="D"><span class="ol">D</span><span class="ot">90 kW</span></label><p class="qx" hidden><b></b> 75/0.90 = 83.33 kW.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 5</span>What does demand factor represent?</legend><label class="opt"><input type="radio" name="q5" value="A"><span class="ol">A</span><span class="ot">Connected load divided by maximum demand</span></label><label class="opt"><input type="radio" name="q5" value="B"><span class="ol">B</span><span class="ot">Maximum demand divided by connected load</span></label><label class="opt"><input type="radio" name="q5" value="C"><span class="ol">C</span><span class="ot">Average demand divided by maximum demand</span></label><label class="opt"><input type="radio" name="q5" value="D"><span class="ol">D</span><span class="ot">Apparent power divided by reactive power</span></label><p class="qx" hidden><b></b> Demand factor is maximum demand divided by connected load.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 10</span>Is a generic 20% spare-capacity allowance mandatory for every transformer installation?</legend><label class="opt"><input type="radio" name="q10" value="A"><span class="ol">A</span><span class="ot">Yes</span></label><label class="opt"><input type="radio" name="q10" value="B"><span class="ol">B</span><span class="ot">No</span></label><p class="qx" hidden><b></b> Growth and reserve allowances must be justified by the project design basis.</p></fieldset><div class="qbar"><button type="button" class="btn" id="qcheck">Check answers</button> <button type="button" class="btn ghost" id="qreset">Reset</button> <span id="qscore" role="status" aria-live="polite"></span></div></form><h3 id="calculation-questions">Calculation and short-answer questions</h3><p><strong>Question 6.</strong> A facility has connected load of 200 kW and a demand factor of 0.75. Calculate the estimated maximum demand.</p><p><strong>Question 7.</strong> What is the relationship between apparent power, active power and reactive power for a sinusoidal load?</p><p><strong>Question 8.</strong> A balanced three-phase transformer has a rating of 500 kVA and a voltage of 415 V on its LV side. Calculate the LV rated line current.</p><p><strong>Question 9.</strong> Why must a motor-starting assessment be carried out separately from a steady-state kVA calculation?</p><details class="key"><summary>Answer key</summary><div class="tw"><table><thead><tr><th scope="col">Question</th><th scope="col">Correct answer</th><th scope="col">Working</th></tr></thead><tbody><tr><th scope="row">1</th><td>B &ndash; Because transformer capacity depends on voltage and current</td><td>The transformer must carry voltage and current; load power factor can vary.</td></tr><tr><th scope="row">2</th><td>C &ndash; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">S = \sqrt{3}V_{L}I_{L}</annotation></semantics></math></td><td>The balanced three-phase apparent-power equation uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt{3}V_{L}I_{L}</annotation></semantics></math>.</td></tr><tr><th scope="row">3</th><td>C &ndash; 125 kVA</td><td>100/0.8 = 125 kVA.</td></tr><tr><th scope="row">4</th><td>C &ndash; 83.33 kW</td><td>75/0.90 = 83.33 kW.</td></tr><tr><th scope="row">5</th><td>B &ndash; Maximum demand divided by connected load</td><td>Demand factor is maximum demand divided by connected load.</td></tr><tr><th scope="row">6</th><td>150 kW</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>×</mo><mn>0.75</mn><mo>=</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">200 \times 0.75 = 150</annotation></semantics></math> kW.</td></tr><tr><th scope="row">7</th><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">S = \sqrt{P^{2} + Q^{2}}</annotation></semantics></math></td><td>The equation applies to the sinusoidal power model used in this article.</td></tr><tr><th scope="row">8</th><td>695.6 A</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>500</mn><mo>,</mo><mn>000</mn><mo>/</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mn>3</mn></msqrt><mo>×</mo><mn>415</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">500,000/\left( \sqrt{3} \times 415 \right)</annotation></semantics></math>.</td></tr><tr><th scope="row">9</th><td>Starting current can create a voltage dip even when steady-state demand is acceptable.</td><td>Starting performance depends on motor, source, transformer and system impedance.</td></tr><tr><th scope="row">10</th><td>B &ndash; No</td><td>Growth and reserve allowances must be justified by the project design basis.</td></tr></tbody></table></div></details>
+</section>
+<section class="tl-panel panel" id="s25">
+<h2 id="frequently-asked-questions">25. Frequently Asked Questions</h2>
+<div class="faq"><details><summary>Why is transformer capacity rated in kVA and not in kW?</summary><p>Transformer losses depend on voltage and current, not on the power factor of the load. The core loss depends on the voltage and the copper loss on the current, so the heating limit sets the permitted kVA. The kW a transformer can deliver depends on the load power factor, and the same transformer can supply fewer kW at a low power factor.</p></details><details><summary>How is the required transformer kVA calculated?</summary><p>For a three-phase system, kVA = √3 × V × I / 1000, where V is the line voltage and I is the line current. For a load schedule, determine the maximum demand in kW, divide by the overall power factor to get kVA, then add an allowance for future growth. The rated line current of the selected transformer is I = kVA × 1000 / (√3 × V).</p></details><details><summary>What is the difference between connected load and maximum demand?</summary><p>Connected load is the total rating of all the equipment that could be connected. Maximum demand is the highest load actually expected at one time, which is lower because not all loads run together or at full load. Demand factor and diversity factor are used to convert connected load into maximum demand, and the transformer is sized on maximum demand.</p></details><details><summary>How should motor starting and future growth be considered?</summary><p>Starting a large motor draws several times its rated current for a short time, which causes a voltage dip that depends on the transformer impedance and kVA. The transformer should be checked for the starting kVA of the largest motor, and a soft starter or drive can be used to reduce the dip. A margin for future expansion should be included, and the result rounded up to the next preferred standard rating, such as 630, 800, 1000 or 1250 kVA.</p></details><details><summary>What factors reduce the usable capacity of a transformer?</summary><p>Harmonic currents from non-linear loads such as drives and rectifiers increase eddy-current losses, so a standard transformer must be derated or a K-rated unit selected. Ambient temperature above the design value, high altitude and unbalanced loading also reduce capacity. Oversizing wastes money and raises no-load losses, while undersizing causes overheating, high voltage drop and shortened insulation life.</p></details></div>
+</section>
+<section class="tl-panel panel" id="s26">
+<h2 id="conclusion">26. Conclusion</h2>
+<p>Transformer rating and kVA selection are fundamental parts of electrical distribution design.</p>
+<p>The correct selection begins with an accurate load schedule and an understanding of the difference between connected load, maximum demand, active power, reactive power and apparent power.</p>
+<p>A sound design converts the expected demand into kVA, considers power factor and motor efficiency, accounts for justified diversity and future growth, and selects a suitable available transformer rating.</p>
+<p>The design does not end with the kVA calculation.</p>
+<p>Motor starting, harmonics, phase unbalance, percentage impedance, ambient temperature, altitude, cooling, protection, voltage regulation and installation conditions must also be evaluated.</p>
+<p>A suitable transformer is neither unnecessarily oversized nor operated beyond its intended capability. It is selected using an engineering assessment of the actual load and the conditions in which it will operate.</p>
+<p><strong>ELECMETRIC – Calculate. Check. Understand.</strong></p>
+
+</section>
+<section class="tl-panel panel" id="s27">
+<h2 id="technical-references-and-standards">27. Technical References and Standards</h2>
+<p>The following references are relevant to transformer rating, specification, loading and operating conditions.</p>
+<ol type="1">
+<li><strong>IEC 60076-1:2011 – Power Transformers, Part 1: General.</strong> General requirements, ratings and specification framework for applicable power transformers. Official IEC catalogue: <a href="https://webstore.iec.ch/en/publication/588">webstore.iec.ch</a></li>
+<li><strong>IEC 60076-2:2011 – Power Transformers, Part 2: Temperature Rise for Liquid-Immersed Transformers.</strong> Relevant to temperature-rise requirements for liquid-immersed transformers.</li>
+<li><strong>IEC 60076-7:2018 – Power Transformers, Part 7: Loading Guide for Mineral-Oil-Immersed Power Transformers.</strong> Relevant to loading conditions, ambient temperature, thermal ageing and loading above nameplate rating. Official IEC catalogue: <a href="https://webstore.iec.ch/en/publication/34351">webstore.iec.ch</a></li>
+<li><strong>IEC 60076-11:2018 – Power Transformers, Part 11: Dry-Type Transformers.</strong> Relevant to dry-type transformer specification, thermal and environmental considerations. Official IEC catalogue: <a href="https://webstore.iec.ch/en/publication/29711">webstore.iec.ch</a></li>
+<li><strong>IS 2026 (Part 1):2011 – Power Transformers, Part 1: General.</strong> Indian standard for general power-transformer requirements.</li>
+<li><strong>IS 2026 (Part 2):2010 – Power Transformers, Part 2: Temperature Rise.</strong> Indian standard reference for applicable liquid-immersed transformer temperature-rise requirements.</li>
+<li><strong>IS 2026 (Part 11):2021 – Power Transformers, Part 11: Dry-Type Transformers.</strong> Indian standard reference for dry-type transformer requirements. The BIS edition and amendments must be verified for the project.</li>
+<li><strong>IS 1180 (Part 1):2014 – Outdoor Type Oil-Immersed Distribution Transformers up to and Including 2,500 kVA, 33 kV, Part 1: Mineral Oil-Immersed.</strong> Applicable to its stated transformer category, not to all transformer applications. BIS catalogue record: <a href="https://standards.bis.gov.in/website/standard-details">standards.bis.gov.in</a></li>
+<li><strong>IEEE C57.110-2018 – IEEE Recommended Practice for Establishing Liquid-Immersed and Dry-Type Power and Distribution Transformer Capability When Supplying Nonsinusoidal Load Currents.</strong> Relevant to harmonic-current capability assessment. Official IEEE catalogue: <a href="https://standards.ieee.org/ieee/C57.110/5948/">standards.ieee.org</a></li>
+<li><strong>Central Power Research Institute (CPRI) – Transformer and Reactor Standards Scope.</strong> A useful Indian reference for standards listed in the transformer testing and certification scope: <a href="https://www.cpri.res.in/index.php/en/scope-of-certificate">cpri.res.in</a></li>
+<li><strong>ABB – How to Size a Transformer: kVA, Amps and Load Calculations Explained.</strong> Manufacturer engineering guidance on load schedules, demand, kVA calculation, future capacity and practical selection checks: <a href="https://www.abb.com/global/en/news/138988/how-to-size-a-transformer">abb.com</a></li>
+<li><strong>Schneider Electric – Normal Service Conditions for Power Distribution Transformers.</strong> Manufacturer guidance summarising normal service conditions associated with IEC 60076-1: <a href="https://www.se.com/in/en/faqs/FA133122/">se.com</a></li>
+</ol>
+<div class="callout"><p><strong>Standards-use note:</strong> This article contains original educational explanations, calculation methods and illustrative examples. It does not reproduce protected standards, proprietary design procedures or protected examination questions. Applicable standard editions, amendments, utility requirements and manufacturer specifications must be checked before a transformer is formally specified or approved.</p></div>
+
+</section>
+<nav class="tl-nav" aria-label="Adjacent articles"><a href="three-phase-transformer-connections-and-vector-groups.html"><small>&larr; Previous article</small>Three-Phase Transformer Connections and Vector Groups</a><a class="nx" href="motor-starting-methods-and-starting-current.html"><small>Next article &rarr;</small>Motor Starting Methods and Starting Current</a></nav><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="electrical-load-calculation-and-equipment-sizing-workflow.html">Electrical Load Calculation and Equipment Sizing Workflow</a></li><li><a href="electrical-load-estimation-and-maximum-demand-calculation.html">Electrical Load Estimation and Maximum Demand Calculation</a></li><li><a href="industrial-plant-electrical-distribution-from-utility-to-loads.html">Industrial Plant Electrical Distribution: From Utility to Loads</a></li><li><a href="transformer-efficiency-and-voltage-regulation.html">Transformer Efficiency and Voltage Regulation</a></li><li><a href="standby-generator-sizing-load-steps-and-motor-starting.html">Standby Generator Sizing: Load Steps and Motor Starting</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Understanding transformer kVA rating</a></li><li><a href="#s4">4. Why transformer capacity is expressed in…</a></li><li><a href="#s5">5. Transformer kVA calculation formulas</a></li><li><a href="#s6">6. Understanding connected load and maximum…</a></li><li><a href="#s7">7. Power factor and total transformer demand</a></li><li><a href="#s8">8. Preparing a transformer load schedule</a></li><li><a href="#s9">9. Example 1: load calculation</a></li><li><a href="#s10">10. Example 2: kVA from current</a></li><li><a href="#s11">11. Example 3: motor load</a></li><li><a href="#s12">12. Transformer rated current calculation</a></li><li><a href="#s13">13. Understanding load factor and operating…</a></li><li><a href="#s14">14. Transformer selection and future…</a></li><li><a href="#s15">15. Practical transformer selection checks</a></li><li><a href="#s16">16. Motor starting and transformer sizing</a></li><li><a href="#s17">17. Harmonic loads and transformer capacity</a></li><li><a href="#s18">18. Unbalanced three-phase loads</a></li><li><a href="#s19">19. Transformer thermal loading and derating</a></li><li><a href="#s20">20. Transformer oversizing and undersizing</a></li><li><a href="#s21">21. Transformer selection workflow</a></li><li><a href="#s22">22. Related tools</a></li><li><a href="#s23">23. Common transformer sizing mistakes</a></li><li><a href="#s24">24. Practice questions</a></li><li><a href="#s25">25. FAQ</a></li><li><a href="#s26">26. Conclusion</a></li><li><a href="#s27">27. References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-042</dd><dt>Division</dt><dd>Transformers</dd><dt>Subject</dt><dd>Transformer design</dd><dt>Level</dt><dd>Diploma to practising engineers</dd><dt>Reading time</dt><dd>About 25 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>11 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 15 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="three-phase-transformer-connections-and-vector-groups.html"><span>Before: Transformer Connections</span><span aria-hidden="true">&larr;</span></a><a href="motor-starting-methods-and-starting-current.html"><span>After: Motor Starting Methods</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Calculator for this topic</h3><div class="tl-cta"><a class="primary" href="../../calculators/transformer-sizing/"><span>Transformer Sizing</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/three-phase-power/"><span>Three-Phase Power</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/line-phase/"><span>Line and Phase Quantities</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

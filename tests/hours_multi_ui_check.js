@@ -1,0 +1,17 @@
+/* UI check for Mode 06 (calculators/multiple-duration-calculator/). Run: node tests/hours_multi_ui_check.js */
+const { ok, eq, open, done } = require('./ui_common.js');
+(async () => {
+  const h = await open('multiple-duration-calculator'), p = h.p, txt = async (s) => (await p.locator(s).innerText()).replace(/\s+/g, ' ').trim();
+  eq(await txt('#ns .big'), '9 hours 30 minutes', 'default total 9:30'); eq(await p.locator('#ns-rows tr').count(), 4, 'four example rows'); ok((await txt('#ns .res .sub')).includes('9.50 decimal hours'), 'decimal hours'); ok((await txt('#ns .stats')).includes('Average per row 2:22:30'), 'average'); ok((await txt('#ns-rows tr:nth-child(2) .hres')).includes('3:45'), 'row result shown');
+  await p.click('[data-act="add"]'); eq(await p.locator('#ns-rows tr').count(), 5, 'row added'); await p.locator('#ns-rows tr:nth-child(5) input[data-f="dur"]').fill('1h 30m'); eq(await txt('#ns .big'), '11 hours', '+1h30'); ok((await txt('#ns-steps')).includes('Total seconds'), 'working');
+  await p.locator('#ns-rows tr:nth-child(1) [data-act="rm"]').click(); eq(await p.locator('#ns-rows tr').count(), 4, 'row removed'); eq(await txt('#ns .big'), '8 hours 30 minutes', 'total after removal');
+  await p.locator('#ns-rows tr:nth-child(1) input[data-f="dur"]').fill('5'); ok((await txt('#ns-err')).includes('ambiguous'), 'bare number refused'); ok((await txt('#ns .big')).length > 0, 'other rows still counted'); ok((await txt('#ns .res .sub')).includes('not counted'), 'partial notice'); ok(await p.locator('#ns-rows tr.bad').count() === 1, 'bad row flagged');
+  await p.locator('#ns-rows tr:nth-child(1) input[data-f="dur"]').fill('2:30');
+  await p.locator('#ns-rows tr:nth-child(2) select[data-f="type"]').selectOption('span'); await p.locator('#ns-rows tr:nth-child(2) input[data-f="start"]').fill('22:00'); await p.locator('#ns-rows tr:nth-child(2) input[data-f="end"]').fill('06:00'); ok((await txt('#ns-err')).includes('ends next day'), 'overnight needs next day'); await p.locator('#ns-rows tr:nth-child(2) input[data-f="next"]').check(); eq(await txt('#ns-err'), '', 'error cleared'); ok((await txt('#ns .big')).startsWith('14 hours'), 'start-end row adds 8h: ' + await txt('#ns .big'));
+  await p.selectOption('#ns-fmt', '12'); ok((await txt('#ns-err')).includes('add AM or PM'), '12-hour needs AM/PM'); await p.selectOption('#ns-fmt', '24');
+  const dl = p.waitForEvent('download'); await p.click('[data-act="csv"]'); eq((await dl).suggestedFilename(), 'multiple-durations.csv', 'csv download');
+  await p.click('[data-act="reset"]'); eq(await txt('#ns .big'), '9 hours 30 minutes', 'reset'); await p.click('[data-act="clearall"]'); eq(await p.locator('#ns-rows tr').count(), 2, 'clear leaves two blank rows'); eq(await p.locator('#ns .res').count(), 0, 'no result when blank');
+  await p.getByRole('button', { name: 'Mixed formats' }).click(); ok((await txt('#ns .big')).startsWith('6 hours 15 minutes 45 seconds'), 'mixed-format chip'); await p.waitForTimeout(1800); ok((await txt('#ns-hist')).length > 20, 'history saved');
+  await p.click('[data-act="reset"]'); await p.setViewportSize({ width: 375, height: 800 }); ok((await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, 'no horizontal overflow at 375px'); ok(!/undefined|NaN|\[object Object\]/.test(await p.locator('main').innerText()), 'no undefined/NaN');
+  await done(h);
+})();

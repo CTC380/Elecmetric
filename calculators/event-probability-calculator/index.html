@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Event Probability Calculator | Independent, Exclusive and Dependent Events | Elecmetric</title>
+<meta name="description" content="Free event probability calculator. Find P(A), P(B), complements, intersection, union, exactly one, neither, multiple independent events and solve from any two known values, with a Venn diagram and step-by-step working.">
+<meta property="og:title" content="Event Probability Calculator | Independent, Exclusive and Dependent Events">
+<meta property="og:description" content="Free event probability calculator. Find P(A), P(B), complements, intersection, union, exactly one, neither, multiple independent events and solve from any two known values, with a Venn diagram and step-by-step working.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Event Probability Calculator | Independent, Exclusive and Dependent Events">
+<meta name="twitter:description" content="Free event probability calculator. Find P(A), P(B), complements, intersection, union, exactly one, neither, multiple independent events and solve from any two known values, with a Venn diagram and step-by-step working.">
+<style>
+:root{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{margin:4px 0 4px;font-size:clamp(22px,4vw,32px);line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px/1 inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:16px/1.3 inherit}
+textarea{min-height:92px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+input.bad,textarea.bad{border-color:var(--err)}
+.hint{font-size:12px;color:var(--muted);margin:3px 0 0}
+.err{font-size:12px;color:var(--err);margin:3px 0 0;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;padding:9px 13px;font:600 14px/1 inherit;cursor:pointer}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--field)}
+.card .l{font-size:12px;color:var(--muted);font-weight:600}
+.card .v{font-size:26px;font-weight:800;color:var(--num);line-height:1.15;word-break:break-word}
+.card .s{font-size:12px;color:var(--muted)}
+.card.key{background:var(--gold-fill);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n{font-variant-numeric:tabular-nums;color:var(--num);font-weight:700}
+tr.in td:first-child::after{content:" (input)";font-size:11px;color:var(--muted);font-weight:400}
+.sc{overflow-x:auto}
+.sec{margin-top:16px}
+.sec h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin:4px 0;font-variant-numeric:tabular-nums}
+.chk{list-style:none;margin:0;padding:0;font-size:14px}
+.chk li{margin:3px 0}
+.chk .ok::before{content:"\2713  ";color:var(--ok);font-weight:800}
+.chk .no::before{content:"\2717  ";color:var(--err);font-weight:800}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:14px}
+.msg.e{border-color:var(--err);color:var(--err)}
+.msg.w{border-color:var(--gold);background:var(--gold-fill);color:var(--ink)}
+.viz{max-width:460px}
+.viz svg{width:100%;height:auto;display:block}
+.v-frame{fill:none;stroke:var(--line);stroke-width:1.5}
+.v-a{fill:var(--cyan);fill-opacity:.28;stroke:var(--cyan);stroke-width:2}
+.v-b{fill:var(--orange);fill-opacity:.28;stroke:var(--orange);stroke-width:2}
+.v-x{fill:var(--navy-2);fill-opacity:.45}
+.v-t{fill:var(--ink);font:700 12px system-ui,sans-serif;text-anchor:middle}
+.v-s{fill:var(--muted);font:11px system-ui,sans-serif;text-anchor:middle}
+.bar{fill:var(--cyan)}.bar.hi{fill:var(--orange)}
+.ax{stroke:var(--line);stroke-width:1}
+.ref{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ref summary{cursor:pointer;font-weight:700}
+.ref table{margin-top:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.hidden{display:none!important}
+@media print{.tabs,#inputs,.btns,.ref,.top .grid{display:block}.panel{border:0;padding:0}body{background:#fff;color:#000}:root{--surface:#fff;--field:#fff;--ink:#000;--num:#043B79;--muted:#333;--line:#bbb}}
+</style>
+<style id="pr-theme">:root[data-theme="light"]{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}</style><style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/event-probability-calculator/" data-pin-n="Event Probability Calculator (Probability Suite, Mode 01)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+
+<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#probability">Probability</a></li><li><span aria-current="page">Event Probability Calculator</span></li></ol></nav><h1>Event Probability Calculator</h1><p class="lede">Single events, two events (independent, mutually exclusive or dependent), several events, and a solver that finds every value from any two.</p><nav class="fmodes" aria-label="Probability modes"><span class="ns-l">Probability &amp; Distribution Analysis</span><a class="chip on" href="../event-probability-calculator/" aria-current="page">Mode 01 · Event Probability</a><a class="chip" href="../conditional-probability-bayes-calculator/">Mode 02 · Conditional Probability &amp; Bayes</a><a class="chip" href="../binomial-repeated-events-calculator/">Mode 03 · Binomial &amp; Repeated Events</a><a class="chip" href="../discrete-distributions-calculator/">Mode 04 · Discrete Distributions</a><a class="chip" href="../continuous-distributions-calculator/">Mode 05 · Continuous Distributions</a><a class="chip" href="../combinations-permutations-probability-calculator/">Mode 06 · Combinations &amp; Permutations</a><a class="chip" href="../reliability-risk-probability-calculator/">Mode 07 · Reliability &amp; Risk</a></nav>
+<div class="tabs" role="tablist" aria-label="Calculation type">
+<button role="tab" id="tab-basic" aria-selected="false" data-tab="basic">Single event</button>
+<button role="tab" id="tab-two" aria-selected="true" data-tab="two">Two events</button>
+<button role="tab" id="tab-multi" aria-selected="false" data-tab="multi">Multiple events</button>
+<button role="tab" id="tab-solver" aria-selected="false" data-tab="solver">Any-two solver</button>
+</div>
+
+<div class="grid">
+<section class="panel" id="inputs" aria-label="Inputs">
+<div id="fmtbox">
+<label for="fmt" style="margin-top:0">Enter probabilities as</label>
+<select id="fmt"><option value="dec">Decimal (0 to 1)</option><option value="pct">Percent (0 to 100)</option></select>
+<p class="hint">Fractions such as <code>1/6</code> and a trailing <code>%</code> (for example <code>25%</code>) are accepted in any field.</p>
+</div>
+
+<div data-form="basic" class="hidden">
+<h2>Favourable and total outcomes</h2>
+<label for="b-f">Favourable outcomes</label><input id="b-f" inputmode="numeric" value="1" autocomplete="off"><div class="err" id="b-f-e"></div>
+<label for="b-n">Total equally likely outcomes</label><input id="b-n" inputmode="numeric" value="6" autocomplete="off"><div class="err" id="b-n-e"></div>
+<p class="hint">Example: rolling a 4 on a fair six-sided die is 1 favourable outcome out of 6. This formula is valid only when every outcome is equally likely.</p>
+<div class="btns"><button class="btn" data-ex="basic">Load example</button></div>
+</div>
+
+<div data-form="two">
+<h2>Two events A and B</h2>
+<label for="t-model">Relationship between A and B</label>
+<select id="t-model">
+<option value="ind">Independent: P(A∩B) = P(A) × P(B)</option>
+<option value="mut">Mutually exclusive: P(A∩B) = 0</option>
+<option value="cond-ba">Dependent: I know P(B | A)</option>
+<option value="cond-ab">Dependent: I know P(A | B)</option>
+<option value="joint">Dependent: I know P(A ∩ B)</option>
+</select>
+<p class="hint">Independent and mutually exclusive are different things. Exclusive events with non-zero probabilities are never independent.</p>
+<div class="row2">
+<div><label for="t-a">P(A)</label><input id="t-a" inputmode="decimal" value="0.6" autocomplete="off"><div class="err" id="t-a-e"></div></div>
+<div><label for="t-b">P(B)</label><input id="t-b" inputmode="decimal" value="0.4" autocomplete="off"><div class="err" id="t-b-e"></div></div>
+</div>
+<div id="t-xbox" class="hidden"><label for="t-x" id="t-xl">P(B | A)</label><input id="t-x" inputmode="decimal" value="" autocomplete="off"><div class="err" id="t-x-e"></div></div>
+<div class="btns"><button class="btn" data-ex="two">Load example</button></div>
+</div>
+
+<div data-form="multi" class="hidden">
+<h2>Several events</h2>
+<label for="m-list">Event probabilities (one per line, or separated by commas)</label>
+<textarea id="m-list" spellcheck="false">0.9, 0.8, 0.95</textarea><div class="err" id="m-list-e"></div>
+<label for="m-model">Relationship between the events</label>
+<select id="m-model"><option value="ind">All independent</option><option value="mut">All mutually exclusive</option></select>
+<label for="m-k">Number of events that occur, k (optional)</label>
+<input id="m-k" inputmode="numeric" value="" placeholder="e.g. 2" autocomplete="off"><div class="err" id="m-k-e"></div>
+<p class="hint">Up to 40 events. Events that depend on each other in a chain need a probability tree (Mode 02).</p>
+<div class="btns"><button class="btn" data-ex="multi">Load example</button></div>
+</div>
+
+<div data-form="solver" class="hidden">
+<h2>Fill in any two values</h2>
+<p class="hint" style="margin-top:0">Assumes A and B are independent. Leave six fields empty; the calculator finds the rest.</p>
+<div class="row2">
+<div><label for="s-A">P(A)</label><input id="s-A" inputmode="decimal" autocomplete="off"></div>
+<div><label for="s-B">P(B)</label><input id="s-B" inputmode="decimal" autocomplete="off"></div>
+<div><label for="s-Ac">P(A′) not A</label><input id="s-Ac" inputmode="decimal" autocomplete="off"></div>
+<div><label for="s-Bc">P(B′) not B</label><input id="s-Bc" inputmode="decimal" autocomplete="off"></div>
+<div><label for="s-AB">P(A∩B) both</label><input id="s-AB" inputmode="decimal" autocomplete="off"></div>
+<div><label for="s-AuB">P(A∪B) either</label><input id="s-AuB" inputmode="decimal" autocomplete="off"></div>
+<div><label for="s-AxB">P(A△B) exactly one</label><input id="s-AxB" inputmode="decimal" autocomplete="off"></div>
+<div><label for="s-N">P(neither)</label><input id="s-N" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div class="err" id="s-e"></div>
+<div class="btns"><button class="btn" data-ex="solver">Load example</button><button class="btn" data-clear="solver">Clear</button></div>
+</div>
+</section>
+
+<section class="panel" id="results" aria-live="polite" aria-label="Results"></section>
+</div>
+
+<details class="ref"><summary>Formulas and assumptions</summary>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Single event</td><td><code>P(A) = favourable ÷ total</code> (equally likely outcomes only)</td></tr>
+<tr><td>Complement</td><td><code>P(A′) = 1 − P(A)</code></td></tr>
+<tr><td>Both</td><td><code>P(A∩B) = P(A) P(B | A)</code>; independent: <code>P(A) P(B)</code>; exclusive: <code>0</code></td></tr>
+<tr><td>Either</td><td><code>P(A∪B) = P(A) + P(B) − P(A∩B)</code></td></tr>
+<tr><td>Exactly one</td><td><code>P(A△B) = P(A) + P(B) − 2 P(A∩B)</code></td></tr>
+<tr><td>Neither</td><td><code>P((A∪B)′) = 1 − P(A∪B)</code></td></tr>
+<tr><td>Conditional</td><td><code>P(A | B) = P(A∩B) ÷ P(B)</code>, defined only when P(B) &gt; 0</td></tr>
+<tr><td>Possible P(A∩B)</td><td><code>max(0, P(A)+P(B)−1) ≤ P(A∩B) ≤ min(P(A), P(B))</code></td></tr>
+<tr><td>n independent events</td><td>none: <code>∏(1−pᵢ)</code>; at least one: <code>1 − ∏(1−pᵢ)</code>; the count distribution is built term by term</td></tr>
+</table>
+<p class="note">Exact fractions are shown when every input is a finite decimal or fraction. The solver uses floating-point arithmetic and its results are approximate. This is a general probability tool, not a certified reliability or compliance result.</p>
+</details>
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 01 of the Elecmetric Probability &amp; Distribution Analysis suite. The other six modes are linked in the mode strip at the top of this page.<a class="chip" href="../conditional-probability-bayes-calculator/">Conditional Probability and Bayes' Theorem Calculator (Probability Suite, Mode 02)</a><a class="chip" href="../binomial-repeated-events-calculator/">Binomial Probability and Repeated Events Calculator (Probability Suite, Mode 03)</a><a class="chip" href="../probability-calculator/">Probability</a><a class="chip" href="../combinatorial-probability-calculator/">Combinatorial Probability Calculator (Mode 08)</a><a class="chip" href="../random-number-generator/">Random Number Generator</a><a class="chip" href="../binomial-distribution/">Binomial Distribution</a><a class="chip" href="../combination-calculator/">Combination Calculator nCr (Mode 02)</a><a class="chip" href="../z-score-to-probability/">Z-Score to Probability Calculator (Mode 02)</a></p></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script id="engine">
+(function (root) {
+'use strict';
+var big = BigInt;
+function babs(x) { return x < 0n ? -x : x; }
+function gcd(a, b) { a = babs(a); b = babs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function R(n, d) { n = big(n); d = d === undefined ? 1n : big(d); if (d === 0n) throw new Error('Division by zero'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+var ZERO = R(0), ONE = R(1), TWO = R(2);
+function add(a, b) { return R(a.n * b.d + b.n * a.d, a.d * b.d); }
+function sub(a, b) { return R(a.n * b.d - b.n * a.d, a.d * b.d); }
+function mul(a, b) { return R(a.n * b.n, a.d * b.d); }
+function div(a, b) { return R(a.n * b.d, a.d * b.n); }
+function cmp(a, b) { var x = a.n * b.d, y = b.n * a.d; return x < y ? -1 : x > y ? 1 : 0; }
+function eq(a, b) { return cmp(a, b) === 0; }
+function isZero(a) { return a.n === 0n; }
+function bl(x) { return x === 0n ? 0 : x.toString(2).length; }
+function num(a) {
+  if (a.n === 0n) return 0;
+  var neg = a.n < 0n, n = neg ? -a.n : a.n, s = bl(a.d) - bl(n) + 64, q;
+  q = s >= 0 ? (n << big(s)) / a.d : n / (a.d << big(-s));
+  var v = Number(q) * Math.pow(2, -s);
+  return neg ? -v : v;
+}
+function fmt(x, sig) {
+  sig = sig || 6;
+  if (x === 0) return '0';
+  if (!isFinite(x)) return String(x);
+  return String(Number(x.toPrecision(sig)));
+}
+function pct(r) { return fmt(num(mul(r, R(100)))) + '%'; }
+function frac(r) {
+  if (r.d === 1n) return r.n.toString();
+  if (r.d.toString().length > 12 || babs(r.n).toString().length > 12) return null;
+  return r.n.toString() + '/' + r.d.toString();
+}
+function decStr(r) {
+  var x = num(r), s = String(Number(x.toPrecision(12)));
+  if (/e/i.test(s)) s = x.toFixed(20).replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function parseDec(t) {
+  var m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(t);
+  if (!m || (m[2] === '' && (m[3] === undefined || m[3] === ''))) return null;
+  var f = m[3] || '', n = big((m[2] + f) || '0'), e = (m[4] ? parseInt(m[4], 10) : 0) - f.length;
+  if (Math.abs(e) > 400) return null;
+  var r = e >= 0 ? R(n * big(10) ** big(e)) : R(n, big(10) ** big(-e));
+  return m[1] === '-' ? R(-r.n, r.d) : r;
+}
+// Parse one probability. mode: 'dec' | 'pct'. Returns {empty}|{err}|{r}
+function parseProb(txt, mode) {
+  var t = String(txt == null ? '' : txt).trim().replace(/\s+/g, '');
+  if (t === '') return { empty: true };
+  var isPct = mode === 'pct', r;
+  if (/%$/.test(t)) { isPct = true; t = t.slice(0, -1); }
+  var parts = t.split('/');
+  if (parts.length > 2) return { err: 'is not a number' };
+  if (parts.length === 2) {
+    var a = parseDec(parts[0]), b = parseDec(parts[1]);
+    if (!a || !b) return { err: 'is not a number' };
+    if (isZero(b)) return { err: 'has a zero denominator' };
+    r = div(a, b);
+    if (isPct && /%/.test(txt)) r = div(r, R(100));
+  } else {
+    r = parseDec(t);
+    if (!r) return { err: 'is not a number' };
+    if (isPct) r = div(r, R(100));
+  }
+  if (cmp(r, ZERO) < 0 || cmp(r, ONE) > 0) return { err: 'must be between 0 and 1 (0% to 100%)' };
+  return { r: r };
+}
+function bad(m) { return { ok: false, error: m }; }
+function d(r) { return fmt(num(r)); }
+
+// ---- Single event
+function basic(f, n) {
+  if (n === 0n) return bad('Total outcomes must be at least 1');
+  if (f > n) return bad('Favourable outcomes cannot exceed total outcomes');
+  var p = R(f, n), q = sub(ONE, p), steps = [], checks = [];
+  steps.push('P(A) = favourable ÷ total = ' + f + ' ÷ ' + n + ' = ' + (frac(p) || d(p)) + ' = ' + d(p) + ' = ' + pct(p));
+  steps.push('P(A′) = 1 − P(A) = 1 − ' + d(p) + ' = ' + d(q));
+  var oddsFor = f + ' : ' + (n - f), oddsAg = (n - f) + ' : ' + f;
+  steps.push('Odds in favour = favourable : unfavourable = ' + oddsFor + '; odds against = ' + oddsAg);
+  checks.push({ ok: cmp(p, ZERO) >= 0 && cmp(p, ONE) <= 0, t: '0 ≤ P(A) ≤ 1' });
+  checks.push({ ok: eq(add(p, q), ONE), t: 'P(A) + P(A′) = 1' });
+  return { ok: true, p: p, q: q, oddsFor: oddsFor, oddsAg: oddsAg, steps: steps, checks: checks };
+}
+
+// ---- Two events
+function two(model, A, B, X) {
+  var inter, steps = [], checks = [];
+  if (model === 'ind') inter = mul(A, B);
+  else if (model === 'mut') {
+    if (cmp(add(A, B), ONE) > 0) return bad('Mutually exclusive events cannot have P(A) + P(B) greater than 1');
+    inter = ZERO;
+  } else if (model === 'cond-ba') {
+    if (isZero(A)) return bad('P(B | A) is undefined when P(A) = 0');
+    if (!X) return bad('Enter P(B | A)');
+    inter = mul(A, X);
+  } else if (model === 'cond-ab') {
+    if (isZero(B)) return bad('P(A | B) is undefined when P(B) = 0');
+    if (!X) return bad('Enter P(A | B)');
+    inter = mul(B, X);
+  } else if (model === 'joint') {
+    if (!X) return bad('Enter P(A ∩ B)');
+    inter = X;
+  } else return bad('Unknown model');
+  var s = add(A, B), lo = sub(s, ONE); if (cmp(lo, ZERO) < 0) lo = ZERO;
+  var hi = cmp(A, B) < 0 ? A : B;
+  if (cmp(inter, lo) < 0 || cmp(inter, hi) > 0)
+    return bad('These values are impossible together: with P(A) = ' + d(A) + ' and P(B) = ' + d(B) + ', P(A∩B) must lie between ' + d(lo) + ' and ' + d(hi) + ', but the inputs give ' + d(inter));
+  var uni = sub(s, inter), xor = sub(s, mul(TWO, inter)), nei = sub(ONE, uni);
+  var aOnly = sub(A, inter), bOnly = sub(B, inter), Ac = sub(ONE, A), Bc = sub(ONE, B);
+  var pAgB = isZero(B) ? null : div(inter, B), pBgA = isZero(A) ? null : div(inter, A);
+  var indep = eq(inter, mul(A, B)), excl = isZero(inter);
+  steps.push('Inputs: P(A) = ' + d(A) + ', P(B) = ' + d(B));
+  if (model === 'ind') steps.push('Independent: P(A∩B) = P(A) × P(B) = ' + d(A) + ' × ' + d(B) + ' = ' + d(inter));
+  else if (model === 'mut') steps.push('Mutually exclusive: P(A∩B) = 0');
+  else if (model === 'cond-ba') steps.push('Dependent: P(A∩B) = P(A) × P(B | A) = ' + d(A) + ' × ' + d(X) + ' = ' + d(inter));
+  else if (model === 'cond-ab') steps.push('Dependent: P(A∩B) = P(B) × P(A | B) = ' + d(B) + ' × ' + d(X) + ' = ' + d(inter));
+  else steps.push('Given: P(A∩B) = ' + d(inter));
+  steps.push('P(A′) = 1 − ' + d(A) + ' = ' + d(Ac) + ';  P(B′) = 1 − ' + d(B) + ' = ' + d(Bc));
+  steps.push('P(A∪B) = P(A) + P(B) − P(A∩B) = ' + d(A) + ' + ' + d(B) + ' − ' + d(inter) + ' = ' + d(uni));
+  steps.push('P(A△B) = P(A) + P(B) − 2 P(A∩B) = ' + d(A) + ' + ' + d(B) + ' − 2 × ' + d(inter) + ' = ' + d(xor));
+  steps.push('P(neither) = 1 − P(A∪B) = 1 − ' + d(uni) + ' = ' + d(nei));
+  steps.push('P(A only) = P(A) − P(A∩B) = ' + d(aOnly) + ';  P(B only) = P(B) − P(A∩B) = ' + d(bOnly));
+  steps.push(pAgB ? 'P(A | B) = P(A∩B) ÷ P(B) = ' + d(inter) + ' ÷ ' + d(B) + ' = ' + d(pAgB) : 'P(A | B) is undefined because P(B) = 0');
+  steps.push(pBgA ? 'P(B | A) = P(A∩B) ÷ P(A) = ' + d(inter) + ' ÷ ' + d(A) + ' = ' + d(pBgA) : 'P(B | A) is undefined because P(A) = 0');
+  var regions = add(add(inter, aOnly), add(bOnly, nei));
+  checks.push({ ok: [A, B, inter, uni, xor, nei, aOnly, bOnly].every(function (v) { return cmp(v, ZERO) >= 0 && cmp(v, ONE) <= 0; }), t: 'Every probability lies between 0 and 1' });
+  checks.push({ ok: eq(regions, ONE), t: 'Four regions (A only, both, B only, neither) add to 1' });
+  checks.push({ ok: eq(add(inter, add(aOnly, bOnly)), uni), t: 'P(A∪B) = A only + both + B only' });
+  checks.push({ ok: eq(add(xor, mul(TWO, inter)), s), t: 'P(A△B) + 2 P(A∩B) = P(A) + P(B)' });
+  checks.push({ ok: cmp(inter, lo) >= 0 && cmp(inter, hi) <= 0, t: 'P(A∩B) is within its possible range' });
+  return { ok: true, A: A, B: B, Ac: Ac, Bc: Bc, inter: inter, uni: uni, xor: xor, nei: nei, aOnly: aOnly, bOnly: bOnly, pAgB: pAgB, pBgA: pBgA, indep: indep, excl: excl, steps: steps, checks: checks };
+}
+
+// ---- Several events
+function multi(list, model, k) {
+  var n = list.length;
+  if (n < 1) return bad('Enter at least one probability');
+  if (n > 40) return bad('Enter at most 40 events');
+  if (k != null && (k < 0 || k > n)) return bad('k must be between 0 and ' + n);
+  var dist = [], i, j, sum = ZERO, mean = ZERO, vr = ZERO, steps = [], checks = [];
+  list.forEach(function (p) { sum = add(sum, p); mean = add(mean, p); vr = add(vr, mul(p, sub(ONE, p))); });
+  if (model === 'mut') {
+    if (cmp(sum, ONE) > 0) return bad('Mutually exclusive events cannot have probabilities adding to more than 1 (they add to ' + d(sum) + ')');
+    for (i = 0; i <= n; i++) dist.push(ZERO);
+    dist[0] = sub(ONE, sum); dist[1] = sum;
+    vr = mul(sum, sub(ONE, sum));
+    steps.push('Mutually exclusive: at most one event can occur, so P(at least one) = Σpᵢ = ' + d(sum));
+    steps.push('P(none) = 1 − Σpᵢ = ' + d(dist[0]));
+    steps.push(n > 1 ? 'P(all ' + n + ' occur) = 0 because two exclusive events cannot both happen' : 'P(all) = P(the one event) = ' + d(sum));
+  } else {
+    dist = [ONE];
+    list.forEach(function (p) {
+      var q = sub(ONE, p), nd = [];
+      for (j = 0; j <= dist.length; j++) {
+        var t = ZERO;
+        if (j < dist.length) t = add(t, mul(dist[j], q));
+        if (j > 0) t = add(t, mul(dist[j - 1], p));
+        nd.push(t);
+      }
+      dist = nd;
+    });
+    steps.push('Independent: P(all ' + n + ') = ' + (n <= 6 ? list.map(d).join(' × ') : d(list[0]) + ' × ' + d(list[1]) + ' × … × ' + d(list[n - 1])) + ' = ' + d(dist[n]));
+    steps.push('P(none) = ∏(1 − pᵢ) = ' + (n <= 6 ? list.map(function (p) { return d(sub(ONE, p)); }).join(' × ') : '…') + ' = ' + d(dist[0]));
+    steps.push('P(at least one) = 1 − P(none) = 1 − ' + d(dist[0]) + ' = ' + d(sub(ONE, dist[0])));
+    steps.push('P(exactly one) = Σ pᵢ ∏(1 − pⱼ), j ≠ i = ' + d(dist[1 <= n ? 1 : 0]));
+  }
+  var atLeastOne = sub(ONE, dist[0]);
+  var total = dist.reduce(function (a, b) { return add(a, b); }, ZERO);
+  var out = { ok: true, n: n, dist: dist, none: dist[0], all: dist[n], atLeastOne: atLeastOne, one: dist[1], mean: mean, variance: vr, sd: Math.sqrt(num(vr)), steps: steps, checks: checks, k: k };
+  if (k != null) {
+    out.exact = dist[k];
+    out.atLeast = dist.slice(k).reduce(function (a, b) { return add(a, b); }, ZERO);
+    out.atMost = dist.slice(0, k + 1).reduce(function (a, b) { return add(a, b); }, ZERO);
+    steps.push('P(exactly ' + k + ') = ' + d(out.exact) + ';  P(at least ' + k + ') = ' + d(out.atLeast) + ';  P(at most ' + k + ') = ' + d(out.atMost));
+  }
+  steps.push('Expected number of events = Σpᵢ = ' + d(mean) + ';  variance = Σpᵢ(1 − pᵢ) = ' + d(vr));
+  checks.push({ ok: eq(total, ONE), t: 'Probabilities of 0, 1, … ' + n + ' events add to 1' });
+  checks.push({ ok: eq(add(dist[0], atLeastOne), ONE), t: 'P(none) + P(at least one) = 1' });
+  var mm = ZERO; dist.forEach(function (p, c) { mm = add(mm, mul(p, R(c))); });
+  checks.push({ ok: model === 'mut' ? eq(mm, mean) : eq(mm, mean), t: 'Mean of the count distribution = Σpᵢ' });
+  return out;
+}
+
+// ---- Any-two solver (independent model, floating point)
+var SKEYS = ['A', 'B', 'Ac', 'Bc', 'AB', 'AuB', 'AxB', 'N'];
+var SNAME = { A: 'P(A)', B: 'P(B)', Ac: 'P(A′)', Bc: 'P(B′)', AB: 'P(A∩B)', AuB: 'P(A∪B)', AxB: 'P(A△B)', N: 'P(neither)' };
+function allFrom(a, b) { var p = a * b; return { A: a, B: b, Ac: 1 - a, Bc: 1 - b, AB: p, AuB: a + b - p, AxB: a + b - 2 * p, N: (1 - a) * (1 - b) }; }
+function solve(kn) {
+  var keys = Object.keys(kn);
+  if (keys.length !== 2) return bad('Enter exactly two values (you have entered ' + keys.length + ')');
+  var i, a = null, b = null, sym = false, steps = [];
+  for (i = 0; i < 2; i++) if (!(kn[keys[i]] >= 0 && kn[keys[i]] <= 1)) return bad(SNAME[keys[i]] + ' must be between 0 and 1');
+  var inA = function (k) { return k === 'A' || k === 'Ac'; }, inB = function (k) { return k === 'B' || k === 'Bc'; };
+  var aK = keys.filter(inA), bK = keys.filter(inB), oth = keys.filter(function (k) { return !inA(k) && !inB(k); });
+  var val = function (k) { return (k === 'A' || k === 'B') ? kn[k] : 1 - kn[k]; };
+  var coef = function (o, x) { // value = alpha + beta*y, x known
+    if (o === 'AB') return [0, x];
+    if (o === 'AuB') return [x, 1 - x];
+    if (o === 'AxB') return [x, 1 - 2 * x];
+    return [1 - x, -(1 - x)];
+  };
+  if (aK.length === 2) return bad('P(A) and P(A′) carry the same information. Enter a value for something else.');
+  if (bK.length === 2) return bad('P(B) and P(B′) carry the same information. Enter a value for something else.');
+  if (aK.length && bK.length) {
+    a = val(aK[0]); b = val(bK[0]);
+    steps.push('P(A) = ' + fmt(a) + ' and P(B) = ' + fmt(b) + ' follow directly from the two values entered');
+  } else if (oth.length === 1 && (aK.length || bK.length)) {
+    var known = aK.length ? 'A' : 'B', x = val(aK.length ? aK[0] : bK[0]), o = oth[0], c = coef(o, x), v = kn[o];
+    if (Math.abs(c[1]) < 1e-12) return bad(SNAME[o] + ' does not depend on the other event when P(' + known + ') = ' + fmt(x) + ', so the other probability cannot be found');
+    var y = (v - c[0]) / c[1];
+    steps.push('P(' + known + ') = ' + fmt(x) + ' from the value entered');
+    steps.push(SNAME[o] + ' = ' + fmt(c[0]) + ' + ' + fmt(c[1]) + ' × P(' + (known === 'A' ? 'B' : 'A') + ')  gives  P(' + (known === 'A' ? 'B' : 'A') + ') = (' + fmt(v) + ' − ' + fmt(c[0]) + ') ÷ ' + fmt(c[1]) + ' = ' + fmt(y));
+    if (known === 'A') { a = x; b = y; } else { b = x; a = y; }
+  } else if (oth.length === 2) {
+    var L = { AB: [0, 1, 0], AuB: [1, -1, 0], AxB: [1, -2, 0], N: [-1, 1, 1] };
+    var c1 = L[oth[0]], c2 = L[oth[1]], r1 = kn[oth[0]] - c1[2], r2 = kn[oth[1]] - c2[2];
+    var det = c1[0] * c2[1] - c2[0] * c1[1];
+    if (Math.abs(det) < 1e-12) return bad(SNAME[oth[0]] + ' and ' + SNAME[oth[1]] + ' are complements of each other, so together they do not fix P(A) and P(B)');
+    var s = (r1 * c2[1] - r2 * c1[1]) / det, p = (c1[0] * r2 - c2[0] * r1) / det, disc = s * s - 4 * p;
+    steps.push('Let s = P(A) + P(B) and p = P(A) P(B). The two values give s = ' + fmt(s) + ' and p = ' + fmt(p));
+    if (disc < -1e-12) return bad('No real probabilities fit these two values under the independent model');
+    disc = Math.max(0, disc);
+    a = (s + Math.sqrt(disc)) / 2; b = (s - Math.sqrt(disc)) / 2; sym = disc > 1e-12;
+    steps.push('P(A) and P(B) are the roots of t² − s t + p = 0: ' + fmt(a) + ' and ' + fmt(b));
+  } else return bad('Could not combine these two values');
+  var tol = 1e-9;
+  if (a < -tol || a > 1 + tol || b < -tol || b > 1 + tol || !isFinite(a) || !isFinite(b)) return bad('These values cannot both hold: the solution would need a probability outside 0 to 1 (P(A) = ' + fmt(a) + ', P(B) = ' + fmt(b) + ')');
+  a = Math.min(1, Math.max(0, a)); b = Math.min(1, Math.max(0, b));
+  var all = allFrom(a, b), checks = [];
+  keys.forEach(function (k) { checks.push({ ok: Math.abs(all[k] - kn[k]) <= 1e-9 * Math.max(1, Math.abs(kn[k])), t: 'Recomputed ' + SNAME[k] + ' = ' + fmt(all[k]) + ' matches the value entered' }); });
+  checks.push({ ok: Math.abs(all.AB + (all.A - all.AB) + (all.B - all.AB) + all.N - 1) < 1e-12, t: 'Four regions add to 1' });
+  checks.push({ ok: Math.abs(all.AuB - (all.A + all.B - all.AB)) < 1e-12, t: 'P(A∪B) = P(A) + P(B) − P(A∩B)' });
+  steps.push('P(A∩B) = P(A) P(B) = ' + fmt(all.AB) + ';  P(A∪B) = ' + fmt(all.AuB) + ';  P(A△B) = ' + fmt(all.AxB) + ';  P(neither) = ' + fmt(all.N));
+  return { ok: true, vals: all, known: keys, sym: sym, steps: steps, checks: checks };
+}
+
+root.ProbEvents = { R: R, ZERO: ZERO, ONE: ONE, add: add, sub: sub, mul: mul, div: div, cmp: cmp, eq: eq, num: num, fmt: fmt, pct: pct, frac: frac, decStr: decStr, parseProb: parseProb, basic: basic, two: two, multi: multi, solve: solve, SKEYS: SKEYS, SNAME: SNAME };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="ui">
+(function () {
+'use strict';
+var P = window.ProbEvents, $ = function (id) { return document.getElementById(id); };
+var st = { tab: 'two', fmt: 'dec' }, last = null;
+var EX = {
+  basic: { 'b-f': '1', 'b-n': '6' },
+  two: { 't-model': 'ind', 't-a': '0.6', 't-b': '0.4', 't-x': '' },
+  multi: { 'm-list': '0.9, 0.8, 0.95', 'm-model': 'ind', 'm-k': '2' },
+  solver: { 's-A': '0.6', 's-AB': '0.24' }
+};
+var PROBF = { two: ['t-a', 't-b', 't-x'], solver: ['s-A', 's-B', 's-Ac', 's-Bc', 's-AB', 's-AuB', 's-AxB', 's-N'] };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function setErr(id, msg) { var e = $(id + '-e'), f = $(id); if (e) e.textContent = msg || ''; if (f) f.classList.toggle('bad', !!msg); }
+function rd(id, label) {
+  var r = P.parseProb($(id).value, st.fmt);
+  if (r.err) { setErr(id, label + ' ' + r.err); return { err: true }; }
+  setErr(id, ''); return r;
+}
+function placeholders() {
+  var p = st.fmt === 'pct' ? 'e.g. 60 or 1/6' : 'e.g. 0.6 or 1/6';
+  PROBF.two.concat(PROBF.solver).forEach(function (id) { $(id).placeholder = p; });
+}
+function setTab(t) {
+  st.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-form]'), function (f) { f.classList.toggle('hidden', f.dataset.form !== t); });
+  $('fmtbox').classList.toggle('hidden', t === 'basic');
+  update();
+}
+function xLabel() {
+  var m = $('t-model').value, show = m.indexOf('cond') === 0 || m === 'joint';
+  $('t-xbox').classList.toggle('hidden', !show);
+  $('t-xl').textContent = m === 'cond-ba' ? 'P(B | A)' : m === 'cond-ab' ? 'P(A | B)' : 'P(A ∩ B)';
+  return show;
+}
+
+// ---------- rendering helpers
+function card(l, v, s, key) { return '<div class="card' + (key ? ' key' : '') + '"><div class="l">' + l + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+function pcard(l, r, key) { return card(l, P.fmt(P.num(r)), P.pct(r) + (P.frac(r) && r.d !== 1n ? ' · ' + P.frac(r) : ''), key); }
+function table(rows, inputs) {
+  var h = '<div class="sc"><table><thead><tr><th>Quantity</th><th>Probability</th><th>Percent</th><th>Exact</th></tr></thead><tbody>';
+  rows.forEach(function (r) {
+    var v = r[1];
+    h += '<tr' + (inputs && inputs.indexOf(r[2]) >= 0 ? ' class="in"' : '') + '><td>' + r[0] + '</td>' + (v == null ? '<td class="n" colspan="3">undefined</td>' :
+      '<td class="n">' + P.fmt(P.num(v)) + '</td><td>' + P.pct(v) + '</td><td>' + (P.frac(v) || '—') + '</td>') + '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function stepsHtml(a) { return '<div class="sec"><h3>Step-by-step solution</h3><ol class="steps">' + a.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>'; }
+function checksHtml(a) { return '<div class="sec"><h3>Verification</h3><ul class="chk">' + a.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'no') + '">' + esc(c.t) + '</li>'; }).join('') + '</ul></div>'; }
+function actions() { return '<div class="btns"><button class="btn pri" id="a-copy">Copy results</button><button class="btn" id="a-csv">Download CSV</button><button class="btn" id="a-print">Print / save PDF</button></div>'; }
+function venn(v) {
+  var f = function (r) { return P.fmt(P.num(r), 4); };
+  return '<div class="sec"><h3>Venn diagram (schematic, not to scale)</h3><div class="viz"><svg viewBox="0 0 360 200" role="img" aria-label="Venn diagram of events A and B">' +
+    '<defs><clipPath id="ca"><circle cx="140" cy="100" r="70"/></clipPath></defs>' +
+    '<rect class="v-frame" x="4" y="4" width="352" height="192" rx="10"/>' +
+    '<text class="v-s" x="22" y="22" style="text-anchor:start">Sample space = 1</text>' +
+    '<circle class="v-a" cx="140" cy="100" r="70"/><circle class="v-b" cx="220" cy="100" r="70"/>' +
+    '<circle class="v-x" cx="220" cy="100" r="70" clip-path="url(#ca)"/>' +
+    '<text class="v-s" x="140" y="34">A</text><text class="v-s" x="220" y="34">B</text>' +
+    '<text class="v-t" x="102" y="104">' + f(v.aOnly) + '</text><text class="v-s" x="102" y="118">A only</text>' +
+    '<text class="v-t" x="180" y="104">' + f(v.inter) + '</text><text class="v-s" x="180" y="118">both</text>' +
+    '<text class="v-t" x="258" y="104">' + f(v.bOnly) + '</text><text class="v-s" x="258" y="118">B only</text>' +
+    '<text class="v-t" x="318" y="186">' + f(v.nei) + '</text><text class="v-s" x="318" y="172">neither</text>' +
+    '</svg></div></div>';
+}
+function barChart(dist, k) {
+  var n = dist.length, W = 460, H = 190, L = 34, B = 24, T = 8, bw = (W - L - 8) / n, max = 0, vs = dist.map(function (r) { var x = P.num(r); if (x > max) max = x; return x; });
+  if (max === 0) max = 1;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Distribution of the number of events that occur"><line class="ax" x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - 4) + '" y2="' + (H - B) + '"/><line class="ax" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '"/>';
+  s += '<text class="v-s" x="' + (L - 4) + '" y="' + (T + 8) + '" style="text-anchor:end">' + P.fmt(max, 3) + '</text><text class="v-s" x="' + (L - 4) + '" y="' + (H - B) + '" style="text-anchor:end">0</text>';
+  var step = Math.ceil(n / 12);
+  vs.forEach(function (v, i) {
+    var h = (H - B - T) * v / max, x = L + i * bw + bw * 0.12;
+    s += '<rect class="bar' + (k === i ? ' hi' : '') + '" x="' + x.toFixed(2) + '" y="' + (H - B - h).toFixed(2) + '" width="' + (bw * 0.76).toFixed(2) + '" height="' + h.toFixed(2) + '"><title>' + i + ' event(s): ' + P.fmt(v) + '</title></rect>';
+    if (i % step === 0) s += '<text class="v-s" x="' + (x + bw * 0.38).toFixed(2) + '" y="' + (H - 8) + '">' + i + '</text>';
+  });
+  return '<div class="sec"><h3>Number of events that occur</h3><div class="viz">' + s + '</svg></div></div>';
+}
+function msg(t, c) { return '<div class="msg ' + (c || '') + '">' + t + '</div>'; }
+function show(html, exp) { $('results').innerHTML = html; last = exp || null; bindActions(); }
+
+// ---------- per-tab computation
+function doBasic() {
+  var f = $('b-f').value.trim(), n = $('b-n').value.trim(), bad = false;
+  setErr('b-f', ''); setErr('b-n', '');
+  if (!/^\d+$/.test(f)) { if (f !== '') setErr('b-f', 'Enter a whole number, 0 or more'); bad = true; }
+  if (!/^\d+$/.test(n) || n === '0') { if (n !== '') setErr('b-n', 'Enter a whole number, 1 or more'); bad = true; }
+  if (bad) return show(msg('Enter the favourable and total outcomes to see the probability.'));
+  var r = P.basic(BigInt(f), BigInt(n));
+  if (!r.ok) { setErr('b-f', r.error); return show(msg(r.error, 'e')); }
+  var rows = [['P(A) event occurs', r.p], ['P(A′) event does not occur', r.q]];
+  var split = '<div class="sec"><h3>Favourable share</h3><div class="viz"><svg viewBox="0 0 460 40" role="img" aria-label="Favourable share of outcomes"><rect class="v-frame" x="2" y="8" width="456" height="24" rx="6"/><rect class="bar" x="2" y="8" width="' + (456 * P.num(r.p)).toFixed(2) + '" height="24" rx="6"/></svg></div></div>';
+  show('<h2>Result</h2><div class="cards">' + pcard('P(A)', r.p, 1) + pcard('P(A′) complement', r.q) + card('Odds in favour', r.oddsFor, 'Odds against ' + r.oddsAg) + '</div>' +
+    table(rows) + split + stepsHtml(r.steps) + checksHtml(r.checks) + actions(),
+    { title: 'Single event probability', inputs: [['Favourable outcomes', f], ['Total outcomes', n]], rows: rows.concat([['Odds in favour', null, r.oddsFor], ['Odds against', null, r.oddsAg]]) });
+}
+function doTwo() {
+  var showX = xLabel(), model = $('t-model').value, A = rd('t-a', 'P(A)'), B = rd('t-b', 'P(B)'), X = null;
+  if (showX) { X = rd('t-x', $('t-xl').textContent); } else setErr('t-x', '');
+  if (A.err || B.err || (X && X.err)) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (A.empty || B.empty || (showX && X.empty)) return show(msg('Enter P(A)' + ', P(B)' + (showX ? ' and ' + $('t-xl').textContent : '') + ' to see the results.'));
+  var r = P.two(model, A.r, B.r, X ? X.r : null);
+  if (!r.ok) return show(msg(r.error, 'e'));
+  var rows = [['P(A) A occurs', r.A, 'A'], ['P(B) B occurs', r.B, 'B'], ['P(A′) A does not occur', r.Ac], ['P(B′) B does not occur', r.Bc],
+    ['P(A∩B) both occur', r.inter], ['P(A∪B) at least one occurs', r.uni], ['P(A△B) exactly one occurs', r.xor], ['P((A∪B)′) neither occurs', r.nei],
+    ['P(A only) A and not B', r.aOnly], ['P(B only) B and not A', r.bOnly], ['P(A | B)', r.pAgB], ['P(B | A)', r.pBgA]];
+  var rel = '<div class="sec"><h3>What these values say about A and B</h3><p style="margin:0;font-size:14px">' +
+    (r.indep ? 'The events are <b>independent</b> (P(A∩B) = P(A) × P(B)). ' : 'The events are <b>not independent</b>: P(A∩B) = ' + P.fmt(P.num(r.inter)) + ' but P(A) × P(B) = ' + P.fmt(P.num(P.mul(r.A, r.B))) + '. ') +
+    (r.excl ? (r.indep ? 'They are also mutually exclusive, which only happens when one of them has probability 0.' : 'They are <b>mutually exclusive</b> (they cannot happen together).') : 'They are not mutually exclusive.') + '</p></div>';
+  show('<h2>Results</h2><div class="cards">' + pcard('Both A and B', r.inter, 1) + pcard('A or B (or both)', r.uni) + pcard('Exactly one', r.xor) + pcard('Neither', r.nei) + '</div>' +
+    table(rows, ['A', 'B']) + rel + venn(r) + stepsHtml(r.steps) + checksHtml(r.checks) + actions(),
+    { title: 'Two-event probability (' + $('t-model').selectedOptions[0].text + ')', inputs: [['P(A)', $('t-a').value], ['P(B)', $('t-b').value]].concat(showX ? [[$('t-xl').textContent, $('t-x').value]] : []), rows: rows });
+}
+function doMulti() {
+  var toks = $('m-list').value.split(/[\s,;]+/).filter(Boolean), list = [], bad = false, i;
+  for (i = 0; i < toks.length; i++) {
+    var r = P.parseProb(toks[i], st.fmt);
+    if (r.err) { setErr('m-list', 'Entry ' + (i + 1) + ' (“' + toks[i] + '”) ' + r.err); bad = true; break; }
+    list.push(r.r);
+  }
+  var kt = $('m-k').value.trim(), k = null;
+  setErr('m-k', '');
+  if (kt !== '') { if (/^\d+$/.test(kt)) k = parseInt(kt, 10); else { setErr('m-k', 'Enter a whole number, 0 or more'); bad = true; } }
+  if (bad) return show(msg('Fix the highlighted inputs.', 'e'));
+  setErr('m-list', '');
+  if (!list.length) return show(msg('Enter at least one probability.'));
+  var r2 = P.multi(list, $('m-model').value, k);
+  if (!r2.ok) { setErr(r2.error.indexOf('k must') === 0 ? 'm-k' : 'm-list', r2.error); return show(msg(r2.error, 'e')); }
+  var rows = [['P(all ' + r2.n + ' occur)', r2.all], ['P(none occur)', r2.none], ['P(at least one occurs)', r2.atLeastOne], ['P(exactly one occurs)', r2.one]];
+  if (k != null) rows.push(['P(exactly ' + k + ' occur)', r2.exact], ['P(at least ' + k + ' occur)', r2.atLeast], ['P(at most ' + k + ' occur)', r2.atMost]);
+  var moments = '<div class="cards" style="margin-top:12px">' + card('Expected number of events', P.fmt(P.num(r2.mean)), 'Σ pᵢ') + card('Variance', P.fmt(P.num(r2.variance)), 'Σ pᵢ(1 − pᵢ)') + card('Standard deviation', P.fmt(r2.sd), '') + '</div>';
+  var head = '<div class="cards">' + pcard('All occur', r2.all, 1) + pcard('None occur', r2.none) + pcard('At least one', r2.atLeastOne) + pcard(k != null ? 'Exactly ' + k : 'Exactly one', k != null ? r2.exact : r2.one) + '</div>';
+  var dr = r2.dist.map(function (p, c) { return [c + ' event' + (c === 1 ? '' : 's') + ' occur', p]; });
+  show('<h2>Results</h2>' + head + table(rows) + moments + barChart(r2.dist, k) + '<div class="sec"><h3>Full distribution of the count</h3>' + table(dr) + '</div>' + stepsHtml(r2.steps) + checksHtml(r2.checks) + actions(),
+    { title: 'Multiple-event probability (' + $('m-model').selectedOptions[0].text + ')', inputs: [['Event probabilities', toks.join(' ')]], rows: rows.concat(dr) });
+}
+function doSolver() {
+  var kn = {}, bad = false, vals = {}, cnt = 0;
+  P.SKEYS.forEach(function (k) {
+    var r = P.parseProb($('s-' + k).value, st.fmt);
+    if (r.err) { $('s-' + k).classList.add('bad'); bad = r.err ? P.SNAME[k] + ' ' + r.err : bad; return; }
+    $('s-' + k).classList.remove('bad');
+    if (!r.empty) { kn[k] = P.num(r.r); cnt++; }
+  });
+  $('s-e').textContent = typeof bad === 'string' ? bad : '';
+  if (bad) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (cnt < 2) return show(msg('Fill in any two of the eight values.'));
+  if (cnt > 2) return show(msg('You have entered ' + cnt + ' values. Clear all but two: the solver needs exactly two.', 'w'));
+  var r = P.solve(kn);
+  if (!r.ok) return show(msg(r.error, 'e'));
+  var v = r.vals, f = function (x) { return P.fmt(x); }, rows = P.SKEYS.map(function (k) {
+    return '<tr' + (r.known.indexOf(k) >= 0 ? ' class="in"' : '') + '><td>' + P.SNAME[k] + '</td><td class="n">' + f(v[k]) + '</td><td>' + f(v[k] * 100) + '%</td></tr>';
+  }).join('');
+  var reg = { aOnly: P.R(0), inter: P.R(0), bOnly: P.R(0), nei: P.R(0) };
+  function rat(x) { var s = String(Number(x.toPrecision(15))); var m = P.parseProb(s, 'dec'); return m.r || P.R(0); }
+  reg = { aOnly: rat(v.A - v.AB), inter: rat(v.AB), bOnly: rat(v.B - v.AB), nei: rat(v.N) };
+  show('<h2>Solved values</h2>' + (r.sym ? msg('Two assignments fit these values: P(A) and P(B) can be swapped. The one shown is the larger as P(A).', 'w') + '<br>' : '') +
+    '<div class="cards">' + card('P(A)', f(v.A), f(v.A * 100) + '%', 1) + card('P(B)', f(v.B), f(v.B * 100) + '%', 1) + card('P(A∩B)', f(v.AB), f(v.AB * 100) + '%') + card('P(A∪B)', f(v.AuB), f(v.AuB * 100) + '%') + '</div>' +
+    '<div class="sc"><table><thead><tr><th>Quantity</th><th>Probability</th><th>Percent</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    venn(reg) + stepsHtml(r.steps) + checksHtml(r.checks) + '<p class="note">Floating-point results, shown to 6 significant figures. Independent-event model.</p>' + actions(),
+    { title: 'Any-two solver (independent events)', inputs: r.known.map(function (k) { return [P.SNAME[k], $('s-' + k).value]; }), rows: P.SKEYS.map(function (k) { return [P.SNAME[k], null, f(v[k]) + ' (' + f(v[k] * 100) + '%)']; }) });
+}
+function update() { ({ basic: doBasic, two: doTwo, multi: doMulti, solver: doSolver })[st.tab](); }
+
+// ---------- actions
+function expText() {
+  if (!last) return '';
+  var t = ['Elecmetric — ' + last.title, ''];
+  last.inputs.forEach(function (i) { t.push(i[0] + ' = ' + i[1]); });
+  t.push('');
+  last.rows.forEach(function (r) { t.push(r[0] + ': ' + (r[1] ? P.fmt(P.num(r[1])) + ' (' + P.pct(r[1]) + (P.frac(r[1]) ? ', ' + P.frac(r[1]) : '') + ')' : (r[2] || 'undefined'))); });
+  return t.join('\n');
+}
+function csv() {
+  var q = function (x) { x = String(x == null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  var rows = [['Elecmetric calculation report'], ['Calculator', last.title], ['Date', new Date().toISOString().slice(0, 10)], ['Note', 'Probability calculations assume the stated event model. Exact fractions are shown when inputs are finite decimals or fractions.'], [], ['Input', 'Value']];
+  last.inputs.forEach(function (i) { rows.push(i); });
+  rows.push([], ['Quantity', 'Probability', 'Percent', 'Exact fraction']);
+  last.rows.forEach(function (r) { rows.push(r[1] ? [r[0], P.fmt(P.num(r[1])), P.pct(r[1]), P.frac(r[1]) || ''] : [r[0], r[2] || 'undefined', '', '']); });
+  return rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+}
+function bindActions() {
+  var c = $('a-copy'), s = $('a-csv'), p = $('a-print');
+  if (c) c.onclick = function () { var t = expText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { c.textContent = 'Copied'; }, function () { c.textContent = 'Copy not available'; }); setTimeout(function () { c.textContent = 'Copy results'; }, 1600); };
+  if (s) s.onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv()], { type: 'text/csv' })); a.download = 'elecmetric-event-probability.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+  if (p) p.onclick = function () { window.print(); };
+}
+
+// ---------- format switch conversion
+function convertFields(oldF, newF) {
+  var conv = function (txt) {
+    var t = txt.trim(); if (!t || /[\/%]/.test(t)) return txt;
+    var r = P.parseProb(t, oldF); if (!r.r) return txt;
+    return P.decStr(newF === 'pct' ? P.mul(r.r, P.R(100)) : r.r);
+  };
+  PROBF.two.concat(PROBF.solver).forEach(function (id) { $(id).value = conv($(id).value); });
+  $('m-list').value = $('m-list').value.split(/([\s,;]+)/).map(function (x, i) { return i % 2 ? x : conv(x); }).join('');
+}
+
+// ---------- wire up
+Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+Array.prototype.forEach.call(document.querySelectorAll('#inputs input, #inputs textarea, #inputs select'), function (el) { el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', update); });
+$('fmt').addEventListener('change', function () { var o = st.fmt; st.fmt = $('fmt').value; convertFields(o, st.fmt); placeholders(); update(); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (b) {
+  b.addEventListener('click', function () {
+    var t = b.dataset.ex, ex = EX[t];
+    if (t === 'solver') P.SKEYS.forEach(function (k) { $('s-' + k).value = ''; });
+    if (st.fmt === 'pct' && t !== 'basic') { st.fmt = 'dec'; $('fmt').value = 'dec'; placeholders(); }
+    Object.keys(ex).forEach(function (id) { $(id).value = ex[id]; });
+    update();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('[data-clear]'), function (b) { b.addEventListener('click', function () { P.SKEYS.forEach(function (k) { $('s-' + k).value = ''; $('s-' + k).classList.remove('bad'); }); update(); }); });
+placeholders(); xLabel(); setTab('two');
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

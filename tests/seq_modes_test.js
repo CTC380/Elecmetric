@@ -1,0 +1,12 @@
+/* Checks the Number Sequence Calculator mode strip on every mode page (Mode 01 only once its optional patch is applied): six links in order, exactly one active chip that matches the page, no "coming soon" chips, every target exists. */
+const fs = require('fs'), path = require('path');
+const ORDER = [['number-sequence-pattern-finder', 'Mode 01 · Automatic Pattern Finder'], ['arithmetic-sequence-calculator', 'Mode 02 · Arithmetic Sequence &amp; Series'], ['geometric-sequence-calculator', 'Mode 03 · Geometric Sequence &amp; Series'], ['fibonacci-calculator', 'Mode 04 · Fibonacci &amp; Recurrence'], ['polynomial-sequence-calculator', 'Mode 05 · Polynomial &amp; Finite Differences'], ['sequence-generator', 'Mode 06 · Generator &amp; Visualiser']];
+let fail = 0, n = 0; const eq = (a, b, m) => { n++; if (String(a) !== String(b)) { fail++; console.log('FAIL ' + m + ': got ' + a + ', expected ' + b); } };
+for (const [slug] of ORDER) {
+  const f = path.join(__dirname, '..', 'calculators', slug, 'index.html'); if (!fs.existsSync(f)) { if (slug !== 'number-sequence-pattern-finder') { fail++; console.log('FAIL missing page ' + slug); } continue; }
+  const h = fs.readFileSync(f, 'utf8'), i = h.indexOf('class="fmodes"'); if (i < 0) { if (slug !== 'number-sequence-pattern-finder') { fail++; console.log('FAIL no strip on ' + slug); } continue; }
+  const strip = h.slice(i, h.indexOf('</nav>', i)); if (slug === 'number-sequence-pattern-finder' && /chip soon/.test(strip)) { console.log('NOTE Mode 01 still has coming-soon chips: apply patches/number-sequence-pattern-finder-index.html to link Modes 02 to 06 (optional).'); continue; } const chips = [...strip.matchAll(/<(a|span) class="chip([^"]*)"(?: href="([^"]*)")?[^>]*>([^<]*)<\/(?:a|span)>/g)];
+  eq(chips.length, 6, slug + ' has six chips'); eq(/chip soon/.test(strip), false, slug + ' has no coming-soon chip' + (slug === 'number-sequence-pattern-finder' ? ' (apply the patch)' : ''));
+  chips.forEach((c, k) => { eq(c[4], ORDER[k][1], slug + ' chip ' + (k + 1) + ' label'); eq(c[3], '../' + ORDER[k][0] + '/', slug + ' chip ' + (k + 1) + ' link'); eq(c[2].trim() === 'on', ORDER[k][0] === slug, slug + ' chip ' + (k + 1) + ' active state'); eq(fs.existsSync(path.join(__dirname, '..', 'calculators', ORDER[k][0], 'index.html')), true, slug + ' chip ' + (k + 1) + ' target exists'); });
+}
+console.log((fail ? 'FAILED ' + fail + ' of ' : 'PASSED ') + n + ' checks, mode strips on the five new pages'); process.exit(fail ? 1 : 0);

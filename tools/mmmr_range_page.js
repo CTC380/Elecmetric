@@ -1,0 +1,73 @@
+/* Builds the Mean, Median, Mode & Range Calculator, Mode 04 (Range Calculator), at calculators/range-calculator/. Run: node tools/mmmr_range_page.js
+   Shell comes from the built page calculators/bcd-converter/index.html and the style block from calculators/log-solver/index.html (the same style the Log and
+   Scientific Notation modes use), plus the few rules below. Every example value, table and number in the text of the page is calculated by tools/mmmr_engine.js
+   at build time, so the page cannot disagree with the engine. */
+const fs = require('fs'), path = require('path');
+const E = require('./mmmr_engine.js'), mm = require('./mmmr_modes.js'), root = path.join(__dirname, '..');
+const shell = fs.readFileSync(path.join(root, 'calculators/bcd-converter/index.html'), 'utf8');
+const styleSrc = fs.existsSync(path.join(root, 'calculators/log-solver/index.html')) ? fs.readFileSync(path.join(root, 'calculators/log-solver/index.html'), 'utf8') : shell;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const mn = (s) => String(s).replace(/(^|[\s(=:|])-(?=[\d.])/g, '$1\u2212');
+const tbl = (head, rows) => '<div class="tw" tabindex="0" role="region" aria-label="Scrollable table: ' + head.join(', ') + '"><table><thead><tr>' + head.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((c) => '<td>' + esc(mn(c)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+const faqs = (a) => '<section id="faq"><h2>Questions</h2>' + a.map((q) => '<h3>' + esc(q[0]) + '</h3><p>' + esc(q[1]) + '</p>').join('') + '</section>';
+const R = (t, dp) => { const r = E.runRange(t, { dp: dp === undefined ? 'auto' : dp }); if (!r.ok) throw new Error('example ' + t + ': ' + r.error); return r; };
+const D = (v, g) => JSON.stringify({ v, g: g || 'auto' });
+
+const EX = [['2, 10, 21, 23, 23, 38, 38', 'Textbook set'], ['-5, -2, 0, 2, 5', 'Negative values'], ['1.5, 2.5, 3.5, 4.5', 'Decimals'], ['6.58, 6.60, 6.61, 6.59, 6.62', 'Current readings (A)'], ['2, 10, 21, 23, 23, 38, 1027892', 'One extreme value'], ['12.5\n13.1\n12.8\n13.0', 'A pasted column'], ['5, 5, 5', 'All equal']];
+const chips = EX.map((t) => { R(t[0]); return '<button type="button" class="chipb" data-ex="' + esc(D(t[0])) + '">' + esc(t[1]) + '</button>'; }).join('');
+const DPS = [['auto', 'Automatic (exact, else 6 places)'], ['0', '0 decimal places'], ['1', '1 decimal place'], ['2', '2 decimal places'], ['3', '3 decimal places'], ['4', '4 decimal places'], ['5', '5 decimal places'], ['6', '6 decimal places'], ['8', '8 decimal places'], ['10', '10 decimal places'], ['12', '12 decimal places'], ['15', '15 decimal places']];
+const dpOpts = DPS.map((d) => '<option value="' + d[0] + '"' + (d[0] === 'auto' ? ' selected' : '') + '>' + d[1] + '</option>').join('');
+const tool = '<div id="nu"><section class="card ns-card" aria-label="Range calculator">' +
+  '<p class="note">Type or paste your numbers, separated by commas, spaces, tabs or new lines. A column copied from Excel works as it is.</p>' +
+  '<div class="mmg"><div class="ns-f"><label for="nu-v" class="ns-l">Your numbers</label><textarea id="nu-v" class="ns-in" rows="5" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="nu-err nu-eq" placeholder="e.g. 2, 10, 21, 23, 23, 38, 38">' + esc(EX[0][0]) + '</textarea></div>' +
+  '<div class="ns-f mmp"><label for="nu-dp" class="ns-l">Decimal places shown</label><select id="nu-dp" class="ns-sel">' + dpOpts + '</select></div></div>' +
+  '<p class="qeq" id="nu-eq" aria-live="polite"></p><p class="note ns-msg" id="nu-err" role="status"></p><div id="nu-warn" aria-live="polite"></div><div class="ns-act"><button type="button" class="btn2" data-act="reset">Reset</button></div>' +
+  '<div class="ns-try"><span class="ns-l">Try</span> ' + chips + '</div><div id="nu-out" aria-live="polite"></div><p class="sr-only" id="nu-note" role="status" aria-live="polite"></p><noscript><p class="note">This tool needs JavaScript. This tool does not submit calculator inputs to Elecmetric.</p></noscript></section>' +
+  '<section class="card"><h2>Working</h2><div id="nu-steps"></div></section><section class="card"><h2>Sorted values</h2><div id="nu-dev"></div></section><section class="card"><h2>Checks</h2><div id="nu-verify"></div></section><section class="card"><h2>History</h2><div id="nu-hist"></div></section></div>';
+const tb = R('2, 10, 21, 23, 23, 38, 38'), neg = R('-5, -2, 0, 2, 5'), eng = R('6.58, 6.60, 6.61, 6.59, 6.62'), out2 = R('2, 10, 21, 23, 23, 38, 1027892');
+const c1 = E.core(E.parse('10, 2, 38, 23, 38, 23, 21').values), c2 = E.core(E.parse('10, 2, 38, 23, 38, 23, 21, 1027892').values);
+const F = (v) => E.fmt(v, 'auto'), G = (v) => { const f = F(v); return f.grouped || f.text; };
+const worked = tbl(['Step', 'Working', 'Result'], [['Smallest value', 'the minimum of 2, 10, 21, 23, 23, 38, 38', tb.min.text], ['Largest value', 'the maximum of the same values', tb.max.text], ['Range', tb.max.text + ' \u2212 ' + tb.min.text, tb.range.text]]);
+const negT = tbl(['Step', 'Working', 'Result'], [['Smallest value', '\u22125, \u22122, 0, 2, 5', '\u22125'], ['Largest value', '', '5'], ['Range', '5 \u2212 (\u22125)', neg.range.text]]);
+const outT = tbl(['Parameter', 'Original (7 values)', 'With 1,027,892 added (8 values)'], [['Range', G(c1.range), G(c2.range)], ['Median', G(c1.median.value), G(c2.median.value)], ['Mode', 'two modes: 23 and 38', 'the same two modes']]);
+const inRows = [['10, 2, 38, 23', 'commas', '4 values'], ['10 2 38 23', 'spaces', '4 values'], ['one value on each line', 'a column pasted from Excel or a text file', 'one per line'], ['1.5e3', 'E-notation', G(E.parse('1.5e3').values[0])], ['3/4', 'a fraction, held exactly', F(E.parse('3/4').values[0]).text], ['-5, +5, .5, 5.', 'negative, signed, no leading zero, no trailing digits', '-5, 5, 0.5, 5']];
+const related = [['standard-deviation-calculator', 'Standard Deviation Calculator'], ['descriptive-statistics-calculator', 'Descriptive Statistics Calculator'], ['mean-calculator', 'Mean Calculator (Mode 01)'], ['median-calculator', 'Median Calculator (Mode 02)'], ['mode-calculator', 'Mode Calculator (Mode 03)'], ['z-score-outlier-analysis', 'Z-Score Outlier Analysis'], ['quartile-percentile-outlier-calculator', 'Quartile, Percentile and Outlier Calculator'], ['means-and-averages-calculator', 'Means and Averages (geometric, harmonic, weighted)'], ['batch-measurement-analysis', 'Batch Measurement Analysis']].filter((x) => fs.existsSync(path.join(root, 'calculators', x[0], 'index.html')) || ['mean-calculator', 'median-calculator', 'mode-calculator'].includes(x[0]));
+const hasSd = fs.existsSync(path.join(root, 'calculators/standard-deviation-calculator/index.html'));
+const page = {
+  dir: 'range-calculator', name: 'Range Calculator',
+  title: 'Range Calculator | Smallest, Largest and Spread of Data', desc: 'Free range calculator. Paste your numbers to get the smallest and largest values and the range, with positions, a sorted list, step-by-step working and exact results.',
+  h1: 'Range Calculator', lede: 'Mode 04 of the Mean, Median, Mode &amp; Range Calculator finds the smallest and largest values and the range between them, shows where those extremes sit in your list, and shows how much of the range depends on a single reading. Calculate. Compare. Understand.',
+  body: mm('range') + tool +
+    '<section id="formula"><h2>How the range is calculated</h2><p>The range is the largest value minus the smallest value: range = x\u2098\u2090\u2093 \u2212 x\u2098\u1d62\u2099. It is the simplest measure of spread, in the same units as the data. For 2, 10, 21, 23, 23, 38, 38:</p>' + worked + '<h3>With negative numbers: \u22125, \u22122, 0, 2, 5</h3>' + negT +
+    '<p>Subtracting a negative value adds its size, so the range is ' + esc(neg.range.text) + '. You do not need to sort the numbers; the page finds the extremes, lists them in order and tells you which positions in your list they came from.</p></section>' +
+    '<section id="engineering"><h2>An engineering example: spread of repeated readings</h2><p>Five repeated current readings are 6.58, 6.60, 6.61, 6.59 and 6.62 A. The smallest is ' + esc(eng.min.text) + ' A, the largest is ' + esc(eng.max.text) + ' A and the range is ' + esc(eng.range.text) + ' A, which is ' + esc(eng.rel) + ' of the mean. A small range means the readings are close together, but with only the two extremes counted it cannot show whether the rest cluster tightly or are spread out.</p></section>' +
+    '<section id="limits"><h2>What the range does not tell you</h2><p>The range depends entirely on the two extreme observations. It does not describe the rest of the distribution, it can only grow as more values are collected, and one faulty reading can dominate it. Adding a single reading of 1,027,892 to the seven values 10, 2, 38, 23, 38, 23, 21 changes the range from ' + esc(G(c1.range)) + ' to ' + esc(G(c2.range)) + ', while the median and the modes do not move.</p>' + outT +
+    '<p>For three or more values this page shows the range without the largest and without the smallest value. Nothing is removed from the calculation itself. For a fuller description of spread use the standard deviation' + (hasSd ? ' (see the link below)' : '') + ', the variance or the interquartile range, which use all or most of the data.</p></section>' +
+    '<section id="input"><h2>What you can type</h2>' + tbl(['You type', 'Read as', 'Result'], inRows) + '<p class="note">A comma separates values, so 1,000 is read as the two values 1 and 000, and the page warns you when an entry looks like that. Letters, percent signs and symbols are refused with the position of the first value that could not be read. Up to 100,000 values are accepted.</p></section>' +
+    '<section id="precision"><h2>Exact values</h2><p>Values are held exactly, so 0.3 \u2212 0.1 is exactly 0.2 and nothing is rounded until display. The decimal places setting changes only what is shown. Rounding is half away from zero, done once, on the exact value.</p></section>' +
+    faqs([['How do I find the range?', 'Subtract the smallest value from the largest. For 2, 10, 21, 23, 23, 38 and 38 the range is 38 \u2212 2 = 36.'],
+      ['Can the range be negative?', 'No. The largest value is never smaller than the smallest, so the range is zero or more. It is zero only when every value is the same.'],
+      ['What is the range of negative numbers?', 'Subtract in the same way. For \u22125, \u22122, 0, 2 and 5 the range is 5 \u2212 (\u22125) = 10.'],
+      ['Do I have to sort the numbers first?', 'No. Enter them in any order. The page finds the extremes, sorts the list for you and shows the positions of the smallest and largest values in the order you entered.'],
+      ['What is the range as a percentage of the mean?', 'The range divided by the mean, times 100. It puts the spread in proportion to the size of the readings. It is shown only when the mean is positive.'],
+      ['Why is the range a poor measure of spread?', 'It uses only two values. One extreme or faulty reading changes it completely, and it ignores how the other values are distributed.'],
+      ['Is anything sent to a server?', 'No. The calculation runs in your browser. The history list is stored only in this browser and you can clear it.']]) +
+    '<section id="related"><h2>Related</h2><p>' + related.map((x) => '<a class="chip" href="../' + x[0] + '/">' + esc(x[1]) + '</a>').join('') + '</p></section>'
+};
+const extraCss = '#nu .mmg{display:grid;gap:12px;grid-template-columns:1fr;margin:0 0 8px}#nu .mmp{max-width:320px}#nu textarea.ns-in{min-height:120px;resize:vertical;line-height:1.5;font-size:16px}#nu .ns-act{display:flex;flex-wrap:wrap;gap:8px}#nu .res .big sup,#nu td.r sup{font-size:.6em}#nu .qeq{font:500 14px var(--body);min-height:1.4em;margin:2px 0 4px;color:var(--muted)}#nu h3{margin:16px 0 6px}#nu td.r{font:600 15px var(--mono);color:var(--num);word-break:break-all;text-align:left}#nu .ns-dv td.r{font-weight:500}@media print{#nu .ns-try,#nu .ns-act,#nu [data-act],#nu #nu-hist{display:none}}' + mm.css;
+const client = fs.readFileSync(path.join(__dirname, 'mmmr_range_client.js'), 'utf8'), src = fs.readFileSync(path.join(__dirname, 'mmmr_engine.js'), 'utf8');
+const styleFrom = (h) => h.match(/<style>#ns[\s\S]*?<\/style>/)[0];
+let style = styleFrom(styleSrc).replace('</style>', extraCss + '</style>');
+let out = shell; const h0 = out.indexOf('<style>'); out = out.slice(0, h0) + style + out.slice(out.indexOf('</style>', h0) + 8);
+const p = page;
+out = out.replace(/<title>.*?<\/title>/, '<title>' + esc(p.title) + '</title>');
+['name="description"', 'property="og:title"', 'property="og:description"', 'name="twitter:title"', 'name="twitter:description"'].forEach((k) => { const v = /title/.test(k) ? p.title : p.desc; out = out.replace(new RegExp('(<meta ' + k + ' content=")[^"]*'), '$1' + esc(v)); });
+const crumbs = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#data-analysis">Data Analysis</a></li><li><span aria-current="page">' + esc(p.name) + '</span></li></ol></nav>';
+const mainOpen = /<main[^>]*>/.exec(out); if (!mainOpen) throw new Error('shell has no <main>');
+out = out.replace(/<main[^>]*>[\s\S]*?<\/main>/, () => mainOpen[0] + crumbs + '<h1>' + p.h1 + '</h1><p class="lede">' + p.lede + '</p>' + p.body + '</main>');
+out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: p.name, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', description: p.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }) + '</script>');
+const s0 = out.indexOf('<script>/* Elecmetric Universal Number System Converter: engine for Mode 06'); if (s0 < 0) throw new Error('Mode 06 script not found');
+out = out.slice(0, s0) + '<script>' + src + '\n' + client + '</script>' + out.slice(out.indexOf('</script>', s0) + 9);
+out = out.split('bcd-converter/index.html').join(p.dir + '/index.html').split('bcd-converter/').join(p.dir + '/');
+const dir = path.join(root, 'calculators', p.dir); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), out);
+console.log('wrote calculators/' + p.dir + '/index.html (' + out.length + ' bytes); title ' + p.title.length + ', description ' + p.desc.length + ' characters');

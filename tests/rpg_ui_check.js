@@ -1,0 +1,35 @@
+/* Browser check for Mode 03: node tests/rpg_ui_check.js [shotsDir] */
+const { chromium } = require('playwright'); const path = require('path');
+const url = 'file://' + path.join(__dirname, '../calculators/dice-notation-calculator/index.html'), shots = process.argv[2];
+let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL: ' + m); } };
+(async () => {
+  const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 1200, height: 900 } }), pg = await ctx.newPage(); const errs = [], reqs = [];
+  pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); }); pg.on('pageerror', e => errs.push(e.message)); pg.on('request', r => { if (!/^(file|data):|^https:\/\/www\.googletagmanager\.com\//.test(r.url())) reqs.push(r.url()); });
+  await pg.goto(url); await pg.evaluate(() => localStorage.clear()); await pg.reload();
+  const txt = async (s) => (await pg.locator(s).innerText()).replace(/\s+/g, ' ').trim(), wait = () => pg.waitForTimeout(450);
+  await wait(); ok(/Read as 1d20\+5/.test(await txt('#interp')), 'interpretation: ' + await txt('#interp')); let th = await txt('#theory'); ok(/Minimum \/ maximum 6 \/ 25/.test(th) && /Average \(expected value\) 15\.5/.test(th), 'theory 1d20+5: ' + th.slice(0, 200));
+  await pg.fill('#dc', '15'); await wait(); th = await txt('#theory'); ok(/Chance of 15 or more \(meets the DC\) 55%/.test(th), 'DC 15 -> 55%: ' + th.slice(0, 300));
+  await pg.click('#roll'); const say = await txt('#say'); const m = say.match(/1d20 gave (\d+)\. Total (\d+)/); ok(!!m && +m[2] === +m[1] + 5 && +m[1] >= 1 && +m[1] <= 20, 'roll consistent: ' + say); ok(Number(await txt('#out .big .v')) === +m[2], 'big total'); ok(/meets DC 15|below DC 15/.test(await txt('#out')), 'DC verdict');
+  // advantage
+  await pg.click('label[for=a-adv]'); await wait(); ok(/2d20kh1\+5/.test(await txt('#interp')), 'advantage interpretation'); ok(/Average \(expected value\) 18\.825/.test(await txt('#theory')), 'advantage mean 18.825'); await pg.click('#roll'); const s2 = await txt('#say'); const mm = s2.match(/2d20kh1 gave (\d+), (\d+) \(kept (\d+)\)\. Total (\d+)/); ok(!!mm && +mm[3] === Math.max(+mm[1], +mm[2]) && +mm[4] === +mm[3] + 5, 'advantage keeps higher: ' + s2); ok(await pg.locator('#out .die.drop').count() === 1, 'one dropped die faded'); ok(await pg.locator('#out .die').count() === 2, 'two tiles');
+  await pg.click('label[for=a-dis]'); await pg.click('#roll'); const s3 = await txt('#say'); const m3 = s3.match(/2d20kl1 gave (\d+), (\d+) \(kept (\d+)\)/); ok(!!m3 && +m3[3] === Math.min(+m3[1], +m3[2]), 'disadvantage keeps lower: ' + s3);
+  // keep/drop and repeats
+  await pg.click('label[for=a-none]'); await pg.fill('#ex', '4d6dl1'); await pg.fill('#dc', ''); await pg.fill('#reps', '6'); await wait(); ok(/Average \(expected value\) 12\.24459/.test(await txt('#theory')), '4d6dl1 mean'); await pg.click('#roll'); ok(await pg.locator('#out .grp').count() === 6, 'six rolls'); ok(await pg.locator('#out .die.drop').count() === 6, 'six dropped dice'); ok(/Totals/i.test(await txt('#out .big')) && /sum \d+, average/.test(await txt('#out .big')), 'totals summary'); const hs = await pg.locator('#hist li').count(); ok(hs >= 6, 'history rows ' + hs);
+  // mixed groups and subtraction
+  await pg.fill('#reps', '1'); await pg.fill('#ex', '2d6 + 1d4 - 1d3 - 2'); await wait(); ok(/Minimum \/ maximum -2 \/ 13/.test(await txt('#theory')), 'mixed min/max: ' + (await txt('#theory')).slice(0, 120)); await pg.click('#roll'); const s4 = await txt('#say'); const mt = s4.match(/Total (-?\d+)\./); ok(!!mt && +mt[1] >= -2 && +mt[1] <= 13, 'mixed total in range'); ok(/subtracted/.test(await txt('#out')), 'subtracted term labelled');
+  // errors with position
+  const bad = [['0d6', /at least 1/i], ['1d1', /at least 2 sides/i], ['1d-6', /positive whole number/], ['4d6kh5', /Keep between 1 and 4/], ['4d6dl4', /Drop between 1 and 3/], ['2d6 3', /space cannot separate/], ['2d6+', /ends with/], ['abc', /Unexpected/], ['1001d6', /At most 1,000/], ['', /Enter a dice expression/], ['5', /Add at least one dice group/]];
+  for (const [e, re] of bad) { const c0 = await txt('#cnt'); await pg.fill('#ex', e); await pg.click('#roll'); ok(re.test(await txt('#ex-e')), 'error for "' + e + '": ' + await txt('#ex-e')); ok((await pg.getAttribute('#ex', 'aria-invalid')) === 'true', 'aria-invalid'); ok((await txt('#cnt')) === c0, 'invalid does not roll'); }
+  await pg.fill('#ex', '2d6x'); await wait(); ok(/\^/.test(await txt('#ex-e')), 'caret marker shown'); await pg.fill('#ex', '2d6'); await pg.click('label[for=a-adv]'); await pg.click('#roll'); ok(/single die/.test(await txt('#ex-e')), 'advantage refused on 2d6'); await pg.click('label[for=a-none]');
+  await pg.fill('#ex', '1d20'); await pg.fill('#dc', 'x'); await wait(); ok(/digits/.test(await txt('#dc-e')), 'DC error'); await pg.fill('#dc', ''); await pg.fill('#reps', '21'); await pg.click('#roll'); ok(/between 1 and 20/.test(await txt('#reps-e')), 'reps error'); await pg.fill('#reps', '1');
+  // d20 crit highlight: roll many until a natural 20 or 1 appears
+  await pg.fill('#ex', '1d20'); let crit = false; for (let i = 0; i < 400 && !crit; i++) { await pg.click('#roll'); crit = (await pg.locator('#out .die.crit, #out .die.fum').count()) > 0; } ok(crit, 'natural 20/1 highlighted when rolled');
+  // large expression still rolls
+  await pg.fill('#ex', '1000d1000'); await wait(); ok(/too many possible totals|Exact distributions/.test(await txt('#theory')), '1000d1000 explains no exact odds'); await pg.click('#roll'); ok(/Total/i.test(await txt('#out .big')), '1000d1000 rolls');
+  await pg.fill('#ex', '4d6kh3'); await pg.reload(); ok((await pg.inputValue('#ex')) === '4d6kh3', 'persist'); ok(errs.length === 0, 'no console errors ' + errs.join('|')); ok(reqs.length === 0, 'no network');
+  await pg.click('#roll'); await pg.click('#copy'); await pg.waitForTimeout(300); ok(/copied|blocked/i.test(await txt('#cn')), 'copy feedback');
+  if (shots) { await pg.fill('#ex', '4d6dl1'); await pg.fill('#reps', '3'); await pg.fill('#dc', '12'); await pg.click('#roll'); await pg.screenshot({ path: shots + '/rpg-light.png', fullPage: true });
+    const d = await br.newContext({ colorScheme: 'dark', viewport: { width: 1200, height: 900 } }), dp = await d.newPage(); await dp.goto(url); await dp.click('label[for=a-adv]'); await dp.click('#roll'); await dp.waitForTimeout(400); await dp.screenshot({ path: shots + '/rpg-dark.png' }); await d.close();
+    const mo = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true }), mp = await mo.newPage(); await mp.goto(url); await mp.fill('#ex', '2d6x'); ok(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal scroll at 390px: ' + await mp.evaluate(() => document.documentElement.scrollWidth)); await mo.close(); }
+  await br.close(); console.log(pass + ' browser checks, ' + (fail ? fail + ' FAILED' : 'all passing')); process.exit(fail ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Reliability and Risk Probability Calculator: Series, Parallel, MTTF, Failure Rate, Block Diagram | Elecmetric</title>
+<meta name="description" content="Free engineering reliability calculator. Component reliability and failure probability over a mission time, series, parallel and k-out-of-n systems, block diagrams with importance ranking, failure-rate and test-data confidence limits, common-cause failures and standby redundancy, with step-by-step working.">
+<meta property="og:title" content="Reliability and Risk Probability Calculator: Series, Parallel, MTTF, Failure Rate, Block Diagram">
+<meta property="og:description" content="Free engineering reliability calculator. Component reliability and failure probability over a mission time, series, parallel and k-out-of-n systems, block diagrams with importance ranking, failure-rate and test-data confidence limits, common-cause failures and standby redundancy, with step-by-step working.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reliability and Risk Probability Calculator: Series, Parallel, MTTF, Failure Rate, Block Diagram">
+<meta name="twitter:description" content="Free engineering reliability calculator. Component reliability and failure probability over a mission time, series, parallel and k-out-of-n systems, block diagrams with importance ranking, failure-rate and test-data confidence limits, common-cause failures and standby redundancy, with step-by-step working.">
+<style>
+:root{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{margin:4px 0 4px;font-size:clamp(22px,4vw,32px);line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px/1 inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:16px/1.3 inherit}
+textarea{min-height:92px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+input.bad,textarea.bad{border-color:var(--err)}
+.hint{font-size:12px;color:var(--muted);margin:3px 0 0}
+.err{font-size:12px;color:var(--err);margin:3px 0 0;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;padding:9px 13px;font:600 14px/1 inherit;cursor:pointer}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--field)}
+.card .l{font-size:12px;color:var(--muted);font-weight:600}
+.card .v{font-size:26px;font-weight:800;color:var(--num);line-height:1.15;word-break:break-word}
+.card .s{font-size:12px;color:var(--muted)}
+.card.key{background:var(--gold-fill);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n{font-variant-numeric:tabular-nums;color:var(--num);font-weight:700}
+tr.in td:first-child::after{content:" (input)";font-size:11px;color:var(--muted);font-weight:400}
+.sc{overflow-x:auto}
+.sec{margin-top:16px}
+.sec h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin:4px 0;font-variant-numeric:tabular-nums}
+.chk{list-style:none;margin:0;padding:0;font-size:14px}
+.chk li{margin:3px 0}
+.chk .ok::before{content:"\2713  ";color:var(--ok);font-weight:800}
+.chk .no::before{content:"\2717  ";color:var(--err);font-weight:800}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:14px}
+.msg.e{border-color:var(--err);color:var(--err)}
+.msg.w{border-color:var(--gold);background:var(--gold-fill);color:var(--ink)}
+.viz{max-width:460px}
+.viz svg{width:100%;height:auto;display:block}
+.v-frame{fill:none;stroke:var(--line);stroke-width:1.5}
+.v-a{fill:var(--cyan);fill-opacity:.28;stroke:var(--cyan);stroke-width:2}
+.v-b{fill:var(--orange);fill-opacity:.28;stroke:var(--orange);stroke-width:2}
+.v-x{fill:var(--navy-2);fill-opacity:.45}
+.v-t{fill:var(--ink);font:700 12px system-ui,sans-serif;text-anchor:middle}
+.v-s{fill:var(--muted);font:11px system-ui,sans-serif;text-anchor:middle}
+.bar{fill:var(--cyan)}.bar.hi{fill:var(--orange)}
+.ax{stroke:var(--line);stroke-width:1}
+.ref{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ref summary{cursor:pointer;font-weight:700}
+.ref table{margin-top:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.hidden{display:none!important}
+@media print{.tabs,#inputs,.btns,.ref,.top .grid{display:block}.panel{border:0;padding:0}body{background:#fff;color:#000}:root{--surface:#fff;--field:#fff;--ink:#000;--num:#043B79;--muted:#333;--line:#bbb}}
+</style>
+<style>
+.grid>*{min-width:0}.tabs button{padding:9px 12px}
+tr.sel td{background:var(--gold-fill)}
+.cards{grid-template-columns:repeat(auto-fit,minmax(172px,1fr))}.card .v{font-size:22px}
+.cv-ax{stroke:var(--muted);fill:none;stroke-width:1}.cv-gl{stroke:var(--line);stroke-dasharray:3 3;fill:none}
+.cv-tx{fill:var(--muted);font:11px system-ui,sans-serif}
+.cv-l0{fill:none;stroke:var(--cyan);stroke-width:2.2}.cv-l1{fill:none;stroke:var(--orange);stroke-width:2.2}.cv-l2{fill:none;stroke:var(--ok);stroke-width:2.2}.cv-l3{fill:none;stroke:#9B6BD6;stroke-width:2.2}
+.cv-dot{fill:var(--ink)}.cv-mk{stroke:var(--ink);stroke-dasharray:4 3;stroke-width:1.2;fill:none}
+.cv-b{fill:var(--cyan)}.cv-b.sys{fill:var(--orange)}.cv-iv{fill:var(--cyan);fill-opacity:.35;stroke:var(--cyan);stroke-width:1.5}
+.bd-blk{fill:var(--field);stroke:var(--cyan);stroke-width:1.6}.bd-blk.top{stroke:var(--orange);stroke-width:2.8}
+.bd-t{fill:var(--ink);font:600 12px system-ui,sans-serif}.bd-s{fill:var(--muted);font:11px system-ui,sans-serif}
+.bd-w{stroke:var(--ink);stroke-width:1.4;fill:none}.bd-lab{fill:var(--gold);font:700 11px system-ui,sans-serif}
+.viz{max-width:620px}.vizw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:6px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 0}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.note2{font-size:13px;color:var(--muted);margin:6px 0 0}
+.safe{margin:0 0 14px;padding:10px 12px;border-radius:10px;border:1px solid var(--gold);background:var(--gold-fill);font-size:13.5px}
+textarea.tall{min-height:200px}
+.sc table td:nth-child(n+2){white-space:nowrap}
+</style>
+<style id="pr-theme">:root[data-theme="light"]{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}</style><style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/reliability-risk-probability-calculator/" data-pin-n="Reliability and Risk Probability Calculator (Probability Suite, Mode 07)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+
+<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#probability">Probability</a></li><li><span aria-current="page">Engineering Reliability &amp; Risk Probability</span></li></ol></nav><h1>Engineering Reliability &amp; Risk Probability</h1><p class="lede">Component reliability, mission-time failure probability, series, parallel and redundant systems, block diagrams and common-cause failures.</p><nav class="fmodes" aria-label="Probability modes"><span class="ns-l">Probability &amp; Distribution Analysis</span><a class="chip" href="../event-probability-calculator/">Mode 01 · Event Probability</a><a class="chip" href="../conditional-probability-bayes-calculator/">Mode 02 · Conditional Probability &amp; Bayes</a><a class="chip" href="../binomial-repeated-events-calculator/">Mode 03 · Binomial &amp; Repeated Events</a><a class="chip" href="../discrete-distributions-calculator/">Mode 04 · Discrete Distributions</a><a class="chip" href="../continuous-distributions-calculator/">Mode 05 · Continuous Distributions</a><a class="chip" href="../combinations-permutations-probability-calculator/">Mode 06 · Combinations &amp; Permutations</a><a class="chip on" href="../reliability-risk-probability-calculator/" aria-current="page">Mode 07 · Reliability &amp; Risk</a></nav>
+<div class="safe"><b>Engineering safeguard.</b> Series and parallel formulas assume independent failures. Common-cause failures, shared power supplies, standby dependencies, maintenance and other interactions need more advanced reliability modelling. These results are general probability estimates and must not be represented as certified airport-system availability or compliance results.</div>
+
+<div class="tabs" role="tablist" aria-label="Calculator">
+<button role="tab" id="tab-comp" aria-selected="true" data-tab="comp">Component</button>
+<button role="tab" id="tab-sp" aria-selected="false" data-tab="sp">Series / parallel</button>
+<button role="tab" id="tab-bd" aria-selected="false" data-tab="bd">Block diagram</button>
+<button role="tab" id="tab-cc" aria-selected="false" data-tab="cc">Common cause</button>
+<button role="tab" id="tab-sb" aria-selected="false" data-tab="sb">Standby</button>
+</div>
+
+<div class="grid">
+<section class="panel" id="inputs" aria-label="Inputs">
+<div id="fmtbox">
+<label for="fmt" style="margin-top:0">Enter probabilities as</label>
+<select id="fmt"><option value="dec">Decimal (0 to 1)</option><option value="pct">Percent (0 to 100)</option></select>
+<p class="hint">Fractions such as <code>1/3</code> and a trailing <code>%</code> are accepted in probability fields.</p>
+</div>
+
+<div data-form="comp">
+<h2>Component reliability</h2>
+<label for="cp-m">What do you know?</label>
+<select id="cp-m">
+<option value="rate">Failure rate or MTTF, and a mission time</option>
+<option value="prob">A probability of success or failure</option>
+<option value="test">Test data: failures out of tests (pass/fail)</option>
+<option value="field">Field data: failures over operating time</option>
+</select>
+
+<div id="cpb-prob" class="hidden">
+<div class="row2">
+<div><label for="cp-p">Probability</label><input id="cp-p" inputmode="decimal" value="0.98" autocomplete="off"><div class="err" id="cp-p-e"></div></div>
+<div><label for="cp-pk">This is the</label><select id="cp-pk"><option value="R">Reliability (success)</option><option value="F">Failure probability</option></select></div>
+</div>
+<div class="row2">
+<div><label for="cp-pt">Mission time (optional)</label><input id="cp-pt" inputmode="decimal" placeholder="e.g. 1" autocomplete="off"><div class="err" id="cp-pt-e"></div></div>
+<div><label for="cp-ptu">Unit</label><select id="cp-ptu"></select></div>
+</div>
+<p class="hint">With a mission time the calculator also gives the equivalent constant failure rate and MTTF.</p>
+</div>
+
+<div id="cpb-rate">
+<div class="row2">
+<div><label for="cp-in">Enter</label><select id="cp-in"><option value="mttf">MTTF / MTBF</option><option value="rate">Failure rate λ</option></select></div>
+<div><label for="cp-vu">Unit</label><select id="cp-vu"></select></div>
+</div>
+<label for="cp-v" id="cp-vl">MTTF</label><input id="cp-v" inputmode="decimal" value="100000" autocomplete="off"><div class="err" id="cp-v-e"></div>
+<div class="row2">
+<div><label for="cp-t">Mission time</label><input id="cp-t" inputmode="decimal" value="1" autocomplete="off"><div class="err" id="cp-t-e"></div></div>
+<div><label for="cp-tu">Unit</label><select id="cp-tu"></select></div>
+</div>
+<label for="cp-tg">Target reliability (optional)</label><input id="cp-tg" inputmode="decimal" placeholder="e.g. 0.99" autocomplete="off"><div class="err" id="cp-tg-e"></div>
+<p class="hint">Assumes a constant failure rate (exponential model): useful life, no wear-out.</p>
+</div>
+
+<div id="cpb-test" class="hidden">
+<div class="row2">
+<div><label for="cp-n">Units tested, n</label><input id="cp-n" inputmode="numeric" value="200" autocomplete="off"><div class="err" id="cp-n-e"></div></div>
+<div><label for="cp-f">Failures observed, f</label><input id="cp-f" inputmode="numeric" value="3" autocomplete="off"><div class="err" id="cp-f-e"></div></div>
+</div>
+<p class="hint">Example: 3 failed connectors in a sample of 200.</p>
+</div>
+
+<div id="cpb-field" class="hidden">
+<div class="row2">
+<div><label for="cp-ff">Failures observed, f</label><input id="cp-ff" inputmode="numeric" value="4" autocomplete="off"><div class="err" id="cp-ff-e"></div></div>
+<div><label for="cp-T">Total operating time</label><input id="cp-T" inputmode="decimal" value="500000" autocomplete="off"><div class="err" id="cp-T-e"></div></div>
+</div>
+<div class="row2">
+<div><label for="cp-Tu">Unit</label><select id="cp-Tu"></select></div>
+<div><label for="cp-mt">Mission time (optional)</label><input id="cp-mt" inputmode="decimal" placeholder="e.g. 8760" autocomplete="off"><div class="err" id="cp-mt-e"></div></div>
+</div>
+<p class="hint">Total operating time is the sum over all units, for example 100 lamps × 5,000 hours = 500,000 hours. The mission time uses the same unit.</p>
+</div>
+
+<div id="cpb-conf" class="hidden">
+<div class="row2">
+<div><label for="cp-c">Confidence level</label><input id="cp-c" value="95%" autocomplete="off"><div class="err" id="cp-c-e"></div></div>
+<div><label for="cp-s">Limits</label><select id="cp-s"><option value="two">Two-sided interval</option><option value="upper">One-sided upper limit</option></select></div>
+</div>
+</div>
+<div class="btns"><button class="btn" data-ex="comp">Load example</button></div>
+</div>
+
+<div data-form="sp" class="hidden">
+<h2>Series, parallel or k-out-of-n</h2>
+<label for="sp-st">System structure</label>
+<select id="sp-st"><option value="series">Series: all must work</option><option value="parallel">Parallel: at least one must work</option><option value="kofn">k-out-of-n: at least k must work</option></select>
+<div id="spb-k" class="hidden"><label for="sp-k">k (minimum number that must work)</label><input id="sp-k" inputmode="numeric" value="2" autocomplete="off"><div class="err" id="sp-k-e"></div></div>
+<label for="sp-vk">The values below are</label>
+<select id="sp-vk"><option value="R">Reliabilities</option><option value="F">Failure probabilities</option></select>
+<label for="sp-list">Components (one per line: name, value)</label>
+<textarea id="sp-list" class="tall" spellcheck="false">Component 1, 0.98
+Component 2, 0.95</textarea><div class="err" id="sp-list-e"></div>
+<p class="hint">A line can also be just a value. Independent failures are assumed.</p>
+<div class="btns"><button class="btn" data-ex="sp">Load example</button></div>
+</div>
+
+<div data-form="bd" class="hidden">
+<h2>Block diagram</h2>
+<label for="bd-ex">Start from an illustrative example</label>
+<select id="bd-ex"><option value="">Choose…</option><option value="circuit">AGL series circuit: CCR, cable, transformer, lamp</option><option value="dual">Dual CCR with changeover switch</option><option value="control">Control system: redundant controllers, 2-of-3 sensors</option><option value="led">LED light by failure rate (FIT), one year</option></select>
+<label for="bd-text">Diagram (indent items inside a group)</label>
+<textarea id="bd-text" class="tall" spellcheck="false">SERIES
+  Power supply 0.999
+  PARALLEL
+    Controller A 0.95
+    Controller B 0.95
+  Lamp 0.98</textarea><div class="err" id="bd-text-e"></div>
+<div class="row2">
+<div><label for="bd-t">Mission time (for rate-based items)</label><input id="bd-t" inputmode="decimal" value="1" autocomplete="off"><div class="err" id="bd-t-e"></div></div>
+<div><label for="bd-tu">Unit</label><select id="bd-tu"></select></div>
+</div>
+<p class="hint">Groups: <code>SERIES</code>, <code>PARALLEL</code>, <code>2 of n</code>. Items: <code>name 0.98</code>, <code>name F=2%</code>, <code>name lam=1e-5</code> (per hour), <code>name fit=200</code>, <code>name mttf=50000</code> (hours). Example values are illustrative, not field data.</p>
+<div class="btns"><button class="btn" data-ex="bd">Load example</button></div>
+</div>
+
+<div data-form="cc" class="hidden">
+<h2>Common-cause failures (beta-factor)</h2>
+<div class="row2">
+<div><label for="cc-n">Redundant components, n</label><input id="cc-n" inputmode="numeric" value="2" autocomplete="off"><div class="err" id="cc-n-e"></div></div>
+<div><label for="cc-m">Component failure given as</label><select id="cc-m"><option value="prob">Failure probability</option><option value="rate">Failure rate and mission time</option></select></div>
+</div>
+<div id="ccb-p"><label for="cc-f">Failure probability of one component, F</label><input id="cc-f" inputmode="decimal" value="0.01" autocomplete="off"><div class="err" id="cc-f-e"></div></div>
+<div id="ccb-r" class="hidden">
+<div class="row2">
+<div><label for="cc-l">Failure rate, per hour</label><input id="cc-l" inputmode="decimal" value="0.00001" autocomplete="off"><div class="err" id="cc-l-e"></div></div>
+<div><label for="cc-t">Mission time</label><input id="cc-t" inputmode="decimal" value="1" autocomplete="off"><div class="err" id="cc-t-e"></div></div>
+</div>
+<label for="cc-tu">Mission time unit</label><select id="cc-tu"></select>
+</div>
+<label for="cc-b">Common-cause fraction, β</label><input id="cc-b" inputmode="decimal" value="0.1" autocomplete="off"><div class="err" id="cc-b-e"></div>
+<p class="hint">β is the share of a component's failures that come from a cause shared by all the redundant components (same power supply, environment, maintenance error). Take it from your own field data or a recognised standard; this tool does not assume a value. The model is for 1-out-of-n (any one component is enough).</p>
+<div class="btns"><button class="btn" data-ex="cc">Load example</button></div>
+</div>
+
+<div data-form="sb" class="hidden">
+<h2>Cold-standby redundancy</h2>
+<div class="row2">
+<div><label for="sb-n">Units (1 running + standbys)</label><input id="sb-n" inputmode="numeric" value="2" autocomplete="off"><div class="err" id="sb-n-e"></div></div>
+<div><label for="sb-s">Switch reliability, Rsw</label><input id="sb-s" inputmode="decimal" value="0.99" autocomplete="off"><div class="err" id="sb-s-e"></div></div>
+</div>
+<div class="row2">
+<div><label for="sb-l">Failure rate per unit</label><input id="sb-l" inputmode="decimal" value="0.0001" autocomplete="off"><div class="err" id="sb-l-e"></div></div>
+<div><label for="sb-lu">Unit</label><select id="sb-lu"></select></div>
+</div>
+<div class="row2">
+<div><label for="sb-t">Mission time</label><input id="sb-t" inputmode="decimal" value="5000" autocomplete="off"><div class="err" id="sb-t-e"></div></div>
+<div><label for="sb-tu">Unit</label><select id="sb-tu"></select></div>
+</div>
+<p class="hint">Standby units are assumed not to fail while waiting, and identical units follow a constant failure rate. Real dormant failures and switching delays reduce the benefit.</p>
+<div class="btns"><button class="btn" data-ex="sb">Load example</button></div>
+</div>
+</section>
+
+<section class="panel" id="results" aria-live="polite" aria-label="Results"></section>
+</div>
+
+<details class="ref"><summary>Formulas, and which tool suits which AGL application</summary>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Series (independent)</td><td><code>R = R₁ R₂ … Rₙ</code></td></tr>
+<tr><td>Parallel (independent)</td><td><code>R = 1 − (1 − R₁)(1 − R₂) … (1 − Rₙ)</code></td></tr>
+<tr><td>k-out-of-n</td><td><code>R = P(at least k components work)</code>, built from the working/failed probabilities of every component</td></tr>
+<tr><td>Constant failure rate</td><td><code>R(t) = e^(−λt)</code>, <code>F(t) = 1 − e^(−λt)</code>, <code>MTTF = 1/λ</code></td></tr>
+<tr><td>Test data</td><td>exact (Clopper–Pearson) limits on a failure probability from f failures in n tests</td></tr>
+<tr><td>Field data</td><td>exact chi-square limits on a failure rate from f failures over T operating time</td></tr>
+<tr><td>Common cause (β-factor)</td><td><code>F_sys = 1 − (1 − βF)(1 − ((1 − β)F)ⁿ)</code></td></tr>
+<tr><td>Cold standby</td><td><code>R(t) = e^(−λt) Σ (Rsw λt)ʲ ÷ j!</code> for j = 0 … n − 1</td></tr>
+</table>
+<table>
+<tr><th>AGL application</th><th>Probability analysis</th><th>Use</th></tr>
+<tr><td>Runway lighting circuits</td><td>Component and circuit failure probability</td><td>Block diagram, Series</td></tr>
+<tr><td>CCR equipment</td><td>Failure-event probability</td><td>Component (field data), Standby</td></tr>
+<tr><td>Isolating transformers</td><td>Reliability and failure analysis</td><td>Component (rate, test data)</td></tr>
+<tr><td>LED airfield lights</td><td>Component reliability modelling</td><td>Component (FIT), Block diagram</td></tr>
+<tr><td>Control systems</td><td>Series/parallel reliability</td><td>Series / parallel, Block diagram, Common cause</td></tr>
+<tr><td>Electrical connectors</td><td>Defect probability</td><td>Component (test data)</td></tr>
+<tr><td>Maintenance records</td><td>Failure frequency</td><td>Component (field data)</td></tr>
+<tr><td>Equipment testing</td><td>Pass/fail probability</td><td>Component (test data)</td></tr>
+</table>
+<p class="note">Exponential model: assumes a constant failure rate, which describes the useful-life period only, not infant mortality or wear-out. Independent-failure results are optimistic when failures share a cause, so check the Common-cause tab for redundant parts. Exact fractions are shown when every input is a finite decimal or fraction; failure-rate results are decimals. Importance measures (Birnbaum, improvement potential, risk achievement worth and risk reduction worth) rank which component matters most to the system. This is a general probability tool, not a certified reliability, safety or compliance result.</p>
+</details>
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 07 of the Elecmetric Probability &amp; Distribution Analysis suite. The other six modes are linked in the mode strip at the top of this page.<a class="chip" href="../conditional-probability-bayes-calculator/">Conditional Probability and Bayes' Theorem Calculator (Probability Suite, Mode 02)</a><a class="chip" href="../discrete-distributions-calculator/">Discrete Probability Distributions Calculator (Probability Suite, Mode 04)</a><a class="chip" href="../reliability-indices/">Reliability Indices</a><a class="chip" href="../probability-calculator/">Probability</a><a class="chip" href="../binomial-distribution/">Binomial Distribution</a><a class="chip" href="../standard-deviation-calculator/">Standard Deviation Calculator (Sample, Population and Variance, Mode 01)</a><a class="chip" href="../random-number-generator/">Random Number Generator</a><a class="chip" href="../combinatorial-probability-calculator/">Combinatorial Probability Calculator (Mode 08)</a></p></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script id="engine">
+(function (root) {
+'use strict';
+var big = BigInt;
+function babs(x) { return x < 0n ? -x : x; }
+function gcd(a, b) { a = babs(a); b = babs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function R(n, d) { n = big(n); d = d === undefined ? 1n : big(d); if (d === 0n) throw new Error('Division by zero'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+var ZERO = R(0), ONE = R(1), TWO = R(2);
+function add(a, b) { return R(a.n * b.d + b.n * a.d, a.d * b.d); }
+function sub(a, b) { return R(a.n * b.d - b.n * a.d, a.d * b.d); }
+function mul(a, b) { return R(a.n * b.n, a.d * b.d); }
+function div(a, b) { return R(a.n * b.d, a.d * b.n); }
+function cmp(a, b) { var x = a.n * b.d, y = b.n * a.d; return x < y ? -1 : x > y ? 1 : 0; }
+function eq(a, b) { return cmp(a, b) === 0; }
+function isZero(a) { return a.n === 0n; }
+function bl(x) { return x === 0n ? 0 : x.toString(2).length; }
+function num(a) {
+  if (a.n === 0n) return 0;
+  var neg = a.n < 0n, n = neg ? -a.n : a.n, s = bl(a.d) - bl(n) + 64, q;
+  q = s >= 0 ? (n << big(s)) / a.d : n / (a.d << big(-s));
+  var h = Math.trunc(s / 2), v = Number(q) * Math.pow(2, -h) * Math.pow(2, -(s - h));
+  return neg ? -v : v;
+}
+function fmt(x, sig) {
+  sig = sig || 6;
+  if (x === 0) return '0';
+  if (!isFinite(x)) return String(x);
+  return String(Number(x.toPrecision(sig)));
+}
+function pct(r) { return fmt(num(mul(r, R(100)))) + '%'; }
+function frac(r) {
+  if (r.d === 1n) return r.n.toString();
+  if (r.d.toString().length > 12 || babs(r.n).toString().length > 12) return null;
+  return r.n.toString() + '/' + r.d.toString();
+}
+function decStr(r) {
+  var x = num(r), s = String(Number(x.toPrecision(12)));
+  if (/e/i.test(s)) s = x.toFixed(20).replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function parseDec(t) {
+  var m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(t);
+  if (!m || (m[2] === '' && (m[3] === undefined || m[3] === ''))) return null;
+  var f = m[3] || '', n = big((m[2] + f) || '0'), e = (m[4] ? parseInt(m[4], 10) : 0) - f.length;
+  if (Math.abs(e) > 400) return null;
+  var r = e >= 0 ? R(n * big(10) ** big(e)) : R(n, big(10) ** big(-e));
+  return m[1] === '-' ? R(-r.n, r.d) : r;
+}
+// Parse one probability. mode: 'dec' | 'pct'. Returns {empty}|{err}|{r}
+function parseProb(txt, mode) {
+  var t = String(txt == null ? '' : txt).trim().replace(/\s+/g, '');
+  if (t === '') return { empty: true };
+  var isPct = mode === 'pct', r;
+  if (/%$/.test(t)) { isPct = true; t = t.slice(0, -1); }
+  var parts = t.split('/');
+  if (parts.length > 2) return { err: 'is not a number' };
+  if (parts.length === 2) {
+    var a = parseDec(parts[0]), b = parseDec(parts[1]);
+    if (!a || !b) return { err: 'is not a number' };
+    if (isZero(b)) return { err: 'has a zero denominator' };
+    r = div(a, b);
+    if (isPct && /%/.test(txt)) r = div(r, R(100));
+  } else {
+    r = parseDec(t);
+    if (!r) return { err: 'is not a number' };
+    if (isPct) r = div(r, R(100));
+  }
+  if (cmp(r, ZERO) < 0 || cmp(r, ONE) > 0) return { err: 'must be between 0 and 1 (0% to 100%)' };
+  return { r: r };
+}
+function bad(m) { return { ok: false, error: m }; }
+function d(r) { return fmt(num(r)); }
+
+// ---- numerics for the binomial distribution
+var LN_SQRT_2PI = 0.918938533204672741780329736406;
+var LGC = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+function lgamma(x) {
+  if (x < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI * x))) - lgamma(1 - x);
+  x -= 1; var a = LGC[0], t = x + 7.5, i;
+  for (i = 1; i < 9; i++) a += LGC[i] / (x + i);
+  return LN_SQRT_2PI + (x + 0.5) * Math.log(t) - t + Math.log(a);
+}
+function stirlerr(n) {
+  var S0 = 1 / 12, S1 = 1 / 360, S2 = 1 / 1260, S3 = 1 / 1680, S4 = 1 / 1188, nn;
+  if (n <= 15) { if (n === 0) return 0; return lgamma(n + 1) - (n + 0.5) * Math.log(n) + n - LN_SQRT_2PI; }
+  nn = n * n;
+  if (n > 500) return (S0 - S1 / nn) / n;
+  if (n > 80) return (S0 - (S1 - S2 / nn) / nn) / n;
+  if (n > 35) return (S0 - (S1 - (S2 - S3 / nn) / nn) / nn) / n;
+  return (S0 - (S1 - (S2 - (S3 - S4 / nn) / nn) / nn) / nn) / n;
+}
+function bd0(x, np) {
+  if (Math.abs(x - np) < 0.1 * (x + np)) {
+    var v = (x - np) / (x + np), s = (x - np) * v, ej, s1, j;
+    if (Math.abs(s) < 2.2250738585072014e-308) return s;
+    ej = 2 * x * v; v = v * v;
+    for (j = 1; j < 1000; j++) { ej *= v; s1 = s + ej / (2 * j + 1); if (s1 === s) return s1; s = s1; }
+  }
+  return x * Math.log(x / np) + np - x;
+}
+// P(X = x) for Binomial(n, p), q = 1 - p supplied separately for accuracy
+function pmfRaw(x, n, p, q) {
+  if (x < 0 || x > n) return 0;
+  if (p === 0) return x === 0 ? 1 : 0;
+  if (q === 0) return x === n ? 1 : 0;
+  var lc;
+  if (x === 0) { if (n === 0) return 1; lc = p < 0.1 ? -bd0(n, n * q) - n * p : n * Math.log(q); return Math.exp(lc); }
+  if (x === n) { lc = q < 0.1 ? -bd0(n, n * p) - n * q : n * Math.log(p); return Math.exp(lc); }
+  lc = stirlerr(n) - stirlerr(x) - stirlerr(n - x) - bd0(x, n * p) - bd0(n - x, n * q);
+  return Math.exp(lc - 0.5 * (2 * Math.PI > 0 ? Math.log(2 * Math.PI) + Math.log(x) + Math.log1p(-x / n) : 0));
+}
+// sum of P(X = k) for k in [a, b], summed outward from the largest term
+function sumRange(n, p, q, a, b) {
+  if (a < 0) a = 0; if (b > n) b = n;
+  if (a > b) return 0;
+  if (p === 0) return a <= 0 ? 1 : 0;
+  if (q === 0) return b >= n ? 1 : 0;
+  var m = Math.floor((n + 1) * p); if (m > n) m = n;
+  var s = m < a ? a : m > b ? b : m, t = pmfRaw(s, n, p, q), tot = t, k, term, c = 0;
+  term = t;
+  for (k = s; k < b; k++) {
+    term *= (n - k) / (k + 1) * (p / q);
+    if (++c % 200 === 0) term = pmfRaw(k + 1, n, p, q);
+    tot += term;
+    if (term < tot * 1e-19) break;
+  }
+  term = t; c = 0;
+  for (k = s; k > a; k--) {
+    term *= k / (n - k + 1) * (q / p);
+    if (++c % 200 === 0) term = pmfRaw(k - 1, n, p, q);
+    tot += term;
+    if (term < tot * 1e-19) break;
+  }
+  return tot;
+}
+// exact rational sum of P(X = k), k in [a, b]; null when the numbers would be too large
+function exactRange(n, pr, a, b) {
+  if (a < 0) a = 0; if (b > n) b = n;
+  if (a > b) return ZERO;
+  var dn = pr.d, pn = pr.n, qn = dn - pn;
+  if (n > 3000 || dn.toString().length * n > 40000) return null;
+  var pp = [1n], qq = [1n], k;
+  for (k = 1; k <= n; k++) { pp.push(pp[k - 1] * pn); qq.push(qq[k - 1] * qn); }
+  var C = 1n, num_ = 0n;
+  for (k = 0; k <= b; k++) {
+    if (k >= a) num_ += C * pp[k] * qq[n - k];
+    C = C * big(n - k) / big(k + 1);
+  }
+  return R(num_, dn ** big(n));
+}
+function ratPow(x, n) {
+  if (x.n === 0n) return n === 0 ? ONE : ZERO;
+  return R(x.n ** big(n), x.d ** big(n));
+}
+function pOK(pr, n) { return pr.d.toString().length * n <= 40000 && n <= 100000; }
+// probability that the number of successes lies in [a, b]; {v: float, r: Rat | null}
+function rangeProb(n, pr, a, b) {
+  if (a < 0) a = 0; if (b > n) b = n;
+  if (a > b) return { v: 0, r: ZERO };
+  var r = exactRange(n, pr, a, b);
+  if (r) return { v: num(r), r: r };
+  var p = num(pr), q = num(sub(ONE, pr));
+  return { v: Math.min(1, sumRange(n, p, q, a, b)), r: null };
+}
+function binomCoefText(n, k) {
+  if (n <= 4000) { var kk = Math.min(k, n - k), c = 1n, i; for (i = 0; i < kk; i++) c = c * big(n - i) / big(i + 1); var s = c.toString(); return s.length <= 22 ? s : s[0] + '.' + s.slice(1, 7) + ' × 10^' + (s.length - 1); }
+  var l = (lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1)) / Math.LN10; return '≈ ' + Math.pow(10, l - Math.floor(l)).toPrecision(6) + ' × 10^' + Math.floor(l);
+}
+function typeRange(type, k, k2, n) {
+  switch (type) {
+    case 'eq': return [k, k];
+    case 'lt': return [0, k - 1];
+    case 'le': return [0, k];
+    case 'gt': return [k + 1, n];
+    case 'ge': return [k, n];
+    default: return [k, k2];
+  }
+}
+var TNAME = { eq: 'P(X = k)', lt: 'P(X < k)', le: 'P(X ≤ k)', gt: 'P(X > k)', ge: 'P(X ≥ k)', bw: 'P(k₁ ≤ X ≤ k₂)' };
+var TTEXT = { eq: 'exactly k', lt: 'fewer than k', le: 'at most k', gt: 'more than k', ge: 'at least k', bw: 'between k₁ and k₂' };
+function checkNPK(n, k, k2, type) {
+  if (!(n >= 1 && n <= 1000000)) return 'The number of trials n must be a whole number from 1 to 1,000,000';
+  if (!(k >= 0 && k <= n)) return 'k must be a whole number from 0 to n (' + n + ')';
+  if (type === 'bw' && !(k2 >= k && k2 <= n)) return 'k₂ must be a whole number from k₁ (' + k + ') to n (' + n + ')';
+  return null;
+}
+function moments(n, pr) {
+  var q = sub(ONE, pr), mean = mul(R(n), pr), vr = mul(mean, q), pn = num(pr), qn = num(q), sd = Math.sqrt(num(vr));
+  var modes, m;
+  if (isZero(pr)) modes = [0]; else if (eq(pr, ONE)) modes = [n];
+  else {
+    var x = mul(R(n + 1), pr), fl = x.n / x.d; m = Number(fl);
+    modes = x.d === 1n ? [m - 1, m] : [m];
+  }
+  return { mean: mean, variance: vr, sd: sd, modes: modes, skew: sd > 0 ? (1 - 2 * pn) / sd : null, exKurt: sd > 0 ? (1 - 6 * pn * qn) / (sd * sd) : null };
+}
+// ===== Mode 05: continuous distributions =====
+var SQ2PI = Math.sqrt(2 * Math.PI), LN2 = Math.LN2;
+function poisRaw(x, lam) { if (x < 0) return 0; if (lam === 0) return x === 0 ? 1 : 0; if (x === 0) return Math.exp(-lam); return Math.exp(-stirlerr(x) - bd0(x, lam)) / Math.sqrt(2 * Math.PI * x); }
+function parsePos(txt) {
+  var t = String(txt == null ? '' : txt).trim().replace(/\s+/g, '');
+  if (t === '') return { empty: true };
+  var parts = t.split('/'), r;
+  if (parts.length > 2) return { err: 'is not a number' };
+  if (parts.length === 2) { var a = parseDec(parts[0]), b = parseDec(parts[1]); if (!a || !b) return { err: 'is not a number' }; if (isZero(b)) return { err: 'has a zero denominator' }; r = div(a, b); }
+  else { r = parseDec(t); if (!r) return { err: 'is not a number' }; }
+  return { r: r, v: num(r) };
+}
+function parseReal(txt) { var r = parsePos(txt); return r; }
+function lbeta(a, b) {
+  var p = Math.min(a, b), q = Math.max(a, b), corr;
+  if (p >= 10) { corr = stirlerr(p) + stirlerr(q) - stirlerr(p + q); return Math.log(q) * -0.5 + LN_SQRT_2PI + corr + (p - 0.5) * Math.log(p / (p + q)) + q * Math.log1p(-p / (p + q)); }
+  if (q >= 10) { corr = stirlerr(q) - stirlerr(p + q); return lgamma(p) + corr + p - p * Math.log(p + q) + (q - 0.5) * Math.log1p(-p / (p + q)); }
+  return lgamma(p) + lgamma(q) - lgamma(p + q);
+}
+// regularized incomplete gamma: {lo: P(a, x), up: Q(a, x)}, the smaller one computed directly
+function gammaPQ(a, x) {
+  if (!(x > 0)) return { lo: 0, up: 1 };
+  if (!isFinite(x)) return { lo: 1, up: 0 };
+  var pre = poisRaw(a, x), n, term, sum, lo;
+  if (x < a + 1) {
+    term = 1; sum = 1;
+    for (n = 1; n < 20000000; n++) { term *= x / (a + n); sum += term; if (term < sum * 1e-17) break; }
+    lo = Math.min(1, pre * sum); return { lo: lo, up: 1 - lo };
+  }
+  var tiny = 1e-300, b = x + 1 - a, c = 1 / tiny, dd = 1 / b, h = dd, i, an, del;
+  for (i = 1; i < 20000000; i++) {
+    an = -i * (i - a); b += 2; dd = an * dd + b; if (Math.abs(dd) < tiny) dd = tiny;
+    c = b + an / c; if (Math.abs(c) < tiny) c = tiny; dd = 1 / dd; del = dd * c; h *= del;
+    if (Math.abs(del - 1) < 1e-16) break;
+  }
+  var up = Math.min(1, a * pre * h); return { lo: 1 - up, up: up };
+}
+function betacf(x, a, b) {
+  var tiny = 1e-300, qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap, h, m, m2, aa, del;
+  if (Math.abs(d) < tiny) d = tiny; d = 1 / d; h = d;
+  for (m = 1; m < 5000000; m++) {
+    m2 = 2 * m; aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny; c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny; c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny; d = 1 / d; del = d * c; h *= del;
+    if (Math.abs(del - 1) < 1e-16) break;
+  }
+  return h;
+}
+// regularized incomplete beta I_x(a, b); x and xc = 1 - x supplied separately
+function betaPQ(x, xc, a, b) {
+  if (!(x > 0)) return { lo: 0, up: 1 };
+  if (!(xc > 0)) return { lo: 1, up: 0 };
+  var lx = x > 0.5 ? Math.log1p(-xc) : Math.log(x), lxc = xc > 0.5 ? Math.log1p(-x) : Math.log(xc);
+  var pre = Math.exp(a * lx + b * lxc - lbeta(a, b)), v;
+  if (x < (a + 1) / (a + b + 2)) { v = Math.min(1, pre * betacf(x, a, b) / a); return { lo: v, up: 1 - v }; }
+  v = Math.min(1, pre * betacf(xc, b, a) / b); return { lo: 1 - v, up: v };
+}
+// ---- normal
+function normPQ(z) {
+  if (z === 0) return { lo: 0.5, up: 0.5 };
+  if (!isFinite(z)) return z > 0 ? { lo: 1, up: 0 } : { lo: 0, up: 1 };
+  var a = Math.abs(z), tail = 0.5 * gammaPQ(0.5, a * a / 2).up;
+  return z > 0 ? { lo: 1 - tail, up: tail } : { lo: tail, up: 1 - tail };
+}
+var AK = { a: [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00], b: [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01], c: [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00], d: [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00] };
+function zLow(p) { // z with Phi(z) = p, for 0 < p <= 0.5
+  var x, q, r, a = AK.a, b = AK.b, c = AK.c, d = AK.d, i;
+  if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  else { q = p - 0.5; r = q * q; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+  for (i = 0; i < 4; i++) { var e = normPQ(x).lo - p, u = e * SQ2PI * Math.exp(x * x / 2); x = x - u / (1 + x * u / 2); }
+  return x;
+}
+function zOf(p, pc) { return p <= 0.5 ? zLow(p) : -zLow(pc); }
+// ---- bracketed root finder on a tail function of a distribution
+function solveTail(D, target, upper) {
+  var g = function (x) { var v = D.pq(x); return upper ? target - v.up : v.lo - target; }; // increasing in x
+  var a = D.b0, b = D.b1, i;
+  for (i = 0; i < 2000 && g(a) > 0; i++) { if (isFinite(D.supLo) && a <= D.supLo) break; a = a < 0 ? a * 2 : (a === 0 ? -1 : a / 2); }
+  for (i = 0; i < 2000 && g(b) < 0; i++) { b = b > 0 ? b * 2 : (b === 0 ? 1 : b / 2); }
+  var m, k;
+  for (k = 0; k < 400; k++) { m = (a + b) / 2; if (g(m) < 0) a = m; else b = m; if (Math.abs(b - a) <= 1e-16 * Math.max(Math.abs(a), Math.abs(b), 1e-300)) break; }
+  return (a + b) / 2;
+}
+function simpson(f, a, b, n) { if (!(b > a)) return 0; n = n || 4000; var h = (b - a) / n, s = f(a) + f(b), i; for (i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
+
+function mkCommon(D) {
+  D.quantileLower = D.quantileLower || function (p, pc) { return p <= 0.5 ? solveTail(D, p, false) : solveTail(D, pc, true); };
+  D.quantileUpper = D.quantileUpper || function (a, ac) { return a <= 0.5 ? solveTail(D, a, true) : solveTail(D, ac, false); };
+  D.cdf = function (x) { return D.pq(x).lo; }; D.sf = function (x) { return D.pq(x).up; };
+  D.median = D.quantileLower(0.5, 0.5);
+  return D;
+}
+function mkNormal(mu, sd, std) {
+  var D = {
+    id: std ? 'z' : 'normal', std: !!std, mu: mu, sigma: sd, supLo: -Infinity, supHi: Infinity, light: true,
+    title: std ? 'Standard normal distribution, Z ~ N(0, 1)' : 'Normal distribution, N(μ = ' + fmt(mu) + ', σ = ' + fmt(sd) + ')',
+    params: std ? [['μ', 'Mean (fixed at 0)', '0'], ['σ', 'Standard deviation (fixed at 1)', '1'], ['z', 'Number of standard deviations from the mean', 'any real number']] : [['μ', 'Mean: the centre of the bell curve', fmt(mu)], ['σ', 'Standard deviation: the spread', fmt(sd)], ['x', 'The value measured', 'any real number']],
+    pq: function (x) { return normPQ((x - mu) / sd); },
+    pdf: function (x) { var z = (x - mu) / sd; return Math.exp(-z * z / 2) / (sd * SQ2PI); },
+    quantileLower: function (p, pc) { return mu + sd * zOf(p, pc); },
+    quantileUpper: function (a, ac) { return mu - sd * zOf(a, ac); },
+    mean: mu, variance: sd * sd, sd: sd, mode: mu, skew: 0, kurt: 0, b0: mu - sd, b1: mu + sd,
+    cdfForm: 'F(x) = Φ((x − μ) ÷ σ)',
+    view: function () { return [mu - 4 * sd, mu + 4 * sd]; }
+  };
+  return mkCommon(D);
+}
+function mkUniform(a, b) {
+  var w = b - a, D = {
+    id: 'uniform', supLo: a, supHi: b, light: true, a: a, b: b,
+    title: 'Uniform distribution, U(a = ' + fmt(a) + ', b = ' + fmt(b) + ')',
+    params: [['a', 'Lower end of the interval', fmt(a)], ['b', 'Upper end of the interval', fmt(b)], ['f(x)', 'Constant density 1 ÷ (b − a)', fmt(1 / w)]],
+    pq: function (x) { if (x <= a) return { lo: 0, up: 1 }; if (x >= b) return { lo: 1, up: 0 }; return { lo: (x - a) / w, up: (b - x) / w }; },
+    pdf: function (x) { return x >= a && x <= b ? 1 / w : 0; },
+    quantileLower: function (p) { return a + p * w; }, quantileUpper: function (al) { return b - al * w; },
+    mean: (a + b) / 2, variance: w * w / 12, sd: w / Math.sqrt(12), mode: 'any value from ' + fmt(a) + ' to ' + fmt(b), skew: 0, kurt: -1.2, b0: a, b1: b,
+    cdfForm: 'F(x) = (x − a) ÷ (b − a) for a ≤ x ≤ b',
+    view: function () { return [a - 0.15 * w, b + 0.15 * w]; }
+  };
+  return mkCommon(D);
+}
+function mkExp(lam) {
+  var D = {
+    id: 'exponential', supLo: 0, supHi: Infinity, light: true, lam: lam,
+    title: 'Exponential distribution, λ = ' + fmt(lam) + ' (mean ' + fmt(1 / lam) + ')',
+    params: [['λ', 'Rate: events (or failures) per unit of time', fmt(lam)], ['θ = 1 ÷ λ', 'Mean time to the event (for failures: MTBF)', fmt(1 / lam)], ['t', 'Elapsed time, t ≥ 0', 'support 0 to ∞']],
+    pq: function (x) { if (x <= 0) return { lo: 0, up: 1 }; return { lo: -Math.expm1(-lam * x), up: Math.exp(-lam * x) }; },
+    pdf: function (x) { return x < 0 ? 0 : lam * Math.exp(-lam * x); },
+    quantileLower: function (p, pc) { return -Math.log(pc) / lam; }, quantileUpper: function (a) { return -Math.log(a) / lam; },
+    mean: 1 / lam, variance: 1 / (lam * lam), sd: 1 / lam, mode: 0, skew: 2, kurt: 6, b0: 0, b1: 1 / lam,
+    cdfForm: 'F(t) = 1 − e^(−λt)',
+    view: function () { return [0, 7 / lam]; }
+  };
+  return mkCommon(D);
+}
+function mkT(nu) {
+  var lb = lbeta(nu / 2, 0.5);
+  var D = {
+    id: 't', supLo: -Infinity, supHi: Infinity, nu: nu, light: nu >= 10,
+    title: "Student's t distribution, ν = " + fmt(nu) + ' degrees of freedom',
+    params: [['ν', 'Degrees of freedom (sample size − 1 for a single mean)', fmt(nu)], ['t', 'The t statistic', 'any real number']],
+    pq: function (t) {
+      if (t === 0) return { lo: 0.5, up: 0.5 };
+      var a = Math.abs(t), t2 = a * a, tail;
+      if (!isFinite(t2)) tail = 0; else { var B = betaPQ(nu / (nu + t2), t2 / (nu + t2), nu / 2, 0.5); tail = 0.5 * B.lo; }
+      return t > 0 ? { lo: 1 - tail, up: tail } : { lo: tail, up: 1 - tail };
+    },
+    pdf: function (t) { return Math.exp(-lb - 0.5 * Math.log(nu) - (nu + 1) / 2 * Math.log1p(t * t / nu)); },
+    mean: nu > 1 ? 0 : null, variance: nu > 2 ? nu / (nu - 2) : null, sd: nu > 2 ? Math.sqrt(nu / (nu - 2)) : null, mode: 0, skew: nu > 3 ? 0 : null, kurt: nu > 4 ? 6 / (nu - 4) : null, b0: -2, b1: 2,
+    cdfForm: 'F(t) = 1 − ½ I_x(ν/2, ½), x = ν ÷ (ν + t²), for t ≥ 0',
+    undefinedNote: nu <= 1 ? 'The mean does not exist for ν ≤ 1, and the variance does not exist for ν ≤ 2.' : nu <= 2 ? 'The variance is infinite for 1 < ν ≤ 2.' : null,
+    view: function () { var q = Math.min(D.quantileUpper(0.001, 0.999), 40); return [-q, q]; }
+  };
+  return mkCommon(D);
+}
+function mkChi(nu) {
+  var k = nu / 2;
+  var D = {
+    id: 'chisq', supLo: 0, supHi: Infinity, nu: nu, light: true, singular: nu < 2,
+    title: 'Chi-square distribution, ν = ' + fmt(nu) + ' degrees of freedom',
+    params: [['ν', 'Degrees of freedom', fmt(nu)], ['x', 'The chi-square statistic, x ≥ 0', 'support 0 to ∞']],
+    pq: function (x) { return gammaPQ(k, x / 2); },
+    pdf: function (x) { if (x < 0) return 0; if (x === 0) return nu < 2 ? Infinity : (nu === 2 ? 0.5 : 0); return Math.exp((k - 1) * Math.log(x) - x / 2 - k * LN2 - lgamma(k)); },
+    mean: nu, variance: 2 * nu, sd: Math.sqrt(2 * nu), mode: Math.max(nu - 2, 0), skew: Math.sqrt(8 / nu), kurt: 12 / nu, b0: 0, b1: nu + 2,
+    cdfForm: 'F(x) = P(ν/2, x/2), the regularized lower incomplete gamma function',
+    view: function () { return [0, D.quantileUpper(0.001, 0.999)]; }
+  };
+  return mkCommon(D);
+}
+function mkF(d1, d2) {
+  var lb = lbeta(d1 / 2, d2 / 2);
+  var D = {
+    id: 'f', supLo: 0, supHi: Infinity, d1: d1, d2: d2, light: d2 >= 30, singular: d1 < 2,
+    title: 'F distribution, d₁ = ' + fmt(d1) + ', d₂ = ' + fmt(d2),
+    params: [['d₁', 'Numerator degrees of freedom', fmt(d1)], ['d₂', 'Denominator degrees of freedom', fmt(d2)], ['x', 'The F statistic (a ratio of variances), x ≥ 0', 'support 0 to ∞']],
+    pq: function (x) { if (!(x > 0)) return { lo: 0, up: 1 }; var s = d1 * x + d2; return betaPQ(d1 * x / s, d2 / s, d1 / 2, d2 / 2); },
+    pdf: function (x) { if (x < 0) return 0; if (x === 0) return d1 < 2 ? Infinity : (d1 === 2 ? 1 : 0); return Math.exp(-lb + (d1 / 2) * Math.log(d1 / d2) + (d1 / 2 - 1) * Math.log(x) - (d1 + d2) / 2 * Math.log1p(d1 * x / d2)); },
+    mean: d2 > 2 ? d2 / (d2 - 2) : null, variance: d2 > 4 ? 2 * d2 * d2 * (d1 + d2 - 2) / (d1 * (d2 - 2) * (d2 - 2) * (d2 - 4)) : null, mode: d1 > 2 ? (d1 - 2) / d1 * d2 / (d2 + 2) : 0,
+    skew: d2 > 6 ? (2 * d1 + d2 - 2) * Math.sqrt(8 * (d2 - 4)) / ((d2 - 6) * Math.sqrt(d1 * (d1 + d2 - 2))) : null, kurt: null, b0: 0, b1: 2,
+    cdfForm: 'F(x) = I_y(d₁/2, d₂/2), y = d₁x ÷ (d₁x + d₂)',
+    undefinedNote: d2 <= 2 ? 'The mean does not exist for d₂ ≤ 2.' : d2 <= 4 ? 'The variance does not exist for d₂ ≤ 4.' : null,
+    view: function () { return [0, Math.min(D.quantileUpper(0.005, 0.995), 40)]; }
+  };
+  D.sd = D.variance == null ? null : Math.sqrt(D.variance);
+  return mkCommon(D);
+}
+
+// ---- queries
+var QN = { below: 'P(X < x)', above: 'P(X > x)', between: 'P(a < X < b)', outside: 'P(X < a or X > b)', pctl: 'Percentile (value for a cumulative probability)', crit: 'Critical value (value for an upper-tail probability)' };
+function evalQuery(D, q, x1, x2, p) {
+  var steps = [], checks = [], res = { ok: true, q: q, x1: x1, x2: x2 }, tol = function (a, b) { return Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(b)); };
+  var Fz = D.std || D.id === 'normal', zf = function (x) { return (x - D.mu) / D.sigma; };
+  steps.push('Model: ' + D.title);
+  steps.push('Cumulative distribution: ' + D.cdfForm);
+  var regions = [], prob = null, value = null, pa, pb;
+  if (q === 'below') {
+    pa = D.pq(x1); prob = pa.lo; regions = [[-Infinity, x1]];
+    steps.push((Fz && !D.std ? 'z = (x − μ) ÷ σ = (' + fmt(x1) + ' − ' + fmt(D.mu) + ') ÷ ' + fmt(D.sigma) + ' = ' + fmt(zf(x1)) + '; ' : '') + 'P(X < ' + fmt(x1) + ') = F(' + fmt(x1) + ') = ' + fmt(prob));
+  } else if (q === 'above') {
+    pa = D.pq(x1); prob = pa.up; regions = [[x1, Infinity]];
+    steps.push((Fz && !D.std ? 'z = ' + fmt(zf(x1)) + '; ' : '') + 'P(X > ' + fmt(x1) + ') = 1 − F(' + fmt(x1) + ') = 1 − ' + fmt(pa.lo) + ' = ' + fmt(prob) + ' (the upper tail is computed directly, not as 1 − F, so small tails keep their precision)');
+  } else if (q === 'between' || q === 'outside') {
+    if (!(x1 < x2)) return { ok: false, error: 'The lower bound a must be smaller than the upper bound b' };
+    pa = D.pq(x1); pb = D.pq(x2);
+    var btw = pa.lo > 0.5 ? pa.up - pb.up : pb.lo - pa.lo;
+    if (btw < 0) btw = 0;
+    if (q === 'between') { prob = btw; regions = [[x1, x2]]; steps.push((Fz && !D.std ? 'z₁ = ' + fmt(zf(x1)) + ', z₂ = ' + fmt(zf(x2)) + '; ' : '') + 'P(' + fmt(x1) + ' < X < ' + fmt(x2) + ') = F(' + fmt(x2) + ') − F(' + fmt(x1) + ') = ' + fmt(pb.lo) + ' − ' + fmt(pa.lo) + ' = ' + fmt(prob)); }
+    else { prob = pa.lo + pb.up; regions = [[-Infinity, x1], [x2, Infinity]]; steps.push('P(X < ' + fmt(x1) + ' or X > ' + fmt(x2) + ') = F(' + fmt(x1) + ') + [1 − F(' + fmt(x2) + ')] = ' + fmt(pa.lo) + ' + ' + fmt(pb.up) + ' = ' + fmt(prob)); res.between = btw; }
+  } else if (q === 'pctl' || q === 'crit') {
+    if (!(p > 0 && p < 1)) return { ok: false, error: 'The probability must be strictly between 0 and 1' };
+    var pc = 1 - p;
+    if (q === 'pctl') { value = D.quantileLower(p.lo != null ? p.lo : p, pc); prob = p; regions = [[-Infinity, value]]; steps.push('Inverse of the CDF: x = F⁻¹(' + fmt(p) + ') = ' + fmt(value) + ', so ' + fmt(p * 100) + '% of values lie below it'); }
+    else { value = D.quantileUpper(p, pc); prob = p; regions = [[value, Infinity]]; steps.push('Critical value: the x with P(X > x) = ' + fmt(p) + ' is x = ' + fmt(value)); }
+    if (!D.std && D.id === 'normal') steps.push('z = ' + fmt(zf(value)) + ';  x = μ + z σ = ' + fmt(D.mu) + ' + ' + fmt(zf(value)) + ' × ' + fmt(D.sigma) + ' = ' + fmt(value));
+    pa = D.pq(value);
+  }
+  res.prob = prob; res.value = value; res.regions = regions;
+  // verification
+  checks.push({ ok: prob >= 0 && prob <= 1 + 1e-15, t: 'The probability lies between 0 and 1' });
+  var xs = q === 'between' || q === 'outside' ? [x1, x2] : [q === 'pctl' || q === 'crit' ? value : x1];
+  checks.push({ ok: xs.every(function (x) { var v = D.pq(x); return tol(v.lo + v.up, 1); }), t: 'F(x) + [1 − F(x)] = 1 at every bound' });
+  if (q === 'pctl' || q === 'crit') {
+    var back = q === 'pctl' ? D.pq(value).lo : D.pq(value).up;
+    checks.push({ ok: Math.abs(back - p) <= 1e-9 * p, t: 'Round trip: the CDF evaluated at the answer gives back the probability you entered' });
+  }
+  // numerical integration of the density over the shaded region
+  var canInt = !D.singular && (D.light || regions.every(function (r) { return isFinite(r[0]) && isFinite(r[1]); }));
+  if (canInt && prob != null && q !== 'pctl' && q !== 'crit' || (canInt && (q === 'pctl' || q === 'crit'))) {
+    var total = 0, ok = true, pr = q === 'pctl' || q === 'crit' ? prob : prob;
+    regions.forEach(function (r) {
+      var a = Math.max(r[0], isFinite(D.supLo) ? D.supLo : -Infinity), b = Math.min(r[1], isFinite(D.supHi) ? D.supHi : Infinity);
+      if (!isFinite(a)) a = D.quantileLower(1e-13, 1 - 1e-13);
+      if (!isFinite(b)) b = D.quantileUpper(1e-13, 1 - 1e-13);
+      if (b > a) total += simpson(D.pdf, a, b, 6000);
+    });
+    checks.push({ ok: Math.abs(total - prob) <= 1e-7, t: 'Numerical integration of the density over the shaded region agrees with the CDF result (Simpson rule: ' + fmt(total) + ')' });
+  }
+  res.steps = steps; res.checks = checks;
+  return res;
+}
+
+// ---- confidence intervals
+function ciCalc(kind, side, xbar, s, n, conf) {
+  var alpha = 1 - conf, steps = [], checks = [], tail = side === 'two' ? alpha / 2 : alpha, res = { ok: true };
+  if (!(conf > 0 && conf < 1)) return { ok: false, error: 'The confidence level must be between 0 and 100% (not including either end)' };
+  if (!(n >= 1) || Math.floor(n) !== n) return { ok: false, error: 'The sample size n must be a whole number' };
+  var D, crit;
+  if (kind === 'var') {
+    if (n < 2) return { ok: false, error: 'The sample size must be at least 2' };
+    if (!(s > 0)) return { ok: false, error: 'The sample standard deviation must be greater than 0' };
+    D = mkChi(n - 1);
+    var cl = D.quantileLower(alpha / 2, 1 - alpha / 2), cu = D.quantileUpper(alpha / 2, 1 - alpha / 2), q = (n - 1) * s * s;
+    res.varLo = q / cu; res.varHi = q / cl; res.sdLo = Math.sqrt(res.varLo); res.sdHi = Math.sqrt(res.varHi); res.chiLo = cl; res.chiHi = cu; res.df = n - 1; res.D = D;
+    steps.push('Degrees of freedom ν = n − 1 = ' + (n - 1) + ';  α = 1 − ' + fmt(conf) + ' = ' + fmt(alpha));
+    steps.push('Chi-square critical values: χ²(α/2) = ' + fmt(cl) + ' (lower) and χ²(1 − α/2) = ' + fmt(cu) + ' (upper)');
+    steps.push('Interval for σ²: [(n − 1)s² ÷ χ²upper, (n − 1)s² ÷ χ²lower] = [' + fmt(q) + ' ÷ ' + fmt(cu) + ', ' + fmt(q) + ' ÷ ' + fmt(cl) + '] = [' + fmt(res.varLo) + ', ' + fmt(res.varHi) + ']');
+    steps.push('Interval for σ: square roots = [' + fmt(res.sdLo) + ', ' + fmt(res.sdHi) + ']');
+    checks.push({ ok: Math.abs(D.pq(cu).lo - D.pq(cl).lo - conf) <= 1e-9, t: 'P(χ²lower < χ² < χ²upper) = the confidence level' });
+    checks.push({ ok: res.varLo < s * s && s * s < res.varHi, t: 'The sample variance lies inside its own interval' });
+    return Object.assign(res, { steps: steps, checks: checks, kind: kind });
+  }
+  if (kind === 'z') { D = mkNormal(0, 1, true); crit = D.quantileUpper(tail, 1 - tail); }
+  else { if (n < 2) return { ok: false, error: 'The sample size must be at least 2 for a t interval' }; D = mkT(n - 1); crit = D.quantileUpper(tail, 1 - tail); }
+  if (!(s >= 0)) return { ok: false, error: 'The standard deviation cannot be negative' };
+  var se = s / Math.sqrt(n), me = crit * se;
+  res.crit = crit; res.se = se; res.me = me; res.D = D; res.df = kind === 't' ? n - 1 : null;
+  res.lo = side === 'upper' ? -Infinity : xbar - me; res.hi = side === 'lower' ? Infinity : xbar + me;
+  steps.push('Confidence level ' + fmt(conf * 100) + '%, so α = ' + fmt(alpha) + (side === 'two' ? ' and each tail holds α/2 = ' + fmt(tail) : ' in one tail'));
+  steps.push((kind === 'z' ? 'Critical value z* = Φ⁻¹(1 − ' + fmt(tail) + ') = ' : 'Critical value t* with ν = n − 1 = ' + (n - 1) + ' and upper-tail probability ' + fmt(tail) + ' is ') + fmt(crit));
+  steps.push('Standard error = ' + (kind === 'z' ? 'σ' : 's') + ' ÷ √n = ' + fmt(s) + ' ÷ √' + n + ' = ' + fmt(se));
+  steps.push('Margin of error = ' + (kind === 'z' ? 'z*' : 't*') + ' × SE = ' + fmt(crit) + ' × ' + fmt(se) + ' = ' + fmt(me));
+  steps.push(side === 'two' ? 'Interval = x̄ ± margin = ' + fmt(xbar) + ' ± ' + fmt(me) + ' = [' + fmt(res.lo) + ', ' + fmt(res.hi) + ']' : side === 'lower' ? 'One-sided lower bound = x̄ − margin = ' + fmt(res.lo) + '  (the mean is at least this, with ' + fmt(conf * 100) + '% confidence)' : 'One-sided upper bound = x̄ + margin = ' + fmt(res.hi) + '  (the mean is at most this, with ' + fmt(conf * 100) + '% confidence)');
+  if (side === 'two') checks.push({ ok: Math.abs(D.pq(crit).lo - D.pq(-crit).lo - conf) <= 1e-10, t: 'P(−critical value < statistic < critical value) = the confidence level' });
+  else checks.push({ ok: Math.abs(D.pq(crit).lo - conf) <= 1e-10, t: 'The critical value leaves exactly the chosen probability in the tail' });
+  checks.push({ ok: Math.abs((res.hi === Infinity ? xbar : res.hi) - (res.lo === -Infinity ? xbar : res.lo) - (side === 'two' ? 2 * me : me)) <= 1e-9 * Math.max(1, me), t: 'The interval width matches the margin of error' });
+  return Object.assign(res, { steps: steps, checks: checks, kind: kind });
+}
+function buildDist(type, a, b) {
+  switch (type) {
+    case 'normal': if (!(b > 0)) return { error: 'σ must be greater than 0' }; return { D: mkNormal(a, b) };
+    case 'z': return { D: mkNormal(0, 1, true) };
+    case 'uniform': if (!(b > a)) return { error: 'b must be greater than a' }; return { D: mkUniform(a, b) };
+    case 'exp': if (!(a > 0)) return { error: 'The rate λ must be greater than 0' }; return { D: mkExp(a) };
+    case 't': if (!(a > 0 && a <= 1e6)) return { error: 'ν must be greater than 0 and at most 1,000,000' }; return { D: mkT(a) };
+    case 'chisq': if (!(a > 0 && a <= 1e6)) return { error: 'ν must be greater than 0 and at most 1,000,000' }; return { D: mkChi(a) };
+    case 'f': if (!(a > 0 && b > 0 && a <= 1e6 && b <= 1e6)) return { error: 'd₁ and d₂ must be greater than 0 and at most 1,000,000' }; return { D: mkF(a, b) };
+  }
+  return { error: 'Unknown distribution' };
+}
+// ===== Mode 07: engineering reliability and risk =====
+var TUNIT = { hours: 1, days: 24, weeks: 168, months: 730, years: 8760 };
+var RUNIT = { perhour: 1, per1000: 1e-3, permillion: 1e-6, fit: 1e-9, peryear: 1 / 8760 };
+function rlog(R, F) { return F < 0.5 ? Math.log1p(-F) : Math.log(R); }   // log of a reliability, accurate for small F
+
+// ---- reliability tree: nodes {type: 'leaf'|'series'|'parallel'|'kofn', k, children, name, id, ex (Rat|null), lam, evalT}
+function leafVal(nd, t) {
+  if (nd.ex) { return { R: num(nd.ex), F: num(sub(ONE, nd.ex)) }; }
+  if (nd.lam != null) { var x = nd.lam * t; return { R: Math.exp(-x), F: -Math.expm1(-x) }; }
+  return { R: nd.rf, F: nd.ff };
+}
+function evalF(nd, ov, t) {
+  if (nd.type === 'leaf') return ov && ov[nd.id] ? ov[nd.id] : leafVal(nd, t);
+  var ch = nd.children.map(function (c) { return evalF(c, ov, t); }), i;
+  if (nd.type === 'series') {
+    var s = 0;
+    for (i = 0; i < ch.length; i++) { if (ch[i].R === 0) return { R: 0, F: 1 }; s += rlog(ch[i].R, ch[i].F); }
+    return { R: Math.exp(s), F: -Math.expm1(s) };
+  }
+  if (nd.type === 'parallel') {
+    var lf = 0;
+    for (i = 0; i < ch.length; i++) { if (ch[i].F === 0) return { R: 1, F: 0 }; lf += Math.log(ch[i].F); }
+    return { R: -Math.expm1(lf), F: Math.exp(lf) };
+  }
+  var dist = [1], j;
+  for (i = 0; i < ch.length; i++) { var nd2 = []; for (j = 0; j <= dist.length; j++) nd2.push((j < dist.length ? dist[j] * ch[i].F : 0) + (j > 0 ? dist[j - 1] * ch[i].R : 0)); dist = nd2; }
+  var up = 0, lo = 0; for (j = 0; j < dist.length; j++) { if (j >= nd.k) up += dist[j]; else lo += dist[j]; }
+  return { R: Math.min(1, up), F: Math.min(1, lo) };
+}
+function evalR(nd) { // exact, returns Rat (reliability) or null when any leaf is not exact
+  if (nd.type === 'leaf') return nd.ex || null;
+  var ch = [], i, j;
+  for (i = 0; i < nd.children.length; i++) { var v = evalR(nd.children[i]); if (v === null) return null; ch.push(v); }
+  if (nd.type === 'series') return ch.reduce(function (a, b) { return mul(a, b); }, ONE);
+  if (nd.type === 'parallel') return sub(ONE, ch.reduce(function (a, b) { return mul(a, sub(ONE, b)); }, ONE));
+  var dist = [ONE];
+  for (i = 0; i < ch.length; i++) { var f = sub(ONE, ch[i]), n2 = []; for (j = 0; j <= dist.length; j++) n2.push(add(j < dist.length ? mul(dist[j], f) : ZERO, j > 0 ? mul(dist[j - 1], ch[i]) : ZERO)); dist = n2; }
+  var up = ZERO; for (j = nd.k; j < dist.length; j++) up = add(up, dist[j]); return up;
+}
+function leavesOf(nd, out) { out = out || []; if (nd.type === 'leaf') out.push(nd); else nd.children.forEach(function (c) { leavesOf(c, out); }); return out; }
+function structOK(nd, up) { // boolean structure function, up[id] = true/false
+  if (nd.type === 'leaf') return !!up[nd.id];
+  var c = nd.children.map(function (x) { return structOK(x, up); }), s = c.filter(Boolean).length;
+  return nd.type === 'series' ? s === c.length : nd.type === 'parallel' ? s >= 1 : s >= nd.k;
+}
+function bruteForce(root, t) {
+  var lv = leavesOf(root), n = lv.length, up = {}, tot = 0, m, i, vals = lv.map(function (l) { return leafVal(l, t); });
+  for (m = 0; m < (1 << n); m++) {
+    var p = 1; for (i = 0; i < n; i++) { var u = (m >> i) & 1; up[lv[i].id] = !!u; p *= u ? vals[i].R : vals[i].F; }
+    if (structOK(root, up)) tot += p;
+  }
+  return tot;
+}
+function parseLeafVal(tok, mode) {
+  var t = tok.trim(), m;
+  if ((m = /^(?:lam|lambda|λ)\s*=\s*(.+)$/i.exec(t))) { var l = parsePos(m[1]); if (l.err || l.empty || !(l.v >= 0)) return { err: 'the failure rate after λ= is not a valid number' }; return { lam: l.v }; }
+  if ((m = /^fit\s*=\s*(.+)$/i.exec(t))) { var f = parsePos(m[1]); if (f.err || f.empty || !(f.v >= 0)) return { err: 'the FIT value is not a valid number' }; return { lam: f.v * 1e-9 }; }
+  if ((m = /^(?:mttf|mtbf)\s*=\s*(.+)$/i.exec(t))) { var mt = parsePos(m[1]); if (mt.err || mt.empty || !(mt.v > 0)) return { err: 'the MTTF must be a number greater than 0 (hours)' }; return { lam: 1 / mt.v }; }
+  if ((m = /^f\s*=\s*(.+)$/i.exec(t))) { var pf = parseProb(m[1], mode); if (pf.err || pf.empty) return { err: 'the failure probability after F= ' + (pf.err || 'is missing') }; return { ex: sub(ONE, pf.r) }; }
+  if ((m = /^r\s*=\s*(.+)$/i.exec(t))) t = m[1];
+  var p = parseProb(t, mode); if (p.err) return { err: 'the reliability ' + p.err }; if (p.empty) return { err: 'is missing a reliability value' };
+  return { ex: p.r };
+}
+// indentation tree. Group lines: SERIES, PARALLEL, "2 of n" / "k-of-n 2". Leaf lines: "name value".
+function parseTree7(text, mode) {
+  var lines = String(text).split(/\r?\n/), stack = [], roots = [], id = 0, i, nodes = 0;
+  for (i = 0; i < lines.length; i++) {
+    var raw = lines[i].replace(/\t/g, '    ');
+    if (!raw.trim() || /^\s*#/.test(raw)) continue;
+    var ind = /^ */.exec(raw)[0].length, body = raw.trim().replace(/[:]+$/, ''), nd, m;
+    if (/^series$/i.test(body)) nd = { type: 'series', children: [], line: i + 1 };
+    else if (/^parallel$/i.test(body)) nd = { type: 'parallel', children: [], line: i + 1 };
+    else if ((m = /^(?:(\d+)\s*[- ]?\s*(?:out\s*[- ]?\s*)?of\s*[- ]?\s*n|k\s*-?\s*of\s*-?\s*n\s+(\d+))$/i.exec(body))) { var kk = Number(m[1] || m[2]); if (!(kk >= 1)) return { err: 'Line ' + (i + 1) + ': k must be at least 1' }; nd = { type: 'kofn', k: kk, children: [], line: i + 1 }; }
+    else {
+      var mm = /^(.*?)[\s,]+(\S+)$/.exec(body);
+      if (!mm || !mm[1].trim()) return { err: 'Line ' + (i + 1) + ': write a component name and then its value, for example  Controller 0.98  or  Lamp fit=200' };
+      var lv = parseLeafVal(mm[2], mode); if (lv.err) return { err: 'Line ' + (i + 1) + ': ' + lv.err };
+      nd = { type: 'leaf', name: mm[1].trim(), line: i + 1, ex: lv.ex || null, lam: lv.lam != null ? lv.lam : null, rf: lv.ex ? num(lv.ex) : null, ff: lv.ex ? num(sub(ONE, lv.ex)) : null };
+    }
+    while (stack.length && stack[stack.length - 1].ind >= ind) stack.pop();
+    if (stack.length) { var par = stack[stack.length - 1].node; if (par.type === 'leaf') return { err: 'Line ' + (i + 1) + ': a component cannot contain other items; use SERIES, PARALLEL or k-of-n for a group' }; par.children.push(nd); }
+    else roots.push(nd);
+    if (stack.length >= 8) return { err: 'Line ' + (i + 1) + ': groups can be nested at most 8 levels' };
+    nd.id = id++; if (++nodes > 250) return { err: 'The diagram has more than 250 items' };
+    stack.push({ ind: ind, node: nd });
+  }
+  if (!roots.length) return { empty: true };
+  var root = roots.length === 1 ? roots[0] : { type: 'series', children: roots, id: id++, line: 0, implicit: true };
+  var err = null;
+  (function chk(nd) { if (nd.type === 'leaf') return; if (!nd.children.length && !err) err = 'Line ' + nd.line + ': a ' + nd.type.toUpperCase() + ' group needs at least one item inside it (indent the items below it)'; if (nd.type === 'kofn' && nd.k > nd.children.length && !err) err = 'Line ' + nd.line + ': k = ' + nd.k + ' is larger than the number of items in the group (' + nd.children.length + ')'; nd.children.forEach(chk); })(root);
+  if (err) return { err: err };
+  var lv = leavesOf(root); if (lv.length > 120) return { err: 'The diagram has ' + lv.length + ' components; the limit is 120' };
+  lv.forEach(function (l, k) { l.idx = k; });
+  return { root: root, leaves: lv };
+}
+function analyzeTree(root, leaves, tHours) {
+  var base = evalF(root, null, tHours), exact = evalR(root), steps = [], checks = [], t = tHours;
+  var hasLam = leaves.some(function (l) { return l.lam != null; });
+  var imp = leaves.map(function (l) {
+    var up = evalF(root, (function () { var o = {}; o[l.id] = { R: 1, F: 0 }; return o; })(), t), dn = evalF(root, (function () { var o = {}; o[l.id] = { R: 0, F: 1 }; return o; })(), t), v = leafVal(l, t);
+    return { name: l.name, R: v.R, F: v.F, birnbaum: up.R - dn.R, improve: up.R - base.R, raw: base.F > 0 ? dn.F / base.F : null, rrw: up.F > 0 ? base.F / up.F : Infinity, Rup: up.R, Rdn: dn.R, idx: l.idx };
+  });
+  imp.sort(function (a, b) { return b.birnbaum - a.birnbaum; });
+  var depth = 0; (function d(n, k) { depth = Math.max(depth, k); if (n.children) n.children.forEach(function (c) { d(c, k + 1); }); })(root, 0);
+  steps.push('Structure: ' + leaves.length + ' components in ' + (root.type === 'leaf' ? 'a single block' : 'a ' + (root.implicit ? 'SERIES (items listed at the top level)' : root.type === 'kofn' ? root.k + '-out-of-' + root.children.length : root.type.toUpperCase()) + ' system') + ', nested ' + depth + ' level' + (depth === 1 ? '' : 's') + ' deep. Components are assumed to fail independently.');
+  if (hasLam) steps.push('Components given by failure rate use R(t) = e^(−λt) at the mission time t = ' + fmt(t) + ' hours.');
+  function describe(nd, pad) {
+    if (nd.type === 'leaf') return null;
+    var v = evalF(nd, null, t), ex = evalR(nd);
+    var lbl = nd.type === 'series' ? 'SERIES: R = ΠRᵢ' : nd.type === 'parallel' ? 'PARALLEL: R = 1 − Π(1 − Rᵢ)' : nd.k + '-OF-' + nd.children.length + ': R = P(at least ' + nd.k + ' work)';
+    return pad + lbl + ' of ' + nd.children.map(function (c) { var cv = evalF(c, null, t); return (c.type === 'leaf' ? c.name : c.type.toUpperCase()) + ' (' + fmt(cv.R) + ')'; }).join(', ') + ' = ' + fmt(v.R);
+  }
+  (function walk(nd) { if (nd.type === 'leaf') return; nd.children.forEach(walk); steps.push(describe(nd, '')); })(root);
+  steps.push('System reliability = ' + fmt(base.R) + ';  system failure probability = ' + fmt(base.F) + (exact ? '  (exact: ' + (frac(exact) || fmt(num(exact))) + ')' : ''));
+  var topImp = imp[0]; if (topImp) steps.push('Most important component (largest Birnbaum importance ' + fmt(topImp.birnbaum) + '): ' + topImp.name + '. Improving it has the largest effect on system reliability.');
+  var tol = function (a, b) { return Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(b)); };
+  checks.push({ ok: base.R >= 0 && base.R <= 1 && base.F >= 0 && base.F <= 1, t: 'Reliability and failure probability lie between 0 and 1' });
+  checks.push({ ok: tol(base.R + base.F, 1), t: 'R + F = 1' });
+  if (exact) checks.push({ ok: Math.abs(num(exact) - base.R) <= 1e-12, t: 'The exact fraction and the floating-point result agree' });
+  if (leaves.length <= 16) { var bf = bruteForce(root, t); checks.push({ ok: Math.abs(bf - base.R) <= 1e-10, t: 'Brute force over all ' + (1 << leaves.length).toLocaleString('en-US') + ' working/failed combinations gives the same reliability' }); }
+  else checks.push({ ok: true, t: 'Brute-force check skipped (more than 16 components); the structure is evaluated by exact recursion' });
+  checks.push({ ok: imp.every(function (x) { return x.Rdn <= base.R + 1e-12 && base.R <= x.Rup + 1e-12; }), t: 'For every component: system reliability with it failed ≤ actual ≤ with it perfect' });
+  return { ok: true, R: base.R, F: base.F, exact: exact, imp: imp, steps: steps, checks: checks, hasLam: hasLam };
+}
+function timeCurve(root, leaves) {
+  var hasLam = leaves.some(function (l) { return l.lam != null; });
+  if (!hasLam) return null;
+  var R = function (t) { return evalF(root, null, t).R; }, R0 = R(0), Tm = 1, i;
+  var allLam = leaves.every(function (l) { return l.lam != null; }), floor = R(1e300 > 1e18 ? 1e18 : 1e18);
+  for (i = 0; i < 80 && R(Tm) > 0.001 && R(Tm) - floor > 1e-9; i++) Tm *= 2;
+  // refine so the plot ends where reliability is about 1%
+  var lo = Tm / 2, hi = Tm; for (i = 0; i < 40; i++) { var mid = (lo + hi) / 2; if (R(mid) > 0.01) lo = mid; else hi = mid; }
+  Tm = hi;
+  var pts = [], N = 160; for (i = 0; i <= N; i++) { var t = Tm * i / N; pts.push([t, R(t)]); }
+  var mttf = null;
+  if (allLam) {
+    var T1 = Tm; for (i = 0; i < 80 && R(T1) > 1e-10; i++) T1 *= 2;
+    var n1 = 8000, h = T1 / n1, s = R(0) + R(T1), k; for (k = 1; k < n1; k++) s += R(k * h) * (k % 2 ? 4 : 2);
+    mttf = s * h / 3;
+  }
+  return { pts: pts, Tmax: Tm, mttf: mttf, allLam: allLam };
+}
+
+// ---- simple list (series / parallel / k-of-n)
+function listSystem(structure, k, comps) {
+  var n = comps.length;
+  if (n < 1) return bad('Enter at least one component');
+  if (n > 120) return bad('At most 120 components');
+  if (structure === 'kofn' && !(k >= 1 && k <= n)) return bad('k must be between 1 and the number of components (' + n + ')');
+  var leaves = comps.map(function (c, i) { return { type: 'leaf', id: i, idx: i, name: c.name, ex: c.R, rf: num(c.R), ff: num(sub(ONE, c.R)), lam: null }; });
+  var root = { type: structure === 'kofn' ? 'kofn' : structure, k: k, children: leaves, id: n };
+  var a = analyzeTree(root, leaves, 0), alt = {};
+  ['series', 'parallel'].forEach(function (s) { var r = { type: s, children: leaves, id: n }; alt[s] = { v: evalF(r, null, 0), ex: evalR(r) }; });
+  if (n >= 2) { var kk = structure === 'kofn' ? k : Math.max(1, Math.ceil(n / 2)); alt.kofn = { v: evalF({ type: 'kofn', k: kk, children: leaves, id: n }, null, 0), ex: evalR({ type: 'kofn', k: kk, children: leaves, id: n }), k: kk }; }
+  var steps = [], t = a.steps.slice(1);
+  var Rs = comps.map(function (c) { return c.R; });
+  if (structure === 'series') steps.push('Series: the system works only if every component works. R = R₁ × R₂ × … = ' + (n <= 8 ? comps.map(function (c) { return d(c.R); }).join(' × ') + ' = ' : '') + fmt(a.R) + (a.exact ? ' = ' + (frac(a.exact) || '') : ''));
+  else if (structure === 'parallel') steps.push('Parallel: the system works if at least one component works. R = 1 − Π(1 − Rᵢ) = 1 − ' + (n <= 8 ? comps.map(function (c) { return '(' + d(sub(ONE, c.R)) + ')'; }).join(' × ') : 'Π(1 − Rᵢ)') + ' = ' + fmt(a.R) + (a.exact ? ' = ' + (frac(a.exact) || '') : ''));
+  else steps.push(k + '-out-of-' + n + ': the system works if at least ' + k + ' of the ' + n + ' components work. R = Σ P(exactly j work) for j = ' + k + ' … ' + n + ' = ' + fmt(a.R) + (a.exact ? ' = ' + (frac(a.exact) || '') : ''));
+  steps.push('System failure probability F = 1 − R = ' + fmt(a.F) + ' (computed directly, not by subtraction, so very small values stay accurate)');
+  var checks = a.checks.slice();
+  var mn = Math.min.apply(null, a.imp.map(function (x) { return x.R; })), mx = Math.max.apply(null, a.imp.map(function (x) { return x.R; }));
+  if (structure === 'series') checks.push({ ok: a.R <= mn + 1e-15, t: 'A series system is never more reliable than its weakest component' });
+  if (structure === 'parallel') checks.push({ ok: a.R >= mx - 1e-15, t: 'A parallel system is never less reliable than its best component' });
+  return { ok: true, a: a, alt: alt, steps: steps, checks: checks, n: n, leaves: leaves };
+}
+// ---- common-cause (beta-factor) model for 1-out-of-n active redundancy
+function commonCause(n, F, beta) {
+  if (!(n >= 2 && n <= 50)) return bad('The number of redundant components must be from 2 to 50');
+  var one = ONE, ind = ratPow(F, n), cc = mul(beta, F), indep = ratPow(mul(sub(one, beta), F), n);
+  var Fsys = sub(one, mul(sub(one, cc), sub(one, indep)));
+  var steps = [], checks = [], ratio = isZero(ind) ? null : div(Fsys, ind);
+  steps.push('Each component fails with probability F = ' + d(F) + '. With the beta-factor model a fraction β = ' + d(beta) + ' of that failure probability is a common-cause event that fails all ' + n + ' components together; the rest, (1 − β)F = ' + d(mul(sub(one, beta), F)) + ', is independent.');
+  steps.push('Independence assumption (β = 0): all ' + n + ' fail only if each fails separately, F_sys = F^n = ' + d(F) + '^' + n + ' = ' + fmt(num(ind)));
+  steps.push('Common-cause part: βF = ' + d(cc) + ';  independent part: ((1 − β)F)^n = ' + fmt(num(indep)));
+  steps.push('With common cause, the system fails if the common-cause event occurs OR all independent failures occur: F_sys = 1 − (1 − βF)(1 − ((1 − β)F)^n) = ' + fmt(num(Fsys)) + (frac(Fsys) ? ' = ' + frac(Fsys) : ''));
+  steps.push('System reliability R_sys = ' + fmt(num(sub(one, Fsys))) + (ratio ? (cmp(Fsys, ind) >= 0 ? ';  the independence assumption understates the system failure probability by a factor of ' + fmt(num(ratio)) : ';  for this large F the comparison reverses (the independent part is reduced to (1 − β)F), so the independence value is not a safe bound here') : ''));
+  checks.push({ ok: cmp(Fsys, cc) >= 0 && cmp(Fsys, indep) >= 0, t: 'The system fails at least as often as the common-cause event alone (βF) and as the independent part alone' });
+  checks.push({ ok: cmp(Fsys, F) <= 0, t: 'The redundant system is never worse than a single component: F_sys ≤ F' });
+  checks.push({ ok: isZero(beta) ? eq(Fsys, ind) : true, t: 'With β = 0 the result equals the independent-failure value F^n' });
+  checks.push({ ok: eq(beta, ONE) ? eq(Fsys, F) : true, t: 'With β = 1 redundancy gives no benefit: F_sys = F' });
+  var sens = [ZERO, R(1, 100), R(1, 50), R(1, 20), R(1, 10), R(1, 5), ONE].map(function (b) { var c2 = mul(b, F), i2 = ratPow(mul(sub(one, b), F), n); return { b: b, F: sub(one, mul(sub(one, c2), sub(one, i2))) }; });
+  return { ok: true, Fsys: Fsys, Rsys: sub(one, Fsys), ind: ind, ratio: ratio, sens: sens, steps: steps, checks: checks };
+}
+// ---- standby (cold, imperfect switch)
+function standby(n, lam, tH, rsw) {
+  if (!(n >= 1 && n <= 20)) return bad('The number of units must be from 1 to 20');
+  var x = lam * tH, steps = [], checks = [], j, term = 1, S = 0, fj = 1;
+  var rs = num(rsw), pw = 1, sum = 0, e = Math.exp(-x), pj = 1;
+  for (j = 0; j < n; j++) { if (j > 0) { pj *= x / j; pw *= rs; } sum += pw * pj; }
+  var R_ = e * sum, Fs = 1 - R_, single = Math.exp(-x), active = -Math.expm1(n * Math.log(-Math.expm1(-x)));
+  var Fstb = 0; // direct failure: 1 - R, computed as stable sum when x small
+  var mttf = 0, pw2 = 1; for (j = 0; j < n; j++) { mttf += pw2; pw2 *= rs; } mttf = mttf / lam;
+  if (x < 1e-3) { // stable complement via series 1 - e^{-x} * sum  (use expm1 on the dominant term)
+    var Fd = 1 - R_; Fstb = Fd;
+  }
+  steps.push('Cold standby with ' + n + ' identical units: one unit runs; a dormant unit takes over when it fails and does not age while waiting. Failure rate λ = ' + fmt(lam) + ' per hour, mission time t = ' + fmt(tH) + ' hours, so λt = ' + fmt(x));
+  steps.push('R(t) = e^(−λt) × Σ (Rsw)^j (λt)^j ÷ j!, j = 0 … ' + (n - 1) + ' = ' + fmt(R_) + ' (switch reliability Rsw = ' + d(rsw) + ')');
+  steps.push('Compare: one unit alone R = e^(−λt) = ' + fmt(single) + ';  ' + n + ' units in ACTIVE parallel R = 1 − (1 − e^(−λt))^' + n + ' = ' + fmt(1 - active));
+  steps.push('Mean time to failure = (1 ÷ λ) Σ (Rsw)^j = ' + fmt(mttf) + ' hours' + (cmp(rsw, ONE) === 0 ? ' = n ÷ λ' : ''));
+  checks.push({ ok: R_ >= single - 1e-15, t: 'Standby is never less reliable than a single unit' });
+  checks.push({ ok: R_ >= 0 && R_ <= 1 + 1e-15, t: 'Reliability lies between 0 and 1' });
+  if (cmp(rsw, ONE) === 0) { var g = gammaPQ(n, x); checks.push({ ok: Math.abs(g.up - R_) <= 1e-9 * Math.max(R_, 1e-300) || Math.abs(g.up - R_) < 1e-14, t: 'With a perfect switch, R equals the Erlang survival function (an independent calculation)' }); }
+  var sf = function (t) { var xx = lam * t, s_ = 0, p_ = 1, w = 1, jj; for (jj = 0; jj < n; jj++) { if (jj > 0) { p_ *= xx / jj; w *= rs; } s_ += w * p_; } return Math.exp(-xx) * s_; };
+  var T = 40 / lam, N = 6000, h = T / N, ii, ss = sf(0) + sf(T); for (ii = 1; ii < N; ii++) ss += sf(ii * h) * (ii % 2 ? 4 : 2);
+  checks.push({ ok: Math.abs(ss * h / 3 - mttf) <= 1e-6 * mttf, t: 'Numerical integration of R(t) reproduces the MTTF formula' });
+  var curve = [], Tm = Math.max(tH * 2, mttf * 1.6), k; for (k = 0; k <= 120; k++) { var t = Tm * k / 120; curve.push([t, sf(t), Math.exp(-lam * t), 1 - Math.pow(-Math.expm1(-lam * t), n)]); }
+  return { ok: true, R: R_, F: Fs, single: single, active: 1 - active, mttf: mttf, curve: curve, Tm: Tm, steps: steps, checks: checks };
+}
+// ---- component calculations
+function compRate(lam, t, target) {
+  var x = lam * t, steps = [], checks = [], R_ = Math.exp(-x), F = -Math.expm1(-x), mttf = 1 / lam;
+  var res = { ok: true, lam: lam, t: t, R: R_, F: F, mttf: mttf, t50: Math.LN2 / lam, b10: -Math.log(0.9) / lam, x: x };
+  if (target != null) { if (!(target > 0 && target < 1)) return bad('The target reliability must be between 0 and 1'); res.tTarget = -Math.log(target) / lam; res.target = target; }
+  steps.push('Constant failure rate (exponential model): λ = ' + fmt(lam) + ' per hour, so MTTF = 1 ÷ λ = ' + fmt(mttf) + ' hours');
+  steps.push('Mission time t = ' + fmt(t) + ' hours, so λt = ' + fmt(x));
+  steps.push('Reliability R(t) = e^(−λt) = e^(−' + fmt(x) + ') = ' + fmt(R_));
+  steps.push('Failure probability F(t) = 1 − e^(−λt) = −expm1(−λt) = ' + fmt(F) + ' (computed directly so small values keep their precision)');
+  steps.push('Median life = ln 2 ÷ λ = ' + fmt(res.t50) + ' hours;  B10 life (10% have failed) = −ln(0.9) ÷ λ = ' + fmt(res.b10) + ' hours');
+  steps.push('Only ' + fmt(Math.exp(-1) * 100) + '% of units survive to the MTTF: R(MTTF) = e^(−1). A long MTTF does not mean most units last that long.');
+  if (res.tTarget != null) steps.push('Time for reliability to fall to ' + fmt(target) + ': t = −ln(R) ÷ λ = ' + fmt(res.tTarget) + ' hours');
+  checks.push({ ok: Math.abs(R_ + F - 1) <= 1e-14, t: 'R(t) + F(t) = 1' });
+  checks.push({ ok: Math.abs(R_ - Math.exp(-x)) <= 1e-15 && (x === 0 || Math.abs(mttf * lam - 1) <= 1e-12), t: 'MTTF × λ = 1' });
+  checks.push({ ok: Math.abs(Math.exp(-lam * res.t50) - 0.5) <= 1e-12 && Math.abs(Math.exp(-lam * res.b10) - 0.9) <= 1e-12, t: 'Reliability is 50% at the median life and 90% at the B10 life' });
+  var s = 0, N = 4000, T = mttf * 40, h = T / N, i; s = 1 + Math.exp(-lam * T); for (i = 1; i < N; i++) s += Math.exp(-lam * i * h) * (i % 2 ? 4 : 2);
+  checks.push({ ok: Math.abs(s * h / 3 - mttf) <= 1e-6 * mttf, t: 'Numerical integration of R(t) over time reproduces the MTTF' });
+  res.steps = steps; res.checks = checks; return res;
+}
+function betaLower(p, a, b) { // x with I_x(a, b) = p, 0 < p <= 0.5
+  var lo = 0, hi = 1, i, x;
+  for (i = 0; i < 500; i++) { x = (lo + hi) / 2; if (betaPQ(x, 1 - x, a, b).lo < p) lo = x; else hi = x; if (hi - lo <= 1e-17 * hi) break; }
+  return (lo + hi) / 2;
+}
+function betaQ(p, pc, a, b) { // returns {x, xc}
+  if (p <= 0.5) { var x = betaLower(p, a, b); return { x: x, xc: 1 - x }; }
+  var xc = betaLower(pc, b, a); return { x: 1 - xc, xc: xc };
+}
+function binomCdfDirect(n, p, f) { return sumRange(n, p, 1 - p, 0, f); }
+function testData(n, f, conf, side) {
+  if (!(n >= 1 && n <= 100000000)) return bad('The number of tests n must be from 1 to 100,000,000');
+  if (!(f >= 0 && f <= n)) return bad('The number of failures cannot exceed the number of tests');
+  if (!(conf > 0 && conf < 1)) return bad('The confidence level must be between 0 and 100% (not including either end)');
+  var alpha = 1 - conf, a2 = side === 'two' ? alpha / 2 : alpha, steps = [], checks = [], pL, pU, RU, RL;
+  var ph = R(f, n);
+  if (f === 0) { pL = 0; RU = 1; } else { var q = betaQ(a2, 1 - a2, f, n - f + 1); pL = q.x; RU = q.xc; }
+  if (f === n) { pU = 1; RL = 0; } else { var q2 = side === 'two' ? betaQ(1 - a2, a2, f + 1, n - f) : betaQ(conf, alpha, f + 1, n - f); pU = q2.x; RL = q2.xc; }
+  steps.push('Observed: ' + f + ' failure' + (f === 1 ? '' : 's') + ' in ' + n + ' tests, so the estimated failure probability is p̂ = ' + f + '/' + n + ' = ' + fmt(num(ph)) + ' and the estimated reliability is ' + fmt(num(sub(ONE, ph))));
+  steps.push('Exact (Clopper–Pearson) limits use the beta distribution and do not rely on a normal approximation, so they stay valid for small n and for zero failures');
+  steps.push(side === 'two' ? 'Two-sided ' + fmt(conf * 100) + '% interval for the failure probability: [' + fmt(pL) + ', ' + fmt(pU) + ']' : 'One-sided ' + fmt(conf * 100) + '% upper limit for the failure probability: ' + fmt(pU));
+  steps.push('Corresponding reliability: ' + (side === 'two' ? '[' + fmt(RL) + ', ' + fmt(RU) + ']' : 'at least ' + fmt(RL) + ' with ' + fmt(conf * 100) + '% confidence'));
+  if (f === 0) steps.push('With no failures, the one-sided upper limit is 1 − α^(1/n) = ' + fmt(1 - Math.pow(alpha, 1 / n)) + (n >= 30 ? ';  the “rule of three” approximation 3 ÷ n = ' + fmt(3 / n) + ' is close for 95% confidence' : ''));
+  if (f > 0 && n <= 5000000) checks.push({ ok: Math.abs(1 - binomCdfDirect(n, pL, f - 1) - a2) <= 1e-7 * Math.max(a2, 1e-12) || Math.abs(1 - binomCdfDirect(n, pL, f - 1) - a2) < 1e-10, t: 'At the lower limit, P(X ≥ ' + f + ') equals ' + fmt(a2) + ' (checked with a direct binomial sum)' });
+  if (f < n && n <= 5000000) checks.push({ ok: Math.abs(binomCdfDirect(n, pU, f) - a2) <= 1e-7 * Math.max(a2, 1e-12) || Math.abs(binomCdfDirect(n, pU, f) - a2) < 1e-10, t: 'At the upper limit, P(X ≤ ' + f + ') equals ' + fmt(a2) + ' (checked with a direct binomial sum)' });
+  checks.push({ ok: pL <= num(ph) + 1e-15 && num(ph) <= pU + 1e-15, t: 'The point estimate lies inside its confidence limits' });
+  return { ok: true, ph: ph, pL: pL, pU: pU, RL: RL, RU: RU, alpha: alpha, steps: steps, checks: checks, side: side };
+}
+function poisCdfDirect(f, mu) { var k, s = 0, lm = Math.log(mu); for (k = 0; k <= f; k++) s += Math.exp(-mu + k * lm - lgamma(k + 1)); return s; }
+function fieldData(f, T, conf, side, mt) {
+  if (!(T > 0)) return bad('The total operating time must be greater than 0');
+  if (!(f >= 0 && f <= 10000000)) return bad('The number of failures must be from 0 to 10,000,000');
+  if (!(conf > 0 && conf < 1)) return bad('The confidence level must be between 0 and 100% (not including either end)');
+  var alpha = 1 - conf, a2 = side === 'two' ? alpha / 2 : alpha, steps = [], checks = [], lam = f / T, lamL = 0, lamU, muL = 0, muU;
+  if (f > 0) { var Dl = mkChi(2 * f); muL = Dl.quantileLower(a2, 1 - a2) / 2; }
+  var Du = mkChi(2 * f + 2); muU = side === 'two' ? Du.quantileLower(1 - a2, a2) / 2 : Du.quantileLower(conf, alpha) / 2;
+  lamL = muL / T; lamU = muU / T;
+  steps.push('Observed: ' + f + ' failure' + (f === 1 ? '' : 's') + ' over ' + fmt(T) + ' operating hours, so the estimated failure rate is λ̂ = f ÷ T = ' + fmt(lam) + ' per hour' + (f > 0 ? ' and MTBF = T ÷ f = ' + fmt(T / f) + ' hours' : ' (no failures yet, so the MTBF cannot be estimated, only bounded)'));
+  steps.push('Exact limits for a constant failure rate use the chi-square distribution: λ_lower = χ²(α/2; 2f) ÷ 2T and λ_upper = χ²(1 − α/2; 2f + 2) ÷ 2T' + (side === 'upper' ? ' (here one-sided: the upper limit uses the full α)' : ''));
+  steps.push(side === 'two' ? 'Two-sided ' + fmt(conf * 100) + '% interval for λ: [' + fmt(lamL) + ', ' + fmt(lamU) + '] per hour' : 'One-sided ' + fmt(conf * 100) + '% upper limit for λ: ' + fmt(lamU) + ' per hour');
+  steps.push('MTBF ' + (side === 'two' ? 'interval: [' + (lamU > 0 ? fmt(1 / lamU) : '—') + ', ' + (lamL > 0 ? fmt(1 / lamL) : '∞') + '] hours' : 'lower limit: ' + fmt(1 / lamU) + ' hours'));
+  var out = { ok: true, f: f, T: T, lam: lam, lamL: lamL, lamU: lamU, mtbf: f > 0 ? T / f : null, steps: steps, checks: checks, side: side, alpha: alpha };
+  if (mt != null) { out.mt = mt; out.Rpoint = Math.exp(-lam * mt); out.Rcons = Math.exp(-lamU * mt); steps.push('Over a ' + fmt(mt) + ' hour mission: R = ' + fmt(out.Rpoint) + ' using λ̂, and at least ' + fmt(out.Rcons) + ' using the upper limit on λ (the conservative value)'); }
+  if (f <= 200000) { checks.push({ ok: Math.abs(poisCdfDirect(f, muU) - a2) <= 1e-6 * a2, t: 'At the upper limit, P(N ≤ ' + f + ') equals ' + fmt(a2) + ' (checked with a direct Poisson sum)' }); if (f > 0) checks.push({ ok: Math.abs(1 - poisCdfDirect(f - 1, muL) - a2) <= 1e-6 * a2, t: 'At the lower limit, P(N ≥ ' + f + ') equals ' + fmt(a2) + ' (checked with a direct Poisson sum)' }); }
+  checks.push({ ok: lamL <= lam + 1e-18 && lam <= lamU + 1e-18, t: 'The point estimate lies inside its confidence limits' });
+  return out;
+}
+function convRate(v, unit) { return v * RUNIT[unit]; }
+function convTime(v, unit) { return v * TUNIT[unit]; }
+function parseConf(txt) {
+  var t = String(txt).trim().replace(/\s+/g, ''), pctS = false;
+  if (t === '') return { empty: true };
+  if (/%$/.test(t)) { pctS = true; t = t.slice(0, -1); }
+  var r = parsePos(t); if (r.err) return { err: 'is not a number' };
+  var v = r.r; if (pctS || cmp(v, ONE) > 0) v = div(v, R(100));
+  return { r: v, v: num(v) };
+}
+root.ProbRel = { R: R, ZERO: ZERO, ONE: ONE, add: add, sub: sub, mul: mul, div: div, cmp: cmp, eq: eq, num: num, fmt: fmt, pct: pct, frac: frac, decStr: decStr, parseProb: parseProb, parsePos: parsePos, parseConf: parseConf, parseTree7: parseTree7, analyzeTree: analyzeTree, timeCurve: timeCurve, evalF: evalF, evalR: evalR, leavesOf: leavesOf, leafVal: leafVal, listSystem: listSystem, commonCause: commonCause, standby: standby, compRate: compRate, testData: testData, fieldData: fieldData, convRate: convRate, convTime: convTime, TUNIT: TUNIT, RUNIT: RUNIT, betaQ: betaQ, gammaPQ: gammaPQ, binomCdfDirect: binomCdfDirect, poisCdfDirect: poisCdfDirect };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="ui">
+(function () {
+'use strict';
+var P = window.ProbRel, $ = function (id) { return document.getElementById(id); };
+var st = { tab: 'comp', fmt: 'dec' }, last = null;
+var CSSFILE = '.cv-ax{stroke:#44577a;fill:none}.cv-gl{stroke:#cdd9ea;stroke-dasharray:3 3;fill:none}.cv-tx{fill:#44577a;font:11px sans-serif}.cv-l0{fill:none;stroke:#0062DE;stroke-width:2.2}.cv-l1{fill:none;stroke:#FF7A00;stroke-width:2.2}.cv-l2{fill:none;stroke:#1B7F3B;stroke-width:2.2}.cv-l3{fill:none;stroke:#9B6BD6;stroke-width:2.2}.cv-dot{fill:#0A2347}.cv-mk{stroke:#0A2347;stroke-dasharray:4 3;fill:none}.cv-b{fill:#0062DE}.cv-b.sys{fill:#FF7A00}.cv-iv{fill:#0062DE;fill-opacity:.35;stroke:#0062DE;stroke-width:1.5}.bd-blk{fill:#F4F8FE;stroke:#0062DE;stroke-width:1.6}.bd-blk.top{stroke:#FF7A00;stroke-width:2.8}.bd-t{fill:#0A2347;font:600 12px sans-serif}.bd-s{fill:#44577a;font:11px sans-serif}.bd-w{stroke:#0A2347;stroke-width:1.4;fill:none}.bd-lab{fill:#B34A00;font:700 11px sans-serif}';
+var TU = [['hours', 'hours'], ['days', 'days'], ['weeks', 'weeks'], ['months', 'months (730 h)'], ['years', 'years (8,760 h)']];
+var RU = [['perhour', 'per hour'], ['per1000', 'per 1,000 hours'], ['permillion', 'per million hours'], ['fit', 'FIT (per billion hours)'], ['peryear', 'per year (8,760 h)']];
+var EX = {
+  comp: { 'cp-m': 'rate', 'cp-in': 'mttf', 'cp-v': '100000', 'cp-t': '1', 'cp-tu': 'years', 'cp-tg': '0.99', 'cp-p': '0.98', 'cp-pk': 'R', 'cp-pt': '', 'cp-n': '200', 'cp-f': '3', 'cp-ff': '4', 'cp-T': '500000', 'cp-mt': '8760', 'cp-c': '95%', 'cp-s': 'two' },
+  sp: { 'sp-st': 'series', 'sp-vk': 'R', 'sp-list': 'Component 1, 0.98\nComponent 2, 0.95' },
+  bd: { 'bd-text': 'SERIES\n  Power supply 0.999\n  PARALLEL\n    Controller A 0.95\n    Controller B 0.95\n  Lamp 0.98', 'bd-t': '1', 'bd-tu': 'years' },
+  cc: { 'cc-n': '2', 'cc-m': 'prob', 'cc-f': '0.01', 'cc-b': '0.1' },
+  sb: { 'sb-n': '2', 'sb-s': '0.99', 'sb-l': '0.0001', 'sb-lu': 'perhour', 'sb-t': '5000', 'sb-tu': 'hours' }
+};
+var BDEX = {
+  circuit: { text: 'SERIES\n  CCR 0.995\n  Series circuit cable 0.998\n  Isolating transformer 0.999\n  Lamp 0.99', t: '1', u: 'years' },
+  dual: { text: 'SERIES\n  PARALLEL\n    CCR A 0.995\n    CCR B 0.995\n  Changeover switch 0.999\n  Series circuit cable 0.998', t: '1', u: 'years' },
+  control: { text: 'SERIES\n  Power supply 0.999\n  PARALLEL\n    Controller A 0.98\n    Controller B 0.98\n  2 of n\n    Sensor 1 0.97\n    Sensor 2 0.97\n    Sensor 3 0.97', t: '1', u: 'years' },
+  led: { text: 'SERIES\n  LED module fit=200\n  Driver fit=500\n  Connector fit=50\n  Surge protector fit=100', t: '1', u: 'years' }
+};
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function setErr(id, m) { var e = $(id + '-e'), f = $(id); if (e) e.textContent = m || ''; if (f) f.classList.toggle('bad', !!m); }
+function rdP(id, label) { var r = P.parseProb($(id).value, st.fmt); if (r.err) { setErr(id, label + ' ' + r.err); return { err: true }; } setErr(id, ''); return r; }
+function rdR(id, label) { var r = P.parsePos($(id).value); if (r.err) { setErr(id, label + ' ' + r.err); return { err: true }; } setErr(id, ''); return r; }
+function rdI(id, label, min, max) { var t = $(id).value.trim(); setErr(id, ''); if (t === '') return { empty: true }; if (!/^\d+$/.test(t)) { setErr(id, label + ' must be a whole number'); return { err: true }; } var v = Number(t); if (v < min || v > max) { setErr(id, label + ' must be from ' + min.toLocaleString('en-US') + ' to ' + max.toLocaleString('en-US')); return { err: true }; } return { v: v }; }
+function rdC(id) { var c = P.parseConf($(id).value); if (c.err) { setErr(id, 'Confidence level ' + c.err); return { err: true }; } setErr(id, ''); return c; }
+function msg(t, c) { return '<div class="msg ' + (c || '') + '">' + esc(t) + '</div>'; }
+function f6(x) { return P.fmt(x); }
+function pc(x) { return P.fmt(x * 100) + '%'; }
+function card(l, v, s, key) { return '<div class="card' + (key ? ' key' : '') + '"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div>'; }
+function stepsHtml(a) { return '<div class="sec"><h3>Step-by-step solution</h3><ol class="steps">' + a.filter(Boolean).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>'; }
+function checksHtml(a) { return '<div class="sec"><h3>Verification</h3><ul class="chk">' + a.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'no') + '">' + esc(c.t) + '</li>'; }).join('') + '</ul></div>'; }
+function actions(svg) { return '<div class="btns"><button class="btn pri" id="a-copy">Copy results</button><button class="btn" id="a-csv">Download CSV</button>' + (svg ? '<button class="btn" id="a-svg">Download ' + svg + ' (SVG)</button>' : '') + '<button class="btn" id="a-print">Print / save PDF</button></div>'; }
+function show(html, exp) { $('results').innerHTML = html; last = exp || null; bindActions(); }
+function table(rows, head, selIdx) { return '<div class="sc"><table>' + (head ? '<thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (i === selIdx ? ' class="sel"' : '') + '>' + r.map(function (c, j) { return '<td' + (j === 1 ? ' class="n"' : '') + '>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
+function pText(r) { return r.exact ? f6(P.num(r.exact)) : f6(r.v); }
+
+// ---------- charts
+function niceTicks(a, b, n) { var span = b - a || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step; if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2; var t = [], v = Math.ceil(a / step - 1e-9) * step; for (; v <= b + step * 1e-9; v += step) t.push(Math.abs(v) < step * 1e-9 ? 0 : +v.toPrecision(12)); return t; }
+function lineChart(series, o) {
+  var W = 500, H = 240, L = 54, B = 34, T = 12, Rr = 12, x0 = o.x0, x1 = o.x1, y0 = o.y0, y1 = o.y1, X = function (x) { return L + (W - L - Rr) * (x - x0) / (x1 - x0 || 1); }, Y = function (y) { return H - B - (H - B - T) * (y - y0) / (y1 - y0 || 1); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.title) + '">';
+  niceTicks(y0, y1, 5).forEach(function (t) { s += '<line class="cv-gl" x1="' + L + '" y1="' + Y(t).toFixed(1) + '" x2="' + (W - Rr) + '" y2="' + Y(t).toFixed(1) + '"/><text class="cv-tx" x="' + (L - 5) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : P.fmt(t, 3)) + '</text>'; });
+  niceTicks(x0, x1, 7).forEach(function (t) { s += '<text class="cv-tx" x="' + X(t).toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle">' + P.fmt(t, 3) + '</text>'; });
+  if (o.xlab) s += '<text class="cv-tx" x="' + ((L + W - Rr) / 2) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(o.xlab) + '</text>';
+  s += '<line class="cv-ax" x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - Rr) + '" y2="' + (H - B) + '"/><line class="cv-ax" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '"/>';
+  series.forEach(function (se, k) { s += '<polyline class="cv-l' + k + '" points="' + se.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(Math.max(y0, Math.min(y1, p[1]))).toFixed(1); }).join(' ') + '"' + (se.dash ? ' stroke-dasharray="5 4"' : '') + '/>'; });
+  if (o.mark != null && o.mark >= x0 && o.mark <= x1) { s += '<line class="cv-mk" x1="' + X(o.mark).toFixed(1) + '" y1="' + T + '" x2="' + X(o.mark).toFixed(1) + '" y2="' + (H - B) + '"/>'; if (o.markY) o.markY.forEach(function (y) { s += '<circle class="cv-dot" cx="' + X(o.mark).toFixed(1) + '" cy="' + Y(y).toFixed(1) + '" r="4"/>'; }); }
+  return s + '</svg>';
+}
+function legend(items) { return '<div class="leg">' + items.map(function (x, i) { return '<span><i style="background:' + ['var(--cyan)', 'var(--orange)', 'var(--ok)', '#9B6BD6'][i] + '"></i>' + esc(x) + '</span>'; }).join('') + '</div>'; }
+function ivBar(lo, hi, pt, title) {
+  var W = 500, H = 78, L = 14, Rr = 14, max = Math.max(hi, pt) * 1.15 || 1, X = function (x) { return L + (W - L - Rr) * x / max; };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title) + '"><line class="cv-ax" x1="' + L + '" y1="48" x2="' + (W - Rr) + '" y2="48"/>';
+  niceTicks(0, max, 5).forEach(function (t) { s += '<line class="cv-gl" x1="' + X(t).toFixed(1) + '" y1="22" x2="' + X(t).toFixed(1) + '" y2="48"/><text class="cv-tx" x="' + X(t).toFixed(1) + '" y="64" text-anchor="middle">' + P.fmt(t, 3) + '</text>'; });
+  s += '<rect class="cv-iv" x="' + X(lo).toFixed(1) + '" y="26" width="' + Math.max(X(hi) - X(lo), 2).toFixed(1) + '" height="16" rx="3"/><circle class="cv-dot" cx="' + X(pt).toFixed(1) + '" cy="34" r="5"/>';
+  return s + '</svg>';
+}
+function svgFile(svg) { return '<?xml version="1.0" encoding="UTF-8"?>\n' + svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/(<svg [^>]*>)/, '$1<style>' + CSSFILE + '</style><rect width="100%" height="100%" fill="#ffffff"/>'); }
+
+// ---------- block diagram drawing
+function drawDiagram(root, t, imp) {
+  var topIdx = imp && imp.length > 1 && imp[0].birnbaum > 0 ? imp[0].idx : -1;
+  function lay(nd) {
+    if (nd.type === 'leaf') {
+      var v = P.leafVal(nd, t), nm = nd.name.length > 19 ? nd.name.slice(0, 18) + '…' : nd.name;
+      return { w: 148, h: 48, cy: 24, draw: function (x, y) { return '<rect class="bd-blk' + (nd.idx === topIdx ? ' top' : '') + '" x="' + x + '" y="' + y + '" width="148" height="48" rx="8"/><text class="bd-t" x="' + (x + 74) + '" y="' + (y + 20) + '" text-anchor="middle">' + esc(nm) + '</text><text class="bd-s" x="' + (x + 74) + '" y="' + (y + 37) + '" text-anchor="middle">R = ' + P.fmt(v.R, 5) + '</text>'; } };
+    }
+    var L = nd.children.map(lay), n = L.length, i;
+    if (nd.type === 'series') {
+      var gap = 34, up = Math.max.apply(null, L.map(function (b) { return b.cy; })), dn = Math.max.apply(null, L.map(function (b) { return b.h - b.cy; })), w = L.reduce(function (a, b) { return a + b.w; }, 0) + gap * (n - 1);
+      return { w: w, h: up + dn, cy: up, draw: function (x, y) { var s = '', cx = x; L.forEach(function (b, k) { s += b.draw(cx, y + up - b.cy); if (k < n - 1) s += '<line class="bd-w" x1="' + (cx + b.w) + '" y1="' + (y + up) + '" x2="' + (cx + b.w + gap) + '" y2="' + (y + up) + '"/>'; cx += b.w + gap; }); return s; } };
+    }
+    var pad = 26, gv = 12, top = nd.type === 'kofn' ? 16 : 0, wmax = Math.max.apply(null, L.map(function (b) { return b.w; })), w2 = wmax + 2 * pad, ys = [], acc = top;
+    L.forEach(function (b) { ys.push(acc); acc += b.h + gv; });
+    var h2 = acc - gv, firstY = ys[0] + L[0].cy, lastY = ys[n - 1] + L[n - 1].cy, mid = (firstY + lastY) / 2;
+    return { w: w2, h: h2, cy: mid, draw: function (x, y) {
+      var s = '', xl = x + pad / 2, xr = x + w2 - pad / 2;
+      if (nd.type === 'kofn') s += '<text class="bd-lab" x="' + (x + w2 / 2) + '" y="' + (y + 11) + '" text-anchor="middle">' + nd.k + ' of ' + n + '</text>';
+      s += '<line class="bd-w" x1="' + x + '" y1="' + (y + mid) + '" x2="' + xl + '" y2="' + (y + mid) + '"/><line class="bd-w" x1="' + xr + '" y1="' + (y + mid) + '" x2="' + (x + w2) + '" y2="' + (y + mid) + '"/>';
+      s += '<line class="bd-w" x1="' + xl + '" y1="' + (y + firstY) + '" x2="' + xl + '" y2="' + (y + lastY) + '"/><line class="bd-w" x1="' + xr + '" y1="' + (y + firstY) + '" x2="' + xr + '" y2="' + (y + lastY) + '"/>';
+      L.forEach(function (b, k) { var bx = x + pad + (wmax - b.w) / 2, by = y + ys[k], cyy = by + b.cy; s += b.draw(bx, by) + '<line class="bd-w" x1="' + xl + '" y1="' + cyy + '" x2="' + bx + '" y2="' + cyy + '"/><line class="bd-w" x1="' + (bx + b.w) + '" y1="' + cyy + '" x2="' + xr + '" y2="' + cyy + '"/>'; });
+      return s; } };
+  }
+  var b = lay(root), M = 16, tw = 30, W = b.w + 2 * (M + tw), H = b.h + 2 * M;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="min-width:' + Math.min(W, 620) + 'px;width:100%;max-width:' + Math.max(W, 300) + 'px" role="img" aria-label="Reliability block diagram">';
+  s += '<circle class="bd-blk" cx="' + (M + 6) + '" cy="' + (M + b.cy) + '" r="6"/><line class="bd-w" x1="' + (M + 12) + '" y1="' + (M + b.cy) + '" x2="' + (M + tw) + '" y2="' + (M + b.cy) + '"/>';
+  s += b.draw(M + tw, M) + '<line class="bd-w" x1="' + (M + tw + b.w) + '" y1="' + (M + b.cy) + '" x2="' + (W - M - 12) + '" y2="' + (M + b.cy) + '"/><circle class="bd-blk" cx="' + (W - M - 6) + '" cy="' + (M + b.cy) + '" r="6"/>';
+  return s + '</svg>';
+}
+
+// ---------- units
+function fillUnits() {
+  var tu = TU.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
+  ['cp-ptu', 'cp-tu', 'cp-Tu', 'bd-tu', 'cc-tu', 'sb-tu'].forEach(function (id) { $(id).innerHTML = tu; });
+  $('sb-lu').innerHTML = RU.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
+  $('cp-tu').value = 'years'; $('cp-Tu').value = 'hours'; $('bd-tu').value = 'years'; $('cc-tu').value = 'years'; $('sb-tu').value = 'hours'; $('cp-ptu').value = 'years';
+  setCpUnits();
+}
+function setCpUnits() {
+  var m = $('cp-in').value, prev = $('cp-vu').value;
+  if (m === 'mttf') { $('cp-vu').innerHTML = TU.slice(0, 3).concat([TU[4]]).map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join(''); $('cp-vu').value = ['hours', 'days', 'weeks', 'years'].indexOf(prev) >= 0 ? prev : 'hours'; $('cp-vl').textContent = 'MTTF / MTBF'; }
+  else { $('cp-vu').innerHTML = RU.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join(''); $('cp-vu').value = RU.some(function (x) { return x[0] === prev; }) ? prev : 'perhour'; $('cp-vl').textContent = 'Failure rate, λ'; }
+}
+function cpVis() {
+  var m = $('cp-m').value;
+  $('cpb-prob').classList.toggle('hidden', m !== 'prob'); $('cpb-rate').classList.toggle('hidden', m !== 'rate'); $('cpb-test').classList.toggle('hidden', m !== 'test'); $('cpb-field').classList.toggle('hidden', m !== 'field'); $('cpb-conf').classList.toggle('hidden', m !== 'test' && m !== 'field');
+}
+
+// ---------- component tab
+function doComp() {
+  cpVis(); var m = $('cp-m').value;
+  if (m === 'prob') {
+    var p = rdP('cp-p', 'Probability'), pt = $('cp-pt').value.trim() === '' ? { empty: true } : rdR('cp-pt', 'Mission time');
+    if (p.err || pt.err) return show(msg('Fix the highlighted inputs.', 'e'));
+    if (p.empty) return show(msg('Enter a probability to see the result.'));
+    var Rr = $('cp-pk').value === 'R' ? p.r : P.sub(P.ONE, p.r), Ff = P.sub(P.ONE, Rr), steps = [], checks = [], extraCards = '', rows = [], chart = '';
+    steps.push($('cp-pk').value === 'R' ? 'Reliability R = ' + f6(P.num(Rr)) + ';  failure probability F = 1 − R = ' + f6(P.num(Ff)) : 'Failure probability F = ' + f6(P.num(Ff)) + ';  reliability R = 1 − F = ' + f6(P.num(Rr)));
+    rows = [['Reliability R (probability of successful operation)', f6(P.num(Rr)), P.pct(Rr), P.frac(Rr) || '—'], ['Failure probability F', f6(P.num(Ff)), P.pct(Ff), P.frac(Ff) || '—']];
+    checks.push({ ok: P.eq(P.add(Rr, Ff), P.ONE), t: 'R + F = 1' }); checks.push({ ok: P.cmp(Rr, P.ZERO) >= 0 && P.cmp(Rr, P.ONE) <= 0, t: 'Both lie between 0 and 1' });
+    if (!pt.empty) {
+      var tH = P.convTime(pt.v, $('cp-ptu').value), Rn = P.num(Rr);
+      if (Rn <= 0) steps.push('With R = 0 the equivalent constant failure rate is not defined (the component always fails within the mission)');
+      else { var lam = -Math.log(Rn) / tH; steps.push('Equivalent constant failure rate over a ' + f6(tH) + ' hour mission: λ = −ln(R) ÷ t = ' + f6(lam) + ' per hour' + (lam > 0 ? ', MTTF = 1 ÷ λ = ' + f6(1 / lam) + ' hours' : ' (MTTF unlimited)')); extraCards = card('Equivalent λ', f6(lam), 'per hour') + (lam > 0 ? card('Equivalent MTTF', f6(1 / lam), 'hours') : ''); checks.push({ ok: Math.abs(Math.exp(-lam * tH) - Rn) <= 1e-12, t: 'e^(−λt) with this λ reproduces R' });
+        if (lam > 0) { var Tm = 3 / lam, pts = [], k; for (k = 0; k <= 100; k++) pts.push([Tm * k / 100, Math.exp(-lam * Tm * k / 100)]); chart = '<div class="sec"><h3>Reliability over time at this failure rate</h3><div class="viz">' + lineChart([{ pts: pts }], { x0: 0, x1: Tm, y0: 0, y1: 1, title: 'Reliability over time', xlab: 'hours', mark: tH, markY: [Rn] }) + '</div></div>'; } }
+    }
+    show('<h2>Component reliability</h2><div class="cards">' + card('Reliability R', f6(P.num(Rr)), P.pct(Rr), 1) + card('Failure probability F', f6(P.num(Ff)), P.pct(Ff)) + extraCards + '</div>' + table(rows, ['Quantity', 'Value', 'Percent', 'Exact']) + chart + stepsHtml(steps) + checksHtml(checks) + actions(), { title: 'Component reliability (from a probability)', inputs: [['Probability', $('cp-p').value + ' (' + $('cp-pk').selectedOptions[0].text + ')']], rows: rows.map(function (r) { return [r[0], r[1], r[2]]; }) });
+    return;
+  }
+  if (m === 'rate') {
+    var v = rdR('cp-v', $('cp-in').value === 'mttf' ? 'MTTF' : 'Failure rate'), t = rdR('cp-t', 'Mission time'), tg = $('cp-tg').value.trim() === '' ? { empty: true } : rdP('cp-tg', 'Target');
+    if (v.err || t.err || tg.err) return show(msg('Fix the highlighted inputs.', 'e'));
+    if (v.empty || t.empty) return show(msg('Enter the failure rate (or MTTF) and the mission time.'));
+    if (!(v.v > 0)) { setErr('cp-v', 'must be greater than 0'); return show(msg('The value must be greater than 0.', 'e')); }
+    var lamH = $('cp-in').value === 'mttf' ? 1 / P.convTime(v.v, $('cp-vu').value) : P.convRate(v.v, $('cp-vu').value), tH2 = P.convTime(t.v, $('cp-tu').value);
+    var r = P.compRate(lamH, tH2, tg.empty ? null : P.num(tg.r));
+    if (!r.ok) { setErr('cp-tg', r.error); return show(msg(r.error, 'e')); }
+    var rows2 = [['Failure rate λ', f6(r.lam) + ' per hour', f6(r.lam * 1e6) + ' per million hours', f6(r.lam * 1e9) + ' FIT'], ['MTTF = 1 ÷ λ', f6(r.mttf) + ' hours', f6(r.mttf / 24) + ' days', f6(r.mttf / 8760) + ' years'], ['Median life (50% failed)', f6(r.t50) + ' hours', f6(r.t50 / 24) + ' days', f6(r.t50 / 8760) + ' years'], ['B10 life (10% failed)', f6(r.b10) + ' hours', f6(r.b10 / 24) + ' days', f6(r.b10 / 8760) + ' years']];
+    if (r.tTarget != null) rows2.push(['Time until R = ' + f6(r.target), f6(r.tTarget) + ' hours', f6(r.tTarget / 24) + ' days', f6(r.tTarget / 8760) + ' years']);
+    var Tm2 = Math.max(r.mttf * 3, tH2 * 1.2), pts1 = [], pts2 = [], k, ut = TUNIT_(); for (k = 0; k <= 120; k++) { var tt = Tm2 * k / 120; pts1.push([tt / ut, Math.exp(-r.lam * tt)]); pts2.push([tt / ut, -Math.expm1(-r.lam * tt)]); }
+    var chart2 = '<div class="sec"><h3>Reliability and failure probability against time</h3><div class="viz">' + lineChart([{ pts: pts1 }, { pts: pts2 }], { x0: 0, x1: Tm2 / ut, y0: 0, y1: 1, title: 'R(t) and F(t)', xlab: 'time (' + $('cp-tu').value + ')', mark: tH2 / ut, markY: [r.R, r.F] }) + '</div>' + legend(['Reliability R(t)', 'Failure probability F(t)']) + '</div>';
+    show('<h2>Reliability over the mission</h2><div class="cards">' + card('Reliability R(t)', f6(r.R), pc(r.R) + ' survive the ' + f6(tH2) + ' h mission', 1) + card('Failure probability F(t)', f6(r.F), pc(r.F)) + card('MTTF', f6(r.mttf), 'hours') + card('Failure rate λ', f6(r.lam), 'per hour') + '</div>' + table(rows2, ['Quantity', 'Hours / per hour', 'Alternative', 'Alternative']) + chart2 + stepsHtml(r.steps) + checksHtml(r.checks) + actions('chart'),
+      { title: 'Component reliability (exponential model)', inputs: [['λ per hour', f6(r.lam)], ['Mission time hours', f6(tH2)]], rows: [['Reliability R(t)', f6(r.R), pc(r.R)], ['Failure probability F(t)', f6(r.F), pc(r.F)], ['MTTF hours', f6(r.mttf), ''], ['Median life hours', f6(r.t50), ''], ['B10 life hours', f6(r.b10), '']].concat(r.tTarget != null ? [['Time to target reliability hours', f6(r.tTarget), '']] : []), svg: chart2.match(/<svg[\s\S]*?<\/svg>/)[0] });
+    return;
+  }
+  var cf = rdC('cp-c'), side = $('cp-s').value;
+  if (m === 'test') {
+    var n = rdI('cp-n', 'n', 1, 100000000), f = rdI('cp-f', 'f', 0, 100000000);
+    if (n.err || f.err || cf.err) return show(msg('Fix the highlighted inputs.', 'e'));
+    if (n.empty || f.empty || cf.empty) return show(msg('Enter the number tested, the failures and the confidence level.'));
+    var r2 = P.testData(n.v, f.v, cf.v, side); if (!r2.ok) { setErr(/confidence/i.test(r2.error) ? 'cp-c' : 'cp-f', r2.error); return show(msg(r2.error, 'e')); }
+    var ph = P.num(r2.ph), two = side === 'two';
+    var rows3 = [['Estimated failure probability p̂ = f ÷ n', f6(ph), pc(ph)], ['Estimated reliability 1 − p̂', f6(1 - ph), pc(1 - ph)], [two ? 'Failure probability, lower limit' : 'Failure probability, lower limit', f6(r2.pL), two ? pc(r2.pL) : 'not used (one-sided)'], ['Failure probability, upper limit', f6(r2.pU), pc(r2.pU)], ['Reliability, lower limit (1 − upper)', f6(r2.RL), pc(r2.RL)], ['Reliability, upper limit (1 − lower)', f6(r2.RU), two ? pc(r2.RU) : 'not used (one-sided)']];
+    show('<h2>Test data</h2><div class="cards">' + card('Failure probability', f6(ph), f.v + ' of ' + n.v + ' tests', 1) + card(two ? pc(cf.v) + ' interval' : pc(cf.v) + ' upper limit', two ? '[' + f6(r2.pL) + ', ' + f6(r2.pU) + ']' : '≤ ' + f6(r2.pU), 'failure probability') + card('Reliability', two ? '[' + f6(r2.RL) + ', ' + f6(r2.RU) + ']' : '≥ ' + f6(r2.RL), 'with ' + pc(cf.v) + ' confidence') + '</div>' + table(rows3, ['Quantity', 'Value', 'Percent']) + '<div class="sec"><h3>Failure probability: estimate and confidence interval</h3><div class="viz">' + ivBar(two ? r2.pL : 0, r2.pU, ph, 'Confidence interval for the failure probability') + '</div></div>' + stepsHtml(r2.steps) + checksHtml(r2.checks) + actions(),
+      { title: 'Pass/fail test data (Clopper–Pearson)', inputs: [['Tests', $('cp-n').value], ['Failures', $('cp-f').value], ['Confidence', $('cp-c').value], ['Limits', $('cp-s').selectedOptions[0].text]], rows: rows3 });
+    return;
+  }
+  var ff = rdI('cp-ff', 'f', 0, 10000000), T = rdR('cp-T', 'Operating time'), mt = $('cp-mt').value.trim() === '' ? { empty: true } : rdR('cp-mt', 'Mission time');
+  if (ff.err || T.err || cf.err || mt.err) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (ff.empty || T.empty || cf.empty) return show(msg('Enter the failures, the operating time and the confidence level.'));
+  var u = $('cp-Tu').value, Th = P.convTime(T.v, u), mth = mt.empty ? null : P.convTime(mt.v, u);
+  var r3 = P.fieldData(ff.v, Th, cf.v, side, mth); if (!r3.ok) { setErr(/confidence/i.test(r3.error) ? 'cp-c' : /failures/i.test(r3.error) ? 'cp-ff' : 'cp-T', r3.error); return show(msg(r3.error, 'e')); }
+  var two2 = side === 'two', rows4 = [['Estimated failure rate λ̂ = f ÷ T', f6(r3.lam) + ' per hour', f6(r3.lam * 1e9) + ' FIT'], ['λ upper limit', f6(r3.lamU) + ' per hour', f6(r3.lamU * 1e9) + ' FIT']];
+  if (two2) rows4.splice(1, 0, ['λ lower limit', f6(r3.lamL) + ' per hour', f6(r3.lamL * 1e9) + ' FIT']);
+  if (r3.mtbf) rows4.push(['MTBF = T ÷ f', f6(r3.mtbf) + ' hours', f6(r3.mtbf / 8760) + ' years']);
+  rows4.push(['MTBF lower limit (1 ÷ λ upper)', f6(1 / r3.lamU) + ' hours', f6(1 / r3.lamU / 8760) + ' years']);
+  if (mth != null) { rows4.push(['Mission reliability, point estimate', f6(r3.Rpoint), pc(r3.Rpoint)]); rows4.push(['Mission reliability, conservative (using λ upper)', f6(r3.Rcons), pc(r3.Rcons)]); }
+  show('<h2>Field data</h2><div class="cards">' + card('Failure rate λ̂', f6(r3.lam), 'per hour; ' + f6(r3.lam * 1e9) + ' FIT', 1) + card(two2 ? pc(cf.v) + ' interval for λ' : pc(cf.v) + ' upper limit for λ', two2 ? '[' + f6(r3.lamL) + ', ' + f6(r3.lamU) + ']' : '≤ ' + f6(r3.lamU), 'per hour') + card('MTBF', r3.mtbf ? f6(r3.mtbf) : 'not estimable', r3.mtbf ? 'hours' : 'no failures observed') + '</div>' + table(rows4, ['Quantity', 'Value', 'Alternative']) + '<div class="sec"><h3>Failure rate: estimate and confidence interval (per hour)</h3><div class="viz">' + ivBar(two2 ? r3.lamL : 0, r3.lamU, r3.lam, 'Confidence interval for the failure rate') + '</div></div>' + stepsHtml(r3.steps) + checksHtml(r3.checks) + '<p class="note">These limits assume a constant failure rate and that the operating time is counted fairly across all units. They describe the data you entered, not wear-out or infant mortality.</p>' + actions(),
+    { title: 'Field failure data (chi-square limits)', inputs: [['Failures', $('cp-ff').value], ['Operating hours', f6(Th)], ['Confidence', $('cp-c').value], ['Limits', $('cp-s').selectedOptions[0].text]], rows: rows4.map(function (r) { return [r[0], r[1], r[2] || '']; }) });
+}
+function TUNIT_() { return P.TUNIT[$('cp-tu').value] || 1; }
+
+// ---------- series / parallel tab
+function doSp() {
+  var stc = $('sp-st').value; $('spb-k').classList.toggle('hidden', stc !== 'kofn');
+  setErr('sp-list', ''); setErr('sp-k', '');
+  var lines = $('sp-list').value.split(/\r?\n/).filter(function (l) { return l.trim() && !/^\s*#/.test(l); }), comps = [], i;
+  for (i = 0; i < lines.length; i++) {
+    var m = /^(?:(.*?)[\s,;:]+)?([^\s,;:]+)$/.exec(lines[i].trim()); if (!m) { setErr('sp-list', 'Line ' + (i + 1) + ': write  name, value'); return show(msg('Fix the highlighted input.', 'e')); }
+    var pr = P.parseProb(m[2], st.fmt); if (pr.err || pr.empty) { setErr('sp-list', 'Line ' + (i + 1) + ': the value ' + (pr.err || 'is missing')); return show(msg('Fix the highlighted input.', 'e')); }
+    comps.push({ name: (m[1] || '').trim() || 'Component ' + (i + 1), R: $('sp-vk').value === 'R' ? pr.r : P.sub(P.ONE, pr.r) });
+  }
+  var k = stc === 'kofn' ? rdI('sp-k', 'k', 1, 120) : { v: 0 }; if (k.err) return show(msg('Fix the highlighted input.', 'e')); if (k.empty) return show(msg('Enter k.'));
+  if (!comps.length) return show(msg('Enter at least one component.'));
+  var r = P.listSystem(stc, k.v, comps); if (!r.ok) { setErr(/^k/.test(r.error) ? 'sp-k' : 'sp-list', r.error); return show(msg(r.error, 'e')); }
+  var a = r.a, ex = a.exact, root = { type: stc, k: k.v, children: r.leaves, id: 9999 };
+  var rtxt = ex ? f6(P.num(ex)) : f6(a.R), exTxt = ex && P.frac(ex) ? P.frac(ex) : null;
+  var rows = a.imp.slice().sort(function (x, y) { return x.idx - y.idx; }).map(function (x) { return [x.name, f6(x.R), f6(x.F), f6(x.birnbaum), f6(x.improve)]; });
+  var alt = [['Series (all must work)', r.alt.series], ['Parallel (at least one)', r.alt.parallel]]; if (r.alt.kofn) alt.push([r.alt.kofn.k + '-out-of-' + r.n, r.alt.kofn]);
+  var altRows = alt.map(function (x) { return [x[0], f6(x[1].v.R), f6(x[1].v.F), pc(x[1].v.R)]; });
+  var diag = drawDiagram(root, 0, a.imp), weak = a.imp.slice().sort(function (x, y) { return x.R - y.R; })[0];
+  var bars = '<div class="sec"><h3>Component reliabilities and the system</h3><div class="viz">' + barSvg(a.imp.slice().sort(function (x, y) { return x.idx - y.idx; }).map(function (x) { return [x.name, x.R]; }).concat([['SYSTEM', a.R]])) + '</div></div>';
+  var cards = '<div class="cards">' + card('System reliability', rtxt, pc(a.R) + (exTxt ? ' · ' + exTxt : ''), 1) + card('System failure probability', f6(a.F), pc(a.F)) + card('Components', String(r.n), stc === 'kofn' ? k.v + '-out-of-' + r.n : stc) + (stc === 'series' ? card('Weakest component', weak.name, 'R = ' + f6(weak.R)) : '') + '</div>';
+  show('<h2>System reliability</h2>' + cards + '<div class="sec"><h3>Block diagram (highest-importance component outlined in orange)</h3><div class="vizw">' + diag + '</div></div>' + '<div class="sec"><h3>Components and importance</h3>' + table(rows, ['Component', 'Reliability R', 'Failure probability F', 'Birnbaum importance', 'Improvement potential']) + '<p class="note2">Birnbaum importance = system reliability if this component is perfect minus if it has failed. Improvement potential = the gain in system reliability if it were perfect.</p></div>' + '<div class="sec"><h3>The same components in other structures</h3>' + table(altRows, ['Structure', 'Reliability', 'Failure probability', 'Percent']) + '</div>' + bars + stepsHtml(r.steps) + checksHtml(r.checks) + actions('diagram'),
+    { title: 'System reliability: ' + stc, inputs: comps.map(function (c) { return [c.name, f6(P.num(c.R))]; }).concat(stc === 'kofn' ? [['k', String(k.v)]] : []), rows: [['System reliability', rtxt, pc(a.R)], ['System failure probability', f6(a.F), pc(a.F)]].concat(exTxt ? [['Exact fraction', exTxt, '']] : []), svg: diag });
+}
+function barSvg(items) {
+  var n = items.length, W = 500, rowH = 26, H = n * rowH + 26, L = 150, Rr = 54, max = 1, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Reliability bars">';
+  items.forEach(function (it, i) { var y = 8 + i * rowH, w = (W - L - Rr) * Math.max(0, Math.min(1, it[1])), nm = it[0].length > 22 ? it[0].slice(0, 21) + '…' : it[0]; s += '<text class="cv-tx" x="' + (L - 6) + '" y="' + (y + 14) + '" text-anchor="end">' + esc(nm) + '</text><rect class="cv-b' + (i === n - 1 ? ' sys' : '') + '" x="' + L + '" y="' + y + '" width="' + w.toFixed(1) + '" height="18" rx="3"/><text class="cv-tx" x="' + (L + w + 6).toFixed(1) + '" y="' + (y + 14) + '">' + P.fmt(it[1], 5) + '</text>'; });
+  return s + '</svg>';
+}
+
+// ---------- block diagram tab
+function doBd() {
+  setErr('bd-text', ''); setErr('bd-t', '');
+  var pt = P.parseTree7($('bd-text').value, st.fmt);
+  if (pt.empty) return show(msg('Describe the system to see the diagram and the reliability.'));
+  if (pt.err) { setErr('bd-text', pt.err); return show(msg(pt.err, 'e')); }
+  var t = rdR('bd-t', 'Mission time'); if (t.err) return show(msg('Fix the highlighted input.', 'e')); if (t.empty) return show(msg('Enter the mission time.'));
+  var tH = P.convTime(t.v, $('bd-tu').value), a = P.analyzeTree(pt.root, pt.leaves, tH);
+  if (!a.ok) return show(msg(a.error, 'e'));
+  var curve = P.timeCurve(pt.root, pt.leaves), exTxt = a.exact && P.frac(a.exact) ? P.frac(a.exact) : null;
+  var diag = drawDiagram(pt.root, tH, a.imp);
+  var rows = a.imp.map(function (x, i) { return [(i + 1) + '. ' + x.name, f6(x.birnbaum), f6(x.improve), x.raw == null ? 'n/a' : f6(x.raw), x.rrw === Infinity ? '∞' : f6(x.rrw)]; });
+  var cards = '<div class="cards">' + card('System reliability', f6(a.R), pc(a.R) + (exTxt ? ' · ' + exTxt : ''), 1) + card('System failure probability', f6(a.F), pc(a.F)) + card('Components', String(pt.leaves.length), '') + card('Most important', a.imp[0] ? a.imp[0].name : '—', a.imp[0] ? 'Birnbaum ' + f6(a.imp[0].birnbaum) : '') + (curve && curve.mttf ? card('System MTTF', f6(curve.mttf), 'hours (numerical integration)') : '') + '</div>';
+  var chart = '';
+  if (curve) { var tm = P.TUNIT[$('bd-tu').value], pts = curve.pts.map(function (p) { return [p[0] / tm, p[1]]; }); chart = '<div class="sec"><h3>System reliability over time</h3><div class="viz">' + lineChart([{ pts: pts }], { x0: 0, x1: curve.Tmax / tm, y0: 0, y1: 1, title: 'System reliability over time', xlab: 'time (' + $('bd-tu').value + ')', mark: tH / tm, markY: [a.R] }) + '</div><p class="note2">' + (curve.allLam ? 'System MTTF is the area under this curve.' : 'Blocks given as fixed reliabilities are treated as unchanging with time, so the curve levels off and no finite MTTF exists.') + '</p></div>'; }
+  var sv = chart ? chart.match(/<svg[\s\S]*?<\/svg>/)[0] : null;
+  show('<h2>System reliability</h2>' + cards + '<div class="sec"><h3>Block diagram (orange outline = most important component)</h3><div class="vizw">' + diag + '</div></div><div class="sec"><h3>Importance ranking</h3>' + table(rows, ['Component', 'Birnbaum', 'Improvement potential', 'Risk achievement worth', 'Risk reduction worth']) + '<p class="note2">Risk achievement worth = system failure probability if this component is failed ÷ today\'s value. Risk reduction worth = today\'s value ÷ failure probability if it were perfect. Larger means more important.</p></div>' + chart + stepsHtml(a.steps) + checksHtml(a.checks) + actions('diagram'),
+    { title: 'Block diagram system reliability', inputs: [['Mission time hours', f6(tH)]].concat(pt.leaves.map(function (l) { var v = P.leafVal(l, tH); return [l.name, 'R = ' + f6(v.R)]; })), rows: [['System reliability', f6(a.R), pc(a.R)], ['System failure probability', f6(a.F), pc(a.F)]].concat(curve && curve.mttf ? [['System MTTF hours', f6(curve.mttf), '']] : []).concat(a.imp.map(function (x) { return ['Birnbaum importance: ' + x.name, f6(x.birnbaum), '']; })), svg: diag });
+}
+
+// ---------- common cause
+function doCc() {
+  var m = $('cc-m').value; $('ccb-p').classList.toggle('hidden', m !== 'prob'); $('ccb-r').classList.toggle('hidden', m !== 'rate');
+  var n = rdI('cc-n', 'n', 2, 50), b = rdP('cc-b', 'β'), F;
+  if (m === 'prob') { F = rdP('cc-f', 'F'); setErr('cc-l', ''); setErr('cc-t', ''); }
+  else { var l = rdR('cc-l', 'λ'), t = rdR('cc-t', 'Mission time'); if (l.err || t.err) return show(msg('Fix the highlighted inputs.', 'e')); if (l.empty || t.empty) return show(msg('Enter the failure rate and the mission time.')); var x = l.v * P.convTime(t.v, $('cc-tu').value); F = { r: P.R(BigInt(Math.round(-Math.expm1(-x) * 1e15)), 10n ** 15n) }; F.approx = true; setErr('cc-f', ''); }
+  if (n.err || b.err || F.err) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (n.empty || b.empty || F.empty) return show(msg('Fill in n, the failure probability and β.'));
+  var r = P.commonCause(n.v, F.r, b.r); if (!r.ok) { setErr('cc-n', r.error); return show(msg(r.error, 'e')); }
+  var Fn = P.num(F.r), bn = P.num(b.r), pts = [], pts0 = [], i, floorY = -1;
+  var fs = function (bb) { var cc = bb * Fn, I = Math.pow((1 - bb) * Fn, n.v); return cc + I * (1 - cc); };
+  var ymin = Infinity, ymax = -Infinity;
+  for (i = 0; i <= 50; i++) { var bb = 0.5 * i / 50, v = Math.log10(Math.max(fs(bb), 1e-300)); pts.push([bb, v]); ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); }
+  var ind = Math.log10(Math.max(Math.pow(Fn, n.v), 1e-300)); pts0 = [[0, ind], [0.5, ind]]; ymin = Math.min(ymin, ind); ymax = Math.max(ymax, Math.log10(Fn));
+  var y0 = Math.floor(ymin - 0.3), y1 = Math.ceil(ymax + 0.2);
+  var chart = '<div class="sec"><h3>System failure probability against β (log scale)</h3><div class="viz">' + lineChart([{ pts: pts }, { pts: pts0, dash: true }], { x0: 0, x1: 0.5, y0: y0, y1: y1, title: 'System failure probability against beta', xlab: 'β (common-cause fraction)', yfmt: function (t) { return '10^' + t; }, mark: Math.min(bn, 0.5), markY: [Math.log10(Math.max(Number(P.num(r.Fsys)), 1e-300))] }) + '</div>' + legend(['With common cause', 'Independent failures only (β = 0)']) + '</div>';
+  var rows = r.sens.map(function (s) { return ['β = ' + f6(P.num(s.b) * 100) + '%', f6(P.num(s.F)), f6(P.num(P.sub(P.ONE, s.F)))]; });
+  var cards = '<div class="cards">' + card('System failure probability', f6(P.num(r.Fsys)), P.pct(r.Fsys) + (P.frac(r.Fsys) ? ' · ' + P.frac(r.Fsys) : ''), 1) + card('System reliability', f6(P.num(r.Rsys)), P.pct(r.Rsys)) + card('If failures were independent', f6(P.num(r.ind)), 'F^n = ' + f6(P.num(r.ind))) + card('Effect of common cause', r.ratio ? '× ' + f6(P.num(r.ratio)) : 'n/a', P.cmp(r.Fsys, r.ind) >= 0 ? 'higher failure probability' : 'see note') + '</div>';
+  show('<h2>Redundancy with common-cause failures</h2>' + cards + '<div class="sec"><h3>Sensitivity to β</h3>' + table(rows, ['Common-cause fraction', 'System failure probability', 'System reliability']) + '</div>' + chart + stepsHtml(r.steps) + checksHtml(r.checks) + '<p class="note">The beta-factor model is a simple screening model for identical components in 1-out-of-n redundancy. It does not replace a proper common-cause analysis.</p>' + actions('chart'),
+    { title: 'Common-cause (beta-factor) analysis', inputs: [['n', String(n.v)], ['F', f6(Fn)], ['β', $('cc-b').value]], rows: [['System failure probability', f6(P.num(r.Fsys)), P.pct(r.Fsys)], ['System reliability', f6(P.num(r.Rsys)), P.pct(r.Rsys)], ['Independent-failure value F^n', f6(P.num(r.ind)), '']].concat(r.sens.map(function (s) { return ['F_sys at β = ' + f6(P.num(s.b) * 100) + '%', f6(P.num(s.F)), '']; })), svg: chart.match(/<svg[\s\S]*?<\/svg>/)[0] });
+}
+
+// ---------- standby
+function doSb() {
+  var n = rdI('sb-n', 'n', 1, 20), l = rdR('sb-l', 'λ'), t = rdR('sb-t', 'Mission time'), s = rdP('sb-s', 'Rsw');
+  if (n.err || l.err || t.err || s.err) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (n.empty || l.empty || t.empty || s.empty) return show(msg('Fill in every field to see the result.'));
+  var lam = P.convRate(l.v, $('sb-lu').value), tH = P.convTime(t.v, $('sb-tu').value);
+  if (!(lam > 0)) { setErr('sb-l', 'must be greater than 0'); return show(msg('The failure rate must be greater than 0.', 'e')); }
+  var r = P.standby(n.v, lam, tH, s.r); if (!r.ok) { setErr('sb-n', r.error); return show(msg(r.error, 'e')); }
+  var pts = r.curve.map(function (c) { return [c[0], c[1]]; }), pts2 = r.curve.map(function (c) { return [c[0], c[2]]; }), pts3 = r.curve.map(function (c) { return [c[0], c[3]]; });
+  var chart = '<div class="sec"><h3>Reliability over time</h3><div class="viz">' + lineChart([{ pts: pts }, { pts: pts2 }, { pts: pts3 }], { x0: 0, x1: r.Tm, y0: 0, y1: 1, title: 'Reliability over time for standby, single and active parallel', xlab: 'hours', mark: tH, markY: [r.R] }) + '</div>' + legend([n.v + ' units, cold standby', 'Single unit', n.v + ' units, active parallel']) + '</div>';
+  var rows = [['Cold standby, ' + n.v + ' units', f6(r.R), pc(r.R)], ['Single unit', f6(r.single), pc(r.single)], [n.v + ' units active parallel', f6(r.active), pc(r.active)]];
+  show('<h2>Cold-standby reliability</h2><div class="cards">' + card('Standby reliability', f6(r.R), pc(r.R), 1) + card('Failure probability', f6(r.F), pc(r.F)) + card('System MTTF', f6(r.mttf), 'hours') + card('Single unit', f6(r.single), pc(r.single)) + '</div>' + table(rows, ['Arrangement', 'Reliability', 'Percent']) + chart + stepsHtml(r.steps) + checksHtml(r.checks) + '<p class="note">Cold standby assumes the standby units do not fail while waiting and that failures of the running unit are detected and switched over with probability Rsw. Real systems can have dormant failures, switching delays and shared causes.</p>' + actions('chart'),
+    { title: 'Cold-standby redundancy', inputs: [['Units', String(n.v)], ['λ per hour', f6(lam)], ['Mission hours', f6(tH)], ['Rsw', $('sb-s').value]], rows: rows.map(function (x) { return [x[0], x[1], x[2]]; }).concat([['MTTF hours', f6(r.mttf), '']]), svg: chart.match(/<svg[\s\S]*?<\/svg>/)[0] });
+}
+
+// ---------- dispatch and wiring
+function update() { ({ comp: doComp, sp: doSp, bd: doBd, cc: doCc, sb: doSb })[st.tab](); }
+function setTab(t) {
+  st.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-form]'), function (f) { f.classList.toggle('hidden', f.dataset.form !== t); });
+  update();
+}
+function expText() { if (!last) return ''; var tx = ['Elecmetric — ' + last.title, 'Independent-failure model; not a certified reliability or compliance result.', '']; last.inputs.forEach(function (i) { tx.push(i[0] + ' = ' + i[1]); }); tx.push(''); last.rows.forEach(function (r) { tx.push(r[0] + ': ' + r[1] + (r[2] ? ' (' + r[2] + ')' : '')); }); return tx.join('\n'); }
+function csv() {
+  var q = function (x) { x = String(x == null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  var rows = [['Elecmetric calculation report'], ['Calculator', last.title], ['Date', new Date().toISOString().slice(0, 10)], ['Note', 'Independent-failure model; general probability estimate, not a certified reliability or compliance result.'], [], ['Input', 'Value']];
+  last.inputs.forEach(function (i) { rows.push(i); }); rows.push([], ['Quantity', 'Value', 'Note']); last.rows.forEach(function (r) { rows.push([r[0], r[1], r[2] || '']); });
+  return rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+}
+function dl(name, data, type) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+function bindActions() {
+  var c = $('a-copy'), s = $('a-csv'), p = $('a-print'), g = $('a-svg');
+  if (c) c.onclick = function () { var t = expText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { c.textContent = 'Copied'; }, function () { c.textContent = 'Copy not available'; }); setTimeout(function () { c.textContent = 'Copy results'; }, 1600); };
+  if (s) s.onclick = function () { dl('elecmetric-reliability.csv', '\ufeff' + csv(), 'text/csv'); };
+  if (g) g.onclick = function () { if (last && last.svg) dl('elecmetric-reliability-diagram.svg', svgFile(last.svg), 'image/svg+xml'); };
+  if (p) p.onclick = function () { window.print(); };
+}
+function convertFields(o, nw) {
+  var conv = function (txt) { var t = txt.trim(); if (!t || /[\/%]/.test(t)) return txt; var m = /^(f=|r=)?(.+)$/i.exec(t); if (!m) return txt; var r = P.parseProb(m[2], o); if (!r.r) return txt; return (m[1] || '') + P.decStr(nw === 'pct' ? P.mul(r.r, P.R(100)) : r.r); };
+  ['cp-p', 'cp-tg', 'cc-f', 'cc-b', 'sb-s'].forEach(function (id) { $(id).value = conv($(id).value); });
+  function lastTok(text, plainOnly) { return text.split(/\r?\n/).map(function (line) { var m = /^(.*?)([\s,;:]+)(\S+)$/.exec(line); if (!m || !m[1].trim()) return line; if (/^(lam|lambda|λ|fit|mttf|mtbf)\s*=/i.test(m[3]) || /^(series|parallel)$/i.test(line.trim())) return line; return m[1] + m[2] + conv(m[3]); }).join('\n'); }
+  $('sp-list').value = lastTok($('sp-list').value); $('bd-text').value = lastTok($('bd-text').value);
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+Array.prototype.forEach.call(document.querySelectorAll('#inputs input, #inputs select, #inputs textarea'), function (el) { if (el.id === 'cp-in') return; el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', update); });
+$('cp-in').addEventListener('change', function () { setCpUnits(); update(); });
+$('fmt').addEventListener('change', function () { var o = st.fmt; st.fmt = $('fmt').value; convertFields(o, st.fmt); update(); });
+$('bd-ex').addEventListener('change', function () { var e = BDEX[$('bd-ex').value]; if (e) { $('bd-text').value = e.text; $('bd-t').value = e.t; $('bd-tu').value = e.u; if (st.fmt === 'pct') { st.fmt = 'dec'; $('fmt').value = 'dec'; } update(); } });
+Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (b) { b.addEventListener('click', function () { var ex = EX[b.dataset.ex]; if (st.fmt === 'pct') { st.fmt = 'dec'; $('fmt').value = 'dec'; } Object.keys(ex).forEach(function (id) { if (id === 'cp-vu') return; $(id).value = ex[id]; }); if (b.dataset.ex === 'comp') { setCpUnits(); $('cp-in').value = 'mttf'; setCpUnits(); $('cp-v').value = '100000'; } update(); }); });
+fillUnits(); setCpUnits(); cpVis(); setTab('comp');
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

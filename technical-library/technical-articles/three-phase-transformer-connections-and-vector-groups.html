@@ -1,0 +1,1389 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Three-Phase Transformer Connections and Vector Groups | Elecmetric</title><meta name="description" content="Learn star, delta and zigzag transformer connections, line and phase voltage and current relationships, turns ratio, clock notation and vector groups such as Dyn11, with worked examples, parallel-operation checks and a practice quiz."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/three-phase-transformer-connections-and-vector-groups.html"><meta property="og:title" content="Three-Phase Transformer Connections and Vector Groups | Elecmetric"><meta property="og:description" content="Learn star, delta and zigzag transformer connections, line and phase voltage and current relationships, turns ratio, clock notation and vector groups such as Dyn11, with worked examples, parallel-operation checks and a practice quiz."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/three-phase-transformer-connections-and-vector-groups.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Three-Phase Transformer Connections and Vector Groups | Elecmetric"><meta name="twitter:description" content="Learn star, delta and zigzag transformer connections, line and phase voltage and current relationships, turns ratio, clock notation and vector groups such as Dyn11, with worked examples, parallel-operation checks and a practice quiz."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Three-Phase Transformer Connections and Vector Groups", "description": "Learn star, delta and zigzag transformer connections, line and phase voltage and current relationships, turns ratio, clock notation and vector groups such as Dyn11, with worked examples, parallel-operation checks and a practice quiz.", "dateModified": "2026-12-14", "inLanguage": "en", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/three-phase-transformer-connections-and-vector-groups.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Three-Phase Transformer Connections and Vector Groups", "item": "https://elecmetric.com/technical-library/technical-articles/three-phase-transformer-connections-and-vector-groups.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the line and phase relationships in star and delta connections?", "acceptedAnswer": {"@type": "Answer", "text": "In a star (Y) connection the line voltage is √3 times the phase voltage and the line current equals the phase current. In a delta (D) connection the line voltage equals the phase voltage and the line current is √3 times the phase current. These relationships are used to find winding voltages, winding currents and the turns ratio of a three-phase transformer."}}, {"@type": "Question", "name": "How is a vector group such as Dyn11 read?", "acceptedAnswer": {"@type": "Answer", "text": "The first capital letter gives the high-voltage winding connection (D for delta), the lowercase letters give the low-voltage winding connection (y for star), and n means the neutral is brought out. The number is the clock position of the low-voltage phasor when the high-voltage phasor is placed at 12. Each hour is 30 degrees, so Dyn11 means the low-voltage voltage leads the high-voltage voltage by 30 degrees."}}, {"@type": "Question", "name": "Why does the vector group matter when transformers are operated in parallel?", "acceptedAnswer": {"@type": "Answer", "text": "Transformers in parallel must have the same phase displacement, otherwise a voltage difference appears between their secondaries and a large circulating current flows. For example, Dyn11 and Dyn1 transformers cannot be paralleled, because their outputs differ by 60 degrees. The voltage ratios, polarity, phase sequence and percentage impedances must also be compatible."}}, {"@type": "Question", "name": "Why is Dyn11 so common for distribution transformers?", "acceptedAnswer": {"@type": "Answer", "text": "The delta winding on the high-voltage side provides a path for third-harmonic and zero-sequence magnetising currents and isolates the zero-sequence currents of the low-voltage side from the supply. The star winding with a brought-out neutral on the low-voltage side supplies single-phase and unbalanced loads and allows system earthing. The combination copes well with unbalanced loading."}}, {"@type": "Question", "name": "How is the vector group of a transformer verified?", "acceptedAnswer": {"@type": "Answer", "text": "It is checked by a phase-displacement (vector group) test or with a transformer turns ratio tester. A common voltage method connects one high-voltage and one low-voltage terminal together, applies a low three-phase voltage to the high-voltage side, and measures the voltages between the other terminals. These are compared with the values expected for the nameplate vector group."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}</style><style>pre.plate{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0;overflow-x:auto;font:14px/1.5 var(--mono);color:var(--ink)}</style><style>.eq .w{stroke:var(--ink);stroke-width:2;fill:none}.eq .bx{stroke:var(--ink);stroke-width:2;fill:var(--field)}.eq .win{fill:var(--orange);fill-opacity:.55;stroke:var(--ink);stroke-width:1.5}.eq .l1{stroke:var(--orange);stroke-width:5;fill:none}.eq .l2{stroke:var(--cyan);stroke-width:5;fill:none}.eq .l3{stroke:var(--ink);stroke-width:4;fill:none}.eq .fill-acc{fill:var(--orange)}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Transformers</p><h1>Three-Phase Transformer Connections and Vector Groups</h1><p class="lede">How star, delta and zigzag windings are connected, how their voltage and current relationships work, and how vector-group notation such as Dyn11 describes phase displacement.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-042</span><span class="tl-badge b-id">Transformer Connections</span><span class="tl-badge b-id">Diploma to practising engineers</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 14 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples, connection and clock diagrams and quiz answers were checked. Vector-group conventions follow IEC 60076-1 and IEC 60152; confirm the exact standard edition and the project specification before design or approval.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Basic construction of a three-phase…</a></li><li><a href="#s4">4. Understanding star (Y) connection</a></li><li><a href="#s5">5. Understanding delta (D) connection</a></li><li><a href="#s6">6. Understanding zigzag (Z) connection</a></li><li><a href="#s7">7. Important three-phase voltage and…</a></li><li><a href="#s8">8. Main three-phase transformer connections</a></li><li><a href="#s9">9. Winding turns ratio and line-voltage ratio</a></li><li><a href="#s10">10. What is a transformer vector group?</a></li><li><a href="#s11">11. Understanding clock notation</a></li><li><a href="#s12">12. Common vector groups</a></li><li><a href="#s13">13. Detailed interpretation of Dyn11</a></li><li><a href="#s14">14. Example 1: star voltage</a></li><li><a href="#s15">15. Example 2: delta current</a></li><li><a href="#s16">16. Example 3: turns ratio</a></li><li><a href="#s17">17. Example 4: line currents</a></li><li><a href="#s18">18. Example 5: clock numbers</a></li><li><a href="#s19">19. Neutral availability and grounding…</a></li><li><a href="#s20">20. Why vector groups matter in transformer…</a></li><li><a href="#s21">21. Vector-group testing and verification</a></li><li><a href="#s22">22. Practical engineering considerations</a></li><li><a href="#s23">23. Related tools</a></li><li><a href="#s24">24. Common mistakes</a></li><li><a href="#s25">25. Practice questions</a></li><li><a href="#s26">26. FAQ</a></li><li><a href="#s27">27. Conclusion</a></li><li><a href="#s28">28. References</a></li></ol></details><section class="tl-panel panel" id="s0">
+<h2 class="nonum" id="key-takeaways">Key takeaways</h2>
+<p>Winding connections set how winding quantities relate to line quantities, and the vector group records the connection and the phase displacement between the HV and LV sides.</p>
+<div class="qgrid">
+<div class="qcard"><p><span class="sym">Y</span> Star: line voltage is √3 times phase voltage, and line current equals phase current.</p></div>
+<div class="qcard"><p><span class="sym">D</span> Delta: line voltage equals phase voltage, and line current is √3 times phase current.</p></div>
+<div class="qcard"><p><span class="sym">Dyn11</span> Delta HV, star LV with neutral brought out, and LV leading HV by 30°.</p></div>
+<div class="qcard"><p><span class="sym">∥</span> Equal kVA and voltage ratings are not enough to parallel transformers. Check vector group, ratio, <a href="electrical-impedance-reactance-and-admittance.html">impedance</a> and polarity.</p></div>
+</div>
+<ul>
+<li>Each clock hour is 30° of phase displacement.</li>
+<li>The ideal phase-winding turns ratio is not always the line-voltage ratio, so check the connection first.</li>
+<li>Confirm the exact standard edition and project requirements before design or approval.</li>
+</ul>
+</section>
+<section class="tl-panel panel" id="s1">
+<h2 id="introduction">1. Introduction</h2>
+<p>A three-phase transformer can be designed with different combinations of star, delta and zigzag winding connections.</p>
+<p>These connections influence the relationship between:</p>
+<ul>
+<li><p>Line voltage and phase voltage.</p></li>
+<li><p>Line current and phase current.</p></li>
+<li><p>High-voltage and low-voltage winding voltages.</p></li>
+<li><p>Neutral availability and grounding arrangements.</p></li>
+<li><p>Phase displacement between transformer sides.</p></li>
+<li><p>Zero-sequence and harmonic current paths.</p></li>
+<li><p>Compatibility with other transformers connected in parallel.</p></li>
+</ul>
+<p>Two transformers may have the same voltage rating and power rating but have different vector groups. This difference can be significant when transformers are connected to an existing electrical network or operated in parallel.</p>
+<p>For example, a transformer marked <strong>Dyn11</strong> has a different winding arrangement and phase relationship from a transformer marked <strong>Dyn1</strong>.</p>
+<p>Understanding the vector-group marking is therefore important during transformer selection, installation, testing, commissioning and system design.</p>
+<p>This article explains the principal three-phase winding connections, their electrical relationships and the clock notation used to identify transformer vector groups.</p>
+
+</section>
+<section class="tl-panel panel" id="s2">
+<h2 id="learning-objectives">2. Learning objectives</h2>
+<p>After studying this article, the reader should be able to:</p>
+<ul>
+<li><p>Explain star, delta and zigzag transformer connections.</p></li>
+<li><p>Identify the difference between line and phase quantities.</p></li>
+<li><p>Calculate line voltage and line current for star and delta windings.</p></li>
+<li><p>Determine the relationship between line voltage ratio and winding turns ratio.</p></li>
+<li><p>Interpret transformer vector-group markings.</p></li>
+<li><p>Explain the clock-number convention.</p></li>
+<li><p>Identify the phase displacement of common vector groups.</p></li>
+<li><p>Interpret a nameplate marked Dyn11, Yy0 or Yd1.</p></li>
+<li><p>Explain neutral availability and the effect of winding connections.</p></li>
+<li><p>Identify the requirements for transformer parallel operation.</p></li>
+<li><p>Recognise common vector-group selection and connection errors.</p></li>
+</ul>
+
+</section>
+<section class="tl-panel panel" id="s3">
+<h2 id="basic-construction-of-a-three-phase-transformer">3. Basic construction of a three-phase transformer</h2>
+<p>A three-phase transformer has three primary phase windings and three secondary phase windings.</p>
+<p>Each primary winding is magnetically coupled to its corresponding secondary winding through the transformer core.</p>
+<p>The three phase windings are arranged to produce the required three-phase electrical output.</p>
+<p>A simplified representation is:</p>
+<figure class="fig eq"><svg viewBox="0 0 560 300" role="img" aria-labelledby="v1t v1d" xmlns="http://www.w3.org/2000/svg"><title id="v1t">Winding terminals</title><desc id="v1d">Three high-voltage and three low-voltage phase windings with terminals marked 1 and 2.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Winding terminals</text><text class="lbl" x="280" y="56" text-anchor="middle">High-voltage windings</text><path class="w" d="M150.0 78.0L150.0 152.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(150.0 115.0) rotate(90.0)"/><circle class="fill-ink" cx="150.0" cy="78.0" r="4"/><circle class="fill-ink" cx="150.0" cy="152.0" r="4"/><text class="lbl s" x="170" y="84" text-anchor="middle">U1</text><text class="lbl s" x="170" y="156" text-anchor="middle">U2</text><path class="w" d="M280.0 78.0L280.0 152.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(280.0 115.0) rotate(90.0)"/><circle class="fill-ink" cx="280.0" cy="78.0" r="4"/><circle class="fill-ink" cx="280.0" cy="152.0" r="4"/><text class="lbl s" x="300" y="84" text-anchor="middle">V1</text><text class="lbl s" x="300" y="156" text-anchor="middle">V2</text><path class="w" d="M410.0 78.0L410.0 152.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(410.0 115.0) rotate(90.0)"/><circle class="fill-ink" cx="410.0" cy="78.0" r="4"/><circle class="fill-ink" cx="410.0" cy="152.0" r="4"/><text class="lbl s" x="430" y="84" text-anchor="middle">W1</text><text class="lbl s" x="430" y="156" text-anchor="middle">W2</text><text class="lbl" x="280" y="186" text-anchor="middle">Low-voltage windings</text><path class="w" d="M150.0 208.0L150.0 282.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(150.0 245.0) rotate(90.0)"/><circle class="fill-ink" cx="150.0" cy="208.0" r="4"/><circle class="fill-ink" cx="150.0" cy="282.0" r="4"/><text class="lbl s" x="170" y="214" text-anchor="middle">u1</text><text class="lbl s" x="170" y="286" text-anchor="middle">u2</text><path class="w" d="M280.0 208.0L280.0 282.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(280.0 245.0) rotate(90.0)"/><circle class="fill-ink" cx="280.0" cy="208.0" r="4"/><circle class="fill-ink" cx="280.0" cy="282.0" r="4"/><text class="lbl s" x="300" y="214" text-anchor="middle">v1</text><text class="lbl s" x="300" y="286" text-anchor="middle">v2</text><path class="w" d="M410.0 208.0L410.0 282.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(410.0 245.0) rotate(90.0)"/><circle class="fill-ink" cx="410.0" cy="208.0" r="4"/><circle class="fill-ink" cx="410.0" cy="282.0" r="4"/><text class="lbl s" x="430" y="214" text-anchor="middle">w1</text><text class="lbl s" x="430" y="286" text-anchor="middle">w2</text></svg><figcaption>Figure 1. Winding terminal marking. HV windings use capital letters and LV windings lower case.</figcaption></figure>
+<p>The winding ends are connected in a particular arrangement to obtain the required star, delta or zigzag configuration.</p>
+<p>The transformer manufacturer determines the internal winding arrangement, terminal designations and connection details.</p>
+<p>The connection diagram and nameplate vector group must therefore be checked before making external connections.</p>
+
+</section>
+<section class="tl-panel panel" id="s4">
+<h2 id="understanding-star-y-connection">4. Understanding star (Y) connection</h2>
+<p>In a star connection, one end of each of the three phase windings is connected together to form a common point.</p>
+<p>This common point is called the <strong>star point or neutral point</strong>.</p>
+<p>The remaining winding ends are connected to the three line terminals.</p>
+<h3 id="star-connection-diagram">Star connection diagram</h3>
+<figure class="fig eq"><svg viewBox="0 0 560 290" role="img" aria-labelledby="v2t v2d" xmlns="http://www.w3.org/2000/svg"><title id="v2t">Star connection</title><desc id="v2d">Three windings joined at a common neutral point.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Star connection</text><path class="w" d="M280.0 165.0L280.0 70.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(280.0 117.5) rotate(-90.0)"/><circle class="fill-ink" cx="280.0" cy="70.0" r="4"/><text class="lbl" x="280" y="52" text-anchor="middle">R</text><path class="w" d="M280.0 165.0L362.3 212.5"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(321.1 188.8) rotate(30.0)"/><circle class="fill-ink" cx="362.3" cy="212.5" r="4"/><text class="lbl" x="378" y="222" text-anchor="middle">Y</text><path class="w" d="M280.0 165.0L197.7 212.5"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(238.9 188.8) rotate(150.0)"/><circle class="fill-ink" cx="197.7" cy="212.5" r="4"/><text class="lbl" x="182" y="222" text-anchor="middle">B</text><circle class="fill-ink" cx="280.0" cy="165.0" r="4"/><text class="lbl s" x="294" y="161" text-anchor="start">N</text></svg><figcaption>Figure 2. Star (Y): one end of each winding is joined at the neutral N. V<sub>L</sub> = √3 V<sub>ph</sub> and I<sub>L</sub> = I<sub>ph</sub>.</figcaption></figure>
+<p>The diagram is conceptual. Actual winding-end markings and polarity must be taken from the manufacturer's connection diagram.</p>
+<h3 id="star-voltage-relationship">Star voltage relationship</h3>
+<p>In a balanced star-connected winding:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L} = \sqrt{3}V_{ph}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{ph} = \frac{V_{L}}{\sqrt{3}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>L</mi></msub><annotation encoding="application/x-tex">V_{L}</annotation></semantics></math> = line-to-line voltage.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">V_{ph}</annotation></semantics></math> = voltage across one phase winding.</p></li>
+</ul>
+<p>For example, if the line voltage is 11 kV:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>11</mn><mo>,</mo><mn>000</mn></mrow><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{ph} = \frac{11,000}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>6</mn><mo>,</mo><mn>350.85</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{V_{ph} = 6,350.85\text{ V}}</annotation></semantics></math></p>
+<p>The voltage across each winding is approximately 6.351 kV.</p>
+<h3 id="star-current-relationship">Star current relationship</h3>
+<p>In a star connection:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{L} = I_{ph}</annotation></semantics></math></p>
+<p>The current flowing through each line conductor is equal to the current flowing through its corresponding phase winding.</p>
+<h3 id="characteristics-of-star-connection">Characteristics of star connection</h3>
+<ul>
+<li><p>A neutral point is formed internally.</p></li>
+<li><p>A neutral terminal can be made available externally.</p></li>
+<li><p>Each winding experiences line voltage divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math>.</p></li>
+<li><p>Star connection is useful where a neutral supply or grounding arrangement is required.</p></li>
+<li><p>Neutral earthing depends on the system design and is not automatically established simply by making a star connection.</p></li>
+</ul>
+<p>A star connection without an externally accessible neutral is not equivalent to a system with a usable neutral terminal.</p>
+
+</section>
+<section class="tl-panel panel" id="s5">
+<h2 id="understanding-delta-d-connection">5. Understanding delta (D) connection</h2>
+<p>In a delta connection, the three phase windings are connected end-to-start to form a closed electrical loop.</p>
+<p>The three junctions of the loop become the line terminals.</p>
+<p>There is no star point in a conventional closed delta connection.</p>
+<h3 id="delta-connection-diagram">Delta connection diagram</h3>
+<figure class="fig eq"><svg viewBox="0 0 560 280" role="img" aria-labelledby="v3t v3d" xmlns="http://www.w3.org/2000/svg"><title id="v3t">Delta connection</title><desc id="v3d">Three windings connected end to end in a closed triangle.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Delta connection</text><path class="w" d="M280.0 70.0L366.6 220.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(323.3 145.0) rotate(60.0)"/><path class="w" d="M366.6 220.0L193.4 220.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(280.0 220.0) rotate(180.0)"/><path class="w" d="M193.4 220.0L280.0 70.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(236.7 145.0) rotate(-60.0)"/><circle class="fill-ink" cx="280.0" cy="70.0" r="4"/><text class="lbl" x="280" y="50" text-anchor="middle">A</text><circle class="fill-ink" cx="366.6" cy="220.0" r="4"/><text class="lbl" x="384" y="230" text-anchor="middle">B</text><circle class="fill-ink" cx="193.4" cy="220.0" r="4"/><text class="lbl" x="176" y="230" text-anchor="middle">C</text></svg><figcaption>Figure 3. Delta (D): the windings form a closed loop. V<sub>L</sub> = V<sub>ph</sub> and I<sub>L</sub> = √3 I<sub>ph</sub>.</figcaption></figure>
+<p>Each side of the closed loop represents one phase winding.</p>
+<p>The actual connection of winding starts and finishes must follow the approved terminal connection diagram.</p>
+<h3 id="delta-voltage-relationship">Delta voltage relationship</h3>
+<p>For a balanced delta-connected winding:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L} = V_{ph}</annotation></semantics></math></p>
+<p>The voltage across each phase winding is equal to the line-to-line voltage.</p>
+<p>For example:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mn>11</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kV</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{L} = 11\text{ kV}</annotation></semantics></math></p>
+<p>Then:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>11</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kV</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{V_{ph} = 11\text{ kV}}</annotation></semantics></math></p>
+<h3 id="delta-current-relationship">Delta current relationship</h3>
+<p>In a delta connection:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{L} = \sqrt{3}I_{ph}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>I</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">I_{ph} = \frac{I_{L}}{\sqrt{3}}</annotation></semantics></math></p>
+<p>For a line current of 300 A:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mn>300</mn><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">I_{ph} = \frac{300}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>173.21</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{ph} = 173.21\text{ A}}</annotation></semantics></math></p>
+<h3 id="characteristics-of-delta-connection">Characteristics of delta connection</h3>
+<ul>
+<li><p>The three phase windings form a closed loop.</p></li>
+<li><p>There is no conventional neutral point.</p></li>
+<li><p>Each phase winding experiences the line-to-line voltage.</p></li>
+<li><p>The closed delta can provide an internal path for certain circulating harmonic and zero-sequence components.</p></li>
+<li><p>Its effect on system fault currents and harmonic behaviour depends on the complete transformer design and network grounding.</p></li>
+</ul>
+<p>The delta winding's internal current path must not be confused with the ability to supply an external neutral conductor.</p>
+
+</section>
+<section class="tl-panel panel" id="s6">
+<h2 id="understanding-zigzag-z-connection">6. Understanding zigzag (Z) connection</h2>
+<p>A zigzag connection is an interconnected star arrangement in which each output phase is formed using sections of windings associated with different core limbs.</p>
+<p>The winding sections are interconnected to obtain the required phase relationship.</p>
+<p>Unlike a simple star connection, a zigzag winding is formed by dividing and cross-connecting winding sections.</p>
+<h3 id="basic-zigzag-concept">Basic zigzag concept</h3>
+<figure class="fig eq"><svg viewBox="0 0 560 316" role="img" aria-labelledby="v4t v4d" xmlns="http://www.w3.org/2000/svg"><title id="v4t">Zigzag connection</title><desc id="v4d">Each phase is two half windings on different limbs in series, the inner half reversed.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Zigzag connection</text><path class="l2" d="M280.0 190.0L226.3 159.0"/><path class="l1" d="M226.3 159.0L226.3 97.0"/><circle class="fill-ink" cx="226.3" cy="159.0" r="4"/><circle class="fill-ink" cx="226.3" cy="97.0" r="4"/><text class="lbl" x="226" y="79" text-anchor="middle">R</text><path class="l3" d="M280.0 190.0L333.7 159.0"/><path class="l2" d="M333.7 159.0L387.4 190.0"/><circle class="fill-ink" cx="333.7" cy="159.0" r="4"/><circle class="fill-ink" cx="387.4" cy="190.0" r="4"/><text class="lbl" x="403" y="199" text-anchor="middle">Y</text><path class="l1" d="M280.0 190.0L280.0 252.0"/><path class="l3" d="M280.0 252.0L226.3 283.0"/><circle class="fill-ink" cx="280.0" cy="252.0" r="4"/><circle class="fill-ink" cx="226.3" cy="283.0" r="4"/><text class="lbl" x="211" y="292" text-anchor="middle">B</text><circle class="fill-ink" cx="280.0" cy="190.0" r="4"/><text class="lbl s" x="294" y="204" text-anchor="middle">N</text><path class="l1" d="M50.0 262.0L80.0 262.0"/><text class="lbl s" x="88" y="266" text-anchor="start">Limb 1</text><path class="l2" d="M50.0 280.0L80.0 280.0"/><text class="lbl s" x="88" y="284" text-anchor="start">Limb 2</text><path class="l3" d="M50.0 298.0L80.0 298.0"/><text class="lbl s" x="88" y="302" text-anchor="start">Limb 3</text></svg><figcaption>Figure 4. Zigzag (Z): each phase has two half windings on different core limbs, one reversed. Colour shows the limb.</figcaption></figure>
+<p>This is a conceptual representation, not a complete terminal connection diagram.</p>
+<p>A zigzag winding may use two winding sections per output phase, arranged on different core limbs.</p>
+<h3 id="characteristics-of-zigzag-connection">Characteristics of zigzag connection</h3>
+<ul>
+<li><p>A neutral point can be provided.</p></li>
+<li><p>The configuration can be useful for neutral formation and grounding applications.</p></li>
+<li><p>It can provide a suitable path for zero-sequence currents, depending on its design and grounding arrangement.</p></li>
+<li><p>It can help manage certain unbalanced loading conditions.</p></li>
+<li><p>The exact vector group depends on the winding interconnections and polarity.</p></li>
+</ul>
+<p>Zigzag transformers are commonly encountered in grounding and distribution applications.</p>
+<p>A zigzag winding should not be treated as identical to an ordinary star winding. Its impedance and zero-sequence behaviour depend on the detailed winding design.</p>
+
+</section>
+<section class="tl-panel panel" id="s7">
+<h2 id="important-three-phase-voltage-and-current-relationships">7. Important three-phase voltage and current relationships</h2>
+<p>The line and phase relationships depend on the connection.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Star (Y)</strong></th>
+<th scope="col"><strong>Delta (D)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line voltage</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sqrt{3}V_{ph}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">V_{ph}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Phase voltage</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>/</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">V_{L}/\sqrt{3}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>L</mi></msub><annotation encoding="application/x-tex">V_{L}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Line current</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">I_{ph}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sqrt{3}I_{ph}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Phase current</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>L</mi></msub><annotation encoding="application/x-tex">I_{L}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>/</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">I_{L}/\sqrt{3}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Neutral point</td>
+<td>Available internally</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>External neutral</td>
+<td>Possible if brought out</td>
+<td>Not provided by a conventional closed delta</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a balanced three-phase system:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">S = \sqrt{3}V_{L}I_{L}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>(S) = apparent power in VA.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>L</mi></msub><annotation encoding="application/x-tex">V_{L}</annotation></semantics></math> = line-to-line voltage in volts.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>L</mi></msub><annotation encoding="application/x-tex">I_{L}</annotation></semantics></math> = line current in amperes.</p></li>
+</ul>
+<p>The three-phase power relationship is the same for star and delta systems when line quantities are used.</p>
+<p>For a balanced load:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">P = \sqrt{3}V_{L}I_{L}\cos\phi</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>(P) = active power in watts.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\cos\phi</annotation></semantics></math> = power factor.</p></li>
+</ul>
+
+</section>
+<section class="tl-panel panel" id="s8">
+<h2 id="main-three-phase-transformer-connections">8. Main three-phase transformer connections</h2>
+<p>The most commonly studied two-winding transformer connections are:</p>
+<ol type="1">
+<li><p>Star-Star (Y-Y).</p></li>
+<li><p>Delta-Delta (D-D).</p></li>
+<li><p>Star-Delta (Y-D).</p></li>
+<li><p>Delta-Star (D-Y).</p></li>
+<li><p>Star-Zigzag (Y-Z) and other zigzag combinations.</p></li>
+</ol>
+<p>The winding connection affects voltage ratio, phase displacement, neutral availability and system behaviour.</p>
+<h3 id="star-star-y-y-connection">Star-Star (Y-Y) connection</h3>
+<p>In a star-star transformer:</p>
+<ul>
+<li><p>The HV winding is connected in star.</p></li>
+<li><p>The LV winding is connected in star.</p></li>
+</ul>
+<p>Conceptually:</p>
+<figure class="fig eq"><svg viewBox="0 0 560 270" role="img" aria-labelledby="v5t v5d" xmlns="http://www.w3.org/2000/svg"><title id="v5t">Star-star (Y-y)</title><desc id="v5d">Y-y: both windings in star. Connection symbols only.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Star-star (Y-y)</text><path class="w" d="M150.0 150.0L150.0 70.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(150.0 110.0) rotate(-90.0)"/><circle class="fill-ink" cx="150.0" cy="70.0" r="4"/><text class="lbl" x="150" y="52" text-anchor="middle">U</text><path class="w" d="M150.0 150.0L219.3 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(184.6 170.0) rotate(30.0)"/><circle class="fill-ink" cx="219.3" cy="190.0" r="4"/><text class="lbl" x="235" y="199" text-anchor="middle">V</text><path class="w" d="M150.0 150.0L80.7 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(115.4 170.0) rotate(150.0)"/><circle class="fill-ink" cx="80.7" cy="190.0" r="4"/><text class="lbl" x="65" y="199" text-anchor="middle">W</text><circle class="fill-ink" cx="150.0" cy="150.0" r="4"/><text class="lbl s" x="164" y="146" text-anchor="start">N</text><path class="w" d="M410.0 150.0L410.0 70.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(410.0 110.0) rotate(-90.0)"/><circle class="fill-ink" cx="410.0" cy="70.0" r="4"/><text class="lbl" x="410" y="52" text-anchor="middle">u</text><path class="w" d="M410.0 150.0L479.3 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(444.6 170.0) rotate(30.0)"/><circle class="fill-ink" cx="479.3" cy="190.0" r="4"/><text class="lbl" x="495" y="199" text-anchor="middle">v</text><path class="w" d="M410.0 150.0L340.7 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(375.4 170.0) rotate(150.0)"/><circle class="fill-ink" cx="340.7" cy="190.0" r="4"/><text class="lbl" x="325" y="199" text-anchor="middle">w</text><circle class="fill-ink" cx="410.0" cy="150.0" r="4"/><text class="lbl s" x="424" y="146" text-anchor="start">n</text><text class="lbl s" x="150" y="258" text-anchor="middle">HV side</text><text class="lbl s" x="410" y="258" text-anchor="middle">LV side</text></svg><figcaption>Figure 5. Y-y: both windings in star. This shows the connection only; the clock number depends on terminal polarity.</figcaption></figure>
+<p>For the conventional star-star arrangement with corresponding winding polarities:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mn>1</mn></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L1} = \sqrt{3}V_{ph1}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mn>2</mn></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L2} = \sqrt{3}V_{ph2}</annotation></semantics></math></p>
+<p>Therefore, the line-voltage ratio equals the phase-winding turns ratio:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mn>1</mn></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mn>2</mn></mrow></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_{L1}}{V_{L2}} = \frac{N_{1}}{N_{2}}</annotation></semantics></math></p>
+<p>A corresponding conventional group is Yy0.</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><p>Neutral points can be made available on both sides.</p></li>
+<li><p>Each winding experiences phase voltage rather than line voltage.</p></li>
+<li><p>Suitable for systems requiring star-connected windings.</p></li>
+</ul>
+<p><strong>Engineering considerations:</strong></p>
+<ul>
+<li><p>Unbalanced loading and zero-sequence behaviour require careful consideration.</p></li>
+<li><p>Core construction and the presence of a suitable delta tertiary may influence harmonic performance.</p></li>
+<li><p>The star points must be designed and grounded according to the intended system.</p></li>
+</ul>
+<h3 id="delta-delta-d-d-connection">Delta-Delta (D-D) connection</h3>
+<p>In a delta-delta transformer:</p>
+<ul>
+<li><p>The HV winding is connected in delta.</p></li>
+<li><p>The LV winding is connected in delta.</p></li>
+</ul>
+<figure class="fig eq"><svg viewBox="0 0 560 270" role="img" aria-labelledby="v6t v6d" xmlns="http://www.w3.org/2000/svg"><title id="v6t">Delta-delta (D-d)</title><desc id="v6d">D-d: both windings in delta; no star neutral. Connection symbols only.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Delta-delta (D-d)</text><path class="w" d="M150.0 78.0L221.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(185.5 139.5) rotate(60.0)"/><path class="w" d="M221.0 201.0L79.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(150.0 201.0) rotate(180.0)"/><path class="w" d="M79.0 201.0L150.0 78.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(114.5 139.5) rotate(-60.0)"/><circle class="fill-ink" cx="150.0" cy="78.0" r="4"/><text class="lbl" x="150" y="58" text-anchor="middle">U</text><circle class="fill-ink" cx="221.0" cy="201.0" r="4"/><text class="lbl" x="238" y="211" text-anchor="middle">V</text><circle class="fill-ink" cx="79.0" cy="201.0" r="4"/><text class="lbl" x="62" y="211" text-anchor="middle">W</text><path class="w" d="M410.0 78.0L481.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(445.5 139.5) rotate(60.0)"/><path class="w" d="M481.0 201.0L339.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(410.0 201.0) rotate(180.0)"/><path class="w" d="M339.0 201.0L410.0 78.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(374.5 139.5) rotate(-60.0)"/><circle class="fill-ink" cx="410.0" cy="78.0" r="4"/><text class="lbl" x="410" y="58" text-anchor="middle">u</text><circle class="fill-ink" cx="481.0" cy="201.0" r="4"/><text class="lbl" x="498" y="211" text-anchor="middle">v</text><circle class="fill-ink" cx="339.0" cy="201.0" r="4"/><text class="lbl" x="322" y="211" text-anchor="middle">w</text><text class="lbl s" x="150" y="258" text-anchor="middle">HV side</text><text class="lbl s" x="410" y="258" text-anchor="middle">LV side</text></svg><figcaption>Figure 6. D-d: both windings in delta; no star neutral. This shows the connection only; the clock number depends on terminal polarity.</figcaption></figure>
+<p>For a conventional Dd0 arrangement:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L1} = V_{ph1}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L2} = V_{ph2}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mn>1</mn></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mn>2</mn></mrow></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_{L1}}{V_{L2}} = \frac{N_{1}}{N_{2}}</annotation></semantics></math></p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><p>A conventional delta connection does not require a neutral.</p></li>
+<li><p>A closed delta provides an internal path for certain circulating components.</p></li>
+<li><p>Depending on the design, the transformer may continue in open-delta operation after one of three single-phase units is removed, at reduced capacity.</p></li>
+</ul>
+<p><strong>Engineering considerations:</strong></p>
+<ul>
+<li><p>No conventional star neutral is available.</p></li>
+<li><p>Grounding and earth-fault protection must be designed for the actual system.</p></li>
+<li><p>Open-delta operation must be treated as a separate operating configuration with reduced capacity.</p></li>
+</ul>
+<h3 id="star-delta-y-d-connection">Star-Delta (Y-D) connection</h3>
+<p>In a star-delta transformer:</p>
+<ul>
+<li><p>The HV winding is connected in star.</p></li>
+<li><p>The LV winding is connected in delta.</p></li>
+</ul>
+<figure class="fig eq"><svg viewBox="0 0 560 270" role="img" aria-labelledby="v7t v7d" xmlns="http://www.w3.org/2000/svg"><title id="v7t">Star-delta (Y-d)</title><desc id="v7d">Y-d: HV in star, LV in delta. Connection symbols only.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Star-delta (Y-d)</text><path class="w" d="M150.0 150.0L150.0 70.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(150.0 110.0) rotate(-90.0)"/><circle class="fill-ink" cx="150.0" cy="70.0" r="4"/><text class="lbl" x="150" y="52" text-anchor="middle">U</text><path class="w" d="M150.0 150.0L219.3 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(184.6 170.0) rotate(30.0)"/><circle class="fill-ink" cx="219.3" cy="190.0" r="4"/><text class="lbl" x="235" y="199" text-anchor="middle">V</text><path class="w" d="M150.0 150.0L80.7 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(115.4 170.0) rotate(150.0)"/><circle class="fill-ink" cx="80.7" cy="190.0" r="4"/><text class="lbl" x="65" y="199" text-anchor="middle">W</text><circle class="fill-ink" cx="150.0" cy="150.0" r="4"/><text class="lbl s" x="164" y="146" text-anchor="start">N</text><path class="w" d="M410.0 78.0L481.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(445.5 139.5) rotate(60.0)"/><path class="w" d="M481.0 201.0L339.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(410.0 201.0) rotate(180.0)"/><path class="w" d="M339.0 201.0L410.0 78.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(374.5 139.5) rotate(-60.0)"/><circle class="fill-ink" cx="410.0" cy="78.0" r="4"/><text class="lbl" x="410" y="58" text-anchor="middle">u</text><circle class="fill-ink" cx="481.0" cy="201.0" r="4"/><text class="lbl" x="498" y="211" text-anchor="middle">v</text><circle class="fill-ink" cx="339.0" cy="201.0" r="4"/><text class="lbl" x="322" y="211" text-anchor="middle">w</text><text class="lbl s" x="150" y="258" text-anchor="middle">HV side</text><text class="lbl s" x="410" y="258" text-anchor="middle">LV side</text></svg><figcaption>Figure 7. Y-d: HV in star, LV in delta. This shows the connection only; the clock number depends on terminal polarity.</figcaption></figure>
+<p>The two winding systems have different line-to-phase voltage relationships.</p>
+<p>Let:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><msub><mi>N</mi><mi>H</mi></msub><msub><mi>N</mi><mi>L</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{N_{H}}{N_{L}}</annotation></semantics></math></p>
+<p>Where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>H</mi></msub><annotation encoding="application/x-tex">N_{H}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>L</mi></msub><annotation encoding="application/x-tex">N_{L}</annotation></semantics></math> are the turns per corresponding phase winding.</p>
+<p>For HV star and LV delta:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{LH} = \sqrt{3}V_{Hph}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{LL} = V_{Lph}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub></mfrac><mo>=</mo><msqrt><mn>3</mn></msqrt><mi>a</mi></mrow><annotation encoding="application/x-tex">\frac{V_{LH}}{V_{LL}} = \sqrt{3}a</annotation></semantics></math></p>
+<p>A common displacement for this connection family is 30 degrees, with the exact direction identified by the clock number.</p>
+<p><strong>Advantages and applications:</strong></p>
+<ul>
+<li><p>The star-connected HV winding has lower phase voltage than the corresponding line voltage.</p></li>
+<li><p>The delta-connected winding provides a closed path for certain circulating components.</p></li>
+<li><p>It may be selected for particular transmission, station and industrial applications.</p></li>
+</ul>
+<p><strong>Engineering consideration:</strong> A delta-connected LV winding does not provide a conventional neutral terminal.</p>
+<h3 id="delta-star-d-y-connection">Delta-Star (D-Y) connection</h3>
+<p>In a delta-star transformer:</p>
+<ul>
+<li><p>The HV winding is connected in delta.</p></li>
+<li><p>The LV winding is connected in star.</p></li>
+</ul>
+<figure class="fig eq"><svg viewBox="0 0 560 270" role="img" aria-labelledby="v8t v8d" xmlns="http://www.w3.org/2000/svg"><title id="v8t">Delta-star (D-y)</title><desc id="v8d">D-y: HV in delta, LV in star with a neutral point. Connection symbols only.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Delta-star (D-y)</text><path class="w" d="M150.0 78.0L221.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(185.5 139.5) rotate(60.0)"/><path class="w" d="M221.0 201.0L79.0 201.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(150.0 201.0) rotate(180.0)"/><path class="w" d="M79.0 201.0L150.0 78.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(114.5 139.5) rotate(-60.0)"/><circle class="fill-ink" cx="150.0" cy="78.0" r="4"/><text class="lbl" x="150" y="58" text-anchor="middle">U</text><circle class="fill-ink" cx="221.0" cy="201.0" r="4"/><text class="lbl" x="238" y="211" text-anchor="middle">V</text><circle class="fill-ink" cx="79.0" cy="201.0" r="4"/><text class="lbl" x="62" y="211" text-anchor="middle">W</text><path class="w" d="M410.0 150.0L410.0 70.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(410.0 110.0) rotate(-90.0)"/><circle class="fill-ink" cx="410.0" cy="70.0" r="4"/><text class="lbl" x="410" y="52" text-anchor="middle">u</text><path class="w" d="M410.0 150.0L479.3 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(444.6 170.0) rotate(30.0)"/><circle class="fill-ink" cx="479.3" cy="190.0" r="4"/><text class="lbl" x="495" y="199" text-anchor="middle">v</text><path class="w" d="M410.0 150.0L340.7 190.0"/><rect class="win" x="-22" y="-7" width="44" height="14" rx="3" transform="translate(375.4 170.0) rotate(150.0)"/><circle class="fill-ink" cx="340.7" cy="190.0" r="4"/><text class="lbl" x="325" y="199" text-anchor="middle">w</text><circle class="fill-ink" cx="410.0" cy="150.0" r="4"/><text class="lbl s" x="424" y="146" text-anchor="start">n</text><text class="lbl s" x="150" y="258" text-anchor="middle">HV side</text><text class="lbl s" x="410" y="258" text-anchor="middle">LV side</text></svg><figcaption>Figure 8. D-y: HV in delta, LV in star with a neutral point. This shows the connection only; the clock number depends on terminal polarity.</figcaption></figure>
+<p>For HV delta and LV star:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{LH} = V_{Hph}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{LL} = \sqrt{3}V_{Lph}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mi>a</mi><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_{LH}}{V_{LL}} = \frac{a}{\sqrt{3}}</annotation></semantics></math></p>
+<p>A common distribution-transformer designation is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>D</mi><mi>y</mi><mi>n</mi><mn>11</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{Dyn11}</annotation></semantics></math></p>
+<p>This represents:</p>
+<ul>
+<li><p>HV winding connected in delta.</p></li>
+<li><p>LV winding connected in star.</p></li>
+<li><p>LV neutral terminal brought out.</p></li>
+<li><p>Clock number 11.</p></li>
+</ul>
+<p>The 11 designation indicates a 30-degree leading relationship of the LV side relative to the HV reference under the clock convention described later in this article.</p>
+<p><strong>Advantages and applications:</strong></p>
+<ul>
+<li><p>A star-connected LV side can provide a neutral conductor when brought out.</p></li>
+<li><p>The delta-connected HV side provides an internal path for certain circulating components.</p></li>
+<li><p>This arrangement is widely used in distribution-transformer systems.</p></li>
+</ul>
+<p>The exact earthing of the LV neutral must follow the system earthing design.</p>
+<h3 id="star-zigzag-and-other-zigzag-arrangements">Star-Zigzag and other zigzag arrangements</h3>
+<p>A star-zigzag transformer has a star-connected winding on one side and an interconnected zigzag winding on the other.</p>
+<p>Zigzag connections can be selected to provide a neutral point and achieve particular zero-sequence characteristics.</p>
+<p>Their use includes:</p>
+<ul>
+<li><p>Neutral grounding.</p></li>
+<li><p>Earthing transformer applications.</p></li>
+<li><p>Systems requiring a defined neutral reference.</p></li>
+<li><p>Special distribution applications.</p></li>
+</ul>
+<p>The vector group depends on the actual winding interconnection. It must be obtained from the manufacturer's design and nameplate.</p>
+
+</section>
+<section class="tl-panel panel" id="s9">
+<h2 id="winding-turns-ratio-and-line-voltage-ratio">9. Winding turns ratio and line-voltage ratio</h2>
+<p>A common source of error in three-phase transformer calculations is assuming that the turns ratio is always equal to the ratio of line voltages.</p>
+<p>This is true for some connection combinations, but not all.</p>
+<p>Define the phase-winding turns ratio:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><msub><mi>N</mi><mi>H</mi></msub><msub><mi>N</mi><mi>L</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{N_{H}}{N_{L}}</annotation></semantics></math></p>
+<p>For an ideal transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{V_{Hph}}{V_{Lph}}</annotation></semantics></math></p>
+<p>The line-voltage ratio depends on the connection of each winding.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>HV connection</strong></th>
+<th scope="col"><strong>LV connection</strong></th>
+<th scope="col"><strong>Line-voltage ratio</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Star</td>
+<td>Star</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>/</mo><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">V_{LH}/V_{LL} = a</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Delta</td>
+<td>Delta</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>/</mo><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">V_{LH}/V_{LL} = a</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Star</td>
+<td>Delta</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>/</mo><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><mi>a</mi></mrow><annotation encoding="application/x-tex">V_{LH}/V_{LL} = \sqrt{3}a</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Delta</td>
+<td>Star</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>/</mo><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mi>a</mi><mo>/</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">V_{LH}/V_{LL} = a/\sqrt{3}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><annotation encoding="application/x-tex">V_{LH}</annotation></semantics></math> = HV line voltage.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><annotation encoding="application/x-tex">V_{LL}</annotation></semantics></math> = LV line voltage.</p></li>
+<li><p>(a) = phase-winding turns ratio.</p></li>
+</ul>
+<p>These relationships assume balanced sinusoidal operation and ideal transformation. Actual terminal voltages are also affected by transformer impedance, tap position and load.</p>
+
+</section>
+<section class="tl-panel panel" id="s10">
+<h2 id="what-is-a-transformer-vector-group">10. What is a transformer vector group?</h2>
+<p>A vector group identifies the winding connection arrangement and the relative phase displacement between the HV and LV voltage systems.</p>
+<p>The notation uses letters and a clock number.</p>
+<p>For a conventional two-winding transformer, the notation gives information about:</p>
+<ol type="1">
+<li><p>HV winding connection.</p></li>
+<li><p>LV winding connection.</p></li>
+<li><p>Whether a star neutral is brought out.</p></li>
+<li><p>Relative phase displacement between the HV and LV voltage <a href="complex-numbers-and-phasors-for-electrical-engineers.html">phasors</a>.</p></li>
+</ol>
+<p>A vector-group marking is commonly found on the transformer nameplate and technical datasheet.</p>
+<p>For example:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>D</mi><mi>y</mi><mi>n</mi><mn>11</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{Dyn11}</annotation></semantics></math></p>
+<p>This is a complete connection and phase-displacement designation, not just a description of the winding arrangement.</p>
+<h3 id="meaning-of-vector-group-letters">Meaning of vector-group letters</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Symbol</strong></th>
+<th scope="col"><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y</td>
+<td>HV star connection</td>
+</tr>
+<tr>
+<td>D</td>
+<td>HV delta connection</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>HV zigzag connection</td>
+</tr>
+<tr>
+<td>y</td>
+<td>LV star connection</td>
+</tr>
+<tr>
+<td>d</td>
+<td>LV delta connection</td>
+</tr>
+<tr>
+<td>z</td>
+<td>LV zigzag connection</td>
+</tr>
+<tr>
+<td>N</td>
+<td>HV neutral terminal brought out</td>
+</tr>
+<tr>
+<td>n</td>
+<td>LV neutral terminal brought out</td>
+</tr>
+</tbody>
+</table></div>
+<p>Capital letters conventionally identify the higher-voltage winding and lower-case letters the lower-voltage winding in the two-winding notation.</p>
+<p>For a transformer with additional windings, the complete nameplate designation may contain further letters and clock numbers. The manufacturer's documentation must be used to interpret the complete designation.</p>
+<p><strong>Important:</strong> The letter N or n means the neutral terminal is brought out. It does not, by itself, mean that the terminal is connected to earth.</p>
+
+</section>
+<section class="tl-panel panel" id="s11">
+<h2 id="understanding-clock-notation">11. Understanding clock notation</h2>
+<p>The clock convention is used to represent the relative phase displacement between the high-voltage and low-voltage sides.</p>
+<p>The HV reference phasor is placed at the 12 o'clock position.</p>
+<p>The corresponding LV phasor is placed at the clock position indicated by the vector-group number.</p>
+<p>Each clock-hour interval represents:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mn>360</mn><mo>∘</mo></msup><mn>12</mn></mfrac><mo>=</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\frac{360^{\circ}}{12} = 30^{\circ}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">One clock hour</mtext><mo>=</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{One clock hour} = 30^{\circ}}</annotation></semantics></math></p>
+<p>The number in a vector group is called the <strong>clock number</strong> or <strong>hour number</strong>.</p>
+<h3 id="clock-positions">Clock positions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Clock number</strong></th>
+<th scope="col"><strong>Clockwise displacement from HV reference</strong></th>
+<th scope="col"><strong>Equivalent LV relationship</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0°</td>
+<td>In phase</td>
+</tr>
+<tr>
+<td>1</td>
+<td>30°</td>
+<td>LV lags HV by 30°</td>
+</tr>
+<tr>
+<td>2</td>
+<td>60°</td>
+<td>LV lags HV by 60°</td>
+</tr>
+<tr>
+<td>3</td>
+<td>90°</td>
+<td>LV lags HV by 90°</td>
+</tr>
+<tr>
+<td>4</td>
+<td>120°</td>
+<td>LV lags HV by 120°</td>
+</tr>
+<tr>
+<td>5</td>
+<td>150°</td>
+<td>LV lags HV by 150°</td>
+</tr>
+<tr>
+<td>6</td>
+<td>180°</td>
+<td>180° displacement</td>
+</tr>
+<tr>
+<td>7</td>
+<td>210°</td>
+<td>Equivalent to LV leading HV by 150°</td>
+</tr>
+<tr>
+<td>8</td>
+<td>240°</td>
+<td>Equivalent to LV leading HV by 120°</td>
+</tr>
+<tr>
+<td>9</td>
+<td>270°</td>
+<td>Equivalent to LV leading HV by 90°</td>
+</tr>
+<tr>
+<td>10</td>
+<td>300°</td>
+<td>Equivalent to LV leading HV by 60°</td>
+</tr>
+<tr>
+<td>11</td>
+<td>330°</td>
+<td>LV leads HV by 30°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table expresses the conventional clock relationship modulo 360 degrees. A real transformer vector group must be interpreted with its complete connection and phase-sequence information.</p>
+<h3 id="clock-convention-diagram">Clock convention diagram</h3>
+<figure class="fig eq"><svg viewBox="0 0 560 320" role="img" aria-labelledby="v9t v9d" xmlns="http://www.w3.org/2000/svg"><title id="v9t">Clock notation (11 shown)</title><desc id="v9d">Clock face with the HV phasor at 12 and the LV phasor at 11.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Clock notation (11 shown)</text><circle class="bx" cx="280" cy="175" r="120"/><text class="lbl s" x="332" y="88" text-anchor="middle">1</text><text class="lbl s" x="371" y="126" text-anchor="middle">2</text><text class="lbl s" x="385" y="179" text-anchor="middle">3</text><text class="lbl s" x="371" y="232" text-anchor="middle">4</text><text class="lbl s" x="332" y="270" text-anchor="middle">5</text><text class="lbl s" x="280" y="284" text-anchor="middle">6</text><text class="lbl s" x="228" y="270" text-anchor="middle">7</text><text class="lbl s" x="189" y="232" text-anchor="middle">8</text><text class="lbl s" x="175" y="179" text-anchor="middle">9</text><text class="lbl s" x="189" y="126" text-anchor="middle">10</text><text class="lbl s" x="227" y="88" text-anchor="middle">11</text><text class="lbl s" x="280" y="74" text-anchor="middle">12</text><path class="l3" d="M280.0 175.0L280.0 83.0"/><circle class="fill-ink" cx="280.0" cy="83.0" r="5"/><path class="l1" d="M280.0 175.0L250.0 123.0"/><circle class="fill-acc" cx="250.0" cy="123.0" r="5"/><circle class="fill-ink" cx="280.0" cy="175.0" r="4"/><text class="lbl s" x="60" y="170" text-anchor="middle">HV at 12 (dark)</text><text class="lbl s" x="60" y="192" text-anchor="middle">LV at 11 (orange)</text></svg><figcaption>Figure 9. The HV phasor is fixed at 12 and the LV phasor points to the clock number. Each hour is 30°.</figcaption></figure>
+<p>The HV reference is fixed at 12.</p>
+<p>The LV phasor is positioned according to the clock number.</p>
+<p>For the common clock positions:</p>
+<figure class="fig eq"><svg viewBox="0 0 560 234" role="img" aria-labelledby="v10t v10d" xmlns="http://www.w3.org/2000/svg"><title id="v10t">Common clock positions</title><desc id="v10d">Clock numbers 0, 1, 6 and 11.</desc><text class="lbl b" x="280" y="26" text-anchor="middle">Common clock positions</text><circle class="bx" cx="75" cy="115" r="62"/><text class="lbl s" x="75" y="72" text-anchor="middle">12</text><text class="lbl s" x="122" y="119" text-anchor="middle">3</text><text class="lbl s" x="75" y="166" text-anchor="middle">6</text><text class="lbl s" x="28" y="119" text-anchor="middle">9</text><path class="l3" d="M75.0 115.0L75.0 81.0"/><circle class="fill-ink" cx="75.0" cy="81.0" r="5"/><path class="l1" d="M75.0 115.0L75.0 84.0"/><circle class="fill-acc" cx="75.0" cy="84.0" r="5"/><circle class="fill-ink" cx="75.0" cy="115.0" r="4"/><text class="lbl" x="75" y="200" text-anchor="middle">Clock 0</text><text class="lbl s" x="75" y="220" text-anchor="middle">In phase</text><circle class="bx" cx="212" cy="115" r="62"/><text class="lbl s" x="212" y="72" text-anchor="middle">12</text><text class="lbl s" x="259" y="119" text-anchor="middle">3</text><text class="lbl s" x="212" y="166" text-anchor="middle">6</text><text class="lbl s" x="165" y="119" text-anchor="middle">9</text><path class="l3" d="M212.0 115.0L212.0 81.0"/><circle class="fill-ink" cx="212.0" cy="81.0" r="5"/><path class="l1" d="M212.0 115.0L227.5 88.2"/><circle class="fill-acc" cx="227.5" cy="88.2" r="5"/><circle class="fill-ink" cx="212.0" cy="115.0" r="4"/><text class="lbl" x="212" y="200" text-anchor="middle">Clock 1</text><text class="lbl s" x="212" y="220" text-anchor="middle">LV lags 30°</text><circle class="bx" cx="349" cy="115" r="62"/><text class="lbl s" x="349" y="72" text-anchor="middle">12</text><text class="lbl s" x="396" y="119" text-anchor="middle">3</text><text class="lbl s" x="349" y="166" text-anchor="middle">6</text><text class="lbl s" x="302" y="119" text-anchor="middle">9</text><path class="l3" d="M349.0 115.0L349.0 81.0"/><circle class="fill-ink" cx="349.0" cy="81.0" r="5"/><path class="l1" d="M349.0 115.0L349.0 146.0"/><circle class="fill-acc" cx="349.0" cy="146.0" r="5"/><circle class="fill-ink" cx="349.0" cy="115.0" r="4"/><text class="lbl" x="349" y="200" text-anchor="middle">Clock 6</text><text class="lbl s" x="349" y="220" text-anchor="middle">180°</text><circle class="bx" cx="486" cy="115" r="62"/><text class="lbl s" x="486" y="72" text-anchor="middle">12</text><text class="lbl s" x="533" y="119" text-anchor="middle">3</text><text class="lbl s" x="486" y="166" text-anchor="middle">6</text><text class="lbl s" x="439" y="119" text-anchor="middle">9</text><path class="l3" d="M486.0 115.0L486.0 81.0"/><circle class="fill-ink" cx="486.0" cy="81.0" r="5"/><path class="l1" d="M486.0 115.0L470.5 88.2"/><circle class="fill-acc" cx="470.5" cy="88.2" r="5"/><circle class="fill-ink" cx="486.0" cy="115.0" r="4"/><text class="lbl" x="486" y="200" text-anchor="middle">Clock 11</text><text class="lbl s" x="486" y="220" text-anchor="middle">LV leads 30°</text></svg><figcaption>Figure 10. Dark is the HV reference and orange is the LV phasor. Clock 0 is the same position as 12.</figcaption></figure>
+<h3 id="sign-convention">Sign convention</h3>
+<p>For the convention used in this article:</p>
+<ul>
+<li><p>Clockwise displacement is lagging.</p></li>
+<li><p>Anticlockwise displacement is leading.</p></li>
+<li><p>The clock number identifies the clockwise position of the LV phasor relative to the HV reference.</p></li>
+</ul>
+<p>Therefore:</p>
+<ul>
+<li><p>Clock 1: 30° lag.</p></li>
+<li><p>Clock 11: 30° lead.</p></li>
+</ul>
+<p>A useful mathematical representation is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo>−</mo><mn>30</mn><msup><mi>n</mi><mo>∘</mo></msup><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>o</mi><mi>d</mi><mspace width="0.222em"></mspace><msup><mn>360</mn><mo>∘</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta = - 30n^{\circ}\ (mod\ 360^{\circ})</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>(n) = clock number.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> = LV phasor angle relative to the HV reference, using anticlockwise-positive mathematical angles.</p></li>
+</ul>
+<p>For (n=11):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo>−</mo><msup><mn>330</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta = - 330^{\circ}</annotation></semantics></math></p>
+<p>Equivalent to:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>θ</mi><mo>=</mo><mo>+</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow></mrow><annotation encoding="application/x-tex">\boxed{\theta = + 30^{\circ}}</annotation></semantics></math></p>
+<p>The LV voltage therefore leads the HV reference by 30 degrees.</p>
+<p>For (n=1):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo>−</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta = - 30^{\circ}</annotation></semantics></math></p>
+<p>The LV voltage lags the HV reference by 30 degrees.</p>
+
+</section>
+<section class="tl-panel panel" id="s12">
+<h2 id="common-vector-groups">12. Common vector groups</h2>
+<p>The following are useful examples of commonly studied three-phase transformer vector groups.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Vector group</strong></th>
+<th scope="col"><strong>HV winding</strong></th>
+<th scope="col"><strong>LV winding</strong></th>
+<th scope="col"><strong>Neutral brought out</strong></th>
+<th scope="col"><strong>Phase displacement</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yy0</td>
+<td>Star</td>
+<td>Star</td>
+<td>Not indicated</td>
+<td>0°</td>
+</tr>
+<tr>
+<td>Yy6</td>
+<td>Star</td>
+<td>Star</td>
+<td>Not indicated</td>
+<td>180°</td>
+</tr>
+<tr>
+<td>Dd0</td>
+<td>Delta</td>
+<td>Delta</td>
+<td>No star neutral</td>
+<td>0°</td>
+</tr>
+<tr>
+<td>Dd6</td>
+<td>Delta</td>
+<td>Delta</td>
+<td>No star neutral</td>
+<td>180°</td>
+</tr>
+<tr>
+<td>Yd1</td>
+<td>Star</td>
+<td>Delta</td>
+<td>No LV star neutral</td>
+<td>LV lags by 30°</td>
+</tr>
+<tr>
+<td>Yd11</td>
+<td>Star</td>
+<td>Delta</td>
+<td>No LV star neutral</td>
+<td>LV leads by 30°</td>
+</tr>
+<tr>
+<td>Dy1</td>
+<td>Delta</td>
+<td>Star</td>
+<td>Not indicated</td>
+<td>LV lags by 30°</td>
+</tr>
+<tr>
+<td>Dy11</td>
+<td>Delta</td>
+<td>Star</td>
+<td>Not indicated</td>
+<td>LV leads by 30°</td>
+</tr>
+<tr>
+<td>Dyn11</td>
+<td>Delta</td>
+<td>Star</td>
+<td>LV neutral brought out</td>
+<td>LV leads by 30°</td>
+</tr>
+<tr>
+<td>Dyn1</td>
+<td>Delta</td>
+<td>Star</td>
+<td>LV neutral brought out</td>
+<td>LV lags by 30°</td>
+</tr>
+<tr>
+<td>Yz1</td>
+<td>Star</td>
+<td>Zigzag</td>
+<td>Depends on designation</td>
+<td>LV lags by 30°</td>
+</tr>
+<tr>
+<td>Yz11</td>
+<td>Star</td>
+<td>Zigzag</td>
+<td>Depends on designation</td>
+<td>LV leads by 30°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact nameplate marking is authoritative. This table is a teaching reference, not a list of every permitted or manufactured vector group.</p>
+<h3 id="zero-degree-displacement">Zero-degree displacement</h3>
+<p>Examples:</p>
+<ul>
+<li><p>Yy0</p></li>
+<li><p>Dd0</p></li>
+</ul>
+<p>The corresponding HV and LV voltage phasors have zero relative displacement under the clock convention.</p>
+<h3 id="degree-displacement">180-degree displacement</h3>
+<p>Examples:</p>
+<ul>
+<li><p>Yy6</p></li>
+<li><p>Dd6</p></li>
+</ul>
+<p>The corresponding LV phasor is positioned at 6 o'clock relative to the HV reference.</p>
+<h3 id="degree-lagging-displacement">30-degree lagging displacement</h3>
+<p>Examples:</p>
+<ul>
+<li><p>Yd1</p></li>
+<li><p>Dy1</p></li>
+<li><p>Dyn1</p></li>
+</ul>
+<p>The LV phasor is positioned at 1 o'clock.</p>
+<p>The LV side lags the HV reference by 30 degrees.</p>
+<h3 id="degree-leading-displacement">30-degree leading displacement</h3>
+<p>Examples:</p>
+<ul>
+<li><p>Yd11</p></li>
+<li><p>Dy11</p></li>
+<li><p>Dyn11</p></li>
+</ul>
+<p>The LV phasor is positioned at 11 o'clock.</p>
+<p>The LV side leads the HV reference by 30 degrees.</p>
+
+</section>
+<section class="tl-panel panel" id="s13">
+<h2 id="detailed-interpretation-of-dyn11">13. Detailed interpretation of Dyn11</h2>
+<p>Dyn11 is one of the most familiar transformer vector-group markings in distribution applications.</p>
+<p>Consider:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>D</mi><mi>y</mi><mi>n</mi><mn>11</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{Dyn11}</annotation></semantics></math></p>
+<p>Each character has a specific meaning.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Character</strong></th>
+<th scope="col"><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>HV winding connected in delta</td>
+</tr>
+<tr>
+<td>y</td>
+<td>LV winding connected in star</td>
+</tr>
+<tr>
+<td>n</td>
+<td>LV neutral terminal brought out</td>
+</tr>
+<tr>
+<td>11</td>
+<td>LV phasor leads the HV reference by 30°</td>
+</tr>
+</tbody>
+</table></div>
+<p>Therefore, a transformer marked Dyn11 has:</p>
+<ul>
+<li><p>Delta-connected HV winding.</p></li>
+<li><p>Star-connected LV winding.</p></li>
+<li><p>An externally accessible LV neutral terminal.</p></li>
+<li><p>A 30-degree leading phase relationship under the clock convention.</p></li>
+</ul>
+<p>The final neutral earthing arrangement must be specified independently according to the network design.</p>
+<h3 id="why-is-the-vector-group-marking-important">Why is the vector-group marking important?</h3>
+<p>The Dyn11 designation helps an engineer identify:</p>
+<ul>
+<li><p>The winding configuration.</p></li>
+<li><p>The available LV neutral.</p></li>
+<li><p>The relative phase displacement.</p></li>
+<li><p>A key requirement for checking compatibility with another transformer.</p></li>
+</ul>
+<p>It is especially important when replacing an existing transformer or connecting a new transformer to an existing LV busbar.</p>
+<p>A transformer with the same kVA and voltage ratings but a different vector group may not be directly compatible with the existing installation.</p>
+
+</section>
+<section class="tl-panel panel" id="s14">
+<h2 id="worked-example-1-star-connected-winding-voltage">14. Worked Example 1: Star-connected winding voltage</h2>
+<div class="example"><p>A three-phase transformer has an 11 kV star-connected winding.</p>
+<p>Calculate the phase voltage.</p>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mn>11</mn><mo>,</mo><mn>000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{L} = 11,000\text{ V}</annotation></semantics></math></p>
+<p>For a star-connected winding:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>L</mi></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{ph} = \frac{V_{L}}{\sqrt{3}}</annotation></semantics></math></p>
+<p>Substituting:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>11</mn><mo>,</mo><mn>000</mn></mrow><mn>1.732</mn></mfrac></mrow><annotation encoding="application/x-tex">V_{ph} = \frac{11,000}{1.732}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>6</mn><mo>,</mo><mn>350.85</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{V_{ph} = 6,350.85\text{ V}}</annotation></semantics></math></p>
+<p><strong>Answer:</strong> The voltage across each star-connected winding is approximately 6.351 kV.</p>
+<p><strong>Engineering check:</strong> The result is lower than the line voltage by a factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math>, as expected for a balanced star connection.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s15">
+<h2 id="worked-example-2-delta-connected-winding-current">15. Worked Example 2: Delta-connected winding current</h2>
+<div class="example"><p>A delta-connected transformer winding carries a line current of 450 A.</p>
+<p>Calculate the current through each phase winding.</p>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mn>450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{L} = 450\text{ A}</annotation></semantics></math></p>
+<p>For delta connection:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{L} = \sqrt{3}I_{ph}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mn>450</mn><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">I_{ph} = \frac{450}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>259.81</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{ph} = 259.81\text{ A}}</annotation></semantics></math></p>
+<p><strong>Answer:</strong> The phase-winding current is approximately 259.8 A.</p>
+<p><strong>Engineering check:</strong> In a delta connection, the line current is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> times the phase current.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s16">
+<h2 id="worked-example-3-winding-turns-ratio-of-a-dyn11-transformer">16. Worked Example 3: Winding turns ratio of a Dyn11 transformer</h2>
+<div class="example"><p>A three-phase transformer has the following ratings:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HV line voltage</td>
+<td>33 kV</td>
+</tr>
+<tr>
+<td>LV line voltage</td>
+<td>11 kV</td>
+</tr>
+<tr>
+<td>HV connection</td>
+<td>Delta</td>
+</tr>
+<tr>
+<td>LV connection</td>
+<td>Star</td>
+</tr>
+<tr>
+<td>Vector group</td>
+<td>Dyn11</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calculate the phase-winding turns ratio.</p>
+<p><strong>Step 1: HV phase voltage</strong></p>
+<p>For delta:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Hph} = V_{LH}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>33</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kV</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{Hph} = 33\text{ kV}</annotation></semantics></math></p>
+<p><strong>Step 2: LV phase voltage</strong></p>
+<p>For star:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{Lph} = \frac{V_{LL}}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mn>11</mn><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{Lph} = \frac{11}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>6.35085</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kV</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{Lph} = 6.35085\text{ kV}</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate winding turns ratio</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><msub><mi>N</mi><mi>H</mi></msub><msub><mi>N</mi><mi>L</mi></msub></mfrac><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{N_{H}}{N_{L}} = \frac{V_{Hph}}{V_{Lph}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mn>33</mn><mn>6.35085</mn></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{33}{6.35085}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>a</mi><mo>=</mo><mn>5.196</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{a = 5.196}</annotation></semantics></math></p>
+<p>The phase-winding turns ratio is approximately:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mn>5.196</mn><mo>:</mo><mn>1</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{5.196:1}</annotation></semantics></math></p>
+<p><strong>Step 4: Check line-voltage ratio</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mn>33</mn><mn>11</mn></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{V_{LH}}{V_{LL}} = \frac{33}{11} = 3</annotation></semantics></math></p>
+<p>For a delta-star transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mi>a</mi><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_{LH}}{V_{LL}} = \frac{a}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>5.196</mn><mn>1.732</mn></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{5.196}{1.732} = 3</annotation></semantics></math></p>
+<p>The calculated result matches the line-voltage ratio.</p>
+<p><strong>Engineering lesson:</strong> A 33/11 kV Dyn11 transformer has a line-voltage ratio of 3:1, but its ideal phase-winding turns ratio is approximately 5.196:1.</p>
+<p>Do not confuse the two ratios.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s17">
+<h2 id="worked-example-4-rated-line-currents-of-a-three-phase-transformer">17. Worked Example 4: Rated line currents of a three-phase transformer</h2>
+<div class="example"><p>A 10 MVA, 33/11 kV, Dyn11 transformer operates at rated apparent power.</p>
+<p>Calculate:</p>
+<ol type="1">
+<li><p>HV line current.</p></li>
+<li><p>HV delta phase current.</p></li>
+<li><p>LV line current.</p></li>
+<li><p>LV star phase current.</p></li>
+</ol>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MVA</mtext></mrow></mrow><annotation encoding="application/x-tex">S = 10\text{ MVA}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>=</mo><mn>33</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kV</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{LH} = 33\text{ kV}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mn>11</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kV</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{LL} = 11\text{ kV}</annotation></semantics></math></p>
+<p>The three-phase apparent power equation is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">S = \sqrt{3}V_{L}I_{L}</annotation></semantics></math></p>
+<h3 id="hv-line-current">HV line current</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>=</mo><mfrac><mi>S</mi><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{LH} = \frac{S}{\sqrt{3}V_{LH}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn></mrow><mrow><msqrt><mn>3</mn></msqrt><mo>×</mo><mn>33</mn><mo>,</mo><mn>000</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{LH} = \frac{10,000,000}{\sqrt{3} \times 33,000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><mo>=</mo><mn>174.95</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{LH} = 174.95\text{ A}}</annotation></semantics></math></p>
+<h3 id="hv-delta-phase-current">HV delta phase current</h3>
+<p>For delta:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>I</mi><mrow><mi>L</mi><mi>H</mi></mrow></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">I_{Hph} = \frac{I_{LH}}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mn>174.95</mn><mn>1.732</mn></mfrac></mrow><annotation encoding="application/x-tex">I_{Hph} = \frac{174.95}{1.732}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>≈</mo><mn>101.01</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{Hph} \approx 101.01\text{ A}}</annotation></semantics></math></p>
+<h3 id="lv-line-current">LV line current</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mfrac><mi>S</mi><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{LL} = \frac{S}{\sqrt{3}V_{LL}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn></mrow><mrow><msqrt><mn>3</mn></msqrt><mo>×</mo><mn>11</mn><mo>,</mo><mn>000</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{LL} = \frac{10,000,000}{\sqrt{3} \times 11,000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mn>524.86</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{LL} = 524.86\text{ A}}</annotation></semantics></math></p>
+<h3 id="lv-star-phase-current">LV star phase current</h3>
+<p>For star:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{Lph} = I_{LL}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mrow><mi>L</mi><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>524.86</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{Lph} = 524.86\text{ A}}</annotation></semantics></math></p>
+<h3 id="final-results">Final results</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Calculated value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HV line current</td>
+<td>174.95 A</td>
+</tr>
+<tr>
+<td>HV delta phase current</td>
+<td>101.01 A</td>
+</tr>
+<tr>
+<td>LV line current</td>
+<td>524.86 A</td>
+</tr>
+<tr>
+<td>LV star phase current</td>
+<td>524.86 A</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Engineering check:</strong> The current ratio of the individual phase windings is consistent with the phase-winding turns ratio:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>524.86</mn><mn>101.01</mn></mfrac><mo>≈</mo><mn>5.196</mn></mrow><annotation encoding="application/x-tex">\frac{524.86}{101.01} \approx 5.196</annotation></semantics></math></p>
+<p>This matches the calculated ideal winding turns ratio.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s18">
+<h2 id="worked-example-5-interpret-clock-numbers-and-phase-displacement">18. Worked Example 5: Interpret clock numbers and phase displacement</h2>
+<div class="example"><p>Two transformers have the following vector groups:</p>
+<ul>
+<li><p>Transformer A: Dyn11</p></li>
+<li><p>Transformer B: Dyn1</p></li>
+</ul>
+<p>Determine the relative phase displacement between their LV sides when their HV reference systems are aligned.</p>
+<p><strong>Transformer A:</strong></p>
+<p>Clock number = 11</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>A</mi></msub><mo>=</mo><mo>−</mo><msup><mn>330</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{A} = - 330^{\circ}</annotation></semantics></math></p>
+<p>Equivalent angle:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>A</mi></msub><mo>=</mo><mo>+</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{A} = + 30^{\circ}</annotation></semantics></math></p>
+<p>The LV voltage of Transformer A leads the HV reference by 30 degrees.</p>
+<p><strong>Transformer B:</strong></p>
+<p>Clock number = 1</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>B</mi></msub><mo>=</mo><mo>−</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{B} = - 30^{\circ}</annotation></semantics></math></p>
+<p>The LV voltage of Transformer B lags the HV reference by 30 degrees.</p>
+<p><strong>Calculate the difference:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>θ</mi><mo>=</mo><msub><mi>θ</mi><mi>A</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\Delta\theta = \theta_{A} - \theta_{B}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>θ</mi><mo>=</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><msup><mn>30</mn><mo>∘</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta\theta = 30^{\circ} - \left( - 30^{\circ} \right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>Δ</mi><mi>θ</mi><mo>=</mo><msup><mn>60</mn><mo>∘</mo></msup></mrow></mrow><annotation encoding="application/x-tex">\boxed{\Delta\theta = 60^{\circ}}</annotation></semantics></math></p>
+<p>The two LV systems have a 60-degree phase displacement relative to each other.</p>
+<p><strong>Engineering conclusion:</strong> These transformers must not be directly paralleled on their corresponding LV terminals merely because their voltage and kVA ratings match. Their phase relationship is incompatible for direct connection.</p>
+<p>A suitable engineered connection arrangement, if required, must be established by the manufacturer or responsible power-system engineer.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s19">
+<h2 id="neutral-availability-and-grounding-considerations">19. Neutral availability and grounding considerations</h2>
+<p>A transformer's vector group provides information about winding configuration and whether a neutral is brought out.</p>
+<p>It does not, by itself, specify the complete system grounding arrangement.</p>
+<h3 id="star-neutral">Star neutral</h3>
+<p>A star-connected winding has a neutral point formed by joining the three phase winding ends.</p>
+<p>The neutral can be:</p>
+<ul>
+<li><p>Brought out as a terminal.</p></li>
+<li><p>Connected directly to earth.</p></li>
+<li><p>Earthed through an impedance.</p></li>
+<li><p>Left isolated, where permitted by the system design.</p></li>
+</ul>
+<p>The correct arrangement depends on the system grounding philosophy, protection design and applicable requirements.</p>
+<h3 id="delta-winding">Delta winding</h3>
+<p>A conventional closed delta winding does not provide a neutral terminal.</p>
+<p>It may, however, provide an internal circulation path for certain current components, including triplen harmonic components.</p>
+<p>The delta winding can also influence the way zero-sequence currents are transferred through the transformer.</p>
+<h3 id="zigzag-neutral">Zigzag neutral</h3>
+<p>Zigzag connections are often used where a neutral reference or grounding path is required.</p>
+<p>Their zero-sequence impedance depends on winding design, connection and core arrangement.</p>
+<h3 id="important-distinction">Important distinction</h3>
+<p>These three statements are not interchangeable:</p>
+<ul>
+<li><p>A star point exists.</p></li>
+<li><p>A neutral terminal is brought out.</p></li>
+<li><p>The neutral is connected to earth.</p></li>
+</ul>
+<p>A sound engineering specification must state each requirement separately.</p>
+
+</section>
+<section class="tl-panel panel" id="s20">
+<h2 id="why-vector-groups-matter-in-transformer-parallel-operation">20. Why vector groups matter in transformer parallel operation</h2>
+<p>Parallel operation is used when two or more transformers supply the same busbar.</p>
+<p>It may be required to:</p>
+<ul>
+<li><p>Increase available power capacity.</p></li>
+<li><p>Provide operational redundancy.</p></li>
+<li><p>Improve supply continuity.</p></li>
+<li><p>Allow transformers to be taken out of service for maintenance.</p></li>
+<li><p>Meet changing load requirements.</p></li>
+</ul>
+<p>However, transformers cannot be connected in parallel solely because their voltage and kVA ratings are similar.</p>
+<p>Their electrical characteristics must be compatible.</p>
+<h3 id="important-conditions-for-parallel-operation">Important conditions for parallel operation</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Requirement</strong></th>
+<th scope="col"><strong>Reason</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compatible voltage ratio</td>
+<td>Reduces circulating current caused by unequal no-load secondary voltages</td>
+</tr>
+<tr>
+<td>Same phase sequence</td>
+<td>Ensures corresponding phases are correctly aligned</td>
+</tr>
+<tr>
+<td>Compatible phase displacement</td>
+<td>Prevents large circulating currents caused by angular mismatch</td>
+</tr>
+<tr>
+<td>Same vector group as the normal selection rule</td>
+<td>Provides the required phase relationship and connection compatibility</td>
+</tr>
+<tr>
+<td>Correct polarity</td>
+<td>Avoids incorrect phase-to-phase voltage relationships</td>
+</tr>
+<tr>
+<td>Compatible percentage impedance</td>
+<td>Supports suitable load sharing</td>
+</tr>
+<tr>
+<td>Similar impedance angle or X/R ratio</td>
+<td>Improves the sharing of active and reactive load</td>
+</tr>
+<tr>
+<td>Compatible tap positions</td>
+<td>Maintains secondary voltage matching</td>
+</tr>
+<tr>
+<td>Same system frequency</td>
+<td>Required for normal synchronised operation</td>
+</tr>
+<tr>
+<td>Suitable connection and protection design</td>
+<td>Ensures safe operation of the combined network</td>
+</tr>
+</tbody>
+</table></div>
+<p>Identical vector groups are the straightforward selection rule. Some alternative combinations can be engineered for parallel operation, but only when their terminal phase relationships, voltage ratios and connection arrangements have been demonstrated to be compatible.</p>
+<p>Such exceptions must never be assumed from the clock number alone.</p>
+<h3 id="what-happens-if-vector-groups-differ">What happens if vector groups differ?</h3>
+<p>If two transformer secondary voltage systems have different phase angles and their corresponding terminals are connected together, the voltage difference can drive a large circulating current.</p>
+<p>For a simplified per-phase equivalent:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><munder><mi>I</mi><mo accent="true">_</mo></munder><mi>c</mi></msub><mo>=</mo><mfrac><mrow><msub><munder><mi>E</mi><mo accent="true">_</mo></munder><mn>1</mn></msub><mo>−</mo><msub><munder><mi>E</mi><mo accent="true">_</mo></munder><mn>2</mn></msub></mrow><mrow><msub><mi>Z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Z</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">{\underline{I}}_{c} = \frac{{\underline{E}}_{1} - {\underline{E}}_{2}}{Z_{1} + Z_{2}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><munder><mi>I</mi><mo accent="true">_</mo></munder><mi>c</mi></msub><annotation encoding="application/x-tex">{\underline{I}}_{c}</annotation></semantics></math> = circulating current.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><munder><mi>E</mi><mo accent="true">_</mo></munder><mn>1</mn></msub><annotation encoding="application/x-tex">{\underline{E}}_{1}</annotation></semantics></math> = secondary no-load voltage of Transformer 1.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><munder><mi>E</mi><mo accent="true">_</mo></munder><mn>2</mn></msub><annotation encoding="application/x-tex">{\underline{E}}_{2}</annotation></semantics></math> = secondary no-load voltage of Transformer 2.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mn>1</mn></msub><annotation encoding="application/x-tex">Z_{1}</annotation></semantics></math> = equivalent impedance of Transformer 1.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mn>2</mn></msub><annotation encoding="application/x-tex">Z_{2}</annotation></semantics></math> = equivalent impedance of Transformer 2.</p></li>
+</ul>
+<p>If the secondary voltage magnitudes are similar but their phase angles differ, the phasor difference can be substantial.</p>
+<p>This is why phase-displacement compatibility must be verified before parallel operation.</p>
+<h3 id="percentage-impedance-and-load-sharing">Percentage impedance and load sharing</h3>
+<p>For transformers with compatible ratios and phase relationships, percentage impedance influences how the load is divided.</p>
+<p>Where per-unit impedance magnitudes and impedance angles are suitably matched, transformers generally share load in proportion to their ratings.</p>
+<p>If the percentage impedances differ significantly, one transformer may carry a disproportionate share of the load.</p>
+<p>For accurate parallel-operation design, the engineer must assess both impedance magnitude and impedance angle, not just the kVA rating.</p>
+<h3 id="practical-pre-energisation-checks">Practical pre-energisation checks</h3>
+<p>Before parallel operation:</p>
+<ol type="1">
+<li><p>Verify the nameplate vector groups.</p></li>
+<li><p>Confirm the rated HV and LV voltages.</p></li>
+<li><p>Confirm the actual tap positions.</p></li>
+<li><p>Verify phase sequence and polarity.</p></li>
+<li><p>Confirm compatible percentage impedances and X/R ratios.</p></li>
+<li><p>Review the manufacturer's terminal connection diagrams.</p></li>
+<li><p>Carry out the required ratio, polarity and phase-relation checks.</p></li>
+<li><p>Confirm the intended phasing of the busbar connections.</p></li>
+<li><p>Check neutral grounding, protection and earthing arrangements.</p></li>
+<li><p>Obtain the authorised commissioning approval before closing the parallel connection.</p></li>
+</ol>
+<p>A vector-group label is an important screening parameter, but it is not a substitute for the complete pre-commissioning verification.</p>
+
+</section>
+<section class="tl-panel panel" id="s21">
+<h2 id="vector-group-testing-and-verification">21. Vector-group testing and verification</h2>
+<p>A transformer vector group must be confirmed against the manufacturer's nameplate and approved technical documentation.</p>
+<p>This is particularly important for:</p>
+<ul>
+<li><p>Newly manufactured transformers.</p></li>
+<li><p>Transformer replacement projects.</p></li>
+<li><p>Refurbished transformers.</p></li>
+<li><p>Transformers intended for parallel operation.</p></li>
+<li><p>Transformers with modified winding or terminal connections.</p></li>
+</ul>
+<h3 id="main-verification-objectives">Main verification objectives</h3>
+<p>The vector-group verification should confirm:</p>
+<ul>
+<li><p>HV and LV winding identification.</p></li>
+<li><p>Winding polarity.</p></li>
+<li><p>Phase sequence.</p></li>
+<li><p>Voltage ratio.</p></li>
+<li><p>Relative phase displacement.</p></li>
+<li><p>Neutral terminal arrangement.</p></li>
+<li><p>Correspondence with the specified vector group.</p></li>
+</ul>
+<h3 id="common-test-approaches">Common test approaches</h3>
+<p>Depending on the equipment and applicable procedure, verification can use:</p>
+<ul>
+<li><p>Transformer ratio and polarity test equipment.</p></li>
+<li><p>Three-phase vector-group test instruments.</p></li>
+<li><p>Suitable low-voltage injection methods.</p></li>
+<li><p>Measured voltage relationships between identified terminals.</p></li>
+<li><p>Approved factory test records and connection diagrams.</p></li>
+</ul>
+<p>The test method must be suitable for the transformer design and carried out by competent personnel.</p>
+<p>A ratio test alone does not necessarily establish the complete vector group. Phase displacement and terminal relationship must also be verified.</p>
+
+</section>
+<section class="tl-panel panel" id="s22">
+<h2 id="practical-engineering-considerations">22. Practical engineering considerations</h2>
+<h3 id="transformer-selection">Transformer selection</h3>
+<p>When specifying a new transformer, define:</p>
+<ul>
+<li><p>HV winding connection.</p></li>
+<li><p>LV winding connection.</p></li>
+<li><p>Required vector group.</p></li>
+<li><p>Neutral terminal requirement.</p></li>
+<li><p>Neutral earthing method.</p></li>
+<li><p>Rated line voltages.</p></li>
+<li><p>Rated frequency.</p></li>
+<li><p>Rated power.</p></li>
+<li><p>Tapping range and tap arrangement.</p></li>
+<li><p>Required parallel-operation compatibility.</p></li>
+</ul>
+<p>Do not specify only the voltage and kVA ratings where the vector group is important to the network.</p>
+<h3 id="transformer-replacement">Transformer replacement</h3>
+<p>When replacing an existing transformer:</p>
+<ul>
+<li><p>Obtain the existing nameplate details.</p></li>
+<li><p>Confirm the exact vector group.</p></li>
+<li><p>Check phase sequence and terminal marking.</p></li>
+<li><p>Verify the neutral arrangement.</p></li>
+<li><p>Check the voltage ratio and tap range.</p></li>
+<li><p>Confirm compatibility with the existing protection and busbar system.</p></li>
+</ul>
+<p>A transformer replacement that changes the vector group can affect system phase relationships and connected equipment.</p>
+<h3 id="harmonics-and-unbalanced-loading">Harmonics and unbalanced loading</h3>
+<p>The choice of winding connection can affect:</p>
+<ul>
+<li><p>Triplen harmonic current paths.</p></li>
+<li><p>Zero-sequence current behaviour.</p></li>
+<li><p>Neutral current.</p></li>
+<li><p>Unbalanced load performance.</p></li>
+<li><p>Ground-fault current paths.</p></li>
+</ul>
+<p>The actual behaviour depends on winding arrangement, transformer core construction, grounding, tertiary winding configuration and connected network.</p>
+<p>A design assessment should therefore use the manufacturer's guaranteed zero-sequence data and system studies where needed.</p>
+<h3 id="do-not-assume-neutral-earthing-from-the-vector-group">Do not assume neutral earthing from the vector group</h3>
+<p>For example, Dyn11 identifies an LV neutral terminal as brought out.</p>
+<p>It does not specify whether that terminal is:</p>
+<ul>
+<li><p>Solidly earthed.</p></li>
+<li><p>Resistance earthed.</p></li>
+<li><p>Reactance earthed.</p></li>
+<li><p>Connected to a grounding transformer.</p></li>
+<li><p>Isolated under the system design.</p></li>
+</ul>
+<p>The grounding arrangement must be specified separately.</p>
+
+</section>
+<section class="tl-panel panel" id="s23">
+<h2 id="related-elecmetric-tools-and-learning-resources">23. Related Elecmetric Tools and Learning Resources</h2>
+<p>These Elecmetric tools help with the calculations around three-phase transformer connections:</p><div class="rgrid"><p><a href="../../calculators/transformer-sizing/" class="rcard"><strong>Transformer Sizing</strong> Rated kVA and line currents for a three-phase transformer.</a> <a href="../../calculators/three-phase-power/" class="rcard"><strong>Three-Phase Power</strong> Relate line voltage, line current and power for balanced loads.</a> <a href="../../calculators/line-phase/" class="rcard"><strong>Line and Phase Quantities</strong> Check star and delta winding voltages and currents.</a></p></div><p>Continue learning in the Technical Library:</p>
+<p><strong>Read first</strong></p>
+<div class="rgrid">
+<p><a href="single-phase-vs-three-phase-electrical-systems.html" class="rcard"><strong>Single-Phase vs Three-Phase Electrical Systems</strong> Single-phase and three-phase supply compared.</a></p>
+</div>
+<p><strong>Go deeper</strong></p>
+<div class="rgrid">
+<p><a href="self-inductance-and-mutual-inductance-in-coils.html" class="rcard"><strong>Self-Inductance and Mutual Inductance in Coils</strong> The coupling behind transformer action.</a></p>
+</div>
+<p><strong>Related articles</strong></p>
+<div class="rgrid">
+<p><a href="magnetic-circuits-flux-mmf-reluctance-and-permeance.html" class="rcard"><strong>Magnetic Circuits: Flux, MMF, Reluctance and Permeance</strong> Flux, MMF and reluctance in magnetic cores.</a> <a href="power-factor-calculation-causes-and-correction.html" class="rcard"><strong>Power Factor: Calculation, Causes and Correction</strong> Calculating power factor, its causes and correction.</a></p>
+</div>
+</section>
+<section class="tl-panel panel" id="s24">
+<h2 id="common-mistakes-in-transformer-connections-and-vector-groups">24. Common mistakes in transformer connections and vector groups</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col"><strong>Common mistake</strong></th>
+<th scope="col"><strong>Correct engineering understanding</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assuming line voltage always equals winding voltage</td>
+<td>It depends on whether the winding is star or delta connected.</td>
+</tr>
+<tr>
+<td>Assuming line current always equals phase current</td>
+<td>This is true in star, but not in delta.</td>
+</tr>
+<tr>
+<td>Treating Dyn11 and Dyn1 as the same vector group</td>
+<td>Their LV phase relationships differ by 60°.</td>
+</tr>
+<tr>
+<td>Treating the clock number as the winding connection</td>
+<td>The letters identify the winding configuration; the number identifies phase displacement.</td>
+</tr>
+<tr>
+<td>Assuming N or n means the neutral is earthed</td>
+<td>It means the neutral terminal is brought out.</td>
+</tr>
+<tr>
+<td>Using the line-voltage ratio as the winding turns ratio for every connection</td>
+<td>Different star/delta combinations introduce a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> factor.</td>
+</tr>
+<tr>
+<td>Assuming same kVA and voltage ratings are enough for parallel operation</td>
+<td>Ratio, phase sequence, displacement, impedance and other factors must also match.</td>
+</tr>
+<tr>
+<td>Assuming a delta connection provides an external neutral</td>
+<td>A conventional closed delta has no star neutral.</td>
+</tr>
+<tr>
+<td>Assuming all zigzag connections have identical vector groups</td>
+<td>The vector group depends on the winding interconnection and polarity.</td>
+</tr>
+<tr>
+<td>Treating vector-group identification as a ratio test only</td>
+<td>Phase relation and terminal identification must also be verified.</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+<section class="tl-panel panel" id="s25">
+<h2 id="knowledge-assessment">25. Knowledge Assessment</h2>
+<p>Test your understanding of transformer connections and vector groups. Choose one answer for each multiple-choice question, then press <b>Check answers</b>. Questions 7 and 8 are calculations, answered below the quiz.</p><form class="quiz" id="quiz" novalidate><fieldset class="q" data-correct="B"><legend><span class="qn">Question 1</span>What is the relationship between line voltage and phase voltage in a balanced star-connected winding?</legend><label class="opt"><input type="radio" name="q1" value="A"><span class="ol">A</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L} = V_{ph}</annotation></semantics></math></span></label><label class="opt"><input type="radio" name="q1" value="B"><span class="ol">B</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L} = \sqrt{3}V_{ph}</annotation></semantics></math></span></label><label class="opt"><input type="radio" name="q1" value="C"><span class="ol">C</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mn>3</mn><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L} = 3V_{ph}</annotation></semantics></math></span></label><label class="opt"><input type="radio" name="q1" value="D"><span class="ol">D</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>/</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">V_{L} = V_{ph}/3</annotation></semantics></math></span></label><p class="qx" hidden><b></b> In star, line voltage is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> times phase voltage.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 2</span>What is the relationship between line current and phase current in a delta-connected winding?</legend><label class="opt"><input type="radio" name="q2" value="A"><span class="ol">A</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{L} = I_{ph}</annotation></semantics></math></span></label><label class="opt"><input type="radio" name="q2" value="B"><span class="ol">B</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{L} = \sqrt{3}I_{ph}</annotation></semantics></math></span></label><label class="opt"><input type="radio" name="q2" value="C"><span class="ol">C</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>/</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">I_{L} = I_{ph}/\sqrt{3}</annotation></semantics></math></span></label><label class="opt"><input type="radio" name="q2" value="D"><span class="ol">D</span><span class="ot"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mn>3</mn><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{L} = 3I_{ph}</annotation></semantics></math></span></label><p class="qx" hidden><b></b> In delta, line current is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> times phase current.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 3</span>What does the first capital letter D in Dyn11 represent?</legend><label class="opt"><input type="radio" name="q3" value="A"><span class="ol">A</span><span class="ot">LV delta</span></label><label class="opt"><input type="radio" name="q3" value="B"><span class="ol">B</span><span class="ot">HV delta</span></label><label class="opt"><input type="radio" name="q3" value="C"><span class="ol">C</span><span class="ot">HV star</span></label><label class="opt"><input type="radio" name="q3" value="D"><span class="ol">D</span><span class="ot">LV zigzag</span></label><p class="qx" hidden><b></b> D represents the HV delta connection.</p></fieldset><fieldset class="q" data-correct="A"><legend><span class="qn">Question 4</span>What does the letter n in Dyn11 indicate?</legend><label class="opt"><input type="radio" name="q4" value="A"><span class="ol">A</span><span class="ot">Neutral terminal brought out on LV winding</span></label><label class="opt"><input type="radio" name="q4" value="B"><span class="ol">B</span><span class="ot">Neutral terminal always earthed</span></label><label class="opt"><input type="radio" name="q4" value="C"><span class="ol">C</span><span class="ot">No-load operation</span></label><label class="opt"><input type="radio" name="q4" value="D"><span class="ol">D</span><span class="ot">Negative phase sequence</span></label><p class="qx" hidden><b></b> n identifies an LV neutral terminal brought out.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 5</span>What is the phase displacement indicated by clock number 11?</legend><label class="opt"><input type="radio" name="q5" value="A"><span class="ol">A</span><span class="ot">LV lags HV by 30°</span></label><label class="opt"><input type="radio" name="q5" value="B"><span class="ol">B</span><span class="ot">LV leads HV by 30°</span></label><label class="opt"><input type="radio" name="q5" value="C"><span class="ol">C</span><span class="ot">Zero-degree displacement</span></label><label class="opt"><input type="radio" name="q5" value="D"><span class="ol">D</span><span class="ot">180-degree displacement</span></label><p class="qx" hidden><b></b> Clock 11 corresponds to 30° LV leading displacement.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 6</span>What is the phase displacement indicated by clock number 1?</legend><label class="opt"><input type="radio" name="q6" value="A"><span class="ol">A</span><span class="ot">LV leads HV by 30°</span></label><label class="opt"><input type="radio" name="q6" value="B"><span class="ol">B</span><span class="ot">LV lags HV by 30°</span></label><label class="opt"><input type="radio" name="q6" value="C"><span class="ol">C</span><span class="ot">90-degree displacement</span></label><label class="opt"><input type="radio" name="q6" value="D"><span class="ol">D</span><span class="ot">Zero-degree displacement</span></label><p class="qx" hidden><b></b> Clock 1 corresponds to 30° LV lagging displacement.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 9</span>A 33/11 kV transformer has a delta-connected HV winding and a star-connected LV winding. If the ideal phase-winding turns ratio is required, should the 33/11 line-voltage ratio be used directly?</legend><label class="opt"><input type="radio" name="q9" value="A"><span class="ol">A</span><span class="ot">Yes</span></label><label class="opt"><input type="radio" name="q9" value="B"><span class="ol">B</span><span class="ot">No</span></label><p class="qx" hidden><b></b> The delta-star winding combination introduces a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> relationship between line-voltage ratio and phase turns ratio.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 10</span>Can two transformers be directly paralleled solely because they have the same kVA and voltage ratings?</legend><label class="opt"><input type="radio" name="q10" value="A"><span class="ol">A</span><span class="ot">Yes</span></label><label class="opt"><input type="radio" name="q10" value="B"><span class="ol">B</span><span class="ot">No</span></label><p class="qx" hidden><b></b> Ratio, vector group, sequence, polarity, impedance and other compatibility conditions must be checked.</p></fieldset><div class="qbar"><button type="button" class="btn" id="qcheck">Check answers</button> <button type="button" class="btn ghost" id="qreset">Reset</button> <span id="qscore" role="status" aria-live="polite"></span></div></form><h3 id="calculation-questions">Calculation questions</h3><p><strong>Question 7.</strong> A three-phase star-connected winding has a line voltage of 33 kV. Calculate the phase voltage.</p><p><strong>Question 8.</strong> A delta-connected winding has a line current of 300 A. Calculate its phase current.</p><details class="key"><summary>Answer key</summary><div class="tw"><table><thead><tr><th scope="col">Question</th><th scope="col">Correct answer</th><th scope="col">Working</th></tr></thead><tbody><tr><th scope="row">1</th><td>B &ndash; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{L} = \sqrt{3}V_{ph}</annotation></semantics></math></td><td>In star, line voltage is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> times phase voltage.</td></tr><tr><th scope="row">2</th><td>B &ndash; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{L} = \sqrt{3}I_{ph}</annotation></semantics></math></td><td>In delta, line current is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> times phase current.</td></tr><tr><th scope="row">3</th><td>B &ndash; HV delta</td><td>D represents the HV delta connection.</td></tr><tr><th scope="row">4</th><td>A &ndash; Neutral terminal brought out on LV winding</td><td>n identifies an LV neutral terminal brought out.</td></tr><tr><th scope="row">5</th><td>B &ndash; LV leads HV by 30°</td><td>Clock 11 corresponds to 30° LV leading displacement.</td></tr><tr><th scope="row">6</th><td>B &ndash; LV lags HV by 30°</td><td>Clock 1 corresponds to 30° LV lagging displacement.</td></tr><tr><th scope="row">7</th><td>19.05 kV</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>33</mn><mo>/</mo><msqrt><mn>3</mn></msqrt><mo>=</mo><mn>19.05</mn></mrow><annotation encoding="application/x-tex">33/\sqrt{3} = 19.05</annotation></semantics></math> kV approximately.</td></tr><tr><th scope="row">8</th><td>173.21 A</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>300</mn><mo>/</mo><msqrt><mn>3</mn></msqrt><mo>=</mo><mn>173.21</mn></mrow><annotation encoding="application/x-tex">300/\sqrt{3} = 173.21</annotation></semantics></math> A.</td></tr><tr><th scope="row">9</th><td>B &ndash; No</td><td>The delta-star winding combination introduces a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math> relationship between line-voltage ratio and phase turns ratio.</td></tr><tr><th scope="row">10</th><td>B &ndash; No</td><td>Ratio, vector group, sequence, polarity, impedance and other compatibility conditions must be checked.</td></tr></tbody></table></div></details>
+</section>
+<section class="tl-panel panel" id="s26">
+<h2 id="frequently-asked-questions">26. Frequently Asked Questions</h2>
+<div class="faq"><details><summary>What are the line and phase relationships in star and delta connections?</summary><p>In a star (Y) connection the line voltage is √3 times the phase voltage and the line current equals the phase current. In a delta (D) connection the line voltage equals the phase voltage and the line current is √3 times the phase current. These relationships are used to find winding voltages, winding currents and the turns ratio of a three-phase transformer.</p></details><details><summary>How is a vector group such as Dyn11 read?</summary><p>The first capital letter gives the high-voltage winding connection (D for delta), the lowercase letters give the low-voltage winding connection (y for star), and n means the neutral is brought out. The number is the clock position of the low-voltage phasor when the high-voltage phasor is placed at 12. Each hour is 30 degrees, so Dyn11 means the low-voltage voltage leads the high-voltage voltage by 30 degrees.</p></details><details><summary>Why does the vector group matter when transformers are operated in parallel?</summary><p>Transformers in parallel must have the same phase displacement, otherwise a voltage difference appears between their secondaries and a large circulating current flows. For example, Dyn11 and Dyn1 transformers cannot be paralleled, because their outputs differ by 60 degrees. The voltage ratios, polarity, phase sequence and percentage impedances must also be compatible.</p></details><details><summary>Why is Dyn11 so common for distribution transformers?</summary><p>The delta winding on the high-voltage side provides a path for third-harmonic and zero-sequence magnetising currents and isolates the zero-sequence currents of the low-voltage side from the supply. The star winding with a brought-out neutral on the low-voltage side supplies single-phase and unbalanced loads and allows system earthing. The combination copes well with unbalanced loading.</p></details><details><summary>How is the vector group of a transformer verified?</summary><p>It is checked by a phase-displacement (vector group) test or with a transformer turns ratio tester. A common voltage method connects one high-voltage and one low-voltage terminal together, applies a low three-phase voltage to the high-voltage side, and measures the voltages between the other terminals. These are compared with the values expected for the nameplate vector group.</p></details></div>
+</section>
+<section class="tl-panel panel" id="s27">
+<h2 id="conclusion">27. Conclusion</h2>
+<p>Three-phase transformer connections determine how individual winding voltages and currents relate to system line quantities.</p>
+<p>Star, delta and zigzag arrangements also influence neutral availability, grounding possibilities, harmonic current paths and transformer phase relationships.</p>
+<p>The vector-group marking summarises the winding configuration and relative phase displacement between the HV and LV systems.</p>
+<p>For example, Dyn11 identifies a delta-connected HV winding, a star-connected LV winding with its neutral brought out, and a 30-degree leading relationship of the LV side relative to the HV reference.</p>
+<p>Understanding these relationships is essential for transformer selection, voltage and current calculations, replacement projects, testing and parallel operation.</p>
+<p>A transformer must never be selected or connected on the basis of kVA and voltage ratings alone when vector-group compatibility is important.</p>
+<p><strong>ELECMETRIC – Calculate. Check. Understand.</strong></p>
+
+</section>
+<section class="tl-panel panel" id="s28">
+<h2 id="technical-references-and-standards">28. Technical References and Standards</h2>
+<p>The following publications are relevant to three-phase transformer connections, vector groups, phase-displacement designation and parallel operation.</p>
+<ol type="1">
+<li><strong>IEC 60076-1:2011 – Power Transformers, Part 1: General.</strong> General transformer requirements, ratings and connection-related information. Official IEC catalogue: <a href="https://webstore.iec.ch/en/publication/588">webstore.iec.ch</a></li>
+<li><strong>IEC 60152:2021 – Designation of Phase Differences by Hour Numbers in Three-Phase AC Systems.</strong> Provides the hour-number method for designating phase differences. Official IEC catalogue: <a href="https://webstore.iec.ch/en/publication/66253">webstore.iec.ch</a></li>
+<li><strong>IEC 60076-8:1997 – Power Transformers, Part 8: Application Guide.</strong> Includes transformer application characteristics and parallel operation. Official IEC catalogue: <a href="https://webstore.iec.ch/en/publication/606">webstore.iec.ch</a></li>
+<li><strong>IEEE C57.12.70-2020 – IEEE Standard for Standard Terminal Markings and Connections for Distribution and Power Transformers.</strong> Relevant to terminal designation and transformer connections. Official IEEE catalogue: <a href="https://standards.ieee.org/ieee/C57.12.70/7353/">standards.ieee.org</a></li>
+<li><strong>IS 2026 (Part 1):2011 – Power Transformers, Part 1: General, Second Revision.</strong> Indian standard covering general requirements, ratings and tests for applicable power transformers.</li>
+<li><strong>IS 2026 (Part 4):1977 – Specification for Power Transformers, Part 4: Terminal Markings, Tappings and Connections.</strong> Listed in BIS transformer-series material; current status, amendments and applicability must be confirmed directly with BIS before publication.</li>
+<li><strong>Bureau of Indian Standards – Know Your Standard Portal.</strong> Use this portal to confirm current status, amendments, notifications and available documents: <a href="https://www.bis.gov.in/know-your-standard/">bis.gov.in</a></li>
+<li><strong>Bharat Skills / National Instructional Media Institute – Electrician (Power Distribution), Second Year, revised 2022.</strong> Educational reference for three-phase transformer connections, clock notation and vector-group testing.</li>
+<li><strong>Bharat Skills / National Instructional Media Institute – Electrician, Semester II.</strong> Educational reference for star and delta connections and parallel operation.</li>
+<li><strong>Schneider Electric – Electrical Installation Guide: Parallel Operation of Transformers.</strong> Technical explanatory reference for voltage-ratio, phase-angle, impedance and parallel-operation conditions: <a href="https://www.electrical-installation.org/enwiki/Substation_including_generators_and_parallel_operation_of_transformers">electrical-installation.org</a></li>
+</ol>
+<div class="callout"><p><strong>Standards-use note:</strong> The article contains original explanations, conceptual diagrams and independently calculated examples. It does not reproduce protected standards, proprietary winding drawings or protected examination questions. The exact standard edition, amendments and acceptance requirements must be verified for the transformer type, jurisdiction and project specification before technical approval.</p></div>
+<p>These are educational and standards references. Check current editions, corrigenda and national adoption before design use.</p>
+
+</section>
+<nav class="tl-nav" aria-label="Adjacent articles"><a href="self-inductance-and-mutual-inductance-in-coils.html"><small>&larr; Previous article</small>Self-Inductance and Mutual Inductance in Coils</a><a class="nx" href="power-factor-calculation-causes-and-correction.html"><small>Next article &rarr;</small>Power Factor: Calculation, Causes and Correction</a></nav><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="conditions-for-parallel-operation-of-transformers.html">Conditions for Parallel Operation of Transformers</a></li><li><a href="transformer-working-principle-and-equivalent-circuit.html">Transformer Working Principle and Equivalent Circuit</a></li><li><a href="transformer-routine-type-and-special-tests-explained.html">Transformer Routine, Type and Special Tests Explained</a></li><li><a href="transformer-efficiency-and-voltage-regulation.html">Transformer Efficiency and Voltage Regulation</a></li><li><a href="balanced-and-unbalanced-three-phase-circuit-analysis.html">Balanced and Unbalanced Three-Phase Circuit Analysis</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Basic construction of a three-phase…</a></li><li><a href="#s4">4. Understanding star (Y) connection</a></li><li><a href="#s5">5. Understanding delta (D) connection</a></li><li><a href="#s6">6. Understanding zigzag (Z) connection</a></li><li><a href="#s7">7. Important three-phase voltage and…</a></li><li><a href="#s8">8. Main three-phase transformer connections</a></li><li><a href="#s9">9. Winding turns ratio and line-voltage ratio</a></li><li><a href="#s10">10. What is a transformer vector group?</a></li><li><a href="#s11">11. Understanding clock notation</a></li><li><a href="#s12">12. Common vector groups</a></li><li><a href="#s13">13. Detailed interpretation of Dyn11</a></li><li><a href="#s14">14. Example 1: star voltage</a></li><li><a href="#s15">15. Example 2: delta current</a></li><li><a href="#s16">16. Example 3: turns ratio</a></li><li><a href="#s17">17. Example 4: line currents</a></li><li><a href="#s18">18. Example 5: clock numbers</a></li><li><a href="#s19">19. Neutral availability and grounding…</a></li><li><a href="#s20">20. Why vector groups matter in transformer…</a></li><li><a href="#s21">21. Vector-group testing and verification</a></li><li><a href="#s22">22. Practical engineering considerations</a></li><li><a href="#s23">23. Related tools</a></li><li><a href="#s24">24. Common mistakes</a></li><li><a href="#s25">25. Practice questions</a></li><li><a href="#s26">26. FAQ</a></li><li><a href="#s27">27. Conclusion</a></li><li><a href="#s28">28. References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-042</dd><dt>Division</dt><dd>Transformers</dd><dt>Subject</dt><dd>Three-phase connections</dd><dt>Level</dt><dd>Diploma to practising engineers</dd><dt>Reading time</dt><dd>About 25 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>11 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 14 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="self-inductance-and-mutual-inductance-in-coils.html"><span>Before: Self and Mutual Inductance</span><span aria-hidden="true">&larr;</span></a><a href="power-factor-calculation-causes-and-correction.html"><span>After: Power Factor</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Calculator for this topic</h3><div class="tl-cta"><a class="primary" href="../../calculators/transformer-sizing/"><span>Transformer Sizing</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/three-phase-power/"><span>Three-Phase Power</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/line-phase/"><span>Line and Phase Quantities</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

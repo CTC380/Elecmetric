@@ -114,7 +114,6 @@ const BY_CALC = {
   'probability-calculator': ['probability-formulas', 'statistics-formulas', 'measurement-uncertainty-formulas'],
   'permutations-combinations': ['probability-formulas', 'statistics-formulas', 'percentage-ratio-rounding-formulas'],
   'binomial-distribution': ['probability-formulas', 'statistics-formulas', 'measurement-uncertainty-formulas'],
-  'mean-median-mode': ['statistics-formulas', 'percentage-error-formulas', 'measurement-uncertainty-formulas'],
   'trig-functions': ['trigonometry-formulas', 'power-factor-formulas', 'complex-number-formulas'],
   'resistance-series': ['resistor-formulas', 'ohms-law-formulas', 'resistor-color-code'],
   'resistance-parallel': ['resistor-formulas', 'ohms-law-formulas', 'thevenin-norton-formulas'],

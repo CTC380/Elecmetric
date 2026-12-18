@@ -34,7 +34,7 @@ const CSS = `
 #tr .tr-grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:14px 0 4px}
 #tr .tr-f[hidden]{display:none}
 #tr .tr-role{display:block;font-size:12px;color:var(--muted);min-height:1.2em;margin-top:3px}
-#tr .tr-f.used .tr-role{color:var(--navy);font-weight:600}
+#tr .tr-f.used .tr-role{color:var(--ink);font-weight:600}
 #tr .tr-f.used .ns-in{border-color:var(--navy)}
 #tr .tr-opts{display:grid;gap:12px;grid-template-columns:1.4fr 1fr 1fr;margin:14px 0 0;align-items:end}
 #tr .tr-opts .mseg button{flex:1 1 90px}

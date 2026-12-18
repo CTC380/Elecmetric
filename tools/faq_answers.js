@@ -28,7 +28,7 @@ walk(root, []).forEach((file) => {
   const orig = blk;
   const slug = path.basename(path.dirname(file)) === 'pages' || path.basename(file) !== 'index.html' ? path.basename(file, '.html') : path.basename(path.dirname(file));
   const depth = path.relative(path.dirname(file), root).split(path.sep).filter(Boolean).length;
-  const home = (depth ? '../'.repeat(depth) : './') + 'index.html#verification';
+  const home = (depth ? '../'.repeat(depth) : './') + '#verification';
   /* link targets: anchors in this page's Related section */
   const rs = h.search(/<section[^>]*\bid="related"/);
   const targets = [];

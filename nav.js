@@ -11,7 +11,7 @@
   var TK = 'elecmetric-theme', GK = 'elecmetric-grouping';
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function url(h) { return /^(https?:|mailto:|#|\/)/.test(h) ? h : BASE + h; }
+  function url(h) { return /^(https?:|mailto:|#|\/)/.test(h) ? h : (BASE + h).replace(/^((?:\.\.\/)*)\.\/#/, '$1#'); }
   function $(s, r) { return (r || D).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }

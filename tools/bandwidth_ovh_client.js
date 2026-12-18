@@ -1,0 +1,68 @@
+/* Elecmetric Network Protocol Overhead Calculator (Mode 10): page script, inlined after tools/bandwidth_engine.js by tools/bandwidth_ovh_page.js.
+   Payload efficiency = payload bytes / bytes on the wire, from the selected stack's standard header sizes (Ethernet II, 802.1Q, IPv4/IPv6, TCP/UDP) plus any bytes the user adds.
+   Exact integer arithmetic. Options, tunnelling, encryption and Wi-Fi framing are not included unless entered as extra bytes. Only engine output is written with innerHTML. */
+(function () {
+  var E = window.BandwidthEngine; if (!E) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ['mode', 'eth', 'vlan', 'pre', 'l3', 'l4', 'topt', 'xh', 'xt', 'mtu', 'pay', 'cnt', 'data', 'datau', 'cap', 'capu'], el = {}; ids.forEach(function (k) { el[k] = $('bw-' + k); }); if (!el.mode || !el.pay) return;
+  var msg = $('bw-msg'), out = $('bw-out'), steps = $('bw-steps'), ver = $('bw-verify'), H = E.fromInt(100), ONE = E.fromInt(1);
+  var GROUPS = [['rate', 'base', 'bit/s and byte/s'], ['rate', 'si', 'SI rates (powers of 1000)'], ['rate', 'iec', 'IEC binary rates (powers of 1024)'], ['qty', 'base', 'Bits and bytes'], ['qty', 'si', 'SI (powers of 1000)'], ['qty', 'iec', 'IEC binary (powers of 1024)']];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fill(sel, cat, val) { sel.innerHTML = ''; GROUPS.forEach(function (g) { if (g[0] !== cat) return; var it = E.UNITS.filter(function (u) { return u.cat === cat && u.fam === g[1]; }); if (!it.length) return; var og = document.createElement('optgroup'); og.label = g[2]; it.forEach(function (u) { var o = document.createElement('option'); o.value = u.id; o.textContent = u.sym + (u.short && u.short !== u.sym ? ' (' + u.short + ')' : ''); og.appendChild(o); }); sel.appendChild(og); }); sel.value = val; }
+  fill(el.datau, 'qty', 'MB'); fill(el.capu, 'rate', 'Gbit/s');
+  var DEF = { mode: 'single', eth: 'eth', vlan: 'no', pre: 'yes', l3: 'v4', l4: 'tcp', topt: '0', xh: '0', xt: '0', mtu: '1500', pay: '1460', cnt: '1', data: '1', datau: 'GB', cap: '', capu: 'Gbit/s' };
+  var NAMES = { topt: 'TCP options', xh: 'Extra header bytes', xt: 'Extra trailer bytes', mtu: 'Maximum packet size (MTU)', pay: 'Payload size', cnt: 'Number of packets', data: 'Data to transfer', cap: 'Link capacity' };
+  function fi(b) { return E.formatQ({ n: b, d: 1n }, 40).shown; }
+  function fmt(q, s) { return E.formatQ(q, s || 10); }
+  function pct(f) { return fmt(E.mul(f, H), 6).shown + '%'; }
+  function rt(bps, id) { var u = E.unit(id || 'Mbit/s'); return fmt(E.div(bps, E.fromInt(u.factor)), 10).shown + ' ' + u.sym; }
+  function best(bps) { var b = E.unit('bit/s'); ['bit/s', 'kbit/s', 'Mbit/s', 'Gbit/s', 'Tbit/s'].forEach(function (id) { if (E.cmp(bps, E.fromInt(E.unit(id).factor)) >= 0) b = E.unit(id); }); return b; }
+  function bt(bps) { return rt(bps, best(bps).id); }
+  function fail(m, node) { if (node) node.classList.add('bad'); msg.textContent = m; out.innerHTML = ''; steps.innerHTML = '<p class="note">Enter valid values to see the working.</p>'; ver.innerHTML = '<p class="note">Checks appear once there is a result.</p>'; return null; }
+  function whole(k, min, max) { var v = el[k].value; if (v.trim() === '') return fail(NAMES[k] + ': enter a number.', el[k]); var p = E.parseCount(v, NAMES[k], max); if (!p.ok) return fail(p.error, el[k]); if (p.q.n < BigInt(min)) return fail(NAMES[k] + ' must be at least ' + min + '.', el[k]); return p.q.n; }
+
+  function render() {
+    ids.forEach(function (k) { el[k].classList.remove('bad'); });
+    var bulk = el.mode.value === 'bulk', isEth = el.eth.value === 'eth', isTcp = el.l4.value === 'tcp';
+    $('bw-singlebox').hidden = bulk; $('bw-bulkbox').hidden = !bulk; $('bw-ethbox').hidden = !isEth; $('bw-toptbox').hidden = !isTcp;
+    var topt = isTcp ? whole('topt', 0, 40) : 0n; if (topt === null) return; if (isTcp && topt % 4n !== 0n) return fail('TCP options must be a multiple of 4 bytes, up to 40.', el.topt);
+    var xh = whole('xh', 0, 1000000); if (xh === null) return; var xt = whole('xt', 0, 1000000); if (xt === null) return; var mtu = whole('mtu', 1, 65535); if (mtu === null) return;
+    var o = { eth: isEth, vlan: isEth && el.vlan.value === 'yes', preamble: isEth && el.pre.value === 'yes', l3: el.l3.value, l4: el.l4.value, tcpOpt: topt, xh: xh, xt: xt };
+    var mp = E.maxPayload(o, mtu); if (mp < 1n) return fail('The headers and extra bytes (' + fi(mtu - mp) + ' bytes) leave no room in a ' + fi(mtu) + '-byte packet. Increase the MTU or reduce the headers.', el.mtu);
+    var cap = null; if (el.cap.value.trim() !== '') { var cv = E.parseBounded(el.cap.value, NAMES.cap, { min: 0, max: 1e18, minExcl: true }); if (!cv.ok) return fail(cv.error.indexOf('Link capacity') === 0 ? cv.error : 'Link capacity: ' + cv.error, el.cap); cap = E.toBits(cv.q, E.unit(el.capu.value)); }
+    var F, B = null, count = 1n, data = null, eff, wireTotal, payTotal, ovhTotal;
+    if (!bulk) { var pay = whole('pay', 1, 1000000000); if (pay === null) return; if (pay > mp) return fail('A payload of ' + fi(pay) + ' bytes does not fit in one packet: the largest is ' + fi(mp) + ' bytes at an MTU of ' + fi(mtu) + '. Reduce it, or use the bulk transfer mode, which splits data into full packets.', el.pay);
+      count = whole('cnt', 1, 1000000000000); if (count === null) return; o.payload = pay; F = E.frameBreakdown(o); eff = F.efficiency; payTotal = pay * count; wireTotal = F.wire * count; ovhTotal = F.overhead * count; }
+    else { var d = E.parseBounded(el.data.value, NAMES.data, { min: 0, max: 1e18, minExcl: true }); if (!d.ok) return fail(el.data.value.trim() === '' ? 'Data to transfer: enter a value.' : (d.error.indexOf('Data') === 0 ? d.error : 'Data to transfer: ' + d.error), el.data);
+      var bytesQ = E.div(E.toBits(d.q, E.unit(el.datau.value)), E.fromInt(8)); if (bytesQ.d !== 1n) return fail('The data must be a whole number of bytes.', el.data); data = bytesQ.n;
+      B = E.bulkTransfer(o, data, mp); F = B.fullFrame; eff = B.efficiency; payTotal = data; wireTotal = B.wire; ovhTotal = B.overhead; count = B.packets; o.payload = mp; }
+    msg.textContent = '';
+    var effNo = F.frameEfficiency, overheadShare = E.sub(ONE, eff), ratio = E.div({ n: ovhTotal, d: 1n }, { n: payTotal, d: 1n });
+    var h = '<section class="card res"><div class="big"><span class="rbig"><span class="tile">Payload efficiency: <b>' + esc(pct(eff)) + '</b></span> <span class="tile">Protocol overhead: <b>' + esc(pct(overheadShare)) + '</b></span></span></div>';
+    h += '<p class="sub">' + esc(fi(F.payload)) + ' payload bytes in ' + esc(fi(F.wire)) + ' bytes on the wire per ' + (bulk ? 'full ' : '') + 'packet' + (bulk ? '. Over the whole transfer: ' + esc(fi(payTotal)) + ' payload bytes in ' + esc(fi(wireTotal)) + ' bytes on the wire.' : '.') + '</p>';
+    h += '<p class="note bwn"><b>This uses the actual header sizes of the stack you selected, not a generic percentage.</b> A generic overhead percentage is only an estimate. Efficiency depends on the payload size: small payloads carry the same headers and so have lower efficiency. IP and TCP header options, tunnels, encryption and Wi-Fi framing are not included unless you add them as extra bytes.</p>';
+    if (isEth && o.preamble !== undefined) h += '<p class="note bwn">Counting only the Ethernet frame (no preamble or inter-frame gap) the efficiency would be ' + esc(pct(effNo)) + '. The preamble, start delimiter and inter-frame gap use 20 byte-times of link time per frame and are counted here ' + (o.preamble ? 'as overhead.' : 'only if you switch them on.') + '</p>';
+    h += '</section>';
+    var rows = [['Preamble and start delimiter', F.pre], ['Ethernet header', F.hdr], ['802.1Q VLAN tag', F.vlan], [el.l3.value === 'v6' ? 'IPv6 header' : 'IPv4 header (no options)', F.l3], [el.l4.value === 'udp' ? 'UDP header' : 'TCP header' + (topt ? ' with ' + fi(topt) + ' bytes of options' : ' (no options)'), F.l4], ['Extra header bytes (yours)', F.xh], ['Application payload', F.payload], ['Extra trailer bytes (yours)', F.xt], ['Padding to the 64-byte Ethernet minimum', F.pad], ['Frame check sequence', F.fcs], ['Inter-frame gap', F.ifg]];
+    h += '<h3>' + (bulk ? 'A full-size packet' : 'One packet') + ' on the wire</h3><div class="tw"><table class="ns-t"><thead><tr><th>Part</th><th>Bytes</th><th>Share of the wire bytes</th></tr></thead><tbody>' + rows.filter(function (r) { return r[1] > 0n; }).map(function (r) { return '<tr' + (r[0] === 'Application payload' ? ' class="cu"' : '') + '><td>' + esc(r[0]) + '</td><td class="r">' + esc(fi(r[1])) + '</td><td class="r">' + esc(pct(E.norm(r[1], F.wire))) + '</td></tr>'; }).join('') + '<tr class="me"><td><b>Total on the wire</b></td><td class="r">' + esc(fi(F.wire)) + '</td><td class="r">100%</td></tr></tbody></table></div>';
+    var sm = [['Payload efficiency', pct(eff)], ['Protocol overhead (share of the wire bytes)', pct(overheadShare)], ['Overhead per payload byte', fmt(ratio, 6).shown + ' bytes'], ['Largest payload per packet at this MTU (MSS for TCP)', fi(mp) + ' bytes']];
+    if (bulk) { sm.push(['Packets needed', fi(B.packets) + ' (' + fi(B.full) + ' full' + (B.rem > 0n ? ' and one of ' + fi(B.rem) + ' payload bytes' : '') + ')'], ['Payload bytes', fi(payTotal)], ['Bytes on the wire', fi(wireTotal)], ['Overhead bytes', fi(ovhTotal)]); }
+    else { sm.push(['Packets', fi(count)], ['Total payload bytes', fi(payTotal)], ['Total bytes on the wire', fi(wireTotal)], ['Total overhead bytes', fi(ovhTotal)]); }
+    if (cap) { var effRate = E.mul(cap, eff), pps = E.div(cap, E.mul({ n: F.wire, d: 1n }, E.fromInt(8)));
+      sm.push(['Link capacity', bt(cap)], ['Effective payload throughput (capacity \u00d7 efficiency)', rt(effRate, 'Mbit/s') + ' = ' + rt(effRate, 'MB/s')], ['Packets per second at full line rate', fmt(pps, 10).shown]);
+      if (bulk) sm.push(['Time to send at full line rate', E.formatDuration(E.div(E.mul({ n: wireTotal, d: 1n }, E.fromInt(8)), cap)).text]); }
+    h += '<h3>Summary</h3><div class="tw"><table class="ns-t"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>' + sm.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="r">' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (cap) h += '<p class="note">The link capacity is treated as the rate at which the counted bytes are sent. Ethernet link speeds include the preamble and inter-frame gap, so keep them switched on for line-rate figures. This is a ceiling from framing alone, before retransmissions, congestion and endpoint limits.</p>';
+    out.innerHTML = h;
+    steps.innerHTML = '<ol class="steps"><li>Per packet: ' + rows.filter(function (r) { return r[1] > 0n; }).map(function (r) { return esc(fi(r[1])); }).join(' + ') + ' = ' + esc(fi(F.wire)) + ' bytes on the wire' + (F.pad > 0n ? ' (the frame was padded by ' + esc(fi(F.pad)) + ' bytes to reach 64)' : '') + '.</li><li>Efficiency = payload \u00f7 bytes on the wire = ' + esc(fi(F.payload)) + ' \u00f7 ' + esc(fi(F.wire)) + ' = ' + esc(pct(F.efficiency)) + '.</li>' + (bulk ? '<li>Packets = ' + esc(fi(data)) + ' \u00f7 ' + esc(fi(mp)) + ' = ' + esc(fi(B.full)) + ' full packets' + (B.rem > 0n ? ' plus one of ' + esc(fi(B.rem)) + ' bytes' : '') + '; bytes on the wire = ' + esc(fi(wireTotal)) + '; overall efficiency = ' + esc(pct(eff)) + '.</li>' : '<li>' + esc(fi(count)) + ' packet' + (count === 1n ? '' : 's') + ' \u00d7 ' + esc(fi(F.wire)) + ' = ' + esc(fi(wireTotal)) + ' bytes on the wire.</li>') + '<li>Overhead = ' + esc(fi(wireTotal)) + ' \u2212 ' + esc(fi(payTotal)) + ' = ' + esc(fi(ovhTotal)) + ' bytes = ' + esc(pct(overheadShare)) + ' of the wire bytes.</li></ol><p class="note">Exact integer arithmetic. Rounding is for display only.</p>';
+    var ok = function (x) { return x ? '\u2713' : '\u2717'; }, sum = F.pre + F.hdr + F.vlan + F.l3 + F.l4 + F.xh + F.payload + F.xt + F.pad + F.fcs + F.ifg;
+    ver.innerHTML = '<ul class="vlist"><li>' + ok(sum === F.wire) + ' The parts of one packet add up to the bytes on the wire exactly.</li><li>' + ok(E.eq(E.mul(eff, E.norm(wireTotal, 1n)), E.norm(payTotal, 1n))) + ' Efficiency \u00d7 bytes on the wire returns the payload bytes exactly.</li><li>' + ok(payTotal + ovhTotal === wireTotal && E.eq(E.addQ(eff, overheadShare), ONE)) + ' Payload + overhead = bytes on the wire, and efficiency + overhead share = 100%.</li></ul>';
+  }
+  ids.forEach(function (k) { el[k].addEventListener('input', render); el[k].addEventListener('change', render); });
+  function setAll(o) { ids.forEach(function (k) { el[k].value = o[k] !== undefined ? o[k] : DEF[k]; }); }
+  $('bw-reset').addEventListener('click', function () { setAll({}); render(); });
+  function copy(text, b) { var done = function () { var o = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1200); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); } }
+  $('bw-copyall').addEventListener('click', function (e) { var r = out.querySelector('.rbig'); if (r) copy(r.textContent.replace(/\s+/g, ' ').trim(), e.currentTarget); });
+  document.querySelector('.ns-try').addEventListener('click', function (e) { var b = e.target.closest('.chipb[data-ex]'); if (!b) return; setAll(JSON.parse(b.dataset.ex)); render(); });
+  setAll({}); render();
+})();

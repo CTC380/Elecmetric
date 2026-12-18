@@ -1,7 +1,7 @@
 /* Shared mode strip for the Elecmetric Rounding Calculator (Modes 01 to 05).
    rm('decimal') returns the HTML with that mode marked current. Only built modes are links: a link to a page that does not exist would fail the deploy guard.
    Modes still to build are shown as plain text, so a visitor can see the plan without a dead link. */
-const LIST = [['decimal', 'rounding-calculator', '01', 'Decimal Place Rounding', true], ['sigfig', 'significant-figures-calculator', '02', 'Significant Figures', false], ['methods', 'rounding-methods-calculator', '03', 'Rounding Methods', false], ['multiple', 'rounding-to-nearest-calculator', '04', 'Custom Multiple & Fraction Rounding', false], ['engineering', 'engineering-rounding-calculator', '05', 'Engineering Precision Analysis', false]];
+const LIST = [['decimal', 'rounding-calculator', '01', 'Decimal Place Rounding', true], ['sigfig', 'round-to-significant-figures', '02', 'Significant Figures', true], ['methods', 'rounding-methods-calculator', '03', 'Rounding Methods', true], ['multiple', 'rounding-to-nearest-calculator', '04', 'Custom Multiple & Fraction Rounding', true], ['engineering', 'engineering-rounding-calculator', '05', 'Engineering Precision Analysis', true]];
 const amp = (t) => t.replace(/&/g, '&amp;');
 module.exports = function (cur) {
   return '<nav class="fmodes" aria-label="Rounding Calculator modes"><span class="ns-l">Rounding Calculator</span>' + LIST.map((m) => m[4]

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Site-wide structured data (production build only): Organization, WebSite and WebPage on every indexable page, linked by @id,
-   plus FAQPage on a page that shows a question-and-answer FAQ but carries no FAQPage markup yet.
+   and removes every FAQPage node (Google dropped FAQ rich results on 7 May 2026; the visible FAQs stay on the pages).
    ItemList, BreadcrumbList, WebApplication and per-page FAQPage stay where the page generators write them (they come from the same data as the
    visible lists and FAQs); this pass adds the shared entities around them and joins everything into one graph.
 
@@ -8,7 +8,7 @@
      WebSite       #website        publisher -> Organization (merged into the home page's WebSite node when one exists)
      WebPage       <url>#webpage   isPartOf -> WebSite, publisher -> Organization, breadcrumb -> the page's BreadcrumbList; AboutPage / ContactPage for those two;
                                    an existing CollectionPage is given the same links instead of a second page node
-     FAQPage       only from visible <h3> question / <p> answer pairs under "Frequently Asked Questions", so markup and page cannot differ
+     FAQPage       none in the production output: stripFaq() removes it from every JSON-LD block
 
    Needs the canonical link the production build writes (a page without one, such as a redirect stub, is left alone).
    Usage: BASE_URL=https://elecmetric.com node tools/site_graph.js [dir]      (build_pages.js runs it last when BASE_URL is set; idempotent) */
@@ -37,7 +37,7 @@ function faqPairs(h) {
   return [...seg.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => [clean(m[1]), clean(m[2])]).filter((p) => p[0] && p[1]);
 }
 
-function inject(html, base, E) {
+function injectCore(html, base, E) {
   const can = /<link rel="canonical" href="([^"]+)"/.exec(html); if (!can) return html;
   if (/data-redirect=|http-equiv="refresh"/i.test(html)) return html;
   const url = unent(can[1]), rel = url.slice(base.length + 1);
@@ -62,11 +62,6 @@ function inject(html, base, E) {
   if (!site) { site = { '@type': 'WebSite', '@id': E.siteId, url: base + '/', name: 'Elecmetric', inLanguage: 'en' }; graph.unshift(site); }
   site['@id'] = E.siteId; site.publisher = E.orgRef;
 
-  /* FAQPage from the visible FAQ when no block on the page has one */
-  if (!/"@type":\s*"FAQPage"/.test(blocks.map((b) => b[1]).join(''))) {
-    const faq = faqPairs(html);
-    if (faq.length) graph.push({ '@type': 'FAQPage', '@id': url + '#faq', isPartOf: { '@id': url + '#webpage' }, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  }
   /* WebPage: an existing CollectionPage (or similar page type) takes the links; otherwise a WebPage is added */
   const pageTypes = ['WebPage', 'CollectionPage', 'AboutPage', 'ContactPage'];
   let pg = graph.find((n) => typeOf(n).some((t) => pageTypes.includes(t)));
@@ -86,6 +81,20 @@ function inject(html, base, E) {
   return html.replace('</head>', () => out + '</head>');
 }
 
+/* FAQ rich results were discontinued in Google Search on 7 May 2026 (audit of 8 Dec 2026), so the production build no longer ships FAQPage markup.
+   The questions and answers stay on the page for visitors; only the JSON-LD is removed, from every block on the page. Idempotent. */
+function stripFaq(html) {
+  return html.replace(LD_RE, (whole, body) => {
+    let j; try { j = parse(body); } catch (e) { return whole; }
+    const isFaq = (n) => n && [].concat(n['@type'] || []).includes('FAQPage');
+    const keep = (n) => !isFaq(n);
+    if (Array.isArray(j)) { const k = j.filter(keep); return k.length === j.length ? whole : (k.length ? ser(k) : ''); }
+    if (j && j['@graph']) { const k = j['@graph'].filter(keep); if (k.length === j['@graph'].length) return whole; return k.length ? ser(Object.assign({}, j, { '@graph': k })) : ''; }
+    return isFaq(j) ? '' : whole;
+  });
+}
+function inject(html, base, E) { return stripFaq(injectCore(html, base, E)); }
+
 function walk(dir, out, rel) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
     if (e.isDirectory()) { if (!(rel === '' && SKIP.has(e.name)) && e.name !== 'node_modules') walk(path.join(dir, e.name), out, rel + e.name + '/'); }
@@ -104,7 +113,7 @@ function run(dir, baseRaw) {
   return { changed, skipped };
 }
 
-module.exports = { run, inject, entities, faqPairs };
+module.exports = { run, inject, stripFaq, entities, faqPairs };
 
 if (require.main === module) {
   const r = run(process.argv[2] ? path.resolve(process.argv[2]) : ROOT, process.env.BASE_URL);

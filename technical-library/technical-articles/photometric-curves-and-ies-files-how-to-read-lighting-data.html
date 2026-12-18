@@ -1,0 +1,1456 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Photometric Curves and IES Files: How to Read Lighting Data</title><meta name="description" content="How to read photometric curves and IES LM-63 files: C-planes, gamma angles, candela tables, cd/klm, absolute and relative photometry, and worked examples."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/photometric-curves-and-ies-files-how-to-read-lighting-data.html"><meta property="og:title" content="Photometric Curves and IES Files: How to Read Lighting Data | Elecmetric"><meta property="og:description" content="How to read photometric curves and IES LM-63 files: C-planes, gamma angles, candela tables, cd/klm, absolute and relative photometry, and worked examples."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/photometric-curves-and-ies-files-how-to-read-lighting-data.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Photometric Curves and IES Files: How to Read Lighting Data | Elecmetric"><meta name="twitter:description" content="How to read photometric curves and IES LM-63 files: C-planes, gamma angles, candela tables, cd/klm, absolute and relative photometry, and worked examples."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}.task-list{list-style:none;padding-left:0}.task-list input{margin-right:8px}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Photometric Curves and IES Files: How to Read Lighting Data", "description": "How to read photometric curves and IES LM-63 files: C-planes, gamma angles, candela tables, cd/klm, absolute and relative photometry, and worked examples.", "dateModified": "2026-12-14", "inLanguage": "en", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/photometric-curves-and-ies-files-how-to-read-lighting-data.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Photometric Curves and IES Files: How to Read Lighting Data", "item": "https://elecmetric.com/technical-library/technical-articles/photometric-curves-and-ies-files-how-to-read-lighting-data.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an IES file?", "acceptedAnswer": {"@type": "Answer", "text": "An IES file is a text file that follows the IES LM-63 format and holds the photometric data of a luminaire, mainly the luminous intensity in candela at a grid of vertical and horizontal angles. Lighting software uses it to calculate illuminance and to create light distributions."}}, {"@type": "Question", "name": "What are C-planes and gamma angles?", "acceptedAnswer": {"@type": "Answer", "text": "In Type C photometry the luminaire is described by vertical planes called C-planes, which rotate around the vertical axis, and by gamma angles measured within each plane from the downward vertical, with 0\u00b0 straight down. The intensity at each combination of C-plane and gamma is listed in the file."}}, {"@type": "Question", "name": "What is the difference between beam angle and field angle?", "acceptedAnswer": {"@type": "Answer", "text": "The beam angle is the angle between the directions where the intensity falls to 50% of its maximum, and the field angle is the angle where it falls to a lower value, commonly 10%. They describe how narrow or wide the light distribution is, but they do not replace the full candela distribution."}}, {"@type": "Question", "name": "What is the difference between absolute and relative photometry?", "acceptedAnswer": {"@type": "Answer", "text": "In absolute photometry the candela values are those of the actual luminaire with its actual light source, which is normal for LED luminaires. In relative photometry the values are given per 1000 lamp lumens, and are scaled by the lamp flux and a multiplier. Using one format as if it were the other leads to large errors."}}, {"@type": "Question", "name": "How can the quality of photometric data be checked?", "acceptedAnswer": {"@type": "Answer", "text": "Check that the units and the luminous opening are correct, that the total flux obtained by integrating the intensities is consistent with the stated lumens, and that the symmetry and file format match the luminaire. Check that the test was done by a competent laboratory, and compare the results of the software with a hand calculation at one point."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}.ladder{font:13px/1.35 var(--mono);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Lighting Engineering</p><h1>Photometric Curves and IES Files: How to Read Lighting Data</h1><p class="lede">What photometric curves and IES files tell you: C-planes, candela tables, file structure, absolute and relative photometry, calculations and data verification.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-179</span><span class="tl-badge b-id">Photometry</span><span class="tl-badge b-id">Intermediate to advanced</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 14 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples, the sample LM-63 file layout and figures were checked, and the standard editions were confirmed except TM-33-23. The sample IES data and worked examples are illustrative, not product <a href="airfield-lighting-photometry-measurements-and-performance-assessment.html">photometry</a>. Confirm file conventions before design use.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. Understanding Photometric Data</a></li><li><a href="#s4">4. What Is a Photometric Curve?</a></li><li><a href="#s5">5. Understanding C-Planes and Photometric Angles</a></li><li><a href="#s6">6. Understanding Beam Angle and Light Distribution</a></li><li><a href="#s7">7. Reading Candela Distribution Curves</a></li><li><a href="#s8">8. Understanding the IES File Format</a></li><li><a href="#s9">9. Structure of an IES LM-63 File</a></li><li><a href="#s10">10. Important IES File Parameters</a></li><li><a href="#s11">11. Absolute and Relative Photometry</a></li><li><a href="#s12">12. IES, LDT and TM-33 Photometric Formats</a></li><li><a href="#s13">13. Worked Engineering Examples</a></li><li><a href="#s14">14. Photometric Data Quality and Verification</a></li><li><a href="#s15">15. Common Mistakes When Reading Photometric Data</a></li><li><a href="#s16">16. Handling processed photometric data</a></li><li><a href="#s17">17. Practical Engineering Checklist</a></li><li><a href="#s18">18. Engineering Best Practices</a></li><li><a href="#s19">19. Frequently Asked Questions</a></li><li><a href="#s20">20. Conclusion</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></details><section class="tl-panel panel" id="s0"><h2 class="nonum" id="key-takeaways-at-a-glance">Key takeaways</h2><p>Read the whole intensity distribution, and verify the file behind it.</p><div class="qgrid"><div class="qcard"><p><strong>Distribution first</strong> <span class="sym">not just lumens</span> Two luminaires with equal flux can put light in very different directions.</p></div><div class="qcard"><p><strong>Check the file</strong> <span class="sym">version and type</span> Confirm the LM-63 version, photometric type, units and candela multiplier before using values.</p></div><div class="qcard"><p><strong>Match the product</strong> <span class="sym">verify identity</span> The file must correspond to the actual optics, wattage and configuration installed.</p></div></div></section><section class="tl-panel panel" id="s1"><h2 id="1-introduction">1. Introduction</h2><p>Photometric data is one of the most important sources of technical information used in professional lighting engineering.</p>
+<p>A luminaire may be advertised as producing 20,000 lumens, consuming 150 W and having a luminous efficacy of 133 lm/W.</p>
+<p>However, these specifications do not explain how the light is distributed in different directions.</p>
+<p>For lighting engineers, the directional distribution of luminous intensity is essential.</p>
+<p>It determines how effectively a luminaire illuminates a working surface, how far light travels, how uniformly an area is illuminated and whether the selected luminaire is suitable for a particular application.</p>
+<p>This information is represented through <strong>photometric curves and photometric data files</strong>.</p>
+<p>A photometric curve graphically illustrates the luminous intensity distribution of a light source or luminaire.</p>
+<p>An IES file is a standardised electronic data format that stores luminaire photometric information for interpretation by lighting design and calculation software.</p>
+<p>These files are commonly used in:</p>
+<ul>
+<li><p>Industrial lighting.</p></li>
+<li><p>Commercial and architectural lighting.</p></li>
+<li><p>Road and street lighting.</p></li>
+<li><p>High-mast lighting.</p></li>
+<li><p>Warehouse lighting.</p></li>
+<li><p>Airport apron floodlighting.</p></li>
+<li><p><a href="airfield-ground-lighting-system-architecture-and-circuit-topology.html">Airfield Ground Lighting</a> engineering.</p></li>
+<li><p>Lighting simulation and design verification.</p></li>
+</ul>
+<p>For example, two LED floodlights may both produce 30,000 lumens.</p>
+<p>However, one may have a narrow beam distribution while the other has a wide asymmetric distribution.</p>
+<p>Using the wrong floodlight may result in insufficient illumination, excessive glare, uneven light distribution or unwanted light spill.</p>
+<p>Understanding photometric data allows an engineer to evaluate the actual optical performance rather than relying only on lumens and wattage.</p>
+<p>This article explains how to interpret photometric curves, understand IES LM-63 files, read candela tables, evaluate different beam distributions and use photometric information for engineering calculations.</p>
+</section>
+<section class="tl-panel panel" id="s2"><h2 id="2-learning-objectives">2. Learning Objectives</h2><p>After studying this article, readers should be able to:</p>
+<ol type="1">
+<li><p>Understand the meaning of photometric data.</p></li>
+<li><p>Explain the purpose of luminous intensity distribution curves.</p></li>
+<li><p>Read polar and Cartesian photometric diagrams.</p></li>
+<li><p>Understand C-planes and vertical photometric angles.</p></li>
+<li><p>Identify narrow, wide and asymmetric beam distributions.</p></li>
+<li><p>Understand absolute and normalised photometric data.</p></li>
+<li><p>Explain the structure of an IES LM-63 file.</p></li>
+<li><p>Interpret the numerical fields in an IES file.</p></li>
+<li><p>Read vertical-angle and horizontal-angle data.</p></li>
+<li><p>Interpret candela values and candela multipliers.</p></li>
+<li><p>Understand the purpose of TILT information.</p></li>
+<li><p>Differentiate IES, LDT and TM-33 photometric formats.</p></li>
+<li><p>Calculate <a href="luminous-flux-intensity-illuminance-and-luminance-explained.html">illuminance</a> using photometric data.</p></li>
+<li><p>Estimate normalised luminous intensity in cd/klm.</p></li>
+<li><p>Verify photometric information before lighting design.</p></li>
+</ol>
+</section>
+<section class="tl-panel panel" id="s3"><h2 id="3-understanding-photometric-data">3. Understanding Photometric Data</h2><h3 id="what-is-photometric-data">3.1 What Is Photometric Data?</h3>
+<p>Photometric data describes how a light source or luminaire distributes visible light in different directions.</p>
+<p>It generally includes information about:</p>
+<ul>
+<li><p>Luminous intensity.</p></li>
+<li><p>Horizontal and vertical distribution.</p></li>
+<li><p>Angular measurement points.</p></li>
+<li><p>Total luminous flux or lamp ratings, depending on the file type.</p></li>
+<li><p>Luminaire dimensions.</p></li>
+<li><p>Electrical input power.</p></li>
+<li><p>Test and manufacturer information.</p></li>
+<li><p>Optical characteristics.</p></li>
+</ul>
+<p>The primary physical quantity used to describe directional light distribution is luminous intensity.</p>
+<p>Its SI unit is candela (cd).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><mi>Ω</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">I=\frac{dΦ}{dΩ}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><ol type="I">
+<li>= Luminous intensity (cd).</li>
+</ol></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>Φ</mi></mrow><annotation encoding="application/x-tex">dΦ</annotation></semantics></math> = Luminous flux (lm).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>Ω</mi></mrow><annotation encoding="application/x-tex">dΩ</annotation></semantics></math> = Solid angle (sr).</p></li>
+</ul>
+<p>A photometric dataset provides the luminous intensity values at defined angular positions surrounding the luminaire.</p>
+<h3 id="why-is-photometric-data-important">3.2 Why Is Photometric Data Important?</h3>
+<p>Photometric information helps lighting engineers:</p>
+<ul>
+<li><p>Select the correct luminaire.</p></li>
+<li><p>Calculate illuminance.</p></li>
+<li><p>Determine luminaire spacing.</p></li>
+<li><p>Evaluate lighting uniformity.</p></li>
+<li><p>Assess beam coverage.</p></li>
+<li><p>Compare different optical designs.</p></li>
+<li><p>Identify asymmetric light distributions.</p></li>
+<li><p>Assess glare and unwanted light spill.</p></li>
+<li><p>Prepare lighting simulation models.</p></li>
+<li><p>Verify manufacturer lighting performance.</p></li>
+</ul>
+<p>In airport lighting, photometric data is especially important because specialised lights must provide the required luminous intensity in defined directions and angular ranges.</p>
+<h3 id="manufacturer-datasheet-versus-photometric-file">3.3 Manufacturer Datasheet versus Photometric File</h3>
+<p>A manufacturer datasheet typically provides summary specifications.</p>
+<p>An IES file provides detailed directional intensity information.</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Manufacturer datasheet</strong></th>
+<th><strong>IES file</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product model</td>
+<td>Yes</td>
+<td>May be included</td>
+</tr>
+<tr>
+<td>Electrical power</td>
+<td>Usually</td>
+<td>Numeric input-power field</td>
+</tr>
+<tr>
+<td>Total luminous flux</td>
+<td>Usually</td>
+<td>Depends on file photometry type</td>
+</tr>
+<tr>
+<td>Luminous efficacy</td>
+<td>Often</td>
+<td>Can be calculated where required data is suitable</td>
+</tr>
+<tr>
+<td>Directional intensity</td>
+<td>Sometimes summarised</td>
+<td>Detailed angular data</td>
+</tr>
+<tr>
+<td>Vertical angles</td>
+<td>Rarely</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Horizontal angles</td>
+<td>Rarely</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Candela distribution</td>
+<td>Often graphical</td>
+<td>Numerical data</td>
+</tr>
+<tr>
+<td>Lighting simulation</td>
+<td>Limited information</td>
+<td>Designed for photometric-data transfer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both sources should be checked before selecting a luminaire.</p>
+</section>
+<section class="tl-panel panel" id="s4"><h2 id="4-what-is-a-photometric-curve">4. What Is a Photometric Curve?</h2><h3 id="definition">4.1 Definition</h3>
+<p>A photometric curve is a graphical representation of how luminous intensity changes with the direction of light emission.</p>
+<p>The curve is generally plotted using:</p>
+<ul>
+<li><p>Angular position on the horizontal or angular axis.</p></li>
+<li><p>Luminous intensity on the radial or vertical axis.</p></li>
+</ul>
+<p>It provides a visual representation of the luminous intensity distribution of a luminaire.</p>
+<p>The Illuminating Engineering Society defines an intensity distribution curve as a curve, often polar, representing the variation of luminous intensity of a lamp or luminaire in a plane through its light centre.</p>
+<h3 id="polar-photometric-diagram">4.2 Polar Photometric Diagram</h3>
+<p>A polar diagram uses radial distance to represent luminous intensity.</p>
+<p>The angular position represents the direction in which luminous intensity is measured.</p>
+<p><em>Illustrative polar curve layout, not measured product data.</em></p>
+<pre><code>                 180°
+                  |
+             .----|----.
+          .´      |      `.
+        /         |         \
+  90°  |----------O----------|  90°
+        \         |         /
+          `.      |      .´
+             `----|----´
+                  |
+                   0°
+           O = Photometric centre
+     Radial distance = Luminous intensity</code></pre>
+<p>A real polar intensity diagram normally includes calibrated intensity circles, angular graduations and multiple curves.</p>
+<h3 id="reading-a-polar-curve">4.3 Reading a Polar Curve</h3>
+<p>The basic interpretation is:</p>
+<ul>
+<li><p>A longer radial distance indicates greater luminous intensity.</p></li>
+<li><p>A shorter radial distance indicates lower luminous intensity.</p></li>
+<li><p>The angular position indicates the direction of emission.</p></li>
+<li><p>Different coloured or line-style curves may represent different vertical photometric planes.</p></li>
+</ul>
+<p>For example, a curve extending strongly around the central axis indicates a higher concentration of light in that direction.</p>
+<p>A curve extending farther towards larger angles indicates greater intensity at those angular positions.</p>
+<h3 id="cartesian-photometric-diagram">4.4 Cartesian Photometric Diagram</h3>
+<p>A Cartesian diagram plots luminous intensity against angular position using conventional horizontal and vertical axes.</p>
+<p>The horizontal axis represents angle.</p>
+<p>The vertical axis represents luminous intensity.</p>
+<p>It is useful for analysing precise intensity values at selected angles and comparing different luminaires.</p>
+<h3 id="common-photometric-curves">4.5 Common Photometric Curves</h3>
+<h3 id="a.-narrow-beam-distribution">A. Narrow-beam distribution</h3>
+<p>Concentrates luminous intensity within a relatively narrow angular range.</p>
+<p>Typical applications:</p>
+<ul>
+<li><p>Spotlights.</p></li>
+<li><p>Accent lighting.</p></li>
+<li><p>Long-distance floodlighting.</p></li>
+<li><p>Focused illumination.</p></li>
+</ul>
+<h3 id="b.-wide-beam-distribution">B. Wide-beam distribution</h3>
+<p>Distributes light across a broader angular range.</p>
+<p>Typical applications:</p>
+<ul>
+<li><p>General industrial lighting.</p></li>
+<li><p>Warehouses.</p></li>
+<li><p>Area illumination.</p></li>
+<li><p>General floodlighting.</p></li>
+</ul>
+<h3 id="c.-asymmetric-distribution">C. Asymmetric distribution</h3>
+<p>Distributes light differently in different directions.</p>
+<p>Typical applications:</p>
+<ul>
+<li><p>Road lighting.</p></li>
+<li><p>Wall washing.</p></li>
+<li><p>Asymmetric floodlighting.</p></li>
+<li><p>Apron and perimeter lighting.</p></li>
+</ul>
+<h3 id="d.-batwing-distribution">D. Batwing distribution</h3>
+<p>An intensity distribution that creates two elevated intensity regions on either side of the central direction, rather than one dominant central peak.</p>
+<p>It may be used in particular indoor lighting applications where wider spacing and improved illumination distribution are required.</p>
+<h3 id="e.-direct-and-indirect-distribution">E. Direct and indirect distribution</h3>
+<p>Direct lighting directs most of its luminous output towards the lower hemisphere.</p>
+<p>Indirect lighting directs a significant part towards the upper hemisphere, where light may be reflected from ceilings and other surfaces.</p>
+<p>The actual suitability of any distribution depends on the lighting application and design calculations.</p>
+</section>
+<section class="tl-panel panel" id="s5"><h2 id="5-understanding-c-planes-and-photometric-angles">5. Understanding C-Planes and Photometric Angles</h2><h3 id="what-is-a-c-plane">5.1 What Is a C-Plane?</h3>
+<p>In Type C photometry, C-planes are vertical measurement planes passing through the photometric centre of the luminaire.</p>
+<p>Each plane is identified by a horizontal angular coordinate, generally represented by C.</p>
+<p>Within each C-plane, luminous intensity is measured at a series of vertical angles, commonly represented by gamma (γ).</p>
+<p>This creates a three-dimensional representation of luminaire light distribution.</p>
+<h3 id="important-c-planes">5.2 Important C-Planes</h3>
+<p>Commonly encountered planes include:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Plane</strong></th>
+<th><strong>Opposite direction</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0</td>
+<td>C180</td>
+</tr>
+<tr>
+<td>C30</td>
+<td>C210</td>
+</tr>
+<tr>
+<td>C45</td>
+<td>C225</td>
+</tr>
+<tr>
+<td>C90</td>
+<td>C270</td>
+</tr>
+<tr>
+<td>C135</td>
+<td>C315</td>
+</tr>
+</tbody>
+</table></div>
+<p>C0–C180 and C90–C270 are commonly displayed as the two principal perpendicular planes in lighting product diagrams.</p>
+<p>However, the actual orientation relative to luminaire length, width and installation direction must be checked against the manufacturer's photometric orientation drawing.</p>
+<h3 id="vertical-photometric-angle">5.3 Vertical Photometric Angle</h3>
+<p>The vertical angle defines the direction of intensity within a particular photometric plane.</p>
+<p>For example:</p>
+<ul>
+<li><p>γ = 0° may represent the nadir direction in a common Type C coordinate arrangement.</p></li>
+<li><p>γ = 30° represents an inclined direction.</p></li>
+<li><p>γ = 60° represents a more oblique direction.</p></li>
+<li><p>γ = 90° represents the horizontal direction in that arrangement.</p></li>
+</ul>
+<p>The precise coordinate interpretation depends on the photometric coordinate system and file conventions.</p>
+<h3 id="understanding-a-photometric-web">5.4 Understanding a Photometric Web</h3>
+<p>A photometric web is the collection of angular measurement positions surrounding a luminaire.</p>
+<p>At every measurement node, the photometric system records a luminous intensity value.</p>
+<p>The complete distribution can then be represented as:</p>
+<pre><code>            C90
+             |
+             |
+  C180 ------+------ C0
+             |
+             |
+            C270
+
+  Plan view. Gamma angles are measured
+  within each C-plane from the nadir.</code></pre>
+<p>The exact orientation of the C-planes must follow the selected Type C photometric coordinate convention.</p>
+<h3 id="why-multiple-planes-are-required">5.5 Why Multiple Planes Are Required</h3>
+<p>A luminaire may have different luminous intensity values in different vertical planes.</p>
+<p>For example:</p>
+<ul>
+<li><p>A round downlight may have an approximately rotationally symmetric distribution.</p></li>
+<li><p>A rectangular panel may have a different distribution along its length and width.</p></li>
+<li><p>A road luminaire may produce an asymmetric distribution.</p></li>
+<li><p>An apron floodlight may use specialised optical arrangements.</p></li>
+</ul>
+<p>Reading only one polar curve may therefore produce an incomplete understanding of the luminaire.</p>
+</section>
+<section class="tl-panel panel" id="s6"><figure class="fig"><svg viewBox="0 0 560 245" role="img" aria-labelledby="p1t p1d" xmlns="http://www.w3.org/2000/svg"><title id="p1t">C-planes and vertical angles</title><desc id="p1d">A plan view with C0, C90, C180 and C270 planes around a luminaire and a side view with vertical angles of 0, 30, 60 and 90 degrees from nadir.</desc><text class="lbl b" x="140" y="18" text-anchor="middle">Plan view: C-planes</text><text class="lbl b" x="420" y="18" text-anchor="middle">Side view: vertical angle γ</text><circle cx="140" cy="115" r="70" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><path d="M140 115L210.0 115.0" fill="none" style="stroke:var(--orange);stroke-width:3;stroke-linejoin:round;"/><text class="lbl" x="230.0" y="119.0" text-anchor="middle" style="font-size:12.5px;font-weight:700">C0</text><path d="M140 115L140.0 45.0" fill="none" style="stroke:var(--cyan);stroke-width:3;stroke-linejoin:round;"/><text class="lbl" x="140.0" y="35.0" text-anchor="middle" style="font-size:12.5px;font-weight:700">C90</text><path d="M140 115L70.0 115.0" fill="none" style="stroke:var(--orange);stroke-width:3;stroke-linejoin:round;"/><text class="lbl" x="50.0" y="118.99999999999999" text-anchor="middle" style="font-size:12.5px;font-weight:700">C180</text><path d="M140 115L140.0 185.0" fill="none" style="stroke:var(--cyan);stroke-width:3;stroke-linejoin:round;"/><text class="lbl" x="139.99999999999997" y="203.0" text-anchor="middle" style="font-size:12.5px;font-weight:700">C270</text><rect x="128" y="109" width="24" height="12" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><rect x="402" y="40" width="36" height="12" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><path d="M420 52V190" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:4 3"/><text class="lbl" x="428" y="200" text-anchor="start" style="font-size:12.5px;">γ = 0° (nadir)</text><path d="M420 52L475.0 147.3" fill="none" style="stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;"/><text class="lbl" x="481.0" y="151.26279441628827" text-anchor="start" style="font-size:12.5px;">30°</text><path d="M420 52L515.3 107.0" fill="none" style="stroke:var(--orange);stroke-width:2.5;stroke-linejoin:round;"/><text class="lbl" x="521.2627944162882" y="111.00000000000001" text-anchor="start" style="font-size:12.5px;">60°</text><path d="M420 52L530.0 52.0" fill="none" style="stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;"/><text class="lbl" x="536.0" y="48.00000000000001" text-anchor="start" style="font-size:12.5px;">90°</text><text class="lbl" x="280" y="234" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">C0 orientation relative to the luminaire is defined by the file/standard</text></svg><figcaption>Figure 1. Type C photometry: horizontal C-planes around the luminaire and vertical angle γ measured from nadir. Always confirm the orientation convention for the file.</figcaption></figure><h2 id="6-understanding-beam-angle-and-light-distribution">6. Understanding Beam Angle and Light Distribution</h2><h3 id="beam-angle">6.1 Beam Angle</h3>
+<p>Beam angle generally refers to the angular width of the main beam according to a defined intensity threshold, commonly the 50% maximum-intensity level for relevant directional sources.</p>
+<p>The exact convention should be checked in the manufacturer specification.</p>
+<p>For example, if the maximum intensity is 10,000 cd, the 50% intensity level is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mn>50</mn><mi>%</mi></mrow></msub><mo>=</mo><mn>10000</mn><mo>×</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">I_{50\%}=10000×0.50</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mn>50</mn><mi>%</mi></mrow></msub><mo>=</mo><mn>5000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{50\%}=5000\text{ cd}</annotation></semantics></math></p>
+<p>The angles at which the beam reaches this intensity can be used to establish the beam width.</p>
+<h3 id="full-width-at-half-maximum">6.2 Full Width at Half Maximum</h3>
+<p>The term Full Width at Half Maximum (FWHM) is used to describe the angular width between the two half-maximum points of a distribution.</p>
+<p>For a symmetric distribution with half-maximum points at −20° and +20°:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>W</mi><mi>H</mi><mi>M</mi><mo>=</mo><mn>20</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">FWHM=20−(−20)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>W</mi><mi>H</mi><mi>M</mi><mo>=</mo><msup><mn>40</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">FWHM=40^{∘}</annotation></semantics></math></p>
+<p>This is a useful way of quantifying the angular spread of an approximately symmetric beam.</p>
+<p>For asymmetric distributions, separate left and right angular values should be reported rather than assuming symmetry.</p>
+<h3 id="field-angle">6.3 Field Angle</h3>
+<p>Field angle may be defined using a lower intensity threshold, such as 10% of peak intensity, in a specified photometric convention.</p>
+<p>It generally describes a wider illuminated angular region than beam angle.</p>
+<p>Always verify the manufacturer's definition before using beam or field angles for design comparison.</p>
+<h3 id="beam-classification">6.4 Beam Classification</h3>
+<p>The following is an illustrative qualitative classification, not a universal industry classification.</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Distribution</strong></th>
+<th><strong>General characteristic</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Narrow beam</td>
+<td>Highly concentrated distribution</td>
+</tr>
+<tr>
+<td>Medium beam</td>
+<td>Moderate angular spread</td>
+</tr>
+<tr>
+<td>Wide beam</td>
+<td>Broad angular distribution</td>
+</tr>
+<tr>
+<td>Asymmetric beam</td>
+<td>Different horizontal or vertical distributions</td>
+</tr>
+</tbody>
+</table></div>
+<p>For lighting design, actual intensity tables are more useful than an isolated beam-angle label.</p>
+</section>
+<section class="tl-panel panel" id="s7"><h2 id="7-reading-candela-distribution-curves">7. Reading Candela Distribution Curves</h2><h3 id="understanding-candela-values">7.1 Understanding Candela Values</h3>
+<p>The candela distribution table contains luminous intensity values corresponding to specific angular positions.</p>
+<p>An example:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Vertical angle</strong></th>
+<th><strong>C0</strong></th>
+<th><strong>C90</strong></th>
+<th><strong>C180</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0°</td>
+<td>12,000 cd</td>
+<td>11,500 cd</td>
+<td>12,000 cd</td>
+</tr>
+<tr>
+<td>30°</td>
+<td>10,800 cd</td>
+<td>10,000 cd</td>
+<td>10,800 cd</td>
+</tr>
+<tr>
+<td>60°</td>
+<td>7,200 cd</td>
+<td>6,500 cd</td>
+<td>7,200 cd</td>
+</tr>
+<tr>
+<td>80°</td>
+<td>1,800 cd</td>
+<td>1,200 cd</td>
+<td>1,800 cd</td>
+</tr>
+<tr>
+<td>90°</td>
+<td>0 cd</td>
+<td>0 cd</td>
+<td>0 cd</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are illustrative values.</p>
+<h3 id="how-to-interpret-the-table">7.2 How to Interpret the Table</h3>
+<p>At γ = 0°:</p>
+<ul>
+<li><p>C0 intensity = 12,000 cd.</p></li>
+<li><p>C90 intensity = 11,500 cd.</p></li>
+<li><p>C180 intensity = 12,000 cd.</p></li>
+</ul>
+<p>At γ = 60°:</p>
+<ul>
+<li><p>C0 intensity = 7,200 cd.</p></li>
+<li><p>C90 intensity = 6,500 cd.</p></li>
+<li><p>C180 intensity = 7,200 cd.</p></li>
+</ul>
+<p>The difference between C0 and C90 demonstrates that the light distribution is not completely identical in all vertical planes.</p>
+<h3 id="maximum-candela">7.3 Maximum Candela</h3>
+<p>Maximum candela is the highest luminous intensity value in the photometric dataset.</p>
+<p>It helps identify the strongest direction of light emission.</p>
+<p>However, maximum candela alone is not sufficient to determine luminaire suitability.</p>
+<p>A luminaire intended for wide-area illumination may require an entirely different intensity distribution from a spotlight.</p>
+<h3 id="normalised-candela-cdklm">7.4 Normalised Candela: cd/klm</h3>
+<p>Some manufacturers provide photometric curves in candela per 1,000 lumens.</p>
+<p>This allows comparison of intensity distributions independently of the total luminous output, provided the normalisation basis is consistent.</p>
+<p>The relationship is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cd/klm</mtext></msub><mo>=</mo><mfrac><msub><mi>I</mi><mtext mathvariant="normal">cd</mtext></msub><msub><mi>Φ</mi><mtext mathvariant="normal">lm</mtext></msub></mfrac><mo>×</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">I_{\text{cd/klm}}=\frac{I_{\text{cd}}}{Φ_{\text{lm}}}×1000</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">cd/klm</mtext></msub><annotation encoding="application/x-tex">I_{\text{cd/klm}}</annotation></semantics></math> = Normalised intensity.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">cd</mtext></msub><annotation encoding="application/x-tex">I_{\text{cd}}</annotation></semantics></math> = Actual luminous intensity.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Φ</mi><mtext mathvariant="normal">lm</mtext></msub><annotation encoding="application/x-tex">Φ_{\text{lm}}</annotation></semantics></math> = Reference luminous flux.</p></li>
+</ul>
+<p>For example:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>12000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I=12000\text{ cd}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><mn>15000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lm</mtext></mrow></mrow><annotation encoding="application/x-tex">Φ=15000\text{ lm}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cd/klm</mtext></msub><mo>=</mo><mfrac><mn>12000</mn><mn>15000</mn></mfrac><mo>×</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">I_{\text{cd/klm}}=\frac{12000}{15000}×1000</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cd/klm</mtext></msub><mo>=</mo><mn>800</mn></mrow><annotation encoding="application/x-tex">I_{\text{cd/klm}}=800</annotation></semantics></math></p>
+<p>The normalised intensity is 800 cd/klm.</p>
+<p>Absolute and normalised photometric data must not be confused.</p>
+</section>
+<section class="tl-panel panel" id="s8"><h2 id="8-understanding-the-ies-file-format">8. Understanding the IES File Format</h2><h3 id="what-is-an-ies-file">8.1 What Is an IES File?</h3>
+<p>An IES file is a text-based electronic format used to transfer and store luminaire photometric data.</p>
+<p>The commonly used IES photometric format is associated with the ANSI/IES LM-63 standard.</p>
+<p>The files normally use the extension:</p>
+<p><code>.ies</code></p>
+<p>They contain angular luminous intensity information and related luminaire data that lighting software can interpret.</p>
+<p>IES files are widely used in:</p>
+<ul>
+<li><p>DIALux.</p></li>
+<li><p>AGI32.</p></li>
+<li><p>AutoCAD lighting workflows.</p></li>
+<li><p>Revit lighting workflows.</p></li>
+<li><p>Other lighting calculation and visualisation software.</p></li>
+</ul>
+<p>The current published reference is ANSI/IES LM-63-19(R25), reaffirmed in 2025.</p>
+<h3 id="characteristics-of-an-ies-file">8.2 Characteristics of an IES File</h3>
+<p>An IES file typically contains:</p>
+<ol type="1">
+<li><p>Standard-format identification.</p></li>
+<li><p>Manufacturer and test information.</p></li>
+<li><p>Luminaire identification keywords.</p></li>
+<li><p>Tilt information.</p></li>
+<li><p>Lamp or luminaire data.</p></li>
+<li><p>Photometric type.</p></li>
+<li><p>Measurement unit information.</p></li>
+<li><p>Luminaire opening dimensions.</p></li>
+<li><p>Vertical angle data.</p></li>
+<li><p>Horizontal angle data.</p></li>
+<li><p>Candela distribution data.</p></li>
+<li><p>Electrical input power information.</p></li>
+</ol>
+<p>The detailed fields must be interpreted according to the file's declared LM-63 version.</p>
+<h3 id="opening-an-ies-file">8.3 Opening an IES File</h3>
+<p>An IES file is generally stored as plain-text data.</p>
+<p>It can therefore be opened using a suitable text editor.</p>
+<p>For example:</p>
+<p><code>LED_HIGHBAY_150W.ies</code></p>
+<p>The raw file contains metadata and numerical information rather than a ready-made graphical lighting diagram.</p>
+<p>A photometric viewer or lighting design application converts the information into polar diagrams, intensity tables and lighting calculations.</p>
+</section>
+<section class="tl-panel panel" id="s9"><h2 id="9-structure-of-an-ies-lm-63-file">9. Structure of an IES LM-63 File</h2><p>An IES file contains a sequence of text and numerical fields.</p>
+<p>A simplified legacy LM-63-2002-style structure is:</p>
+<pre><code>IESNA:LM-63-2002
+[TEST] ELECMETRIC-DEMO-001
+[MANUFAC] ELECMETRIC TRAINING
+[LUMCAT] HB-150-DEMO
+[LUMINAIRE] LED HIGH BAY
+TILT=NONE
+1 -1 1.0 5 3 1 2 0.30 0.60 0.12
+1.0 1.0 150
+0 30 60 80 90
+0 90 180
+12000 10800 7200 1800 0
+11500 10000 6500 1200 0
+12000 10800 7200 1800 0</code></pre>
+<p><em>Training example only. Values are illustrative and the fragment is not a certified manufacturer photometric file.</em></p>
+<figure class="fig"><svg viewBox="0 0 560 332" role="img" aria-labelledby="p2t p2d" xmlns="http://www.w3.org/2000/svg"><title id="p2t">Annotated IES LM-63 example file</title><desc id="p2d">Ten lines of the demonstration file: version, metadata keywords, tilt, main numeric line, ballast line, vertical angles, horizontal angles and three candela rows.</desc><rect x="10" y="8" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"/><text class="lbl" x="20" y="26" style="font:600 12px ui-monospace,Menlo,monospace">IESNA:LM-63-2002</text><path d="M300 21H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="26" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Format version</text><rect x="10" y="40" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"/><text class="lbl" x="20" y="58" style="font:600 12px ui-monospace,Menlo,monospace">[TEST] [MANUFAC] [LUMCAT] [LUMINAIRE]</text><path d="M300 53H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="58" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Keyword metadata</text><rect x="10" y="72" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"/><text class="lbl" x="20" y="90" style="font:600 12px ui-monospace,Menlo,monospace">TILT=NONE</text><path d="M300 85H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="90" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Tilt handling</text><rect x="10" y="104" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--orange);stroke-width:2"/><text class="lbl" x="20" y="122" style="font:600 12px ui-monospace,Menlo,monospace">1  -1  1.0  5  3  1  2  0.30  0.60  0.12</text><path d="M300 117H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="122" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Lamps, lumens, multiplier, counts, size</text><rect x="10" y="136" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"/><text class="lbl" x="20" y="154" style="font:600 12px ui-monospace,Menlo,monospace">1.0  1.0  150</text><path d="M300 149H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="154" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Ballast factors and input power (W)</text><rect x="10" y="168" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--cyan);stroke-width:2"/><text class="lbl" x="20" y="186" style="font:600 12px ui-monospace,Menlo,monospace">0  30  60  80  90</text><path d="M300 181H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="186" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Vertical angles</text><rect x="10" y="200" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--cyan);stroke-width:2"/><text class="lbl" x="20" y="218" style="font:600 12px ui-monospace,Menlo,monospace">0  90  180</text><path d="M300 213H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="218" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Horizontal angles</text><rect x="10" y="232" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--cyan);stroke-width:2"/><text class="lbl" x="20" y="250" style="font:600 12px ui-monospace,Menlo,monospace">12000  10800  7200  1800  0</text><path d="M300 245H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="250" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Candela row, plane 1</text><rect x="10" y="264" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--cyan);stroke-width:2"/><text class="lbl" x="20" y="282" style="font:600 12px ui-monospace,Menlo,monospace">11500  10000  6500  1200  0</text><path d="M300 277H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="282" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Candela row, plane 2</text><rect x="10" y="296" width="290" height="26" rx="5" style="fill:var(--surface);stroke:var(--cyan);stroke-width:2"/><text class="lbl" x="20" y="314" style="font:600 12px ui-monospace,Menlo,monospace">12000  10800  7200  1800  0</text><path d="M300 309H315" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;"/><text class="lbl" x="322" y="314" text-anchor="start" style="font-size:12.5px;font-size:11.5px">Candela row, plane 3</text></svg><figcaption>Figure 2. Layout of the illustrative LM-63-2002-style fragment (section 9). It is a training example, not a manufacturer file.</figcaption></figure><h3 id="header-identification">9.1 Header Identification</h3>
+<pre><code>IESNA:LM-63-2002</code></pre>
+<p>Identifies the legacy file format version used in this illustrative example.</p>
+<p>Other files may contain different LM-63 version identifiers. Files written to ANSI/IES LM-63-19 begin with the line IES:LM-63-2019.</p>
+<p>The software reader must recognise the declared version and apply the corresponding field definitions.</p>
+<h3 id="manufacturer-information">9.2 Manufacturer Information</h3>
+<pre><code>[MANUFAC] ELECMETRIC TRAINING</code></pre>
+<p>Identifies the manufacturer or data provider.</p>
+<p>Other optional metadata keywords may include:</p>
+<ul>
+<li><p>[TEST]</p></li>
+<li><p>[TESTLAB]</p></li>
+<li><p>[ISSUEDATE]</p></li>
+<li><p>[LUMCAT]</p></li>
+<li><p>[LUMINAIRE]</p></li>
+<li><p>[LAMP]</p></li>
+<li><p>[SEARCH]</p></li>
+<li><p>[OTHER]</p></li>
+</ul>
+<p>The availability of keywords depends on the file.</p>
+<h3 id="tilt-information">9.3 TILT Information</h3>
+<pre><code>TILT=NONE</code></pre>
+<p>This field describes how tilt-related information is handled.</p>
+<p>Common arrangements include:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>TILT field</strong></th>
+<th><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TILT=NONE</td>
+<td>No additional tilt-dependent data</td>
+</tr>
+<tr>
+<td>TILT=INCLUDE</td>
+<td>Tilt information included in the file</td>
+</tr>
+<tr>
+<td>TILT=filename</td>
+<td>Tilt information provided through a referenced file</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tilt information is important for luminaires whose photometric output changes with the orientation or position of the lamp.</p>
+<p>A tilt-dependent dataset must be interpreted according to the applicable file specification. The TILT=&lt;filename&gt; option occurs in older files only; it was removed in ANSI/IES LM-63-19.</p>
+<h3 id="main-numeric-data-line">9.4 Main Numeric Data Line</h3>
+<p>For the illustrated legacy file:</p>
+<pre><code>1 -1 1.0 5 3 1 2 0.30 0.60 0.12</code></pre>
+<p>The fields represent:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Field</strong></th>
+<th><strong>Value</strong></th>
+<th><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of lamps</td>
+<td>1</td>
+<td>Number of lamps or emitters represented</td>
+</tr>
+<tr>
+<td>Lumens per lamp</td>
+<td>-1</td>
+<td>Absolute photometry indicator in this common convention</td>
+</tr>
+<tr>
+<td>Candela multiplier</td>
+<td>1.0</td>
+<td>Multiplier applied to candela data</td>
+</tr>
+<tr>
+<td>Number of vertical angles</td>
+<td>5</td>
+<td>Five vertical measurement angles</td>
+</tr>
+<tr>
+<td>Number of horizontal angles</td>
+<td>3</td>
+<td>Three horizontal measurement angles</td>
+</tr>
+<tr>
+<td>Photometric type</td>
+<td>1</td>
+<td>Type C</td>
+</tr>
+<tr>
+<td>Units type</td>
+<td>2</td>
+<td>Metric units</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>0.30</td>
+<td>Luminaire opening width (m)</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>0.60</td>
+<td>Luminaire opening length (m)</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>0.12</td>
+<td>Luminaire opening height (m)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important:</strong> Legacy and current LM-63 revisions have version-specific field definitions. In particular, the second numeric line includes a field whose interpretation changed in later revisions. A viewer must not assume that an older ballast-lamp photometric factor field has the same meaning as the LM-63-2019 file-generation field.</p>
+<h3 id="ballast-factor-and-input-power-line">9.5 Ballast Factor and Input Power Line</h3>
+<p>In the illustrated legacy format:</p>
+<pre><code>1.0 1.0 150</code></pre>
+<p>The fields represent:</p>
+<ul>
+<li><p>Ballast factor = 1.0.</p></li>
+<li><p>Ballast-lamp photometric factor = 1.0.</p></li>
+<li><p>Input power = 150 W.</p></li>
+</ul>
+<p>The way these values affect the photometric data depends on the file version and relevant application rules.</p>
+<p>For modern LED luminaires, the appropriate photometry may be absolute rather than based on a separate replaceable lamp.</p>
+<p>Always check the standard edition and the manufacturer's report.</p>
+<h3 id="vertical-angle-data">9.6 Vertical Angle Data</h3>
+<pre><code>0 30 60 80 90</code></pre>
+<p>This line identifies the five vertical angular measurement positions.</p>
+<p>These values represent the vertical coordinates for which luminous intensity is supplied.</p>
+<h3 id="horizontal-angle-data">9.7 Horizontal Angle Data</h3>
+<pre><code>0 90 180</code></pre>
+<p>This indicates three horizontal photometric planes:</p>
+<ul>
+<li><p>C0.</p></li>
+<li><p>C90.</p></li>
+<li><p>C180.</p></li>
+</ul>
+<p>The file's symmetry conventions determine how the distribution may be extended or interpreted by design software.</p>
+<p>Do not independently assume that a missing plane has identical intensity to another plane without checking the data structure and applicable symmetry rules.</p>
+<h3 id="candela-distribution-data">9.8 Candela Distribution Data</h3>
+<p>The three lines are the measured intensity values for the respective horizontal planes.</p>
+<pre><code>12000 10800 7200 1800 0
+11500 10000 6500 1200 0
+12000 10800 7200 1800 0</code></pre>
+<p>The data is read as follows:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Vertical angle</strong></th>
+<th><strong>C0</strong></th>
+<th><strong>C90</strong></th>
+<th><strong>C180</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0°</td>
+<td>12,000</td>
+<td>11,500</td>
+<td>12,000</td>
+</tr>
+<tr>
+<td>30°</td>
+<td>10,800</td>
+<td>10,000</td>
+<td>10,800</td>
+</tr>
+<tr>
+<td>60°</td>
+<td>7,200</td>
+<td>6,500</td>
+<td>7,200</td>
+</tr>
+<tr>
+<td>80°</td>
+<td>1,800</td>
+<td>1,200</td>
+<td>1,800</td>
+</tr>
+<tr>
+<td>90°</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Values are expressed in candela before the applicable file multipliers and adjustment rules are applied.</p>
+<h3 id="understanding-the-file-data-sequence">9.9 Understanding the File Data Sequence</h3>
+<p>The general interpretation is:</p>
+<pre><code>IES FORMAT IDENTIFICATION
+          |
+          |
+   KEYWORD INFORMATION
+          |
+          |
+      TILT DATA
+          |
+          |
+   PHOTOMETRIC HEADER
+          |
+          |
+   LUMINAIRE FACTORS
+          |
+          |
+    VERTICAL ANGLES
+          |
+          |
+   HORIZONTAL ANGLES
+          |
+          |
+    CANDELA VALUES
+          |
+          |
+   PHOTOMETRIC VIEWER
+          |
+          |
+   CURVES AND DISTRIBUTION</code></pre>
+<p>A reliable parser must read the data in the correct sequence and validate that the number of values matches the declared vertical and horizontal angle counts.</p>
+</section>
+<section class="tl-panel panel" id="s10"><figure class="fig"><svg viewBox="0 0 560 270" role="img" aria-labelledby="p3t p3d" xmlns="http://www.w3.org/2000/svg"><title id="p3t">Candela against vertical angle from the example file</title><desc id="p3d">Two curves from the example file: the C0 and C180 plane falling from 12,000 to 0 candela and the C90 plane falling from 11,500 to 0 candela between 0 and 90 degrees.</desc><path d="M70 25V200H500" fill="none" style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round;"/><text class="lbl s" x="70" y="16" text-anchor="start">Candela (cd)</text><text class="lbl s" x="500" y="236" text-anchor="end">Vertical angle (°)</text><text class="lbl s" x="70.0" y="218" text-anchor="middle">0</text><text class="lbl s" x="213.33333333333331" y="218" text-anchor="middle">30</text><text class="lbl s" x="356.66666666666663" y="218" text-anchor="middle">60</text><text class="lbl s" x="452.22222222222223" y="218" text-anchor="middle">80</text><text class="lbl s" x="500.0" y="218" text-anchor="middle">90</text><text class="lbl s" x="64" y="204.0" text-anchor="end">0</text><text class="lbl s" x="64" y="119.0" text-anchor="end">6,000</text><text class="lbl s" x="64" y="34.0" text-anchor="end">12,000</text><path d="M70.0 30.0L213.33333333333331 47.0L356.66666666666663 98.0L452.22222222222223 174.5L500.0 200.0" fill="none" style="stroke:var(--orange);stroke-width:3;stroke-linejoin:round;"/><circle cx="70.0" cy="30.0" r="4" style="fill:var(--orange)"/><circle cx="213.33333333333331" cy="47.0" r="4" style="fill:var(--orange)"/><circle cx="356.66666666666663" cy="98.0" r="4" style="fill:var(--orange)"/><circle cx="452.22222222222223" cy="174.5" r="4" style="fill:var(--orange)"/><circle cx="500.0" cy="200.0" r="4" style="fill:var(--orange)"/><path d="M70.0 37.083333333333314L213.33333333333331 58.333333333333314L356.66666666666663 107.91666666666667L452.22222222222223 183.0L500.0 200.0" fill="none" style="stroke:var(--cyan);stroke-width:3;stroke-linejoin:round;"/><circle cx="70.0" cy="37.083333333333314" r="4" style="fill:var(--cyan)"/><circle cx="213.33333333333331" cy="58.333333333333314" r="4" style="fill:var(--cyan)"/><circle cx="356.66666666666663" cy="107.91666666666667" r="4" style="fill:var(--cyan)"/><circle cx="452.22222222222223" cy="183.0" r="4" style="fill:var(--cyan)"/><circle cx="500.0" cy="200.0" r="4" style="fill:var(--cyan)"/><text class="lbl" style="fill:var(--orange)" x="223.33333333333331" y="37.0" text-anchor="start" style="font-size:12.5px;font-weight:700">C0 / C180</text><text class="lbl" style="fill:var(--cyan)" x="330" y="150" text-anchor="start" style="font-size:12.5px;font-weight:700">C90</text><text class="lbl" x="285" y="256" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">Candela values from the file fragment in section 9</text></svg><figcaption>Figure 3. Candela values from the file fragment, plotted by vertical angle. The curve between the points is drawn straight and is not interpolated data.</figcaption></figure><h2 id="10-important-ies-file-parameters">10. Important IES File Parameters</h2><h3 id="number-of-lamps">10.1 Number of Lamps</h3>
+<p>Indicates the number of lamps represented in the photometric data.</p>
+<p>The interpretation depends on whether relative or absolute photometry is used.</p>
+<h3 id="lumens-per-lamp">10.2 Lumens per Lamp</h3>
+<p>Provides the reference lamp lumen value in the relevant file convention.</p>
+<p>An absolute photometry indicator such as -1 is used in common IES file conventions to show that the intensity data is not dependent on a separate lamp lumen rating.</p>
+<h3 id="candela-multiplier">10.3 Candela Multiplier</h3>
+<p>The candela multiplier is applied to the raw candela values.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">Actual</mtext></msub><mo>=</mo><msub><mi>I</mi><mtext mathvariant="normal">File</mtext></msub><mo>×</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">I_{\text{Actual}}=I_{\text{File}}×M</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">Actual</mtext></msub><annotation encoding="application/x-tex">I_{\text{Actual}}</annotation></semantics></math> = Actual applicable luminous intensity.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">File</mtext></msub><annotation encoding="application/x-tex">I_{\text{File}}</annotation></semantics></math> = Stored candela value.</p></li>
+<li><ol start="13" type="A">
+<li>= Candela multiplier.</li>
+</ol></li>
+</ul>
+<p>For example:</p>
+<p>Stored intensity = 4,000 cd.</p>
+<p>Multiplier = 1.5.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>4000</mn><mo>×</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">I=4000×1.5</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>6000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I=6000\text{ cd}</annotation></semantics></math></p>
+<h3 id="number-of-vertical-angles">10.4 Number of Vertical Angles</h3>
+<p>Defines the number of vertical measurement positions.</p>
+<h3 id="number-of-horizontal-angles">10.5 Number of Horizontal Angles</h3>
+<p>Defines the number of horizontal photometric planes.</p>
+<h3 id="photometric-type">10.6 Photometric Type</h3>
+<p>Common LM-63 photometric type identifiers are:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Value</strong></th>
+<th><strong>Type</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Type C</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Type B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Type A</td>
+</tr>
+</tbody>
+</table></div>
+<p>Type C is widely used for general architectural and roadway lighting applications.</p>
+<p>Type B and Type A use alternative photometric coordinate arrangements.</p>
+<p>The coordinate system must be correctly interpreted before plotting or using the intensity values.</p>
+<h3 id="units-type">10.7 Units Type</h3>
+<p>The file uses a unit identifier for luminaire opening dimensions.</p>
+<p>Common convention:</p>
+<ul>
+<li><p>1 = Feet.</p></li>
+<li><p>2 = Metres.</p></li>
+</ul>
+<h3 id="luminaire-dimensions">10.8 Luminaire Dimensions</h3>
+<p>These fields describe the luminous opening dimensions.</p>
+<p>They can be relevant for extended-source modelling and photometric calculations.</p>
+<h3 id="input-watts">10.9 Input Watts</h3>
+<p>Represents the electrical input power associated with the tested luminaire under the relevant test conditions.</p>
+<p>It can be used with suitable flux information to calculate luminaire luminous efficacy.</p>
+<p>For absolute luminaire photometry, use the complete luminaire output and input power consistently.</p>
+</section>
+<section class="tl-panel panel" id="s11"><h2 id="11-absolute-and-relative-photometry">11. Absolute and Relative Photometry</h2><p>This distinction is essential when interpreting LED luminaire files.</p>
+<h3 id="relative-photometry">11.1 Relative Photometry</h3>
+<p>Relative photometry expresses the photometric output of a luminaire in relation to a reference lamp or source.</p>
+<p>This approach has traditionally been used in installations with replaceable lamps.</p>
+<p>The photometric data is interpreted with relevant lamp ratings and operating factors.</p>
+<h3 id="absolute-photometry">11.2 Absolute Photometry</h3>
+<p>Absolute photometry measures the completed luminaire's photometric output directly.</p>
+<p>It is particularly useful for integrated LED luminaires because removing the LED light engine may change the measured performance.</p>
+<p>The data describes the complete luminaire rather than relying on a separate replaceable lamp lumen rating.</p>
+<h3 id="engineering-comparison">11.3 Engineering Comparison</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Relative photometry</strong></th>
+<th><strong>Absolute photometry</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measurement basis</td>
+<td>Reference lamp/source</td>
+<td>Complete luminaire</td>
+</tr>
+<tr>
+<td>Lamp lumen rating</td>
+<td>Relevant</td>
+<td>Not used as a separate lamp rating in the same way</td>
+</tr>
+<tr>
+<td>Optical losses</td>
+<td>Considered through luminaire photometry</td>
+<td>Included in measured luminaire performance</td>
+</tr>
+<tr>
+<td>Typical application</td>
+<td>Traditional replaceable lamp systems</td>
+<td>Integrated LED luminaires</td>
+</tr>
+<tr>
+<td>Data interpretation</td>
+<td>Requires lamp and factor information</td>
+<td>Uses complete luminaire distribution</td>
+</tr>
+</tbody>
+</table></div>
+<p>A lighting designer must understand this distinction to avoid incorrect scaling of luminous intensity.</p>
+</section>
+<section class="tl-panel panel" id="s12"><h2 id="12-ies-ldt-and-tm-33-photometric-formats">12. IES, LDT and TM-33 Photometric Formats</h2><p>Several electronic formats are used to transfer photometric information.</p>
+<h3 id="ies-format">12.1 IES Format</h3>
+<p>File extension:</p>
+<p><code>.ies</code></p>
+<p>Standard reference:</p>
+<p>ANSI/IES LM-63.</p>
+<p>Characteristics:</p>
+<ul>
+<li><p>Text-based data.</p></li>
+<li><p>Candela distribution information.</p></li>
+<li><p>Horizontal and vertical angles.</p></li>
+<li><p>Photometric type.</p></li>
+<li><p>Luminaire dimensions.</p></li>
+<li><p>Related test and product metadata.</p></li>
+</ul>
+<p>Commonly encountered in international lighting calculation workflows.</p>
+<h3 id="eulumdat-format">12.2 EULUMDAT Format</h3>
+<p>File extension:</p>
+<p><code>.ldt</code></p>
+<p>EULUMDAT is a text-based photometric data format widely used in European lighting workflows.</p>
+<p>It contains information concerning:</p>
+<ul>
+<li><p>Luminaire identification.</p></li>
+<li><p>Luminaire geometry.</p></li>
+<li><p>Photometric symmetry.</p></li>
+<li><p>C-planes.</p></li>
+<li><p>Vertical angular data.</p></li>
+<li><p>Luminous intensity distribution.</p></li>
+<li><p>Lamp and luminaire information.</p></li>
+</ul>
+<p>DIALux provides support for viewing LDT and IES information.</p>
+<h3 id="ansiies-tm-33-format">12.3 ANSI/IES TM-33 Format</h3>
+<p>The current reference is ANSI/IES TM-33-23.</p>
+<p>It specifies an XML-based format for electronic transfer of luminaire optical data.</p>
+<p>It is designed to support more detailed luminaire optical-data representation.</p>
+<h3 id="format-comparison">12.4 Format Comparison</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>IES</strong></th>
+<th><strong>LDT</strong></th>
+<th><strong>TM-33</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File representation</td>
+<td>Text-based</td>
+<td>Text-based</td>
+<td>XML-based</td>
+</tr>
+<tr>
+<td>Common extension</td>
+<td>.ies</td>
+<td>.ldt</td>
+<td>.xml</td>
+</tr>
+<tr>
+<td>Main standard/reference</td>
+<td>LM-63</td>
+<td>EULUMDAT</td>
+<td>TM-33</td>
+</tr>
+<tr>
+<td>Angular intensity data</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Luminaire metadata</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Expanded data structure</td>
+</tr>
+<tr>
+<td>Lighting software use</td>
+<td>Widely supported</td>
+<td>Widely supported</td>
+<td>Software-dependent</td>
+</tr>
+<tr>
+<td>Typical application</td>
+<td>International lighting design</td>
+<td>European lighting workflows</td>
+<td>Detailed optical-data exchange</td>
+</tr>
+</tbody>
+</table></div>
+<p>Conversion between formats should be validated.</p>
+<p>A file conversion may preserve the main luminous intensity distribution but lose or reinterpret some metadata, photometric factors or dimensional information.</p>
+</section>
+<section class="tl-panel panel" id="s13"><h2 id="13-worked-engineering-examples">13. Worked Engineering Examples</h2><p>All numerical values are illustrative and intended for technical learning. They do not represent certified manufacturer photometry.</p>
+<p><strong>Worked Example 1: Calculate Actual Candela from an IES File</strong></p>
+<p><strong>Problem</strong></p>
+<p>An IES file contains a stored intensity value of 8,000 cd.</p>
+<p>The candela multiplier is 1.5.</p>
+<p>Calculate the applicable luminous intensity.</p>
+<p><strong>Given Data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">File</mtext></msub><mo>=</mo><mn>8000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{File}}=8000\text{ cd}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">M=1.5</annotation></semantics></math></p>
+<p><strong>Step 1: Apply the multiplier</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">Actual</mtext></msub><mo>=</mo><msub><mi>I</mi><mtext mathvariant="normal">File</mtext></msub><mo>×</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">I_{\text{Actual}}=I_{\text{File}}×M</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">Actual</mtext></msub><mo>=</mo><mn>8000</mn><mo>×</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">I_{\text{Actual}}=8000×1.5</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">Actual</mtext></msub><mo>=</mo><mn>12000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{Actual}}=12000\text{ cd}</annotation></semantics></math></p>
+<p><strong>Final Answer</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">12000\text{ cd}</annotation></semantics></math></p>
+<p><strong>Engineering Observation</strong></p>
+<p>A viewer must correctly apply the candela multiplier before plotting intensity or calculating illuminance.</p>
+<p>Incorrect interpretation of the multiplier can produce substantial errors.</p>
+<p><strong>Worked Example 2: Calculate Normalised Candela Distribution</strong></p>
+<p><strong>Problem</strong></p>
+<p>A luminaire produces:</p>
+<ul>
+<li><p>Total luminous flux = 15,000 lm.</p></li>
+<li><p>Maximum luminous intensity = 12,000 cd.</p></li>
+</ul>
+<p>Calculate normalised luminous intensity in cd/klm.</p>
+<p><strong>Step 1: Apply the normalisation equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cd/klm</mtext></msub><mo>=</mo><mfrac><msub><mi>I</mi><mtext mathvariant="normal">cd</mtext></msub><msub><mi>Φ</mi><mtext mathvariant="normal">lm</mtext></msub></mfrac><mo>×</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">I_{\text{cd/klm}}=\frac{I_{\text{cd}}}{Φ_{\text{lm}}}×1000</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cd/klm</mtext></msub><mo>=</mo><mfrac><mn>12000</mn><mn>15000</mn></mfrac><mo>×</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">I_{\text{cd/klm}}=\frac{12000}{15000}×1000</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cd/klm</mtext></msub><mo>=</mo><mn>800</mn></mrow><annotation encoding="application/x-tex">I_{\text{cd/klm}}=800</annotation></semantics></math></p>
+<p><strong>Final Answer</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>800</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd/klm</mtext></mrow></mrow><annotation encoding="application/x-tex">800\text{ cd/klm}</annotation></semantics></math></p>
+<p><strong>Engineering Observation</strong></p>
+<p>Normalised candela is useful for comparing distribution characteristics of different luminaires.</p>
+<p>However, the normalisation reference must be consistent, and absolute photometric output must be considered separately for final design.</p>
+<figure class="fig"><svg viewBox="0 0 560 165" role="img" aria-labelledby="p4t p4d" xmlns="http://www.w3.org/2000/svg"><title id="p4t">Candela multiplier and normalised intensity</title><desc id="p4d">Example 1: 8,000 candela times 1.5 gives 12,000 candela. Example 2: 12,000 candela over 15,000 lumens gives 800 candela per kilolumen.</desc><text class="lbl b" x="140" y="18" text-anchor="middle">Example 1</text><text class="lbl b" x="420" y="18" text-anchor="middle">Example 2</text><rect x="10" y="35" width="80" height="50" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="50.0" y="58.0" text-anchor="middle" style="font-size:12.5px;">8,000 cd</text><text class="lbl" x="50.0" y="74.0" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">file</text><path d="M90 60H115" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><path d="M107 54L115 60L107 66" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><rect x="115" y="35" width="60" height="50" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="145.0" y="64.0" text-anchor="middle" style="font-size:12.5px;">× 1.5</text><path d="M175 60H198" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><path d="M190 54L198 60L190 66" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><rect x="198" y="35" width="82" height="50" rx="5" style="fill:var(--surface);stroke:var(--orange);stroke-width:3"/><text class="lbl" x="239.0" y="58.0" text-anchor="middle" style="font-size:12.5px;">12,000 cd</text><text class="lbl" x="239.0" y="74.0" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">actual</text><rect x="300" y="35" width="80" height="50" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="340.0" y="58.0" text-anchor="middle" style="font-size:12.5px;">12,000 cd</text><text class="lbl" x="340.0" y="74.0" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">peak</text><path d="M380 60H400" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><path d="M392 54L400 60L392 66" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><rect x="400" y="35" width="66" height="50" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="433.0" y="64.0" text-anchor="middle" style="font-size:12.5px;">÷ 15 klm</text><path d="M466 60H486" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><path d="M478 54L486 60L478 66" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><rect x="486" y="35" width="64" height="50" rx="5" style="fill:var(--surface);stroke:var(--orange);stroke-width:3"/><text class="lbl" x="518.0" y="58.0" text-anchor="middle" style="font-size:12.5px;">800</text><text class="lbl" x="518.0" y="74.0" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">cd/klm</text><text class="lbl" x="140" y="115" text-anchor="middle" style="font-size:12.5px;font-weight:700">I(actual) = I(file) × M</text><text class="lbl" x="420" y="115" text-anchor="middle" style="font-size:12.5px;font-weight:700">I = 12,000 ÷ 15,000 × 1000 = 800 cd/klm</text><text class="lbl" x="280" y="150" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">Check whether the file already applies the multiplier, and which version rules apply</text></svg><figcaption>Figure 4. Worked Examples 1 and 2: applying the candela multiplier and normalising to cd/klm.</figcaption></figure><p><strong>Worked Example 3: Calculate Illuminance from IES Candela Data</strong></p>
+<p><strong>Problem</strong></p>
+<p>A photometric file indicates luminous intensity of 12,000 cd towards a measuring point.</p>
+<p>The point is located at a distance of 10 m directly below the source.</p>
+<p>Calculate illuminance.</p>
+<p><strong>Given Data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>12000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I=12000\text{ cd}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r=10\text{ m}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">θ=0^{∘}</annotation></semantics></math></p>
+<p><strong>Step 1: Apply the inverse square law</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>I</mi><mo>cos</mo><mi>θ</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">E=\frac{I\cos θ}{r^{2}}</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mn>12000</mn><mo>×</mo><mo>cos</mo><msup><mn>0</mn><mo>∘</mo></msup></mrow><msup><mn>10</mn><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">E=\frac{12000×\cos 0^{∘}}{10^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mn>12000</mn><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">E=\frac{12000}{100}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lx</mtext></mrow></mrow><annotation encoding="application/x-tex">E=120\text{ lx}</annotation></semantics></math></p>
+<p><strong>Final Answer</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lux</mtext></mrow></mrow><annotation encoding="application/x-tex">120\text{ lux}</annotation></semantics></math></p>
+<p><strong>Engineering Observation</strong></p>
+<p>The calculation assumes a suitable point-source approximation and that the selected candela value corresponds to the actual direction of the measuring point.</p>
+<p>For real lighting layouts, the intensity distribution, source orientation and contribution of neighbouring luminaires must be included.</p>
+<p><strong>Worked Example 4: Calculate Illuminance at an Inclined Surface</strong></p>
+<p><strong>Problem</strong></p>
+<p>A luminaire has a directional intensity of 12,000 cd.</p>
+<p>The distance to the receiving point is 10 m.</p>
+<p>The light strikes the receiving surface at 30° from the surface normal.</p>
+<p>Calculate illuminance.</p>
+<p><strong>Given Data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>12000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I=12000\text{ cd}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r=10\text{ m}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">θ=30^{∘}</annotation></semantics></math></p>
+<p><strong>Step 1: Apply the cosine law</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>I</mi><mo>cos</mo><mi>θ</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">E=\frac{I\cos θ}{r^{2}}</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mn>12000</mn><mo>×</mo><mn>0.8660</mn></mrow><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">E=\frac{12000×0.8660}{100}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>103.92</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lx</mtext></mrow></mrow><annotation encoding="application/x-tex">E=103.92\text{ lx}</annotation></semantics></math></p>
+<p><strong>Final Answer</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>≈</mo><mn>103.92</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lux</mtext></mrow></mrow><annotation encoding="application/x-tex">E≈103.92\text{ lux}</annotation></semantics></math></p>
+<p><strong>Engineering Observation</strong></p>
+<p>The illuminance reduces because the receiving surface is inclined relative to the incident light direction.</p>
+<figure class="fig"><svg viewBox="0 0 560 258" role="img" aria-labelledby="p5t p5d" xmlns="http://www.w3.org/2000/svg"><title id="p5t">Illuminance at normal and inclined incidence</title><desc id="p5d">A luminaire above a surface: the vertical ray gives 120 lux and a ray at 30 degrees gives 103.92 lux for the same 12,000 candela and 10 metre distance.</desc><rect x="160" y="20" width="80" height="16" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="150" y="32" text-anchor="end" style="font-size:12.5px;fill:var(--muted)">luminaire</text><path d="M60 190H500" fill="none" style="stroke:var(--ink);stroke-width:3;stroke-linejoin:round;"/><text class="lbl" x="60" y="208" text-anchor="start" style="font-size:12.5px;fill:var(--muted)">surface</text><path d="M200 36V190" fill="none" style="stroke:var(--orange);stroke-width:3;stroke-linejoin:round;"/><path d="M196 182L200 190L204 182" fill="none" style="stroke:var(--orange);stroke-width:3;stroke-linejoin:round;"/><text class="lbl" x="190" y="100" text-anchor="end" style="font-size:12.5px;font-weight:700">r = 10 m, θ = 0°</text><text class="lbl" x="190" y="120" text-anchor="end" style="font-size:12.5px;">E = 12,000 ÷ 100</text><text class="lbl" x="190" y="138" text-anchor="end" style="font-size:12.5px;font-weight:700">= 120 lx</text><path d="M200 36L285.0 183.2" fill="none" style="stroke:var(--cyan);stroke-width:3;stroke-linejoin:round;"/><text class="lbl" x="295.0" y="177.2243186433546" text-anchor="start" style="font-size:12.5px;font-weight:700">θ = 30°</text><text class="lbl" x="320" y="90" text-anchor="start" style="font-size:12.5px;">E = 12,000 × 0.8660 ÷ 100</text><text class="lbl" x="320" y="110" text-anchor="start" style="font-size:12.5px;font-weight:700">= 103.92 lx</text><text class="lbl" x="280" y="226" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">Both examples keep I = 12,000 cd; at 30° a real file</text><text class="lbl" x="280" y="244" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">may give a different intensity from the peak</text></svg><figcaption>Figure 5. Worked Examples 3 and 4: E = I cos θ ÷ r². The 30° case reduces illuminance through cos θ only, since the example keeps I fixed.</figcaption></figure><p><strong>Worked Example 5: Determine Peak Intensity and Half-Maximum Beam Angle</strong></p>
+<p><strong>Problem</strong></p>
+<p>A photometric curve has the following measured vertical intensity distribution in one plane.</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Angle</strong></th>
+<th><strong>Luminous intensity</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-40°</td>
+<td>1,000 cd</td>
+</tr>
+<tr>
+<td>-30°</td>
+<td>3,000 cd</td>
+</tr>
+<tr>
+<td>-20°</td>
+<td>6,000 cd</td>
+</tr>
+<tr>
+<td>-10°</td>
+<td>9,000 cd</td>
+</tr>
+<tr>
+<td>0°</td>
+<td>12,000 cd</td>
+</tr>
+<tr>
+<td>+10°</td>
+<td>9,000 cd</td>
+</tr>
+<tr>
+<td>+20°</td>
+<td>6,000 cd</td>
+</tr>
+<tr>
+<td>+30°</td>
+<td>3,000 cd</td>
+</tr>
+<tr>
+<td>+40°</td>
+<td>1,000 cd</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calculate the half-maximum intensity and FWHM.</p>
+<p><strong>Step 1: Identify maximum intensity</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>12000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{max}=12000\text{ cd}</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate half-maximum intensity</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mn>50</mn><mi>%</mi></mrow></msub><mo>=</mo><mn>0.5</mn><mo>×</mo><mn>12000</mn></mrow><annotation encoding="application/x-tex">I_{50\%}=0.5×12000</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mn>50</mn><mi>%</mi></mrow></msub><mo>=</mo><mn>6000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{50\%}=6000\text{ cd}</annotation></semantics></math></p>
+<p><strong>Step 3: Identify half-maximum angles</strong></p>
+<p>The intensity equals 6,000 cd at:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>1</mn></msub><mo>=</mo><mo>−</mo><msup><mn>20</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">γ_{1}=−20^{∘}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>2</mn></msub><mo>=</mo><mo>+</mo><msup><mn>20</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">γ_{2}=+20^{∘}</annotation></semantics></math></p>
+<p><strong>Step 4: Calculate FWHM</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>W</mi><mi>H</mi><mi>M</mi><mo>=</mo><msub><mi>γ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>γ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">FWHM=γ_{2}−γ_{1}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>W</mi><mi>H</mi><mi>M</mi><mo>=</mo><mn>20</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">FWHM=20−(−20)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>W</mi><mi>H</mi><mi>M</mi><mo>=</mo><msup><mn>40</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">FWHM=40^{∘}</annotation></semantics></math></p>
+<p><strong>Final Answer</strong></p>
+<ul>
+<li><p>Maximum intensity = 12,000 cd.</p></li>
+<li><p>Half-maximum intensity = 6,000 cd.</p></li>
+<li><p>FWHM = 40°.</p></li>
+</ul>
+<p><strong>Engineering Observation</strong></p>
+<p>This example uses a symmetric distribution and exact tabulated half-maximum points.</p>
+<p>Where the half-maximum value falls between measured angular points, interpolation should be used.</p>
+<figure class="fig"><svg viewBox="0 0 560 266" role="img" aria-labelledby="p6t p6d" xmlns="http://www.w3.org/2000/svg"><title id="p6t">Half-maximum beam angle</title><desc id="p6d">A candela curve peaking at 12,000 candela with 6,000 candela half-maximum points at minus 20 and plus 20 degrees, giving a full width at half maximum of 40 degrees.</desc><path d="M60 200H520M290 25V200" fill="none" style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round;"/><text class="lbl s" x="60" y="16" text-anchor="start">Candela (cd)</text><text class="lbl s" x="520" y="236" text-anchor="end">Angle from the axis (°)</text><path d="M60.0 196.4L62.6 196.1L65.1 195.7L67.7 195.3L70.2 194.8L72.8 194.3L75.3 193.8L77.9 193.2L80.4 192.6L83.0 192.0L85.6 191.3L88.1 190.5L90.7 189.8L93.2 188.9L95.8 188.0L98.3 187.1L100.9 186.1L103.4 185.1L106.0 184.0L108.6 182.8L111.1 181.6L113.7 180.3L116.2 179.0L118.8 177.5L121.3 176.1L123.9 174.5L126.4 172.9L129.0 171.2L131.6 169.5L134.1 167.7L136.7 165.8L139.2 163.8L141.8 161.8L144.3 159.7L146.9 157.5L149.4 155.3L152.0 153.0L154.6 150.7L157.1 148.2L159.7 145.7L162.2 143.2L164.8 140.6L167.3 137.9L169.9 135.2L172.4 132.5L175.0 129.6L177.6 126.8L180.1 123.9L182.7 121.0L185.2 118.0L187.8 115.0L190.3 112.0L192.9 108.9L195.4 105.9L198.0 102.8L200.6 99.7L203.1 96.7L205.7 93.6L208.2 90.5L210.8 87.5L213.3 84.5L215.9 81.5L218.4 78.5L221.0 75.6L223.6 72.7L226.1 69.9L228.7 67.1L231.2 64.4L233.8 61.7L236.3 59.2L238.9 56.7L241.4 54.2L244.0 51.9L246.6 49.7L249.1 47.6L251.7 45.5L254.2 43.6L256.8 41.8L259.3 40.1L261.9 38.5L264.4 37.1L267.0 35.7L269.6 34.6L272.1 33.5L274.7 32.6L277.2 31.8L279.8 31.2L282.3 30.6L284.9 30.3L287.4 30.1L290.0 30.0L292.6 30.1L295.1 30.3L297.7 30.6L300.2 31.2L302.8 31.8L305.3 32.6L307.9 33.5L310.4 34.6L313.0 35.7L315.6 37.1L318.1 38.5L320.7 40.1L323.2 41.8L325.8 43.6L328.3 45.5L330.9 47.6L333.4 49.7L336.0 51.9L338.6 54.2L341.1 56.7L343.7 59.2L346.2 61.7L348.8 64.4L351.3 67.1L353.9 69.9L356.4 72.7L359.0 75.6L361.6 78.5L364.1 81.5L366.7 84.5L369.2 87.5L371.8 90.5L374.3 93.6L376.9 96.7L379.4 99.7L382.0 102.8L384.6 105.9L387.1 108.9L389.7 112.0L392.2 115.0L394.8 118.0L397.3 121.0L399.9 123.9L402.4 126.8L405.0 129.6L407.6 132.5L410.1 135.2L412.7 137.9L415.2 140.6L417.8 143.2L420.3 145.7L422.9 148.2L425.4 150.7L428.0 153.0L430.6 155.3L433.1 157.5L435.7 159.7L438.2 161.8L440.8 163.8L443.3 165.8L445.9 167.7L448.4 169.5L451.0 171.2L453.6 172.9L456.1 174.5L458.7 176.1L461.2 177.5L463.8 179.0L466.3 180.3L468.9 181.6L471.4 182.8L474.0 184.0L476.6 185.1L479.1 186.1L481.7 187.1L484.2 188.0L486.8 188.9L489.3 189.8L491.9 190.5L494.4 191.3L497.0 192.0L499.6 192.6L502.1 193.2L504.7 193.8L507.2 194.3L509.8 194.8L512.3 195.3L514.9 195.7L517.4 196.1L520.0 196.4" fill="none" style="stroke:var(--orange);stroke-width:3;stroke-linejoin:round;"/><path d="M60.0 115.0H520.0" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:5 4"/><text class="lbl" x="516.0" y="109.0" text-anchor="end" style="font-size:12.5px;fill:var(--muted)">50% = 6,000 cd</text><path d="M187.77777777777777 115.0V200" fill="none" style="stroke:var(--cyan);stroke-width:2;stroke-linejoin:round;stroke-dasharray:4 3"/><circle cx="187.77777777777777" cy="115.0" r="5" style="fill:var(--cyan)"/><text class="lbl s" x="187.77777777777777" y="218" text-anchor="middle">-20°</text><path d="M392.22222222222223 115.0V200" fill="none" style="stroke:var(--cyan);stroke-width:2;stroke-linejoin:round;stroke-dasharray:4 3"/><circle cx="392.22222222222223" cy="115.0" r="5" style="fill:var(--cyan)"/><text class="lbl s" x="392.22222222222223" y="218" text-anchor="middle">+20°</text><path d="M187.77777777777777 139.0H392.22222222222223" fill="none" style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round;"/><text class="lbl" x="236" y="159.0" text-anchor="middle" style="font-size:12.5px;font-weight:700">FWHM = 40°</text><text class="lbl" x="312.0" y="34.0" text-anchor="start" style="font-size:12.5px;font-weight:700">12,000 cd</text><text class="lbl" x="290" y="252" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">Illustrative curve I = 12,000 cos¹¹γ, chosen to give the stated ±20° half-maximum points</text></svg><figcaption>Figure 6. Worked Example 5: beam angle from the half-maximum points. The curve shape is illustrative.</figcaption></figure><p><strong>Worked Example 6: Estimate Luminous Flux within a Uniform Intensity Cone</strong></p>
+<p><strong>Problem</strong></p>
+<p>A spotlight has a uniform luminous intensity of 2,000 cd within a cone having a semi-angle of 30°.</p>
+<p>Calculate the luminous flux within that cone.</p>
+<p><strong>Given Data</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>2000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cd</mtext></mrow></mrow><annotation encoding="application/x-tex">I=2000\text{ cd}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">θ=30^{∘}</annotation></semantics></math></p>
+<p><strong>Step 1: Calculate solid angle</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo>cos</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Ω=2π(1−\cos θ)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo>cos</mo><msup><mn>30</mn><mo>∘</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Ω=2π(1−\cos 30^{∘})</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>=</mo><mn>0.8418</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> sr</mtext></mrow></mrow><annotation encoding="application/x-tex">Ω=0.8418\text{ sr}</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate luminous flux</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><mi>I</mi><mi>Ω</mi></mrow><annotation encoding="application/x-tex">Φ=IΩ</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><mn>2000</mn><mo>×</mo><mn>0.8418</mn></mrow><annotation encoding="application/x-tex">Φ=2000×0.8418</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>≈</mo><mn>1683.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lm</mtext></mrow></mrow><annotation encoding="application/x-tex">Φ≈1683.6\text{ lm}</annotation></semantics></math></p>
+<p><strong>Final Answer</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1683.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lm</mtext></mrow></mrow><annotation encoding="application/x-tex">1683.6\text{ lm}</annotation></semantics></math></p>
+<p><strong>Engineering Observation</strong></p>
+<p>The result assumes constant luminous intensity throughout the specified cone.</p>
+<p>A practical IES file contains varying intensity values, so its total flux must be determined by integrating the complete angular distribution.</p>
+<figure class="fig"><svg viewBox="0 0 560 246" role="img" aria-labelledby="p7t p7d" xmlns="http://www.w3.org/2000/svg"><title id="p7t">Luminous flux in a uniform cone</title><desc id="p7d">A cone of half-angle 30 degrees with solid angle 0.8418 steradian and 2,000 candela giving 1,683.6 lumens.</desc><path d="M170 40L60 190H280Z" fill="none" style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round;"/><ellipse cx="170" cy="190" rx="110" ry="22" style="fill:var(--orange);fill-opacity:.35;stroke:var(--ink);stroke-width:2"/><circle cx="170" cy="40" r="6" style="fill:var(--orange)"/><path d="M170 40V190" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:4 3"/><text class="lbl" x="182" y="115" text-anchor="start" style="font-size:12.5px;font-weight:700">2θ = 60° cone</text><text class="lbl" x="150" y="100" text-anchor="end" style="font-size:12.5px;">θ = 30°</text><text class="lbl" x="330" y="90" text-anchor="start" style="font-size:12.5px;font-weight:700">Ω = 2π(1 − cos 30°)</text><text class="lbl" x="330" y="110" text-anchor="start" style="font-size:12.5px;">= 0.8418 sr</text><text class="lbl" x="330" y="140" text-anchor="start" style="font-size:12.5px;font-weight:700">Φ = 2000 × 0.8418</text><text class="lbl" x="330" y="160" text-anchor="start" style="font-size:12.5px;">≈ 1,683.6 lm</text><text class="lbl" x="280" y="236" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">Valid only if the intensity is a uniform 2,000 cd throughout the cone</text></svg><figcaption>Figure 7. Worked Example 6: flux in a uniform-intensity cone. Real luminaire intensity varies, so full flux needs integration over the distribution.</figcaption></figure><p><strong>Worked Example 7: Calculate Luminaire Luminous Efficacy</strong></p>
+<p><strong>Problem</strong></p>
+<p>An LED luminaire has:</p>
+<ul>
+<li><p>Measured total luminous flux = 18,000 lm.</p></li>
+<li><p>Electrical input power = 150 W.</p></li>
+</ul>
+<p>Calculate luminous efficacy.</p>
+<p><strong>Step 1: Apply the equation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mi>Φ</mi><mi>P</mi></mfrac></mrow><annotation encoding="application/x-tex">η=\frac{Φ}{P}</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mn>18000</mn><mn>150</mn></mfrac></mrow><annotation encoding="application/x-tex">η=\frac{18000}{150}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lm/W</mtext></mrow></mrow><annotation encoding="application/x-tex">η=120\text{ lm/W}</annotation></semantics></math></p>
+<p><strong>Final Answer</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lm/W</mtext></mrow></mrow><annotation encoding="application/x-tex">120\text{ lm/W}</annotation></semantics></math></p>
+<p><strong>Engineering Observation</strong></p>
+<p>The complete luminaire's measured flux and corresponding input power should be used.</p>
+<p>A manufacturer's LED package efficacy should not be substituted for complete luminaire efficacy.</p>
+</section>
+<section class="tl-panel panel" id="s14"><figure class="fig"><svg viewBox="0 0 560 165" role="img" aria-labelledby="p8t p8d" xmlns="http://www.w3.org/2000/svg"><title id="p8t">Luminaire luminous efficacy</title><desc id="p8d">18,000 lumens divided by 150 watts gives 120 lumens per watt.</desc><rect x="10" y="30" width="130" height="60" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="75.0" y="58.0" text-anchor="middle" style="font-size:12.5px;">Flux</text><text class="lbl" x="75.0" y="74.0" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">18,000 lm</text><path d="M140 60H170" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><path d="M162 54L170 60L162 66" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><rect x="170" y="30" width="130" height="60" rx="5" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="235.0" y="58.0" text-anchor="middle" style="font-size:12.5px;">÷ 150 W</text><text class="lbl" x="235.0" y="74.0" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">electrical input</text><path d="M300 60H330" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><path d="M322 54L330 60L322 66" fill="none" style="stroke:var(--orange);stroke-width:2.8;stroke-linejoin:round;"/><rect x="330" y="30" width="130" height="60" rx="5" style="fill:var(--surface);stroke:var(--orange);stroke-width:3"/><text class="lbl" x="395.0" y="58.0" text-anchor="middle" style="font-size:12.5px;">η</text><text class="lbl" x="395.0" y="74.0" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">120 lm/W</text><text class="lbl" x="280" y="128" text-anchor="middle" style="font-size:12.5px;font-weight:700">η = Φ ÷ P = 18,000 ÷ 150 = 120 lm/W</text><text class="lbl" x="280" y="150" text-anchor="middle" style="font-size:12.5px;fill:var(--muted)">Use total measured flux and the matching electrical input</text></svg><figcaption>Figure 8. Worked Example 7: luminaire efficacy from measured flux and input power.</figcaption></figure><h2 id="14-photometric-data-quality-and-verification">14. Photometric Data Quality and Verification</h2><p>A lighting engineer should not accept an IES file only because it opens successfully in lighting software.</p>
+<p>The underlying test information and product configuration must also be verified.</p>
+<h3 id="manufacturer-verification">14.1 Manufacturer Verification</h3>
+<p>Check:</p>
+<ul>
+<li><p>Manufacturer name.</p></li>
+<li><p>Product model.</p></li>
+<li><p>Luminaire catalogue number.</p></li>
+<li><p>Optical configuration.</p></li>
+<li><p>Lens or reflector type.</p></li>
+<li><p>LED type.</p></li>
+<li><p>CCT.</p></li>
+<li><p>Electrical power.</p></li>
+<li><p>Test report reference.</p></li>
+</ul>
+<h3 id="photometric-file-verification">14.2 Photometric File Verification</h3>
+<p>Check:</p>
+<ul>
+<li><p>Declared LM-63 version.</p></li>
+<li><p>File structure.</p></li>
+<li><p>Number of vertical angles.</p></li>
+<li><p>Number of horizontal angles.</p></li>
+<li><p>Valid angular sequence.</p></li>
+<li><p>Photometric type.</p></li>
+<li><p>Measurement units.</p></li>
+<li><p>Candela multiplier.</p></li>
+<li><p>Relevant photometric factors.</p></li>
+<li><p>Tilt information.</p></li>
+<li><p>Candela table completeness.</p></li>
+<li><p>Positive or physically plausible intensity values, subject to legitimate upward-light representations.</p></li>
+</ul>
+<h3 id="product-configuration-verification">14.3 Product Configuration Verification</h3>
+<p>The photometric file must correspond to the actual purchased or installed luminaire.</p>
+<p>Check for differences in:</p>
+<ul>
+<li><p>Wattage.</p></li>
+<li><p>CCT.</p></li>
+<li><p>Optics.</p></li>
+<li><p>Driver.</p></li>
+<li><p>Dimming configuration.</p></li>
+<li><p>Lens.</p></li>
+<li><p>Reflector.</p></li>
+<li><p>Mounting orientation.</p></li>
+<li><p>Accessories.</p></li>
+<li><p>Operating conditions.</p></li>
+</ul>
+<p>A photometric file from a different optical configuration may produce misleading lighting calculations.</p>
+<h3 id="electrical-and-optical-test-conditions">14.4 Electrical and Optical Test Conditions</h3>
+<p>Where available, review:</p>
+<ul>
+<li><p>Test laboratory.</p></li>
+<li><p>Test date.</p></li>
+<li><p>Test report number.</p></li>
+<li><p>Supply voltage.</p></li>
+<li><p>Frequency.</p></li>
+<li><p>Electrical input power.</p></li>
+<li><p>Operating temperature.</p></li>
+<li><p>Stabilisation conditions.</p></li>
+<li><p>Measurement uncertainty.</p></li>
+<li><p>Applicable test procedure.</p></li>
+</ul>
+<p>For modern LED luminaires, ANSI/IES LM-79-24 is an important reference for optical and electrical measurements of solid-state lighting products.</p>
+<h3 id="important-limitation-of-ies-files">14.5 Important Limitation of IES Files</h3>
+<p>An IES file primarily communicates luminaire intensity distribution and associated data.</p>
+<p>It should not be treated as a complete product certification document.</p>
+<p>It does not, by itself, establish:</p>
+<ul>
+<li><p>Electrical safety compliance.</p></li>
+<li><p>IP rating.</p></li>
+<li><p>IK rating.</p></li>
+<li><p>Lifetime.</p></li>
+<li><p>Lumen maintenance.</p></li>
+<li><p>Colour consistency.</p></li>
+<li><p>Full spectral characteristics.</p></li>
+<li><p>EMC compliance.</p></li>
+<li><p>Installed field performance.</p></li>
+</ul>
+<p>These characteristics require appropriate supporting documentation and testing.</p>
+</section>
+<section class="tl-panel panel" id="s15"><h2 id="15-common-mistakes-when-reading-photometric-data">15. Common Mistakes When Reading Photometric Data</h2><p><strong>Mistake 1: Selecting Luminaires Only Based on Lumens</strong></p>
+<p>Higher total luminous flux does not guarantee better illumination.</p>
+<p><strong>Correct approach:</strong> Evaluate candela distribution, mounting height, beam geometry and application requirements.</p>
+<p><strong>Mistake 2: Ignoring C-Plane Orientation</strong></p>
+<p>A distribution may be misinterpreted if the luminaire's coordinate orientation is incorrect.</p>
+<p><strong>Correct approach:</strong> Refer to the manufacturer's photometric orientation drawing.</p>
+<p><strong>Mistake 3: Ignoring the Candela Multiplier</strong></p>
+<p>This can result in incorrect intensity values.</p>
+<p><strong>Correct approach:</strong> Apply the multiplier according to the declared file version.</p>
+<p><strong>Mistake 4: Confusing Absolute and Relative Photometry</strong></p>
+<p>Incorrect assumptions about lamp lumens can distort the calculated output.</p>
+<p><strong>Correct approach:</strong> Verify the photometry type and relevant LM-63 conventions.</p>
+<p><strong>Mistake 5: Using an Incorrect IES File Version Parser</strong></p>
+<p>Different format revisions have version-specific field definitions.</p>
+<p><strong>Correct approach:</strong> Identify the LM-63 version before reading the numeric fields.</p>
+<p><strong>Mistake 6: Assuming Symmetry</strong></p>
+<p>An asymmetric floodlight may have very different intensities in different planes.</p>
+<p><strong>Correct approach:</strong> Examine the full horizontal and vertical distribution.</p>
+<p><strong>Mistake 7: Ignoring Luminaire Tilt</strong></p>
+<p>Tilt-dependent photometry may affect the distribution.</p>
+<p><strong>Correct approach:</strong> Read the TILT information and use the appropriate orientation.</p>
+<p><strong>Mistake 8: Confusing Beam Angle with Total Beam Coverage</strong></p>
+<p>Beam angle describes a specified intensity threshold, not necessarily the entire light distribution.</p>
+<p><strong>Correct approach:</strong> Review the full candela table and the manufacturer's definition.</p>
+<p><strong>Mistake 9: Assuming a Valid File Guarantees a Correct Lighting Design</strong></p>
+<p>A syntactically valid IES file can still be unsuitable for the product or design application.</p>
+<p><strong>Correct approach:</strong> Verify product identity, test data and configuration.</p>
+<p><strong>Mistake 10: Ignoring Installation Geometry</strong></p>
+<p>Correct photometric data can still produce an incorrect result when mounting height, orientation or spacing is wrong.</p>
+<p><strong>Correct approach:</strong> Verify the actual installation geometry in the lighting calculation.</p>
+</section>
+<section class="tl-panel panel" id="s16"><h2 id="16-handling-processed-photometric-data">16. Handling processed photometric data</h2><p><strong>Important:</strong> Distinguish between measured data, converted data, normalised data and calculated estimates. Never correct an invalid file without recording the change.</p>
+</section>
+<section class="tl-panel panel" id="s17"><h2 id="17-practical-engineering-checklist">17. Practical Engineering Checklist</h2><p><strong>Photometric Curves</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Polar curve reviewed.</label></p></li>
+<li><p><label><input type="checkbox" />Cartesian distribution reviewed.</label></p></li>
+<li><p><label><input type="checkbox" />C0–C180 plane identified.</label></p></li>
+<li><p><label><input type="checkbox" />C90–C270 plane identified.</label></p></li>
+<li><p><label><input type="checkbox" />Additional asymmetric planes checked.</label></p></li>
+<li><p><label><input type="checkbox" />Maximum candela identified.</label></p></li>
+<li><p><label><input type="checkbox" />Beam angle evaluated.</label></p></li>
+<li><p><label><input type="checkbox" />FWHM evaluated where relevant.</label></p></li>
+<li><p><label><input type="checkbox" />Symmetry assessed.</label></p></li>
+<li><p><label><input type="checkbox" />Installation orientation confirmed.</label></p></li>
+</ul>
+<p><strong>IES File Interpretation</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />LM-63 version identified.</label></p></li>
+<li><p><label><input type="checkbox" />Manufacturer information checked.</label></p></li>
+<li><p><label><input type="checkbox" />Luminaire model verified.</label></p></li>
+<li><p><label><input type="checkbox" />TILT field examined.</label></p></li>
+<li><p><label><input type="checkbox" />Photometric type verified.</label></p></li>
+<li><p><label><input type="checkbox" />Measurement units checked.</label></p></li>
+<li><p><label><input type="checkbox" />Luminaire dimensions reviewed.</label></p></li>
+<li><p><label><input type="checkbox" />Candela multiplier checked.</label></p></li>
+<li><p><label><input type="checkbox" />Input watts reviewed.</label></p></li>
+<li><p><label><input type="checkbox" />Vertical-angle data checked.</label></p></li>
+<li><p><label><input type="checkbox" />Horizontal-angle data checked.</label></p></li>
+<li><p><label><input type="checkbox" />Candela matrix validated.</label></p></li>
+</ul>
+<p><strong>Engineering Calculations</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Normalised candela calculated where appropriate.</label></p></li>
+<li><p><label><input type="checkbox" />Illuminance calculations verified.</label></p></li>
+<li><p><label><input type="checkbox" />Inverse square law assumptions checked.</label></p></li>
+<li><p><label><input type="checkbox" />Cosine correction applied where appropriate.</label></p></li>
+<li><p><label><input type="checkbox" />Intensity distribution compared with application requirements.</label></p></li>
+<li><p><label><input type="checkbox" />Total flux treatment verified.</label></p></li>
+<li><p><label><input type="checkbox" />File configuration matched to product.</label></p></li>
+</ul>
+<p><strong>Reporting and Approval</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Photometric report reviewed.</label></p></li>
+<li><p><label><input type="checkbox" />Test report reference recorded.</label></p></li>
+<li><p><label><input type="checkbox" />Instrument and measurement conditions checked.</label></p></li>
+<li><p><label><input type="checkbox" />File validation completed.</label></p></li>
+<li><p><label><input type="checkbox" />Lighting design calculations reviewed.</label></p></li>
+<li><p><label><input type="checkbox" />Applicable project standards confirmed.</label></p></li>
+<li><p><label><input type="checkbox" />Technical reviewer assigned.</label></p></li>
+<li><p><label><input type="checkbox" />Last-reviewed date recorded.</label></p></li>
+</ul>
+</section>
+<section class="tl-panel panel" id="s18"><h2 id="18-engineering-best-practices">18. Engineering Best Practices</h2><p><strong>Use the complete photometric dataset.</strong></p>
+<p>Do not make design decisions based only on a single peak candela value or a simplified polar diagram.</p>
+<p><strong>Understand the coordinate system.</strong></p>
+<p>The angular orientation of the luminaire is fundamental to correct lighting calculations.</p>
+<p><strong>Verify the file version.</strong></p>
+<p>IES LM-63 file interpretation must follow the declared standard revision.</p>
+<p><strong>Check absolute and relative photometry.</strong></p>
+<p>Incorrect flux scaling can affect intensity values and lighting calculations.</p>
+<p><strong>Use suitable lighting software.</strong></p>
+<p>Import the verified photometric file into appropriate lighting calculation software and check the complete installed arrangement.</p>
+<p><strong>Verify product identity.</strong></p>
+<p>Ensure that the file matches the actual luminaire model and optical configuration.</p>
+<p><strong>Retain test documentation.</strong></p>
+<p>Maintain supporting photometric reports and manufacturer records.</p>
+<p><strong>Consider actual operating conditions.</strong></p>
+<p>Electrical power, thermal conditions, mounting position, optical accessories and maintenance can affect real installation performance.</p>
+</section>
+<section class="tl-panel panel" id="s19"><h2 id="19-frequently-asked-questions">19. Frequently Asked Questions</h2><div class="faq"><details><summary>What is an IES file?</summary><p>An IES file is a text file that follows the IES LM-63 format and holds the photometric data of a luminaire, mainly the luminous intensity in candela at a grid of vertical and horizontal angles. Lighting software uses it to calculate illuminance and to create light distributions.</p>
+</details><details><summary>What are C-planes and gamma angles?</summary><p>In Type C photometry the luminaire is described by vertical planes called C-planes, which rotate around the vertical axis, and by gamma angles measured within each plane from the downward vertical, with 0° straight down. The intensity at each combination of C-plane and gamma is listed in the file.</p>
+</details><details><summary>What is the difference between beam angle and field angle?</summary><p>The beam angle is the angle between the directions where the intensity falls to 50% of its maximum, and the field angle is the angle where it falls to a lower value, commonly 10%. They describe how narrow or wide the light distribution is, but they do not replace the full candela distribution.</p>
+</details><details><summary>What is the difference between absolute and relative photometry?</summary><p>In absolute photometry the candela values are those of the actual luminaire with its actual light source, which is normal for LED luminaires. In relative photometry the values are given per 1000 lamp lumens, and are scaled by the lamp flux and a multiplier. Using one format as if it were the other leads to large errors.</p>
+</details><details><summary>How can the quality of photometric data be checked?</summary><p>Check that the units and the luminous opening are correct, that the total flux obtained by integrating the intensities is consistent with the stated lumens, and that the symmetry and file format match the luminaire. Check that the test was done by a competent laboratory, and compare the results of the software with a hand calculation at one point.</p>
+</details></div></section>
+<section class="tl-panel panel" id="s20"><h2 id="20-conclusion">20. Conclusion</h2><p>Photometric curves and IES files are essential tools in modern lighting engineering.</p>
+<p>Photometric curves provide a graphical understanding of directional luminous intensity distribution.</p>
+<p>IES files provide the numerical data necessary for detailed lighting calculations, simulation and luminaire performance evaluation.</p>
+<p>Understanding C-planes, vertical angles, candela multipliers, absolute and relative photometry and the LM-63 file structure allows engineers to interpret lighting data accurately.</p>
+<p>For professional lighting design, the engineer must consider the complete intensity distribution rather than relying only on total luminous flux or electrical wattage.</p>
+<p>This becomes particularly important in road lighting, industrial floodlighting, high-mast installations and Airfield Ground Lighting systems.</p>
+<p>A reliable photometric evaluation follows the sequence:</p>
+<p><strong>Obtain Photometric File → Verify File Version → Read Angular Data → Analyse Candela Distribution → Evaluate Lighting Performance → Verify Design Requirements</strong></p>
+<p>Mastering photometric curves and IES files provides a strong foundation for advanced lighting design, photometry testing, luminaire selection and professional lighting engineering.</p>
+</section><section class="tl-panel panel" id="s-related"><h2 class="nonum" id="related-tools-and-learning-resources">Related tools and learning resources</h2><div class="rgrid"><p><a class="rcard" href="../../calculators/all-tools/"><strong>All Tools</strong> The searchable catalogue of Elecmetric calculators and converters.</a></p></div><p><strong>Related articles</strong></p><div class="rgrid"><p><a class="rcard" href="instrument-calibration-range-span-accuracy-and-traceability.html"><strong>Instrument Calibration and Traceability</strong></a> <a class="rcard" href="sensors-and-transducers-principles-types-and-selection.html"><strong>Sensors and Transducers</strong></a></p></div></section><div class="panel" id="refs"><h2 class="nonum" id="21-references-and-technical-reading">21. References and Technical Reading</h2><p>The following publications provide the technical foundation for this article. Verify the applicable standard edition, amendment, product-specific test requirements and project requirements before using them in formal design or compliance documentation.</p>
+<h3 id="a.-ies-photometric-data-standards">A. IES Photometric Data Standards</h3>
+<p><strong>1. ANSI/IES LM-63-19(R25) — Approved Method: IES Standard File Format for the Electronic Transfer of Photometric Data and Related Information</strong></p>
+<p>The principal reference for the IES photometric data file structure, information fields, file conventions, angular data and associated photometric information.</p>
+<p>The 2019 edition was reaffirmed in 2025.</p>
+<p>Official reference: <a href="https://ies.org/products/approved-method-ies-standard-file-format-for-the-electronic-transfer-of-photometric-data-and-related-information/">https://ies.org/products/approved-method-ies-standard-file-format-for-the-electronic-transfer-of-photometric-data-and-related-information/</a></p>
+<h3 id="ansiies-lm-75-19-approved-method-guide-to-goniometer-measurements-and-types-and-photometric-coordinate-systems">2. ANSI/IES LM-75-19 — Approved Method: Guide to Goniometer Measurements and Types, and Photometric Coordinate Systems</h3>
+<p>Relevant to photometric coordinate systems, goniophotometer types, measurement arrangements and intensity distribution measurement.</p>
+<p>Official reference: <a href="https://ies.org/products/guide-to-goniometer-measurements-and-types-and-photometric-coordinate-systems/">https://ies.org/products/guide-to-goniometer-measurements-and-types-and-photometric-coordinate-systems/</a></p>
+<h3 id="ansiies-lm-72-20-approved-method-directional-positioning-of-photometric-data">3. ANSI/IES LM-72-20 — Approved Method: Directional Positioning of Photometric Data</h3>
+<p>Relevant to positioning and interpreting directional photometric data.</p>
+<p>Official reference: <a href="https://ies.org/individual-standards/">https://ies.org/individual-standards/</a></p>
+<h3 id="ansiies-tm-33-23-technical-memorandum-standard-format-for-the-electronic-transfer-of-luminaire-optical-data">4. ANSI/IES TM-33-23 — Technical Memorandum: Standard Format for the Electronic Transfer of Luminaire Optical Data</h3>
+<p>Defines an XML-based format for transferring detailed luminaire optical data.</p>
+<p>Official reference: <a href="https://ies.org/products/technical-memorandum-standard-format-for-the-electronic-transfer-of-luminaire-optical-data/">https://ies.org/products/technical-memorandum-standard-format-for-the-electronic-transfer-of-luminaire-optical-data/</a></p>
+<h3 id="b.-photometric-testing-and-measurement">B. Photometric Testing and Measurement</h3>
+<h3 id="ansiies-lm-79-24-approved-method-optical-and-electrical-measurements-of-solid-state-lighting-products">5. ANSI/IES LM-79-24 — Approved Method: Optical and Electrical Measurements of Solid-State Lighting Products</h3>
+<p>Relevant to measurement of luminous flux, intensity distribution, electrical power, luminous efficacy, colour quantities and related optical characteristics of solid-state lighting products.</p>
+<p>Official reference: <a href="https://ies.org/products/optical-and-electrical-measurements-of-solid-state-lighting-products/">https://ies.org/products/optical-and-electrical-measurements-of-solid-state-lighting-products/</a></p>
+<h3 id="isocie-194762014-characterization-of-the-performance-of-illuminance-meters-and-luminance-meters">6. ISO/CIE 19476:2014 — Characterization of the Performance of Illuminance Meters and Luminance Meters</h3>
+<p>Relevant to the performance characteristics of photometric measurement instruments.</p>
+<p>Official reference: <a href="https://www.cie.co.at/publications/characterization-performance-illuminance-meters-and-luminance-meters">https://www.cie.co.at/publications/characterization-performance-illuminance-meters-and-luminance-meters</a></p>
+<h3 id="iec-60050-8452020-international-electrotechnical-vocabulary-lighting">7. IEC 60050-845:2020 — International Electrotechnical Vocabulary: Lighting</h3>
+<p>Provides standard terminology for lighting and photometric engineering.</p>
+<p>Official reference: <a href="https://webstore.iec.ch/en/publication/26592">https://webstore.iec.ch/en/publication/26592</a></p>
+<h3 id="c.-alternative-photometric-data-formats">C. Alternative Photometric Data Formats</h3>
+<h3 id="eulumdat-.ldt-dialux-technical-documentation">8. EULUMDAT (.LDT) — DIALux Technical Documentation</h3>
+<p>Relevant to understanding luminaire photometric data stored in LDT format and its use in lighting design.</p>
+<p>Official reference: <a href="https://evo.support-en.dial.de/support/solutions/articles/9000074164-description-of-the-eulumdat-format">https://evo.support-en.dial.de/support/solutions/articles/9000074164-description-of-the-eulumdat-format</a></p>
+<h3 id="dialux-ldt-editor">9. DIALux LDT Editor</h3>
+<p>Useful for viewing and editing basic photometric data in LDT and IES workflows.</p>
+<p>Official reference: <a href="https://www.dialux.com/en-GB/ldt-editor">https://www.dialux.com/en-GB/ldt-editor</a></p>
+<h3 id="d.-engineering-and-software-documentation">D. Engineering and Software Documentation</h3>
+<h3 id="illuminating-engineering-society-intensity-distribution-curve-definition">10. Illuminating Engineering Society — Intensity Distribution Curve Definition</h3>
+<p>Provides the technical definition of luminous intensity distribution curves.</p>
+<p>Official reference: <a href="https://ies.org/definitions/intensity-candlepower-distribution-curve/">https://ies.org/definitions/intensity-candlepower-distribution-curve/</a></p>
+<h3 id="autodesk-ies-standard-file-format-documentation">11. Autodesk — IES Standard File Format Documentation</h3>
+<p>Useful for understanding photometric angle grids, symmetry, candela data organisation and IES file interpretation.</p>
+<p>Official reference: <a href="https://help.autodesk.com/cloudhelp/2023/ENU/AutoCAD-Core/files/GUID-45CAAF1C-7C9D-49A7-B18D-00CA5E2ED380.htm">https://help.autodesk.com/cloudhelp/2023/ENU/AutoCAD-Core/files/GUID-45CAAF1C-7C9D-49A7-B18D-00CA5E2ED380.htm</a></p>
+<h3 id="e.-technical-publication-note">E. Technical Publication Note</h3>
+<p>The explanations, diagrams, sample file fragment and numerical calculations in this article are original educational material.</p>
+<p>The sample IES data is invented for training purposes and must not be used as actual product photometry.</p>
+<p>This article does not replace the complete LM-63 standard, photometric test reports, manufacturer certification or project-specific lighting requirements.</p>
+<p>For professional lighting design and AGL photometric applications, the complete applicable IEC, IES, CIE, BIS, ICAO, FAA and project-specific requirements must be verified.</p>
+</div><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="point-by-point-lighting-calculation-and-utilisation-factors.html">Point-by-Point Lighting Calculation and Utilisation Factors</a></li><li><a href="illumination-level-calculation-and-lighting-layout-design.html">Illumination Level Calculation and Lighting Layout Design</a></li><li><a href="illuminance-calculation-using-the-lumen-method.html">Illuminance Calculation Using the Lumen Method</a></li><li><a href="lighting-measurement-lux-meter-methods-and-reporting.html">Lighting Measurement: Lux Meter Methods and Reporting</a></li><li><a href="uniformity-glare-and-maintenance-factor-in-lighting-design.html">Uniformity, Glare and Maintenance Factor in Lighting Design</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. Understanding Photometric Data</a></li><li><a href="#s4">4. What Is a Photometric Curve?</a></li><li><a href="#s5">5. Understanding C-Planes and Photometric Angles</a></li><li><a href="#s6">6. Understanding Beam Angle and Light Distribution</a></li><li><a href="#s7">7. Reading Candela Distribution Curves</a></li><li><a href="#s8">8. Understanding the IES File Format</a></li><li><a href="#s9">9. Structure of an IES LM-63 File</a></li><li><a href="#s10">10. Important IES File Parameters</a></li><li><a href="#s11">11. Absolute and Relative Photometry</a></li><li><a href="#s12">12. IES, LDT and TM-33 Photometric Formats</a></li><li><a href="#s13">13. Worked Engineering Examples</a></li><li><a href="#s14">14. Photometric Data Quality and Verification</a></li><li><a href="#s15">15. Common Mistakes When Reading Photometric Data</a></li><li><a href="#s16">16. Handling processed photometric data</a></li><li><a href="#s17">17. Practical Engineering Checklist</a></li><li><a href="#s18">18. Engineering Best Practices</a></li><li><a href="#s19">19. Frequently Asked Questions</a></li><li><a href="#s20">20. Conclusion</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-179</dd><dt>Division</dt><dd>Lighting Engineering</dd><dt>Subject</dt><dd>Photometry</dd><dt>Level</dt><dd>Intermediate to advanced</dd><dt>Reading time</dt><dd>About 25 to 30 min</dd><dt>Version</dt><dd>1.0</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 14 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="instrument-calibration-range-span-accuracy-and-traceability.html"><span>Related: Instrument Calibration and Traceability</span><span aria-hidden="true">&rarr;</span></a><a href="sensors-and-transducers-principles-types-and-selection.html"><span>Related: Sensors and Transducers</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Tools</h3><div class="tl-cta"><a class="primary" href="../../calculators/all-tools/"><span>All Tools</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

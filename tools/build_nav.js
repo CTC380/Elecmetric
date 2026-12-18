@@ -142,7 +142,7 @@ const pinAttrs = (pin) => pin ? ' data-pin-u="' + esc(pin.u) + '" data-pin-n="' 
 
 /* ---------- header ---------- */
 function header(base, o) {
-  const d = data(), a = (h) => esc(base + h);
+  const d = data(), a = (h) => esc((base + h).replace(/\/\.\/#/g, '/#'));
   const items = d.menus.map((m) =>
     '<li class="em-item" data-menu="' + m.id + '" data-match="' + esc(m.m.join(' ')) + '"><a class="em-link" href="' + a(m.h) + '">' + esc(m.l) + '</a>' +
     '<button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-' + m.id + '" aria-label="' + esc(m.l) + ' menu">' + I.chev + '</button></li>').join('');
@@ -158,7 +158,7 @@ function header(base, o) {
 
 /* ---------- footer ---------- */
 function footer(base) {
-  const d = data(), cfg = d.cfg, f = cfg.footer, a = (h) => esc(base + h);
+  const d = data(), cfg = d.cfg, f = cfg.footer, a = (h) => esc((base + h).replace(/\/\.\/#/g, '/#'));
   const li = (it) => '<li><a href="' + a(it[0]) + '">' + esc(it[1]) + '</a>' + (it[3] === 'soon' ? ' <small class="em-soon">Soon</small>' : '') + '</li>';
   const cols = f.columns.map((c) => {
     let items = [];
@@ -173,8 +173,7 @@ function footer(base) {
   const subj = d.subjects.map((s) => s.l ? '<a href="' + a('categories/' + s.s + '/') + '">' + esc(s.n) + '</a>' : '<a class="em-planned" href="' + a('categories/' + s.s + '/') + '">' + esc(s.n) + '</a>').join('');
   const si = JSON.parse(fs.readFileSync(path.join(__dirname, 'site_info.json'), 'utf8'));
   const operator = si.operator_name && si.operator_name.trim().toLowerCase() !== 'elecmetric' ? esc(si.operator_name) + ' (Elecmetric)' : 'Elecmetric';
-  const legal = 'Results are computed by the same tested engine as the calculators in Elecmetric and are for estimating. Check design values against the standard and the equipment data you work to. Elecmetric results are not a substitute for a design review by a competent engineer.<br>' +
-    esc(si.credit || 'Developed by Elecmetric') + '. No independent technical review of the calculators has been carried out. Results are for estimating.<br>&copy; ' + esc(String(si.legal_updated || '2026').slice(0, 4)) + ' ' + operator +
+  const legal = esc(si.credit || 'Developed by Elecmetric') + '.<br>&copy; ' + esc(String(si.legal_updated || '2026').slice(0, 4)) + ' ' + operator +
     (f.legalLinks || []).map((l) => ' &middot; <a href="' + a(l[0]) + '">' + esc(l[1]) + '</a>').join('');
   return '<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w">' +
     '<div class="em-ft-top"><a class="em-ft-brand" href="' + a('') + '" aria-label="Elecmetric home"><img src="' + a('logo.png') + '" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a>' +
@@ -241,6 +240,9 @@ function inject(html, opts) {
   } else {
     s = s.replace(/(<link rel="stylesheet" href=")[^"]*(nav\.css" data-em><script defer src=")[^"]*(nav-data\.js" data-em><\/script><script defer src=")[^"]*(nav\.js" data-em>)/, (m, a1, a2, a3, a4) => a1 + base + a2 + base + a3 + base + a4);
   }
+  /* i18n.js: language picker and interface translation (runs before nav.js; every page works in English without it) */
+  if (/<script defer src="[^"]*i18n\.js" data-em><\/script>/.test(s)) s = s.replace(/(<script defer src=")[^"]*(i18n\.js" data-em>)/, (m, a1, a2) => a1 + base + a2);
+  else s = s.replace(/(<script defer src="[^"]*nav\.js" data-em><\/script>)/, (m) => '<script defer src="' + base + 'i18n.js" data-em></script>' + m);
   /* share.js: "Share result" with the entered values in the link (calculator and converter pages; it does nothing on other pages) */
   if (/<script defer src="[^"]*share\.js" data-em><\/script>/.test(s)) s = s.replace(/(<script defer src=")[^"]*(share\.js" data-em>)/, (m, a1, a2) => a1 + base + a2);
   else s = s.replace(/(<script defer src="[^"]*nav\.js" data-em><\/script>)/, (m) => m + '<script defer src="' + base + 'share.js" data-em></script>');

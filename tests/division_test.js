@@ -69,10 +69,10 @@ ok(L.sum([1, 2, 3], -1) === 6 && L.sum([1, 2, 3], 1) === 2, 'type filter picks o
 
 /* 7. the home page uses the component and no longer carries the old division code */
 const idx = read('index.html');
-ok(/id="dvb-mount"/.test(idx) && /division\.js/.test(idx) && /division\.css/.test(idx), 'index.html mounts the division browser');
+ok(!/id="dvb-mount"/.test(idx) && !/division\.js/.test(idx), 'index.html no longer mounts the division browser (removed from the home page)');
 ok(!/id="dv-q"|class="dv-grid"|mathsHtml/.test(idx), 'index.html no longer carries the old division list');
 const sw = read('sw.js');
-['./division.js', './division.css', './division-data.js'].forEach((f) => ok(sw.indexOf("'" + f + "'") > -1, 'sw.js caches ' + f));
+['./division.js', './division.css', './division-data.js'].forEach((f) => ok(sw.indexOf("'" + f + "'") === -1, 'sw.js no longer precaches ' + f + ' (the home page does not load it)'));
 const wf = read('.github/workflows/pages.yml');
 ok(/division\.js division\.css division-data\.js division-data/.test(wf) && /division\.js division\.css division-data\.js division-data/.test(read('DEPLOY.md')), 'deploy copy list and DEPLOY.md include the division files');
 

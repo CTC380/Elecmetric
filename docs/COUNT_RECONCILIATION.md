@@ -6,32 +6,32 @@ One figure per question, so a published count always means the same thing. Regen
 
 | Question | Count | Source |
 |---|---|---|
-| Calculators and tools Elecmetric has (engine + standalone) | **487** | `tools/master_register.json` (244) + `tools/site_pages.json` (243) |
-| of which run by the shared engine | 244 | master_register.json `tools` |
-| of which standalone calculators with their own page script | 243 | site_pages.json `pages` |
+| Calculators and tools Elecmetric has (engine + standalone) | **623** | `tools/master_register.json` (243) + `tools/site_pages.json` (380) |
+| of which run by the shared engine | 243 | master_register.json `tools` |
+| of which standalone calculators with their own page script | 380 | site_pages.json `pages` |
 
-`README.md` and `ROADMAP.md` state "246 calculators". That is the engine count only and leaves out the 243 standalone calculators (Exponent, Root, Percentage, Fraction, Binary, Half-Life and the rest). Decide whether public wording says "487 calculators" or "246 engine calculators plus 243 standalone tools" and use it everywhere.
+`README.md` and `ROADMAP.md` state "246 calculators". That is the engine count only and leaves out the 380 standalone calculators (Exponent, Root, Percentage, Fraction, Binary, Half-Life and the rest). Decide whether public wording says "623 calculators" or "246 engine calculators plus 380 standalone tools" and use it everywhere.
 
 ## Why other numbers differ
 
 | Figure | Value | What it counts |
 |---|---|---|
-| Folders in `calculators/` | 493 | Every folder, including hubs and redirects. Not a calculator count |
+| Folders in `calculators/` | 632 | Every folder, including hubs and redirects. Not a calculator count |
 | Category hubs | 13 | 13 subject hubs |
 | All Tools catalogue | 1 | Directory page |
 | Coming-soon hubs | 6 | Finance, Automotive, Science, AI, IoT, Text Tools (noindex, not in sitemap, not counted as tools) |
-| Redirect folders | 13 | Old URLs that forward to a live page |
-| Standalone calculator folders | 243 | Same 243 standalone tools |
-| Engine calculators with their own folder | 204 | One URL per calculator |
+| Redirect folders | 16 | Old URLs that forward to a live page |
+| Standalone calculator folders | 380 | Same 380 standalone tools |
+| Engine calculators with their own folder | 203 | One URL per calculator |
 | Other folders | 13 | Slug aliases and renamed pages; check each before treating as a tool |
 | Engine calculators reached through a conversion page | 27 | They have no folder of their own, so folders under-count engine calculators |
-| Sitemap URLs, all | 911 | Indexable pages of every kind |
-| Sitemap URLs under /calculators/ | 475 | Hubs, All Tools, calculators; not coming-soon or redirects |
+| Sitemap URLs, all | 1072 | Indexable pages of every kind |
+| Sitemap URLs under /calculators/ | 611 | Hubs, All Tools, calculators; not coming-soon or redirects |
 | Converter and formula pages | 289 | Register `converterPages`: formula articles, numeric pages, direction pages, converters, references |
 | Conversion pages in /pages/ | 79 | Register `conversionPages` |
-| Engine verification (register) | {"Not verified":244} | Every tool is "Not verified": passing automated tests is not independent engineering verification |
+| Engine verification (register) | {"Not verified":243} | Every tool is "Not verified": passing automated tests is not independent engineering verification |
 
 ## Rules from now on
-1. Say "calculators and tools" for the 487, never for folders or sitemap URLs.
+1. Say "calculators and tools" for the 623, never for folders or sitemap URLs.
 2. Do not add a page count to marketing copy without naming what it counts.
 3. When a calculator is added, add it to `tools/master_register.json` (engine) or `tools/site_pages.json` (standalone), then run the generator. `tests/master_architecture_test.js` fails if any tool is unclassified or the committed files are stale.

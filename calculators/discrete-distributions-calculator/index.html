@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Discrete Probability Distribution Calculator: Bernoulli, Binomial, Poisson, Geometric, Hypergeometric | Elecmetric</title>
+<meta name="description" content="Free discrete probability distribution calculator for Bernoulli, binomial, Poisson, geometric and hypergeometric distributions. PMF, CDF, lower and upper tail probabilities, mean, variance, standard deviation, graphs and step-by-step working.">
+<meta property="og:title" content="Discrete Probability Distribution Calculator: Bernoulli, Binomial, Poisson, Geometric, Hypergeometric">
+<meta property="og:description" content="Free discrete probability distribution calculator for Bernoulli, binomial, Poisson, geometric and hypergeometric distributions. PMF, CDF, lower and upper tail probabilities, mean, variance, standard deviation, graphs and step-by-step working.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discrete Probability Distribution Calculator: Bernoulli, Binomial, Poisson, Geometric, Hypergeometric">
+<meta name="twitter:description" content="Free discrete probability distribution calculator for Bernoulli, binomial, Poisson, geometric and hypergeometric distributions. PMF, CDF, lower and upper tail probabilities, mean, variance, standard deviation, graphs and step-by-step working.">
+<style>
+:root{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{margin:4px 0 4px;font-size:clamp(22px,4vw,32px);line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px/1 inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:16px/1.3 inherit}
+textarea{min-height:92px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+input.bad,textarea.bad{border-color:var(--err)}
+.hint{font-size:12px;color:var(--muted);margin:3px 0 0}
+.err{font-size:12px;color:var(--err);margin:3px 0 0;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;padding:9px 13px;font:600 14px/1 inherit;cursor:pointer}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--field)}
+.card .l{font-size:12px;color:var(--muted);font-weight:600}
+.card .v{font-size:26px;font-weight:800;color:var(--num);line-height:1.15;word-break:break-word}
+.card .s{font-size:12px;color:var(--muted)}
+.card.key{background:var(--gold-fill);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n{font-variant-numeric:tabular-nums;color:var(--num);font-weight:700}
+tr.in td:first-child::after{content:" (input)";font-size:11px;color:var(--muted);font-weight:400}
+.sc{overflow-x:auto}
+.sec{margin-top:16px}
+.sec h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin:4px 0;font-variant-numeric:tabular-nums}
+.chk{list-style:none;margin:0;padding:0;font-size:14px}
+.chk li{margin:3px 0}
+.chk .ok::before{content:"\2713  ";color:var(--ok);font-weight:800}
+.chk .no::before{content:"\2717  ";color:var(--err);font-weight:800}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:14px}
+.msg.e{border-color:var(--err);color:var(--err)}
+.msg.w{border-color:var(--gold);background:var(--gold-fill);color:var(--ink)}
+.viz{max-width:460px}
+.viz svg{width:100%;height:auto;display:block}
+.v-frame{fill:none;stroke:var(--line);stroke-width:1.5}
+.v-a{fill:var(--cyan);fill-opacity:.28;stroke:var(--cyan);stroke-width:2}
+.v-b{fill:var(--orange);fill-opacity:.28;stroke:var(--orange);stroke-width:2}
+.v-x{fill:var(--navy-2);fill-opacity:.45}
+.v-t{fill:var(--ink);font:700 12px system-ui,sans-serif;text-anchor:middle}
+.v-s{fill:var(--muted);font:11px system-ui,sans-serif;text-anchor:middle}
+.bar{fill:var(--cyan)}.bar.hi{fill:var(--orange)}
+.ax{stroke:var(--line);stroke-width:1}
+.ref{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ref summary{cursor:pointer;font-weight:700}
+.ref table{margin-top:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.hidden{display:none!important}
+@media print{.tabs,#inputs,.btns,.ref,.top .grid{display:block}.panel{border:0;padding:0}body{background:#fff;color:#000}:root{--surface:#fff;--field:#fff;--ink:#000;--num:#043B79;--muted:#333;--line:#bbb}}
+</style>
+<style>
+.grid>*{min-width:0}.bar2{fill:var(--orange);fill-opacity:.6}.bar.dim{fill-opacity:.35}
+tr.sel td{background:var(--gold-fill)}
+details.dt{margin-top:12px}details.dt summary{cursor:pointer;font-weight:700;font-size:14px}
+.tabs button{padding:9px 12px}
+.note2{font-size:13px;color:var(--muted);margin:6px 0 0}.cards{grid-template-columns:repeat(auto-fit,minmax(172px,1fr))}.card .v{font-size:24px}
+</style>
+<style id="pr-theme">:root[data-theme="light"]{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}</style><style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/discrete-distributions-calculator/" data-pin-n="Discrete Probability Distributions Calculator (Probability Suite, Mode 04)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+
+<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#probability">Probability</a></li><li><span aria-current="page">Discrete Probability Distributions</span></li></ol></nav><h1>Discrete Probability Distributions</h1><p class="lede">Bernoulli, binomial, Poisson, geometric and hypergeometric: PMF, CDF, tails, mean, variance, graphs and working.</p><nav class="fmodes" aria-label="Probability modes"><span class="ns-l">Probability &amp; Distribution Analysis</span><a class="chip" href="../event-probability-calculator/">Mode 01 · Event Probability</a><a class="chip" href="../conditional-probability-bayes-calculator/">Mode 02 · Conditional Probability &amp; Bayes</a><a class="chip" href="../binomial-repeated-events-calculator/">Mode 03 · Binomial &amp; Repeated Events</a><a class="chip on" href="../discrete-distributions-calculator/" aria-current="page">Mode 04 · Discrete Distributions</a><a class="chip" href="../continuous-distributions-calculator/">Mode 05 · Continuous Distributions</a><a class="chip" href="../combinations-permutations-probability-calculator/">Mode 06 · Combinations &amp; Permutations</a><a class="chip" href="../reliability-risk-probability-calculator/">Mode 07 · Reliability &amp; Risk</a></nav>
+<div class="tabs" role="tablist" aria-label="Distribution">
+<button role="tab" id="tab-bern" aria-selected="false" data-tab="bern">Bernoulli</button>
+<button role="tab" id="tab-bino" aria-selected="false" data-tab="bino">Binomial</button>
+<button role="tab" id="tab-pois" aria-selected="true" data-tab="pois">Poisson</button>
+<button role="tab" id="tab-geom" aria-selected="false" data-tab="geom">Geometric</button>
+<button role="tab" id="tab-hyper" aria-selected="false" data-tab="hyper">Hypergeometric</button>
+</div>
+
+<div class="grid">
+<section class="panel" id="inputs" aria-label="Inputs">
+<div id="fmtbox">
+<label for="fmt" style="margin-top:0">Enter probabilities as</label>
+<select id="fmt"><option value="dec">Decimal (0 to 1)</option><option value="pct">Percent (0 to 100)</option></select>
+<p class="hint">Fractions such as <code>1/6</code> and a trailing <code>%</code> are accepted in probability fields.</p>
+</div>
+
+<div data-form="bern" class="hidden">
+<h2>Bernoulli: one trial</h2>
+<label for="be-p">Probability of success, p</label><input id="be-p" inputmode="decimal" value="0.3" autocomplete="off"><div class="err" id="be-p-e"></div>
+<p class="hint">Example: one component is tested; it passes with probability 0.3.</p>
+</div>
+
+<div data-form="bino" class="hidden">
+<h2>Binomial: successes in n trials</h2>
+<div class="row2">
+<div><label for="bi-n">Trials, n</label><input id="bi-n" inputmode="numeric" value="10" autocomplete="off"><div class="err" id="bi-n-e"></div></div>
+<div><label for="bi-p">Success probability, p</label><input id="bi-p" inputmode="decimal" value="0.5" autocomplete="off"><div class="err" id="bi-p-e"></div></div>
+</div>
+<p class="hint">Independent trials, same p each time. Mode 03 adds repeated-event, trials-needed and comparison tools.</p>
+</div>
+
+<div data-form="pois">
+<h2>Poisson: events in an interval</h2>
+<div class="row2">
+<div><label for="po-r">Average events per interval, rate</label><input id="po-r" inputmode="decimal" value="3" autocomplete="off"><div class="err" id="po-r-e"></div></div>
+<div><label for="po-t">Number of intervals</label><input id="po-t" inputmode="decimal" value="1" autocomplete="off"><div class="err" id="po-t-e"></div></div>
+</div>
+<p class="hint">λ = rate × intervals. Example: 3 failures per year on average, looked at over 1 year, so λ = 3. Use 0.5 intervals for six months.</p>
+</div>
+
+<div data-form="geom" class="hidden">
+<h2>Geometric: waiting for the first success</h2>
+<label for="ge-p">Probability of success on each trial, p</label><input id="ge-p" inputmode="decimal" value="0.1667" autocomplete="off"><div class="err" id="ge-p-e"></div>
+<label for="ge-c">Count</label>
+<select id="ge-c"><option value="trial">Trial number of the first success (1, 2, 3, …)</option><option value="fail">Failures before the first success (0, 1, 2, …)</option></select>
+<p class="hint">The two conventions describe the same process; check which one your textbook or standard uses.</p>
+</div>
+
+<div data-form="hyper" class="hidden">
+<h2>Hypergeometric: sampling without replacement</h2>
+<div class="row2">
+<div><label for="hy-N">Population size, N</label><input id="hy-N" inputmode="numeric" value="50" autocomplete="off"><div class="err" id="hy-N-e"></div></div>
+<div><label for="hy-K">Successes in population, K</label><input id="hy-K" inputmode="numeric" value="5" autocomplete="off"><div class="err" id="hy-K-e"></div></div>
+</div>
+<label for="hy-n">Sample size, n</label><input id="hy-n" inputmode="numeric" value="10" autocomplete="off"><div class="err" id="hy-n-e"></div>
+<p class="hint">Example: a lot of 50 lamps contains 5 defective; 10 are drawn without replacement.</p>
+</div>
+
+<div id="common">
+<h3 style="margin:16px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Probability to find</h3>
+<label for="dc-type">Highlight</label>
+<select id="dc-type"><option value="eq">Exactly k</option><option value="le">At most k (lower tail)</option><option value="lt">Fewer than k</option><option value="ge">At least k (upper tail)</option><option value="gt">More than k</option><option value="bw">Between k₁ and k₂ (inclusive)</option></select>
+<div class="row2">
+<div><label for="dc-k" id="dc-kl">k</label><input id="dc-k" inputmode="numeric" value="2" autocomplete="off"><div class="err" id="dc-k-e"></div></div>
+<div id="dc-k2box" class="hidden"><label for="dc-k2">k₂</label><input id="dc-k2" inputmode="numeric" value="5" autocomplete="off"><div class="err" id="dc-k2-e"></div></div>
+</div>
+<div class="btns"><button class="btn" id="ex-btn">Load example</button></div>
+</div>
+</section>
+
+<section class="panel" id="results" aria-live="polite" aria-label="Results"></section>
+</div>
+
+<details class="ref"><summary>Formulas and when to use each distribution</summary>
+<table>
+<tr><th>Distribution</th><th>Use it for</th><th>PMF, mean, variance</th></tr>
+<tr><td>Bernoulli</td><td>One success/failure trial</td><td><code>p^x (1−p)^(1−x)</code>; <code>p</code>; <code>p(1−p)</code></td></tr>
+<tr><td>Binomial</td><td>Successes in n independent trials, constant p</td><td><code>C(n,k) p^k (1−p)^(n−k)</code>; <code>np</code>; <code>np(1−p)</code></td></tr>
+<tr><td>Poisson</td><td>Events in a fixed interval at a constant average rate</td><td><code>e^(−λ) λ^k ÷ k!</code>; <code>λ</code>; <code>λ</code></td></tr>
+<tr><td>Geometric</td><td>Trials until the first success</td><td><code>(1−p)^(k−1) p</code>; <code>1/p</code>; <code>(1−p)/p²</code></td></tr>
+<tr><td>Hypergeometric</td><td>Sampling without replacement from a finite lot</td><td><code>C(K,k) C(N−K,n−k) ÷ C(N,n)</code>; <code>nK/N</code>; <code>n(K/N)(1−K/N)(N−n)/(N−1)</code></td></tr>
+</table>
+<p class="note">Lower tail means P(X ≤ k); upper tail means P(X ≥ k). Results are exact fractions where the arithmetic allows (Bernoulli, binomial and geometric with finite decimals or fractions, and hypergeometric with N up to 3,000) and numerically stable decimals otherwise; each tail is summed directly so tiny probabilities are not lost to rounding. Values below about 1e-300 display as 0. This is a general probability tool, not a certified reliability, sampling-plan or compliance result.</p>
+</details>
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 04 of the Elecmetric Probability &amp; Distribution Analysis suite. The other six modes are linked in the mode strip at the top of this page.<a class="chip" href="../binomial-repeated-events-calculator/">Binomial Probability and Repeated Events Calculator (Probability Suite, Mode 03)</a><a class="chip" href="../continuous-distributions-calculator/">Continuous Probability Distributions Calculator (Probability Suite, Mode 05)</a><a class="chip" href="../binomial-distribution/">Binomial Distribution</a><a class="chip" href="../probability-calculator/">Probability</a><a class="chip" href="../z-score-to-probability/">Z-Score to Probability Calculator (Mode 02)</a><a class="chip" href="../probability-between-two-values/">Probability Between Two Values Calculator (Mode 04)</a><a class="chip" href="../random-number-generator/">Random Number Generator</a><a class="chip" href="../combinatorial-probability-calculator/">Combinatorial Probability Calculator (Mode 08)</a></p></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script id="engine">
+(function (root) {
+'use strict';
+var big = BigInt;
+function babs(x) { return x < 0n ? -x : x; }
+function gcd(a, b) { a = babs(a); b = babs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function R(n, d) { n = big(n); d = d === undefined ? 1n : big(d); if (d === 0n) throw new Error('Division by zero'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+var ZERO = R(0), ONE = R(1), TWO = R(2);
+function add(a, b) { return R(a.n * b.d + b.n * a.d, a.d * b.d); }
+function sub(a, b) { return R(a.n * b.d - b.n * a.d, a.d * b.d); }
+function mul(a, b) { return R(a.n * b.n, a.d * b.d); }
+function div(a, b) { return R(a.n * b.d, a.d * b.n); }
+function cmp(a, b) { var x = a.n * b.d, y = b.n * a.d; return x < y ? -1 : x > y ? 1 : 0; }
+function eq(a, b) { return cmp(a, b) === 0; }
+function isZero(a) { return a.n === 0n; }
+function bl(x) { return x === 0n ? 0 : x.toString(2).length; }
+function num(a) {
+  if (a.n === 0n) return 0;
+  var neg = a.n < 0n, n = neg ? -a.n : a.n, s = bl(a.d) - bl(n) + 64, q;
+  q = s >= 0 ? (n << big(s)) / a.d : n / (a.d << big(-s));
+  var h = Math.trunc(s / 2), v = Number(q) * Math.pow(2, -h) * Math.pow(2, -(s - h));
+  return neg ? -v : v;
+}
+function fmt(x, sig) {
+  sig = sig || 6;
+  if (x === 0) return '0';
+  if (!isFinite(x)) return String(x);
+  return String(Number(x.toPrecision(sig)));
+}
+function pct(r) { return fmt(num(mul(r, R(100)))) + '%'; }
+function frac(r) {
+  if (r.d === 1n) return r.n.toString();
+  if (r.d.toString().length > 12 || babs(r.n).toString().length > 12) return null;
+  return r.n.toString() + '/' + r.d.toString();
+}
+function decStr(r) {
+  var x = num(r), s = String(Number(x.toPrecision(12)));
+  if (/e/i.test(s)) s = x.toFixed(20).replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function parseDec(t) {
+  var m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(t);
+  if (!m || (m[2] === '' && (m[3] === undefined || m[3] === ''))) return null;
+  var f = m[3] || '', n = big((m[2] + f) || '0'), e = (m[4] ? parseInt(m[4], 10) : 0) - f.length;
+  if (Math.abs(e) > 400) return null;
+  var r = e >= 0 ? R(n * big(10) ** big(e)) : R(n, big(10) ** big(-e));
+  return m[1] === '-' ? R(-r.n, r.d) : r;
+}
+// Parse one probability. mode: 'dec' | 'pct'. Returns {empty}|{err}|{r}
+function parseProb(txt, mode) {
+  var t = String(txt == null ? '' : txt).trim().replace(/\s+/g, '');
+  if (t === '') return { empty: true };
+  var isPct = mode === 'pct', r;
+  if (/%$/.test(t)) { isPct = true; t = t.slice(0, -1); }
+  var parts = t.split('/');
+  if (parts.length > 2) return { err: 'is not a number' };
+  if (parts.length === 2) {
+    var a = parseDec(parts[0]), b = parseDec(parts[1]);
+    if (!a || !b) return { err: 'is not a number' };
+    if (isZero(b)) return { err: 'has a zero denominator' };
+    r = div(a, b);
+    if (isPct && /%/.test(txt)) r = div(r, R(100));
+  } else {
+    r = parseDec(t);
+    if (!r) return { err: 'is not a number' };
+    if (isPct) r = div(r, R(100));
+  }
+  if (cmp(r, ZERO) < 0 || cmp(r, ONE) > 0) return { err: 'must be between 0 and 1 (0% to 100%)' };
+  return { r: r };
+}
+function bad(m) { return { ok: false, error: m }; }
+function d(r) { return fmt(num(r)); }
+
+// ---- numerics for the binomial distribution
+var LN_SQRT_2PI = 0.918938533204672741780329736406;
+var LGC = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+function lgamma(x) {
+  if (x < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI * x))) - lgamma(1 - x);
+  x -= 1; var a = LGC[0], t = x + 7.5, i;
+  for (i = 1; i < 9; i++) a += LGC[i] / (x + i);
+  return LN_SQRT_2PI + (x + 0.5) * Math.log(t) - t + Math.log(a);
+}
+function stirlerr(n) {
+  var S0 = 1 / 12, S1 = 1 / 360, S2 = 1 / 1260, S3 = 1 / 1680, S4 = 1 / 1188, nn;
+  if (n <= 15) { if (n === 0) return 0; return lgamma(n + 1) - (n + 0.5) * Math.log(n) + n - LN_SQRT_2PI; }
+  nn = n * n;
+  if (n > 500) return (S0 - S1 / nn) / n;
+  if (n > 80) return (S0 - (S1 - S2 / nn) / nn) / n;
+  if (n > 35) return (S0 - (S1 - (S2 - S3 / nn) / nn) / nn) / n;
+  return (S0 - (S1 - (S2 - (S3 - S4 / nn) / nn) / nn) / nn) / n;
+}
+function bd0(x, np) {
+  if (Math.abs(x - np) < 0.1 * (x + np)) {
+    var v = (x - np) / (x + np), s = (x - np) * v, ej, s1, j;
+    if (Math.abs(s) < 2.2250738585072014e-308) return s;
+    ej = 2 * x * v; v = v * v;
+    for (j = 1; j < 1000; j++) { ej *= v; s1 = s + ej / (2 * j + 1); if (s1 === s) return s1; s = s1; }
+  }
+  return x * Math.log(x / np) + np - x;
+}
+// P(X = x) for Binomial(n, p), q = 1 - p supplied separately for accuracy
+function pmfRaw(x, n, p, q) {
+  if (x < 0 || x > n) return 0;
+  if (p === 0) return x === 0 ? 1 : 0;
+  if (q === 0) return x === n ? 1 : 0;
+  var lc;
+  if (x === 0) { if (n === 0) return 1; lc = p < 0.1 ? -bd0(n, n * q) - n * p : n * Math.log(q); return Math.exp(lc); }
+  if (x === n) { lc = q < 0.1 ? -bd0(n, n * p) - n * q : n * Math.log(p); return Math.exp(lc); }
+  lc = stirlerr(n) - stirlerr(x) - stirlerr(n - x) - bd0(x, n * p) - bd0(n - x, n * q);
+  return Math.exp(lc - 0.5 * (2 * Math.PI > 0 ? Math.log(2 * Math.PI) + Math.log(x) + Math.log1p(-x / n) : 0));
+}
+// sum of P(X = k) for k in [a, b], summed outward from the largest term
+function sumRange(n, p, q, a, b) {
+  if (a < 0) a = 0; if (b > n) b = n;
+  if (a > b) return 0;
+  if (p === 0) return a <= 0 ? 1 : 0;
+  if (q === 0) return b >= n ? 1 : 0;
+  var m = Math.floor((n + 1) * p); if (m > n) m = n;
+  var s = m < a ? a : m > b ? b : m, t = pmfRaw(s, n, p, q), tot = t, k, term, c = 0;
+  term = t;
+  for (k = s; k < b; k++) {
+    term *= (n - k) / (k + 1) * (p / q);
+    if (++c % 200 === 0) term = pmfRaw(k + 1, n, p, q);
+    tot += term;
+    if (term < tot * 1e-19) break;
+  }
+  term = t; c = 0;
+  for (k = s; k > a; k--) {
+    term *= k / (n - k + 1) * (q / p);
+    if (++c % 200 === 0) term = pmfRaw(k - 1, n, p, q);
+    tot += term;
+    if (term < tot * 1e-19) break;
+  }
+  return tot;
+}
+// exact rational sum of P(X = k), k in [a, b]; null when the numbers would be too large
+function exactRange(n, pr, a, b) {
+  if (a < 0) a = 0; if (b > n) b = n;
+  if (a > b) return ZERO;
+  var dn = pr.d, pn = pr.n, qn = dn - pn;
+  if (n > 3000 || dn.toString().length * n > 40000) return null;
+  var pp = [1n], qq = [1n], k;
+  for (k = 1; k <= n; k++) { pp.push(pp[k - 1] * pn); qq.push(qq[k - 1] * qn); }
+  var C = 1n, num_ = 0n;
+  for (k = 0; k <= b; k++) {
+    if (k >= a) num_ += C * pp[k] * qq[n - k];
+    C = C * big(n - k) / big(k + 1);
+  }
+  return R(num_, dn ** big(n));
+}
+function ratPow(x, n) {
+  if (x.n === 0n) return n === 0 ? ONE : ZERO;
+  return R(x.n ** big(n), x.d ** big(n));
+}
+function pOK(pr, n) { return pr.d.toString().length * n <= 40000 && n <= 100000; }
+// probability that the number of successes lies in [a, b]; {v: float, r: Rat | null}
+function rangeProb(n, pr, a, b) {
+  if (a < 0) a = 0; if (b > n) b = n;
+  if (a > b) return { v: 0, r: ZERO };
+  var r = exactRange(n, pr, a, b);
+  if (r) return { v: num(r), r: r };
+  var p = num(pr), q = num(sub(ONE, pr));
+  return { v: Math.min(1, sumRange(n, p, q, a, b)), r: null };
+}
+function binomCoefText(n, k) {
+  if (n <= 4000) { var kk = Math.min(k, n - k), c = 1n, i; for (i = 0; i < kk; i++) c = c * big(n - i) / big(i + 1); var s = c.toString(); return s.length <= 22 ? s : s[0] + '.' + s.slice(1, 7) + ' × 10^' + (s.length - 1); }
+  var l = (lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1)) / Math.LN10; return '≈ ' + Math.pow(10, l - Math.floor(l)).toPrecision(6) + ' × 10^' + Math.floor(l);
+}
+function typeRange(type, k, k2, n) {
+  switch (type) {
+    case 'eq': return [k, k];
+    case 'lt': return [0, k - 1];
+    case 'le': return [0, k];
+    case 'gt': return [k + 1, n];
+    case 'ge': return [k, n];
+    default: return [k, k2];
+  }
+}
+var TNAME = { eq: 'P(X = k)', lt: 'P(X < k)', le: 'P(X ≤ k)', gt: 'P(X > k)', ge: 'P(X ≥ k)', bw: 'P(k₁ ≤ X ≤ k₂)' };
+var TTEXT = { eq: 'exactly k', lt: 'fewer than k', le: 'at most k', gt: 'more than k', ge: 'at least k', bw: 'between k₁ and k₂' };
+function checkNPK(n, k, k2, type) {
+  if (!(n >= 1 && n <= 1000000)) return 'The number of trials n must be a whole number from 1 to 1,000,000';
+  if (!(k >= 0 && k <= n)) return 'k must be a whole number from 0 to n (' + n + ')';
+  if (type === 'bw' && !(k2 >= k && k2 <= n)) return 'k₂ must be a whole number from k₁ (' + k + ') to n (' + n + ')';
+  return null;
+}
+function moments(n, pr) {
+  var q = sub(ONE, pr), mean = mul(R(n), pr), vr = mul(mean, q), pn = num(pr), qn = num(q), sd = Math.sqrt(num(vr));
+  var modes, m;
+  if (isZero(pr)) modes = [0]; else if (eq(pr, ONE)) modes = [n];
+  else {
+    var x = mul(R(n + 1), pr), fl = x.n / x.d; m = Number(fl);
+    modes = x.d === 1n ? [m - 1, m] : [m];
+  }
+  return { mean: mean, variance: vr, sd: sd, modes: modes, skew: sd > 0 ? (1 - 2 * pn) / sd : null, exKurt: sd > 0 ? (1 - 6 * pn * qn) / (sd * sd) : null };
+}
+// ===== Mode 04: discrete distributions =====
+function parseNonNeg(txt) {
+  var t = String(txt == null ? '' : txt).trim().replace(/\s+/g, ''), r;
+  if (t === '') return { empty: true };
+  var parts = t.split('/');
+  if (parts.length > 2) return { err: 'is not a number' };
+  if (parts.length === 2) { var a = parseDec(parts[0]), b = parseDec(parts[1]); if (!a || !b) return { err: 'is not a number' }; if (isZero(b)) return { err: 'has a zero denominator' }; r = div(a, b); }
+  else { r = parseDec(t); if (!r) return { err: 'is not a number' }; }
+  if (cmp(r, ZERO) < 0) return { err: 'cannot be negative' };
+  return { r: r };
+}
+function bigC(n, k) { n = big(n); k = big(k); if (k < 0n || k > n) return 0n; if (k > n - k) k = n - k; var c = 1n, i; for (i = 0n; i < k; i++) c = c * (n - i) / (i + 1n); return c; }
+function cText(n, k) { return binomCoefText(n, k); }
+function qpowF(lq, q, m) { return q === 0 ? (m === 0 ? 1 : 0) : Math.exp(m * lq); }
+
+// ---- Poisson numerics
+function poisRaw(x, lam) { if (x < 0) return 0; if (lam === 0) return x === 0 ? 1 : 0; if (x === 0) return Math.exp(-lam); return Math.exp(-stirlerr(x) - bd0(x, lam)) / Math.sqrt(2 * Math.PI * x); }
+function poisSum(lam, a, b) {
+  if (a < 0) a = 0; if (b < a) return 0;
+  if (lam === 0) return a <= 0 ? 1 : 0;
+  var m = Math.floor(lam), s = m < a ? a : (m > b ? b : m), t = poisRaw(s, lam), tot = t, term = t, k, c = 0;
+  for (k = s; k < b; k++) { term *= lam / (k + 1); if (++c % 200 === 0) term = poisRaw(k + 1, lam); tot += term; if (term === 0 || (term < tot * 1e-19 && k + 1 > lam)) break; }
+  term = t; c = 0;
+  for (k = s; k > a; k--) { term *= k / lam; if (++c % 200 === 0) term = poisRaw(k - 1, lam); tot += term; if (term === 0 || term < tot * 1e-19) break; }
+  return tot;
+}
+// ---- hypergeometric numerics
+function pmfH(x, N, K, n) {
+  var lo = Math.max(0, n - (N - K)), hi = Math.min(K, n);
+  if (x < lo || x > hi) return 0;
+  var p = n / N, q = (N - n) / N;
+  return pmfRaw(x, K, p, q) * pmfRaw(n - x, N - K, p, q) / pmfRaw(n, N, p, q);
+}
+function hyperSum(N, K, n, a, b) {
+  var lo = Math.max(0, n - (N - K)), hi = Math.min(K, n);
+  if (a < lo) a = lo; if (b > hi) b = hi;
+  if (a > b) return 0;
+  var m = Math.floor((n + 1) * (K + 1) / (N + 2)), s = m < a ? a : (m > b ? b : m), t = pmfH(s, N, K, n), tot = t, term = t, k, c = 0;
+  for (k = s; k < b; k++) { term *= ((K - k) * (n - k)) / ((k + 1) * (N - K - n + k + 1)); if (++c % 200 === 0) term = pmfH(k + 1, N, K, n); tot += term; if (term === 0 || term < tot * 1e-19) break; }
+  term = t; c = 0;
+  for (k = s; k > a; k--) { term *= (k * (N - K - n + k)) / ((K - k + 1) * (n - k + 1)); if (++c % 200 === 0) term = pmfH(k - 1, N, K, n); tot += term; if (term === 0 || term < tot * 1e-19) break; }
+  return tot;
+}
+function exactRangeH(N, K, n, a, b) {
+  var lo = Math.max(0, n - (N - K)), hi = Math.min(K, n);
+  if (a < lo) a = lo; if (b > hi) b = hi;
+  if (a > b) return ZERO;
+  if (N > 3000) return null;
+  var term = bigC(K, a) * bigC(N - K, n - a), tot = 0n, k;
+  for (k = a; k <= b; k++) { tot += term; if (k < b) term = term * big(K - k) * big(n - k) / (big(k + 1) * big(N - K - n + k + 1)); }
+  return R(tot, bigC(N, n));
+}
+function clampWin(lo, hi, extra) {
+  if (hi - lo > 120) { var c = Math.round((lo + hi) / 2); lo = Math.max(lo, c - 60); hi = lo + 120; }
+  if (extra && Math.max(hi, extra[1]) - Math.min(lo, extra[0]) <= 120) { lo = Math.min(lo, extra[0]); hi = Math.max(hi, extra[1]); }
+  return [lo, hi];
+}
+function vr_(v, r) { return { v: v, r: r || null }; }
+
+// ---- distribution objects
+function mkBernoulli(pr) {
+  var q = sub(ONE, pr), p = num(pr), qf = num(q), pq = p * qf;
+  return {
+    id: 'bernoulli', title: 'Bernoulli(p = ' + d(pr) + ')', supLo: 0, supHi: 1, kName: 'x',
+    params: [['p', 'Probability of success on the single trial', d(pr)], ['X', 'Equals 1 for a success and 0 for a failure', 'support {0, 1}']],
+    range: function (a, b) { a = Math.max(a, 0); b = Math.min(b, 1); if (a > b) return vr_(0, ZERO); var r = ZERO; if (a <= 0) r = add(r, q); if (b >= 1) r = add(r, pr); return vr_(num(r), r); },
+    pmfAt: function (k) { return k === 0 ? qf : k === 1 ? p : 0; },
+    mean: vr_(p, pr), variance: vr_(pq, mul(pr, q)), sd: Math.sqrt(pq),
+    modes: cmp(pr, R(1, 2)) > 0 ? [1] : cmp(pr, R(1, 2)) < 0 ? [0] : [0, 1],
+    skew: pq > 0 ? (1 - 2 * p) / Math.sqrt(pq) : null, kurt: pq > 0 ? (1 - 6 * pq) / pq : null,
+    win: function () { return [0, 1]; }, enumRange: [0, 1],
+    formula: function (k) { return ['P(X = x) = p^x (1 − p)^(1 − x) = ' + d(pr) + '^' + k + ' × ' + d(q) + '^' + (1 - k) + ' = ' + fmt(k === 1 ? p : qf)]; },
+    notes: ['A Bernoulli variable is a binomial with n = 1.'], extra: function () { return []; }, method: 'exact'
+  };
+}
+function mkBinomial(n, pr) {
+  var mo = moments(n, pr), q = sub(ONE, pr), pf = num(pr), qf = num(q);
+  var D = {
+    id: 'binomial', title: 'Binomial(n = ' + n + ', p = ' + d(pr) + ')', supLo: 0, supHi: n, kName: 'k',
+    params: [['n', 'Number of independent trials', String(n)], ['p', 'Probability of success on each trial', d(pr)], ['k', 'Number of successes counted', 'support 0 to ' + n]],
+    range: function (a, b) { return rangeProb(n, pr, a, b); },
+    pmfAt: function (k) { return pmfRaw(k, n, pf, qf); },
+    mean: vr_(num(mo.mean), mo.mean), variance: vr_(num(mo.variance), mo.variance), sd: mo.sd, modes: mo.modes, skew: mo.skew, kurt: mo.exKurt,
+    win: function (extra) { var m = num(mo.mean), lo, hi; if (n <= 80) { lo = 0; hi = n; } else { lo = Math.max(0, Math.floor(m - 4.5 * mo.sd) - 1); hi = Math.min(n, Math.ceil(m + 4.5 * mo.sd) + 1); } return clampWin(lo, hi, extra); },
+    enumRange: n <= 5000 ? [0, n] : null,
+    formula: function (k) { return ['P(X = k) = C(n, k) p^k (1 − p)^(n − k) = C(' + n + ', ' + k + ') × ' + d(pr) + '^' + k + ' × ' + d(q) + '^' + (n - k) + ', with C(' + n + ', ' + k + ') = ' + cText(n, k) + ' = ' + fmt(pmfRaw(k, n, pf, qf))]; },
+    notes: ['The binomial needs a fixed number of independent trials with the same p each time. See Mode 03 for repeated events, trials needed and scenario comparison.'], extra: function () { return []; }
+  };
+  return D;
+}
+function mkPoisson(LR) {
+  var L = num(LR), sd = Math.sqrt(L), isInt = LR.d === 1n && L >= 1;
+  return {
+    id: 'poisson', title: 'Poisson(λ = ' + fmt(L) + ')', supLo: 0, supHi: Infinity, kName: 'k',
+    params: [['λ', 'Expected number of events in the interval (rate × interval length)', fmt(L)], ['k', 'Number of events observed in that interval', 'support 0, 1, 2, …']],
+    range: function (a, b) { if (a < 0) a = 0; if (b < a) return vr_(0, ZERO); return vr_(Math.min(1, poisSum(L, a, b))); },
+    pmfAt: function (k) { return poisRaw(k, L); },
+    mean: vr_(L, LR), variance: vr_(L, LR), sd: sd, modes: isInt ? [L - 1, L] : [Math.floor(L)], skew: 1 / sd, kurt: 1 / L,
+    win: function (extra) { var lo = Math.max(0, Math.floor(L - 4.5 * sd) - 1), hi = Math.max(Math.ceil(L + 4.5 * sd) + 1, lo + 8); return clampWin(lo, hi, extra); },
+    enumRange: L <= 5000 ? [0, Math.ceil(L + 14 * sd + 60)] : null,
+    formula: function (k) { var f = k <= 12 ? (function () { var x = 1, i; for (i = 2; i <= k; i++) x *= i; return String(x); })() : null; return ['P(X = k) = e^(−λ) λ^k ÷ k! = e^(−' + fmt(L) + ') × ' + fmt(L) + '^' + k + ' ÷ ' + k + '!' + (f ? ' (' + k + '! = ' + f + ')' : '') + ' = ' + fmt(poisRaw(k, L))]; },
+    notes: ['Poisson assumptions: events occur independently, at a constant average rate, and one at a time. For counts that vary much more than their mean (variance well above λ), the Poisson model is not appropriate.', 'Poisson probabilities involve e^(−λ), so they are decimal approximations, not exact fractions.'],
+    extra: function () { return []; }
+  };
+}
+function mkGeometric(pr, conv) {
+  var p = num(pr), q = sub(ONE, pr), qf = num(q), lq = Math.log1p(-p), off = conv === 'fail' ? 1 : 0;
+  var meanR = conv === 'fail' ? div(q, pr) : div(ONE, pr), varR = div(q, mul(pr, pr)), sdv = Math.sqrt(num(varR));
+  var medY = qf === 0 ? 1 : Math.max(1, Math.ceil(Math.log(0.5) / lq - 1e-12));
+  var supLo = off ? 0 : 1;
+  var D = {
+    id: 'geometric', title: 'Geometric(p = ' + d(pr) + ', counting ' + (off ? 'failures before' : 'trials up to and including') + ' the first success)', supLo: supLo, supHi: Infinity, kName: off ? 'k' : 'k',
+    params: [['p', 'Probability of success on each independent trial', d(pr)], ['X', off ? 'Number of failures before the first success' : 'Trial number on which the first success occurs', 'support ' + supLo + ', ' + (supLo + 1) + ', …']],
+    range: function (a, b) {
+      var ya = Math.max(a + off, 1), yb = b + off;
+      if (!(ya <= yb)) return vr_(0, ZERO);
+      var nmax = isFinite(yb) ? yb : ya;
+      if (nmax <= 100000 && pOK(q, nmax)) { var r = sub(ratPow(q, ya - 1), isFinite(yb) ? ratPow(q, yb) : ZERO); return vr_(num(r), r); }
+      if (qf === 0) return vr_(ya <= 1 && yb >= 1 ? 1 : 0);
+      var f = Math.exp((ya - 1) * lq) * (isFinite(yb) ? -Math.expm1((yb - ya + 1) * lq) : 1);
+      return vr_(Math.min(1, f));
+    },
+    pmfAt: function (k) { var y = k + off; if (y < 1) return 0; if (qf === 0) return y === 1 ? 1 : 0; return Math.exp((y - 1) * lq) * p; },
+    mean: vr_(num(meanR), meanR), variance: vr_(num(varR), varR), sd: sdv, modes: [supLo], skew: qf > 0 ? (2 - p) / Math.sqrt(qf) : null, kurt: qf > 0 ? 6 + p * p / qf : null, median: medY - off,
+    win: function (extra) { var hi = supLo + Math.min(59, Math.max(9, Math.ceil(num(meanR) + 4.5 * sdv))); return clampWin(supLo, hi, extra); },
+    enumRange: p >= 0.01 ? [supLo, supLo + Math.ceil(50 / p)] : null,
+    formula: function (k) { var y = k + off; return [off ? 'P(X = k) = (1 − p)^k p = ' + d(q) + '^' + k + ' × ' + d(pr) + ' = ' + fmt(D.pmfAt(k)) : 'P(X = k) = (1 − p)^(k − 1) p = ' + d(q) + '^' + (y - 1) + ' × ' + d(pr) + ' = ' + fmt(D.pmfAt(k)), 'Closed forms: P(X > k) = (1 − p)^' + (off ? '(k + 1)' : 'k') + ' and P(X ≤ k) = 1 − (1 − p)^' + (off ? '(k + 1)' : 'k')]; },
+    notes: ['Memoryless property: having already failed j times does not change the chance of success on the next trial.', 'Median ' + (off ? 'number of failures' : 'trial') + ' = ' + (medY - off) + ' (the smallest k whose cumulative probability reaches 50%).'],
+    extra: function () { return []; }
+  };
+  return D;
+}
+function mkHyper(N, K, n) {
+  var supLo = Math.max(0, n - (N - K)), supHi = Math.min(K, n), exact = N <= 3000;
+  var meanR = R(n * K, N), varR = N > 1 ? R(big(n) * big(K) * big(N - K) * big(N - n), big(N) * big(N) * big(N - 1)) : ZERO, sd = Math.sqrt(num(varR));
+  var mm = (n + 1) * (K + 1), md = N + 2, modeV = Math.floor(mm / md), tie = mm % md === 0;
+  var modes = (tie ? [modeV - 1, modeV] : [modeV]).filter(function (x) { return x >= supLo && x <= supHi; });
+  var skew = (N > 2 && sd > 0) ? (N - 2 * K) * Math.sqrt(N - 1) * (N - 2 * n) / (Math.sqrt(n * K * (N - K) * (N - n)) * (N - 2)) : null;
+  var D = {
+    id: 'hypergeometric', title: 'Hypergeometric(N = ' + N + ', K = ' + K + ', n = ' + n + ')', supLo: supLo, supHi: supHi, kName: 'k',
+    params: [['N', 'Population size', String(N)], ['K', 'Number of successes in the population', String(K)], ['n', 'Sample size (drawn without replacement)', String(n)], ['k', 'Number of successes in the sample', 'support ' + supLo + ' to ' + supHi]],
+    range: function (a, b) { if (a < supLo) a = supLo; if (b > supHi) b = supHi; if (a > b) return vr_(0, ZERO); var r = exactRangeH(N, K, n, a, b); if (r) return vr_(num(r), r); return vr_(Math.min(1, hyperSum(N, K, n, a, b))); },
+    pmfAt: function (k) { if (k < supLo || k > supHi) return 0; if (exact) { var r = exactRangeH(N, K, n, k, k); return num(r); } return pmfH(k, N, K, n); },
+    mean: vr_(num(meanR), meanR), variance: vr_(num(varR), varR), sd: sd, modes: modes, skew: skew, kurt: null,
+    win: function (extra) { var lo, hi; if (supHi - supLo <= 80) { lo = supLo; hi = supHi; } else { var m = num(meanR); lo = Math.max(supLo, Math.floor(m - 4.5 * sd) - 1); hi = Math.min(supHi, Math.ceil(m + 4.5 * sd) + 1); } return clampWin(lo, hi, extra); },
+    enumRange: supHi - supLo <= 5000 ? [supLo, supHi] : null,
+    formula: function (k) { return ['P(X = k) = C(K, k) C(N − K, n − k) ÷ C(N, n) = C(' + K + ', ' + k + ') × C(' + (N - K) + ', ' + (n - k) + ') ÷ C(' + N + ', ' + n + ') = ' + cText(K, k) + ' × ' + cText(N - K, n - k) + ' ÷ ' + cText(N, n) + ' = ' + fmt(D.pmfAt(k))]; },
+    notes: ['Sampling is without replacement, so draws are not independent. The variance is the binomial variance multiplied by the finite-population correction (N − n) ÷ (N − 1) = ' + (N > 1 ? fmt((N - n) / (N - 1)) : 'n/a') + '.'],
+    extra: function (a, b) {
+      if (n > 1000000 || K === 0 || K === N) return [];
+      var br = rangeProb(n, R(K, N), a, b);
+      return [{ label: 'Same range if sampled WITH replacement (binomial, p = K ÷ N)', x: br }];
+    }
+  };
+  return D;
+}
+
+// ---- generic analysis
+var TN = { eq: 'P(X = k)', lt: 'P(X < k)', le: 'P(X ≤ k)', gt: 'P(X > k)', ge: 'P(X ≥ k)', bw: 'P(k₁ ≤ X ≤ k₂)' };
+function rangeOf(D, type, k, k2) {
+  var hiB = D.supHi, lo = D.supLo;
+  switch (type) { case 'eq': return [k, k]; case 'lt': return [lo, k - 1]; case 'le': return [lo, k]; case 'gt': return [k + 1, hiB]; case 'ge': return [k, hiB]; default: return [k, k2]; }
+}
+function analyze(D, type, k, k2) {
+  var bw = type === 'bw';
+  if (!(k >= D.supLo) || (isFinite(D.supHi) && k > D.supHi)) return bad((bw ? 'k₁' : 'k') + ' must be a whole number from ' + D.supLo + (isFinite(D.supHi) ? ' to ' + D.supHi : ' upwards') + ' for this distribution');
+  if (bw && !(k2 >= k && (!isFinite(D.supHi) || k2 <= D.supHi))) return bad('k₂ must be a whole number from k₁ (' + k + ')' + (isFinite(D.supHi) ? ' to ' + D.supHi : ' upwards'));
+  var res = {}, steps = [], checks = [], rg = rangeOf(D, type, k, k2);
+  ['eq', 'lt', 'le', 'gt', 'ge'].forEach(function (t) { var r = rangeOf(D, t, k, k2); res[t] = D.range(r[0], r[1]); });
+  if (bw) res.bw = D.range(k, k2);
+  var sel = bw ? res.bw : res[type], exact = res.eq.r !== null;
+  steps = steps.concat(['Model: ' + D.title]).concat(D.formula(k));
+  steps.push('P(X < k) = ' + fmt(res.lt.v) + ';  P(X ≤ k) = ' + fmt(res.le.v) + ';  P(X > k) = ' + fmt(res.gt.v) + ';  P(X ≥ k) = ' + fmt(res.ge.v));
+  if (bw) steps.push('P(' + k + ' ≤ X ≤ ' + k2 + ') = Σ P(X = i), i = ' + k + ' to ' + k2 + ' = ' + fmt(res.bw.v));
+  steps.push('Mean = ' + fmt(D.mean.v) + ';  variance = ' + fmt(D.variance.v) + ';  standard deviation = ' + fmt(D.sd) + ';  mode = ' + D.modes.join(' and '));
+  steps.push(exact ? 'Computed in exact rational arithmetic, then rounded for display.' : 'Computed with numerically stable algorithms; each tail is summed directly from its own end, never as 1 − (other tail), so very small tails keep their precision.');
+  var tol = function (a, b) { return Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(b)); };
+  checks.push({ ok: res.eq.v >= 0 && res.eq.v <= 1 && res.le.v <= 1 + 1e-12 && res.ge.v <= 1 + 1e-12, t: 'Every probability lies between 0 and 1' });
+  checks.push({ ok: tol(res.le.v + res.gt.v, 1), t: 'P(X ≤ k) + P(X > k) = 1' });
+  checks.push({ ok: tol(res.lt.v + res.ge.v, 1), t: 'P(X < k) + P(X ≥ k) = 1' });
+  checks.push({ ok: tol(res.lt.v + res.eq.v, res.le.v), t: 'P(X < k) + P(X = k) = P(X ≤ k)' });
+  checks.push({ ok: tol(D.range(D.supLo, D.supHi).v, 1), t: 'The whole distribution adds to 1' });
+  if (exact && res.le.r && res.gt.r) checks.push({ ok: eq(add(res.le.r, res.gt.r), ONE), t: 'Exact check: P(X ≤ k) + P(X > k) = 1 as fractions' });
+  if (D.enumRange) {
+    var s0 = 0, s1 = 0, s2 = 0, i, a = D.enumRange[0], b = D.enumRange[1], pm = [];
+    for (i = a; i <= b; i++) { var pv = D.pmfAt(i); pm.push(pv); s0 += pv; s1 += i * pv; }
+    for (i = a; i <= b; i++) s2 += (i - D.mean.v) * (i - D.mean.v) * pm[i - a];
+    checks.push({ ok: Math.abs(s1 - D.mean.v) <= 1e-8 * Math.max(1, Math.abs(D.mean.v)), t: 'Mean computed from Σ k·P(X = k) matches the formula' });
+    checks.push({ ok: Math.abs(s2 - D.variance.v) <= 1e-7 * Math.max(1, D.variance.v), t: 'Variance computed from Σ (k − mean)²·P(X = k) matches the formula' });
+  }
+  return { ok: true, D: D, res: res, sel: sel, type: type, k: k, k2: k2, rg: rg, exact: exact, steps: steps, checks: checks, extra: D.extra(rg[0], isFinite(rg[1]) ? rg[1] : D.supHi) };
+}
+function seriesOf(D, lo, hi) {
+  var pm = [], cdf = [], c = lo > D.supLo ? D.range(D.supLo, lo - 1).v : 0, k;
+  for (k = lo; k <= hi; k++) { var v = D.pmfAt(k); pm.push(v); c += v; cdf.push(Math.min(1, c)); }
+  return { pm: pm, cdf: cdf };
+}
+
+root.ProbDiscrete = { R: R, ZERO: ZERO, ONE: ONE, add: add, sub: sub, mul: mul, div: div, cmp: cmp, eq: eq, num: num, fmt: fmt, pct: pct, frac: frac, decStr: decStr, parseProb: parseProb, parseNonNeg: parseNonNeg, mkBernoulli: mkBernoulli, mkBinomial: mkBinomial, mkPoisson: mkPoisson, mkGeometric: mkGeometric, mkHyper: mkHyper, analyze: analyze, seriesOf: seriesOf, poisSum: poisSum, poisRaw: poisRaw, hyperSum: hyperSum, exactRangeH: exactRangeH, pmfH: pmfH, lgamma: lgamma, TN: TN, bigC: bigC, rangeProb: rangeProb };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="ui">
+(function () {
+'use strict';
+var P = window.ProbDiscrete, $ = function (id) { return document.getElementById(id); };
+var st = { tab: 'pois', fmt: 'dec' }, last = null;
+var KLAB = { bern: 'x (0 or 1)', bino: 'k successes', pois: 'k events', geom: 'k', hyper: 'k successes in the sample' };
+var EX = {
+  bern: { 'be-p': '0.3', 'dc-type': 'eq', 'dc-k': '1' },
+  bino: { 'bi-n': '10', 'bi-p': '0.5', 'dc-type': 'eq', 'dc-k': '3' },
+  pois: { 'po-r': '3', 'po-t': '1', 'dc-type': 'ge', 'dc-k': '5' },
+  geom: { 'ge-p': '1/6', 'ge-c': 'trial', 'dc-type': 'le', 'dc-k': '6' },
+  hyper: { 'hy-N': '50', 'hy-K': '5', 'hy-n': '10', 'dc-type': 'ge', 'dc-k': '1' }
+};
+var PROBF = ['be-p', 'bi-p', 'ge-p'];
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function setErr(id, m) { var e = $(id + '-e'), f = $(id); if (e) e.textContent = m || ''; if (f) f.classList.toggle('bad', !!m); }
+function rdP(id, label) { var r = P.parseProb($(id).value, st.fmt); if (r.err) { setErr(id, label + ' ' + r.err); return { err: true }; } setErr(id, ''); return r; }
+function rdN(id, label) { var r = P.parseNonNeg($(id).value); if (r.err) { setErr(id, label + ' ' + r.err); return { err: true }; } setErr(id, ''); return r; }
+function rdI(id, label, min, max) {
+  var t = $(id).value.trim(); setErr(id, '');
+  if (t === '') return { empty: true };
+  if (!/^\d+$/.test(t)) { setErr(id, label + ' must be a whole number' + (min > 0 ? ', ' + min + ' or more' : '')); return { err: true }; }
+  var v = Number(t); if (v < min || v > max) { setErr(id, label + ' must be from ' + min.toLocaleString('en-US') + ' to ' + max.toLocaleString('en-US')); return { err: true }; }
+  return { v: v };
+}
+function msg(t, c) { return '<div class="msg ' + (c || '') + '">' + esc(t) + '</div>'; }
+function vp(x) { return x.r ? P.pct(x.r) : P.fmt(x.v * 100) + '%'; }
+function vf(x) { return x.r ? P.frac(x.r) : null; }
+function card(l, v, s, key) { return '<div class="card' + (key ? ' key' : '') + '"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div>'; }
+function xcard(l, x, key) { return card(l, P.fmt(x.v), vp(x) + (vf(x) && x.r.d !== 1n ? ' · ' + vf(x) : ''), key); }
+function xtable(rows) {
+  var h = '<div class="sc"><table><thead><tr><th>Quantity</th><th>Probability</th><th>Percent</th><th>Exact</th></tr></thead><tbody>';
+  rows.forEach(function (r) { var x = r[1]; h += '<tr' + (r[2] ? ' class="sel"' : '') + '><td>' + esc(r[0]) + '</td><td class="n">' + P.fmt(x.v) + '</td><td>' + vp(x) + '</td><td>' + (vf(x) || (x.r ? '—' : 'approx.')) + '</td></tr>'; });
+  return h + '</tbody></table></div>';
+}
+function stepsHtml(a) { return '<div class="sec"><h3>Step-by-step solution</h3><ol class="steps">' + a.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>'; }
+function checksHtml(a) { return '<div class="sec"><h3>Verification</h3><ul class="chk">' + a.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'no') + '">' + esc(c.t) + '</li>'; }).join('') + '</ul></div>'; }
+function actions() { return '<div class="btns"><button class="btn pri" id="a-copy">Copy results</button><button class="btn" id="a-csv">Download CSV</button><button class="btn" id="a-print">Print / save PDF</button></div>'; }
+function show(html, exp) { $('results').innerHTML = html; last = exp || null; bindActions(); }
+
+function barChart(vals, lo, hi, hl, title, ymax) {
+  var n = hi - lo + 1, W = 460, H = 200, L = 40, B = 26, T = 8, bw = (W - L - 8) / n, max = ymax || 0;
+  if (!ymax) vals.forEach(function (v) { if (v > max) max = v; });
+  if (!(max > 0)) max = 1;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title) + '"><line class="ax" x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - 4) + '" y2="' + (H - B) + '"/><line class="ax" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '"/>';
+  s += '<text class="v-s" x="' + (L - 4) + '" y="' + (T + 8) + '" style="text-anchor:end">' + P.fmt(max, 3) + '</text><text class="v-s" x="' + (L - 4) + '" y="' + (H - B) + '" style="text-anchor:end">0</text>';
+  var step = Math.max(1, Math.ceil(n / 14));
+  vals.forEach(function (v, i) {
+    var k = lo + i, h = (H - B - T) * v / max, cls = 'bar' + (hl ? (k >= hl[0] && k <= hl[1] ? ' hi' : ' dim') : '');
+    s += '<rect class="' + cls + '" x="' + (L + i * bw + bw * 0.1).toFixed(2) + '" y="' + (H - B - h).toFixed(2) + '" width="' + Math.max(bw * 0.8, 0.5).toFixed(2) + '" height="' + h.toFixed(2) + '"><title>k = ' + k + ': ' + P.fmt(v) + '</title></rect>';
+  });
+  for (var i = 0; i < n; i += step) s += '<text class="v-s" x="' + (L + i * bw + bw / 2).toFixed(2) + '" y="' + (H - 9) + '">' + (lo + i) + '</text>';
+  return s + '</svg>';
+}
+
+// ---------- build the distribution for the active tab
+function build() {
+  var t = st.tab, bad = false, D;
+  ['be-p', 'bi-n', 'bi-p', 'po-r', 'po-t', 'ge-p', 'hy-N', 'hy-K', 'hy-n'].forEach(function (id) { setErr(id, ''); });
+  if (t === 'bern') { var p = rdP('be-p', 'p'); if (p.err) return { err: 1 }; if (p.empty) return { wait: 'Enter p to see the results.' }; return { D: P.mkBernoulli(p.r) }; }
+  if (t === 'bino') {
+    var n = rdI('bi-n', 'n', 1, 1e6), p2 = rdP('bi-p', 'p'); if (n.err || p2.err) return { err: 1 }; if (n.empty || p2.empty) return { wait: 'Enter n and p to see the results.' };
+    return { D: P.mkBinomial(n.v, p2.r) };
+  }
+  if (t === 'pois') {
+    var r = rdN('po-r', 'Rate'), m = rdN('po-t', 'Intervals'); if (r.err || m.err) return { err: 1 };
+    if (r.empty || m.empty) return { wait: 'Enter the rate and the number of intervals to see the results.' };
+    var lam = P.mul(r.r, m.r);
+    if (P.cmp(lam, P.R(0)) === 0) { setErr('po-r', 'λ = rate × intervals must be greater than 0'); return { err: 1, text: 'λ must be greater than 0.' }; }
+    if (P.num(lam) > 1e6) { setErr('po-r', 'λ must be at most 1,000,000'); return { err: 1, text: 'λ must be at most 1,000,000.' }; }
+    return { D: P.mkPoisson(lam) };
+  }
+  if (t === 'geom') {
+    var g = rdP('ge-p', 'p'); if (g.err) return { err: 1 }; if (g.empty) return { wait: 'Enter p to see the results.' };
+    if (P.cmp(g.r, P.R(0)) === 0) { setErr('ge-p', 'p must be greater than 0, otherwise the first success never happens'); return { err: 1, text: 'p must be greater than 0.' }; }
+    return { D: P.mkGeometric(g.r, $('ge-c').value) };
+  }
+  var N = rdI('hy-N', 'N', 1, 1e9), K = rdI('hy-K', 'K', 0, 1e9), nn = rdI('hy-n', 'n', 0, 1e9);
+  if (N.err || K.err || nn.err) return { err: 1 }; if (N.empty || K.empty || nn.empty) return { wait: 'Enter N, K and n to see the results.' };
+  if (K.v > N.v) { setErr('hy-K', 'K cannot be larger than N'); return { err: 1, text: 'K cannot be larger than the population size N.' }; }
+  if (nn.v > N.v) { setErr('hy-n', 'n cannot be larger than N'); return { err: 1, text: 'The sample size n cannot be larger than the population size N.' }; }
+  return { D: P.mkHyper(N.v, K.v, nn.v) };
+}
+function render() {
+  var b = build();
+  if (b.err) return show(msg(b.text || 'Fix the highlighted inputs.', 'e'));
+  if (b.wait) return show(msg(b.wait));
+  var D = b.D, type = $('dc-type').value, bw = type === 'bw';
+  var kmax = st.tab === 'geom' || st.tab === 'pois' ? 1e12 : 1e9;
+  var k = rdI('dc-k', bw ? 'k₁' : 'k', 0, kmax), k2 = bw ? rdI('dc-k2', 'k₂', 0, kmax) : { v: null }; if (!bw) setErr('dc-k2', '');
+  if (k.err || k2.err) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (k.empty || k2.empty) return show(msg('Enter k to see the results.'));
+  var a = P.analyze(D, type, k.v, k2.v);
+  if (!a.ok) { setErr(/^k₂/.test(a.error) ? 'dc-k2' : 'dc-k', a.error); return show(msg(a.error, 'e')); }
+  var R_ = a.res, rows = [['P(X = k)', R_.eq, type === 'eq'], ['P(X < k)', R_.lt, type === 'lt'], ['P(X ≤ k)  lower tail', R_.le, type === 'le'], ['P(X > k)', R_.gt, type === 'gt'], ['P(X ≥ k)  upper tail', R_.ge, type === 'ge']];
+  if (R_.bw) rows.push(['P(' + k.v + ' ≤ X ≤ ' + k2.v + ')', R_.bw, true]);
+  var label = bw ? 'P(' + k.v + ' ≤ X ≤ ' + k2.v + ')' : P.TN[type].replace('k', k.v);
+  var rg = a.rg, ext = [Math.max(D.supLo, Math.min(rg[0], isFinite(D.supHi) ? D.supHi : rg[0])), isFinite(rg[1]) ? rg[1] : D.supLo + 1e9];
+  var win = D.win(ext), lo = win[0], hi = win[1], S = P.seriesOf(D, lo, hi);
+  var hl = [rg[0], rg[1]];
+  var par = '<div class="sec"><h3>Parameters</h3><div class="sc"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Value</th></tr></thead><tbody>' + D.params.map(function (x) { return '<tr><td><b>' + esc(x[0]) + '</b></td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>'; }).join('') + '</tbody></table></div>' + D.notes.map(function (x) { return '<p class="note2">' + esc(x) + '</p>'; }).join('') + '</div>';
+  var stats = '<div class="sec"><h3>Distribution summary</h3><div class="sc"><table><tbody><tr><td>Mean</td><td class="n">' + P.fmt(D.mean.v) + '</td></tr><tr><td>Variance</td><td class="n">' + P.fmt(D.variance.v) + '</td></tr><tr><td>Standard deviation</td><td class="n">' + P.fmt(D.sd) + '</td></tr><tr><td>Most likely value (mode)</td><td class="n">' + D.modes.join(' and ') + '</td></tr><tr><td>Skewness</td><td class="n">' + (D.skew == null ? 'n/a' : P.fmt(D.skew)) + '</td></tr>' + (D.kurt != null ? '<tr><td>Excess kurtosis</td><td class="n">' + P.fmt(D.kurt) + '</td></tr>' : '') + (D.median != null ? '<tr><td>Median</td><td class="n">' + D.median + '</td></tr>' : '') + '</tbody></table></div></div>';
+  var ex = a.extra.length ? '<div class="sec"><h3>Compare with the binomial model</h3>' + xtable(a.extra.map(function (e) { return [e.label, e.x]; })) + '<p class="note2">Difference from the hypergeometric result: ' + P.fmt(Math.abs(a.extra[0].x.v - a.sel.v)) + '. The gap grows as the sample becomes a larger share of the lot.</p></div>' : '';
+  var chart = '<div class="sec"><h3>Probability mass function (PMF)</h3><div class="viz">' + barChart(S.pm, lo, hi, hl, 'Probability mass function') + '</div><p class="hint">Orange bars are the highlighted range' + (lo > D.supLo || hi < D.supHi ? '. Showing k = ' + lo + ' to ' + hi + '; probabilities outside are negligible or far from the mean.' : '.') + '</p></div>' +
+    '<div class="sec"><h3>Cumulative distribution function (CDF)</h3><div class="viz">' + barChart(S.cdf, lo, hi, null, 'Cumulative distribution function', 1) + '</div><p class="hint">Height at k is P(X ≤ k).</p></div>';
+  var tl = lo, th = hi; if (th - tl > 60) { var c = Math.round(D.mean.v); tl = Math.max(lo, c - 30); th = Math.min(hi, tl + 60); }
+  var dt = '<details class="dt"><summary>Probability table, k = ' + tl + ' to ' + th + '</summary><div class="sc"><table><thead><tr><th>k</th><th>P(X = k)</th><th>P(X ≤ k)</th><th>P(X ≥ k)</th></tr></thead><tbody>';
+  for (var i = tl; i <= th; i++) dt += '<tr' + (i >= hl[0] && i <= hl[1] ? ' class="sel"' : '') + '><td>' + i + '</td><td class="n">' + P.fmt(D.pmfAt(i)) + '</td><td>' + P.fmt(D.range(D.supLo, i).v) + '</td><td>' + P.fmt(D.range(i, D.supHi).v) + '</td></tr>';
+  dt += '</tbody></table></div></details>';
+  show('<h2>' + esc(D.title) + '</h2><div class="cards">' + xcard(label, a.sel, 1) + card('Mean', P.fmt(D.mean.v), 'expected value') + card('Standard deviation', P.fmt(D.sd), 'variance ' + P.fmt(D.variance.v)) + card('Mode', D.modes.join(' & '), 'most likely value') + '</div>' +
+    xtable(rows) + ex + par + stats + chart + dt + stepsHtml(a.steps) + checksHtml(a.checks) + actions(),
+    { title: D.title, inputs: D.params.map(function (x) { return [x[0], x[2]]; }).concat([['k', $('dc-k').value]]).concat(bw ? [['k2', $('dc-k2').value]] : []), rows: rows.map(function (x) { return [x[0], x[1]]; }).concat([['Mean', null, P.fmt(D.mean.v)], ['Variance', null, P.fmt(D.variance.v)], ['Standard deviation', null, P.fmt(D.sd)]]), D: D });
+}
+function typeVis() {
+  var bw = $('dc-type').value === 'bw'; $('dc-k2box').classList.toggle('hidden', !bw);
+  $('dc-kl').textContent = bw ? 'k₁' : (st.tab === 'geom' && $('ge-c').value === 'fail' ? 'k failures' : st.tab === 'geom' ? 'k (trial number)' : KLAB[st.tab]);
+  $('fmtbox').classList.toggle('hidden', st.tab === 'pois' || st.tab === 'hyper');
+}
+function update() { typeVis(); render(); }
+function setTab(t) {
+  st.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-form]'), function (f) { f.classList.toggle('hidden', f.dataset.form !== t); });
+  if (t === 'geom' && $('dc-k').value === '0' && $('ge-c').value === 'trial') $('dc-k').value = '1';
+  update();
+}
+
+// ---------- actions
+function line(r) { var x = r[1]; return r[0] + ': ' + (x ? P.fmt(x.v) + ' (' + vp(x) + (vf(x) ? ', ' + vf(x) : '') + ')' : r[2]); }
+function expText() { if (!last) return ''; var t = ['Elecmetric — ' + last.title, '']; last.inputs.forEach(function (i) { t.push(i[0] + ' = ' + i[1]); }); t.push(''); last.rows.forEach(function (r) { t.push(line(r)); }); return t.join('\n'); }
+function csv() {
+  var q = function (x) { x = String(x == null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  var rows = [['Elecmetric calculation report'], ['Distribution', last.title], ['Date', new Date().toISOString().slice(0, 10)], [], ['Input', 'Value']];
+  last.inputs.forEach(function (i) { rows.push(i); });
+  rows.push([], ['Quantity', 'Probability', 'Percent', 'Exact fraction']);
+  last.rows.forEach(function (r) { var x = r[1]; rows.push(x ? [r[0], P.fmt(x.v), vp(x), vf(x) || ''] : [r[0], r[2], '', '']); });
+  var D = last.D, lo = D.supLo, hi = isFinite(D.supHi) ? D.supHi : null;
+  var w = D.win(null); if (hi == null || hi - lo > 2000) { lo = w[0]; hi = w[1]; }
+  var S = P.seriesOf(D, lo, hi);
+  rows.push([], ['k', 'P(X = k)', 'P(X <= k)']);
+  S.pm.forEach(function (v, i) { rows.push([lo + i, v.toPrecision(10), S.cdf[i].toPrecision(10)]); });
+  return rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+}
+function bindActions() {
+  var c = $('a-copy'), s = $('a-csv'), p = $('a-print');
+  if (c) c.onclick = function () { var t = expText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { c.textContent = 'Copied'; }, function () { c.textContent = 'Copy not available'; }); setTimeout(function () { c.textContent = 'Copy results'; }, 1600); };
+  if (s) s.onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv()], { type: 'text/csv' })); a.download = 'elecmetric-discrete-distribution.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+  if (p) p.onclick = function () { window.print(); };
+}
+function convertFields(oldF, newF) {
+  PROBF.forEach(function (id) {
+    var t = $(id).value.trim(); if (!t || /[\/%]/.test(t)) return;
+    var r = P.parseProb(t, oldF); if (!r.r) return;
+    $(id).value = P.decStr(newF === 'pct' ? P.mul(r.r, P.R(100)) : r.r);
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+Array.prototype.forEach.call(document.querySelectorAll('#inputs input, #inputs select'), function (el) { el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', update); });
+$('fmt').addEventListener('change', function () { var o = st.fmt; st.fmt = $('fmt').value; convertFields(o, st.fmt); update(); });
+$('ex-btn').addEventListener('click', function () {
+  var ex = EX[st.tab];
+  if (st.fmt === 'pct') { st.fmt = 'dec'; $('fmt').value = 'dec'; }
+  Object.keys(ex).forEach(function (id) { $(id).value = ex[id]; });
+  update();
+});
+setTab('pois');
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

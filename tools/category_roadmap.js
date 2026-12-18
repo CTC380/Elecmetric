@@ -49,7 +49,7 @@ const C = {
   'finance-money': {
     scope: 'Loans, interest, savings, investment growth and everyday money arithmetic, shown with the formula and the working so a figure can be checked.',
     best: ['home-loan-emi-calculator', 'amortization-calculator', 'home-loan-prepayment-calculator', 'home-loan-affordability-calculator', 'home-purchase-cost-calculator', 'home-loan-balance-transfer-calculator', 'floating-rate-simulator', 'under-construction-pre-emi-calculator'],
-    also: [['calculators/finance-calculators/', 'Finance Calculators (coming soon)'], ['calculators/percentage-calculator/', 'Percentage Calculator']],
+    also: [['calculators/percentage-calculator/', 'Percentage Calculator']],
     limits: 'Rates, fees and tax percentages differ by country, lender and date, so they are always inputs you supply. These calculators will show arithmetic, not financial, tax or legal advice, and will not predict market returns.',
     related: ['business-economics', 'everyday-life-home', 'mathematics', 'education-exams'],
     planned: [
@@ -60,7 +60,7 @@ const C = {
       ['Inflation and Real Return Calculator', 'Real return after inflation and the future cost of something priced today.', 'Real = (1 + nominal) / (1 + inflation) − 1', 'Calculator'],
       ['Savings Goal Calculator', 'Regular deposit needed to reach a target amount.', 'PMT = FV × i / ((1 + i)ⁿ − 1)', 'Calculator'],
       ['Credit Card Payoff Time Calculator', 'Months needed to clear a balance with a fixed payment.', 'n = −ln(1 − B × i / P) / ln(1 + i)', 'Calculator'],
-      ['GST and VAT Calculator', 'Add tax to a net price or take it out of a gross price.', 'Gross = Net × (1 + rate); Net = Gross / (1 + rate)', 'Calculator']
+      ['VAT Calculator', 'Add value added tax to a net price or take it out of a gross price.', 'Gross = Net × (1 + rate); Net = Gross / (1 + rate)', 'Calculator']
     ]
   },
   'unit-conversion-measurement': {
@@ -99,16 +99,16 @@ const C = {
   },
   'computer-science-it': {
     scope: 'Networking, data storage, number systems, algorithms and AI workload sizing.',
-    best: [],
+    best: ['ip-subnet-calculator', 'password-generator', 'base64-encode-decode', 'download-upload-time-calculator', 'throughput-calculator'],
     also: [['calculators/ai-calculators/', 'AI Calculators (coming soon)'], ['calculators/iot-calculators/', 'IoT Calculators (coming soon)'], ['calculators/binary-arithmetic-calculator/', 'Binary Arithmetic Calculator'], ['calculators/hex-calculator/', 'Hex Calculator'], ['converters/number-base-converter.html', 'Number Base Converter']],
     limits: 'Network, storage and AI sizing results are best-case figures from the formula. Protocol overhead, compression, caching, hardware and software choices change real results.',
     related: ['mathematics', 'engineering-technology', 'design-media-photography', 'statistics-data-analysis'],
     planned: [
-      ['Subnet and CIDR Calculator', 'Network address, broadcast address and host count for an IPv4 prefix.', 'Usable hosts = 2^(32 − prefix) − 2', 'Calculator'],
-      ['Data Transfer Time Calculator', 'Time to move a file at a given bandwidth.', 't = file size (bits) / bandwidth (bits/s)', 'Calculator'],
+      ['Industrial Network Bandwidth Planner', 'Link capacity for industrial devices and polling traffic.', 'Load = sum of (message bits × messages per second)', 'Estimator'],
+      ['IP Address Validator', 'Check whether text is a valid IPv4 or IPv6 address.', 'IPv4 = four fields from 0 to 255', 'Calculator'],
+      ['Wildcard Mask Calculator', 'Wildcard mask for an access list from a prefix.', 'Wildcard = 255.255.255.255 − subnet mask', 'Calculator'],
+      ['Network Address Planner', 'VLANs, gateways and device counts with conflict checks.', 'Required hosts = devices + reserved addresses', 'Estimator'],
       ['RAID Capacity Calculator', 'Usable capacity of a RAID array.', 'RAID 5 = (n − 1) × disk size; RAID 6 = (n − 2) × disk size; RAID 1 = disk size', 'Calculator'],
-      ['Password Entropy Calculator', 'Strength of a password from its length and character set.', 'H = L × log₂(N)', 'Calculator'],
-      ['Bandwidth-Delay Product Calculator', 'Data in flight on a link, for sizing TCP windows.', 'BDP = bandwidth × round-trip time', 'Calculator'],
       ['Model Memory and Quantisation Calculator', 'Memory for model weights at a chosen precision.', 'Memory (bytes) = parameters × bits per weight / 8', 'Estimator'],
       ['LLM KV Cache Memory Calculator', 'Key-value cache size for a context length and batch.', 'Bytes = 2 × layers × KV heads × head dim × tokens × batch × bytes per value', 'Estimator'],
       ['AI API Token Cost Calculator', 'Cost of a workload from token counts and per-token prices.', 'Cost = (input tokens × input price + output tokens × output price) / 1,000,000', 'Calculator']
@@ -150,7 +150,7 @@ const C = {
   },
   'statistics-data-analysis': {
     scope: 'Descriptive statistics, regression, probability and distributions for measurement data and coursework.',
-    best: ['mean-median-mode', 'standard-deviation-calculator', 'linear-regression', 'binomial-distribution', 'probability-calculator', 'random-number-generator'],
+    best: ['mean-median-mode-range-calculator', 'standard-deviation-calculator', 'linear-regression', 'binomial-distribution', 'probability-calculator', 'random-number-generator'],
     also: [['calculators/engineering-mathematics/', 'Mathematics Hub'], ['calculators/percent-error-calculator/', 'Percent Error Calculator']],
     limits: 'Statistics describe the data you enter. Small samples, outliers and non-independent readings limit what a result can show, and a calculator cannot tell whether a test is the right one for your data.',
     related: ['mathematics', 'engineering-technology', 'education-exams', 'business-economics'],
@@ -218,19 +218,19 @@ const C = {
   },
   'everyday-life-home': {
     scope: 'Dates, times, household costs and personal planning.',
-    best: [],
+    best: ['age-calculator', 'age-on-date-calculator', 'next-birthday-calculator', 'age-difference-calculator', 'age-eligibility-calculator', 'age-in-days-calculator', 'date-calculator', 'add-subtract-date-calculator', 'business-days-calculator', 'date-countdown-calculator', 'holiday-calendar', 'iso-week-number-calculator', 'bulk-date-calculator', 'time-duration-calculator', 'add-subtract-time-calculator', 'date-time-calculator', 'work-hours-calculator', 'decimal-hours-calculator', 'time-zone-calculator', 'time-expression-calculator'],
     also: [['calculators/basic-calculator/', 'Basic Calculator'], ['calculators/percentage-calculator/', 'Percentage Calculator'], ['calculators/electricity-cost-planner/', 'Electricity Cost Calculator']],
     limits: 'Date and time tools follow the Gregorian calendar and do not know local holidays unless you enter them. Cost tools use the prices you enter.',
     related: ['finance-money', 'unit-conversion-measurement', 'construction-architecture', 'health-fitness'],
     planned: [
-      ['Date Difference Calculator', 'Days, weeks and months between two dates.', 'Days = date₂ − date₁ (day numbers)', 'Calculator'],
-      ['Age Calculator', 'Age in years, months and days.', 'Age = today − date of birth, borrowing days and months', 'Calculator'],
-      ['Time Add and Subtract Calculator', 'Add or subtract hours, minutes and seconds.', 'Total seconds = 3,600h + 60m + s', 'Calculator'],
-      ['Business Days Calculator', 'Working days between two dates, excluding weekends and holidays you list.', 'Business days = total days − weekend days − listed holidays', 'Calculator'],
+      ['Moving Cost Estimator', 'Vehicle, labour and packing costs for a move.', 'Cost = vehicle + labour + packing', 'Estimator'],
+      ['Party Drinks Quantity Estimator', 'Drinks needed for a gathering.', 'Drinks = guests × hours × rate', 'Estimator'],
+      ['Gift Budget Planner', 'Split a gift budget across people.', 'Per person = budget / people', 'Calculator'],
+      ['Paint Quantity Calculator', 'Litres of paint for a room.', 'Litres = wall area × coats / coverage', 'Calculator'],
+      ['Moving Box Estimator', 'Boxes needed for a move from room volume.', 'Boxes = packed volume / box volume', 'Estimator'],
+      ['Pay Period and Payday Calculator', 'Pay dates for weekly, fortnightly and monthly pay.', 'Next pay date = last pay date + pay period', 'Calculator'],
       ['Tip and Bill Split Calculator', 'Tip and each person\'s share.', 'Share = bill × (1 + tip %) / people', 'Calculator'],
-      ['Unit Price Comparison Calculator', 'Which pack is cheaper per unit.', 'Unit price = price / quantity', 'Calculator'],
-      ['Time Zone Difference Calculator', 'Local time in another zone.', 'Local time = UTC + offset', 'Calculator'],
-      ['Countdown to a Date Calculator', 'Days, hours and minutes until a date.', 'Remaining = target − now', 'Calculator']
+      ['Unit Price Comparison Calculator', 'Which pack is cheaper per unit.', 'Unit price = price / quantity', 'Calculator']
     ]
   },
   'chemistry': {
@@ -270,7 +270,7 @@ const C = {
   'education-exams': {
     scope: 'Grades, marks and exam planning.',
     best: [],
-    also: [['calculators/basic-percentage-calculator/', 'Basic Percentage Calculator'], ['calculators/mean-median-mode/', 'Mean, Median and Mode']],
+    also: [['calculators/basic-percentage-calculator/', 'Basic Percentage Calculator'], ['calculators/mean-median-mode-range-calculator/', 'Mean, Median, Mode & Range Calculator']],
     limits: 'Grading schemes differ by school, board and country. The calculators use the weights and scale you enter and do not know your institution\'s rules.',
     related: ['mathematics', 'statistics-data-analysis', 'finance-money', 'business-economics'],
     planned: [

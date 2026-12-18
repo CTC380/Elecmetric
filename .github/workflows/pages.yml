@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Deploy gate: only what can break the live site. Runs in parallel with "full-tests".
+  # Deploy gate: what can break the live site. Runs in parallel with "full-tests"; the deploy job needs BOTH.
   build:
     name: Gate, build and audit site
     runs-on: ubuntu-latest
@@ -34,8 +34,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Deploy-critical tests (core engine, routing, site structure, links)
+      - name: Deploy-critical tests (routing, site checker, ETAF integrity)
         run: node tests/ci_suite.js gate
+
+      # Pushes run the complete run_tests.js in "full-tests", so this step is for pull requests only.
+      - name: Fast engine smoke tests (PR only)
+        if: github.event_name == 'pull_request'
+        env:
+          ELECMETRIC_ENGINE_ONLY: '1'
+        run: node tests/run_tests.js
 
       - name: Build production pages and run deployment guard
         run: |
@@ -46,7 +53,7 @@ jobs:
       - name: Assemble and audit GitHub Pages upload
         run: |
           mkdir _site
-          cp -r index.html 404.html privacy.html terms.html engine.js loan-engine.js search-index.js home-data.js nav.css nav.js share.js nav-data.js division.js division.css division-data.js division-data sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png og-image.png robots.txt sitemap.xml about accessibility advertising-disclosure calculation-engine changelog contact corrections-policy editorial-policy faq help how-to-use methodology report-error sources-references-policy technical-review-policy why-choose-elecmetric pages calculators categories converters technical-library lessons _site/
+          cp -r index.html 404.html privacy.html terms.html engine.js loan-engine.js search-index.js home-data.js nav.css nav.js i18n.js i18n share.js nav-data.js division.js division.css division-data.js division-data sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png og-image.png robots.txt sitemap.xml about accessibility advertising-disclosure calculation-engine changelog contact corrections-policy editorial-policy faq help how-to-use methodology report-error sources-references-policy technical-review-policy assurance why-choose-elecmetric pages calculators categories converters technical-library lessons learn _site/
           touch _site/.nojekyll
           node tools/check_assets.js _site --production
           node tools/check_site.js _site sitemap.xml
@@ -56,10 +63,11 @@ jobs:
         with:
           path: _site
 
-  # Full suite: complete run_tests.js (page generation re-checks), committed-page drift and every per-calculator vector suite. Runs in parallel with the gate on every push and pull request.
-  # They do NOT hold up deployment. To make them block it, add "full-tests" to the deploy job's needs.
+  # Release regression: complete run_tests.js (page generation re-checks), committed-page drift and every per-calculator vector suite.
+  # Runs on pushes to main and manual runs, not on pull requests. It BLOCKS deployment: the deploy job lists "full-tests" in its needs.
   full-tests:
-    name: Full test suite (non-blocking for deploy)
+    name: Full test suite (blocks deploy)
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -77,7 +85,7 @@ jobs:
   deploy:
     name: Publish GitHub Pages
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [build, full-tests]
     runs-on: ubuntu-latest
     permissions:
       contents: read

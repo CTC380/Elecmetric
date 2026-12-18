@@ -1,0 +1,15 @@
+/* UI check for Mode 04 (calculators/decimal-hours-calculator/). Run: node tests/decimal_ui_check.js */
+const { ok, eq, open, done } = require('./ui_common.js');
+(async () => {
+  const h = await open('decimal-hours-calculator'), p = h.p, txt = async (s) => (await p.locator(s).innerText()).replace(/\s+/g, ' ').trim();
+  eq(await txt('#ns .big'), '8.50 hours', 'default 8:30 = 8.50'); ok((await txt('#ns .res .sub')).includes('8 hours 30 minutes'), 'sub line'); ok(await p.locator('#ns-dec').isHidden(), 'decimal field hidden');
+  await p.fill('#ns-h', '8'); await p.fill('#ns-m', '45'); eq(await txt('#ns .big'), '8.75 hours', '8:45'); await p.fill('#ns-m', '90'); eq(await txt('#ns .big'), '9.50 hours', '90 minutes carried'); ok((await txt('.hnotes')).includes('carried into hours'), 'carry note');
+  await p.fill('#ns-m', '-5'); ok((await txt('#ns-err')).includes('Negative'), 'negative refused'); await p.fill('#ns-m', 'x'); ok((await txt('#ns-err')).includes('plain number'), 'letters refused'); ok(await p.locator('#ns-m.bad').count() === 1, 'bad field marked');
+  await p.click('[data-act="reset"]'); await p.selectOption('#ns-dir', 'dec2hms'); ok(await p.locator('#ns-h').isHidden() && await p.locator('#ns-dec').isVisible(), 'direction swaps fields'); await p.fill('#ns-dec', '8.75'); eq(await txt('#ns .big'), '8 hours 45 minutes', '8.75 to H:MM'); await p.fill('#ns-dec', '8.30'); eq(await txt('#ns .big'), '8 hours 18 minutes', '8.30'); ok((await txt('.hnotes')).includes('not minutes'), '8.30 warning'); await p.fill('#ns-dec', '8,75'); ok((await txt('#ns-err')).includes('dot'), 'comma refused');
+  await p.getByRole('button', { name: '6 h 52 min billed to 15 min' }).click(); eq(await p.inputValue('#ns-inc'), '15', 'chip sets increment'); ok(await p.locator('#ns-rmode').isVisible(), 'rounding direction shown'); ok((await txt('#ns .stats')).includes('6:45 = 6.75 h'), 'billing result'); await p.selectOption('#ns-rmode', 'up'); ok((await txt('#ns .stats')).includes('7:00 = 7.00 h'), 'round up');
+  await p.click('[data-act="reset"]'); await p.fill('#ns-list', '8:45\n7.5\n2h 30m\n0:20'); ok((await txt('#ns-list-out')).includes('19.08') && (await txt('#ns-list-out')).includes('19:05'), 'list total'); await p.fill('#ns-list', '8:45\nabc'); ok((await txt('#ns-list-out')).includes('Line 2'), 'list error line');
+  await p.fill('#ns-list', ''); await p.selectOption('#ns-places', '4'); await p.getByRole('button', { name: '1 h 20 min (repeating)' }).click(); ok((await txt('#ns .big')).includes('1.3333'), '4 places repeating');
+  await p.click('[data-act="reset"]'); await p.waitForTimeout(1500); ok((await txt('#ns-hist')).length > 20, 'history saved'); const dl = p.waitForEvent('download'); await p.click('[data-act="dl"]'); eq((await dl).suggestedFilename(), 'decimal-hours.txt', 'download');
+  await p.setViewportSize({ width: 375, height: 800 }); ok((await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, 'no horizontal overflow at 375px'); ok(!/undefined|NaN|\[object Object\]/.test(await p.locator('main').innerText()), 'no undefined/NaN');
+  await done(h);
+})();

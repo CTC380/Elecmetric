@@ -1,6 +1,6 @@
-# Elecmetric independent review pack (v1.99.127)
+# Elecmetric technical peer-review pack (v1.99.158)
 
-Purpose: give a reviewer everything needed to check each calculator without reading `engine.js`. 244 calculators in 34 divisions.
+Purpose: give a qualified technical peer everything needed to check each calculator without reading `engine.js`. External independent review is optional and is not required for publication or release. 243 calculators in 34 divisions.
 
 ## How to review one calculator
 1. Use the licensed standard edition adopted by the project. Check the exact clauses, tables, annexes and calculation assumptions.
@@ -10,7 +10,7 @@ Purpose: give a reviewer everything needed to check each calculator without read
 
 Team-level reviewer designation: Elecmetric project team (self-designation, not independent) (recorded 12 November 2026).
 
-Individual reviewer name and qualification: ____________________   Date: ____________
+Technical peer reviewer name and qualification: ____________________   Date: ____________
 
 ## Wave 1: review these first (24 calculators)
 
@@ -68,7 +68,7 @@ Record format for each completed review (add under `records` in `tools/review_re
 }
 ```
 
-A calculator is classified **Verified** only when its record has the reviewer (name, qualification, date), an explicitly `clause_reviewed` standard and edition (unless Not applicable is justified), the formula source and exact reference, a next review date that has not passed, a named calculation author, and independent test cases. `scope_screened` is Partial only. See `docs/VERIFICATION_REGISTER.md`.
+A calculator is classified **Verified** only when its record has a named qualified reviewer other than the calculation author (name, qualification, date), an explicitly `clause_reviewed` standard and edition (unless Not applicable is justified), the formula source and exact reference, a next review date that has not passed, a named calculation author, and independent test cases. `scope_screened` is Partial only. This reviewer may be an appropriately qualified internal or external peer; an external independent review is not required. See `docs/VERIFICATION_REGISTER.md`.
 
 ## Division 02 Ohm's Law
 
@@ -751,7 +751,7 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Formula: `Vd = √3 × I × L × (R cos φ + X sin φ) / n (single-phase: 2 × I × L × (…) / n; n = conductors per phase in parallel)`
 - Inputs: Load current [A]; Route length [m]; Cable resistance [Ω/km]; Cable reactance [Ω/km]; System voltage (L-L) [V]; Power factor; Phase; Conductors per phase in parallel
 - Outputs: Voltage drop [V]; Drop as % of system voltage
-- Assumptions: Balanced load; R and X are per-km values for one conductor, supplied by the user; Parallel conductors are identical, the same length and share the current equally; mutual effects between them are ignored; Single-phase uses out-and-return path, percentage taken on the given voltage
+- Assumptions: Balanced load; Power factor is lagging (inductive); a leading load is not supported and its magnitude would overstate the drop; R and X are per-km values for one conductor, supplied by the user; Parallel conductors are identical, the same length and share the current equally; mutual effects between them are ignored; Single-phase uses out-and-return path, percentage taken on the given voltage
 - Notes: Cable R and X come from your data sheet. Standards-based sizing tables are not included; the calculation uses the General basis.
 - Independent vectors in the test suite: 20
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
@@ -813,7 +813,7 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Formula: `kt = √((θmax − Ta) / (θmax − Tref)) Iz = Itab × kt × kg × ko Itab,req = In / (kt × kg × ko)`
 - Inputs: Design current [A]; Protective device rating [A]; Tabulated ampacity (data sheet, reference conditions) [A]; Calculation basis; Insulation; Ambient temperature (°C); User-defined conductor limit (°C); User-defined factor on design current; Reference ambient of the tabulated value (°C); Grouping factor; Other correction factor
 - Outputs: Temperature factor (approx.); Derated current capacity [A]; Tabulated ampacity required [A]; Minimum device rating for this basis [A]
-- Assumptions: Approximate temperature factor from a steady-state conductor heat-balance model; it is not a standard-table correction factor; Tabulated ampacity and grouping factor supplied by the user; Rule checked: cf × Ib ≤ In ≤ Iz, with cf set by the chosen basis (1.0 General, 1.25 NEC-style continuous)
+- Assumptions: Approximate temperature factor from a steady-state conductor heat-balance model; it is not a standard-table correction factor; Tabulated ampacity and grouping factor supplied by the user; Rule checked: cf × Ib ≤ In ≤ Iz, with cf set by the chosen basis (1.0 General, 1.25 NEC-style continuous). Only the rating against the capacity (In ≤ Iz) is tested: the conventional-operation condition (I2 ≤ 1.45 Iz) is not, and matters for fuses and some adjustable devices
 - Notes: The temperature multiplier is an engineering approximation, not a substitute for the ambient-temperature correction factor in the applicable wiring standard or cable-manufacturer tables. For final cable selection, use the prescribed factor for the actual cable type, installation method, ambient conditions and grouping. Tabulated ampacity values are not built in because they depend on installation method and may be protected data; read them from your data sheet or licensed standard.
 - Independent vectors in the test suite: 30
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
@@ -823,7 +823,7 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Formula: `A = k × I × L × ρθ × cos φ / (Vmax − k × I × L × X × sin φ) k = √3 (three-phase) or 2 (single-phase)`
 - Inputs: Load current [A]; Route length [m]; System voltage (L-L) [V]; Allowed drop (%); Power factor; Conductor; Insulation; Cable reactance [Ω/km]; Phase
 - Outputs: Minimum cross-section [mm²]; Standard size [mm²]; Drop at standard size [V]; Drop as % of system voltage
-- Assumptions: Resistivity taken at the full-load conductor temperature (70 or 90 °C); Reactance treated as constant, independent of size; Standard sizes from the IEC 60228 preferred series, 1.5 to 630 mm²; Copper 0.017241 and aluminium 0.02826 Ω·mm²/m at 20 °C
+- Assumptions: Resistivity is the 20 °C value corrected linearly to the full-load conductor temperature (70 or 90 °C), about 0.0206 and 0.0220 Ω·mm²/m for copper; some wiring-rule methods use higher tabulated values at operating temperature, so check against the method you follow, especially near a size boundary; Power factor is lagging (inductive); a leading load is not supported; Reactance treated as constant, independent of size; Standard sizes from the IEC 60228 preferred series, 1.5 to 630 mm²; Copper 0.017241 and aluminium 0.02826 Ω·mm²/m at 20 °C
 - Notes: This sizes for voltage drop only. Check the result against derated ampacity and short-circuit withstand before selecting a cable.
 - Independent vectors in the test suite: 30
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
@@ -833,7 +833,7 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Formula: `S = I × √t / k`
 - Inputs: Fault current (rms) [kA]; Clearing time [s]; Conductor and insulation
 - Outputs: Minimum cross-section [mm²]; Standard size [mm²]; Material constant k
-- Assumptions: Adiabatic heating (clearing time up to 5 s); k values at the normal starting temperature, as published in IEC 60364-4-43 and IEC 60364-5-54. For PVC the standard lowers k for conductors above 300 mm² (copper 103, aluminium 68), and this calculator applies that when the required area is above 300 mm²; Fault current is the prospective rms value at the cable; IEC-type k values apply on every basis. AS/NZS 3008.1.1:2025 uses its own K and final-temperature tables (for XLPE a higher K, reported as 167.4 for 250 °C), so do not use this result as an AS/NZS 3008 check
+- Assumptions: Adiabatic heating (clearing time up to 5 s; below about 0.1 s use the let-through energy of the protective device instead); k values at the normal starting temperature, as published in IEC 60364-4-43 and IEC 60364-5-54. For PVC the standard lowers k for conductors above 300 mm² (copper 103, aluminium 68), and this calculator applies that when the required area is above 300 mm²; Fault current is the prospective rms value at the cable; IEC-type k values apply on every basis. AS/NZS 3008.1.1:2025 uses its own K and final-temperature tables (for XLPE a higher K, reported as 167.4 for 250 °C), so do not use this result as an AS/NZS 3008 check
 - Notes: Use the clearing time of the protective device at the fault level, not its trip setting.
 - Independent vectors in the test suite: 30
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
@@ -1242,11 +1242,11 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 
 ### Breaker Rating Selection (`breaker-size`)
 
-- Formula: `In = smallest standard rating ≥ I × margin`
-- Inputs: Design current [A]; Margin factor
+- Formula: `In = smallest standard rating ≥ I × margin; if a cable capacity Iz is entered, In must not exceed Iz`
+- Inputs: Design current [A]; Margin factor; Cable current capacity (optional) [A]
 - Outputs: Breaker rating [A]
-- Assumptions: Standard ratings: 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000 A; Rating must also not exceed the cable current capacity
-- Notes: Selection on current only. Breaking capacity, trip curve and discrimination are separate checks.
+- Assumptions: Standard ratings: 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000 A; The cable capacity is checked only when you enter one (optional input, 0 = not checked). It is compared as In ≤ Iz; the 1.45 Iz overload condition of the wiring rules is not tested here. When no cable capacity is entered the cable has not been checked. The margin factor is a design choice (for example 1.25 for continuous loads) and is separate from the cable rule; Standard ratings are common catalogue steps and vary between makers
+- Notes: Selection on current, with an optional comparison of the rating against the cable capacity you enter. Cable protection coordination (1.45 Iz and I2t), breaking capacity, trip curve and discrimination are separate checks; use the Protective Device Selection tool for the cable window.
 - Independent vectors in the test suite: 85
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
 
@@ -1327,7 +1327,7 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Formula: `I3φ = V / (√3 Z1) ILL = (√3 / 2) × I3φ ILE = √3 V / (2 Z1 + Z0)`
 - Inputs: System voltage (L-L) [V]; Positive-sequence impedance to the fault [mΩ]; Zero-sequence ÷ positive-sequence impedance
 - Outputs: Three-phase fault [kA]; Line-to-line fault [kA]; Line-to-earth fault [kA]
-- Assumptions: Z2 = Z1; Impedances combined as magnitudes (no angle), slightly conservative; Bolted fault, no arc resistance
+- Assumptions: Z2 = Z1; Impedances combined as magnitudes (no angle): this lowers the earth-fault current, which is conservative for the tripping check but not for a breaking-capacity check; Bolted fault, no arc resistance
 - Notes: The largest value sets the breaking capacity; the smallest earth-fault value must still trip the protective device in time.
 - Independent vectors in the test suite: 6
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
@@ -1350,7 +1350,7 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Inputs: Earth fault current (rms) [kA]; Disconnection time [s]; Conductor material, insulation and installation; Mechanical minimum size; Phase conductor cross-section (0 to skip the table comparison) [mm²]
 - Outputs: Minimum cross-section for the fault [mm²]; Mechanical minimum size [mm²]; Standard size to use [mm²]; Material constant k; Fault current density at the standard size (A/mm²); Fault let-through energy I²t (MA²s); Size by the phase-conductor table rule [mm²]; Standard size by the table rule [mm²]
 - Assumptions: Adiabatic heating: all the fault energy heats the conductor and none leaves it, which holds for disconnection times up to 5 s; k is the published value for the conductor material, its insulation and its starting and final temperatures (IEC 60364-5-54 and IEC 60364-4-43 type values; the physical formula reproduces each within 0.6%). Separate conductors start at 30 °C, conductors in a cable or bundle at the cable operating temperature (70 °C PVC, 90 °C XLPE / EPR). PVC in a cable above 300 mm² uses the lower final temperature of 140 °C (k 103 copper, 68 aluminium), applied here when the required area is above 300 mm²; Bare conductors use the 500 °C (copper, steel) or 300 °C (aluminium) final temperature, which is only acceptable where that heat cannot damage anything nearby, such as visible runs and restricted areas; The mechanical minimums are those usually stated for separate protective conductors; they are applied only to copper and aluminium. The table rule assumes the phase conductor is the same material, and the standard accepts it in place of the calculation; it is shown here for comparison; Sizes are the IEC 60228 preferred cross-sections from 1.5 to 630 mm². Corrosion, joints, the earth-fault loop impedance needed to trip the device, and the electrode or soil heating of a buried conductor are not assessed
-- Notes: Take the disconnection time from the protective device curve at the earth fault current, not its trip setting. Size from the larger of the fault size and the mechanical minimum, then check that the loop impedance lets the device trip in that time.
+- Notes: Take the disconnection time from the protective device curve at the earth fault current, not its trip setting. The reduced k for PVC conductors above 300 mm² follows the phase-conductor table: confirm that your protective-conductor rule applies it. Size from the larger of the fault size and the mechanical minimum, then check that the loop impedance lets the device trip in that time.
 - Independent vectors in the test suite: 60
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
 
@@ -2011,7 +2011,7 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Formula: `Zs = Ze + (R1 + R2) If = U0 / Zs Zs(max) = U0 / Ia`
 - Inputs: Nominal voltage to earth [V]; External loop impedance Ze [Ω]; Circuit R1 + R2 [Ω]; Protective device operating current [A]
 - Outputs: Loop impedance Zs [Ω]; Earth fault current [A]; Maximum Zs for this device [Ω]; Margin (If / Ia)
-- Assumptions: Impedances add arithmetically (conservative); Conductor resistances are at operating temperature; Fault is bolted, with no arc impedance
+- Assumptions: Impedances add arithmetically: this lowers the fault current, which is conservative for the disconnection (tripping) check but not for a breaking-capacity check; Conductor resistances are at operating temperature; Fault is bolted, with no arc impedance
 - Notes: Required disconnection times and the permitted Zs values come from your wiring rules. This only compares the fault current with the device operating current you enter.
 - Independent vectors in the test suite: 6
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
@@ -2356,16 +2356,6 @@ A calculator is classified **Verified** only when its record has the reviewer (n
 - Assumptions: Angles are in degrees, counter-clockwise from the reference axis; the resultant angle is given from −180° to 180° (atan2); All phasors have the same frequency and the same kind of value (all RMS or all peak); Magnitudes are plain numbers: enter volts, amps or any one quantity in one consistent unit; Phasor 1 is always added; a magnitude of 0 leaves a phasor out
 - Notes: Phasors add as vectors, not as plain numbers: 10 ∠0° plus 10 ∠90° is 14.14, not 20. Use this for the sum of branch currents at a node or of voltages around a loop when each is known by magnitude and angle. To work from rectangular values or to multiply or divide, use the complex number calculator; for a voltage, current and impedance relation use AC Ohm's law.
 - Independent vectors in the test suite: 36
-- [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
-
-### Mean, Median and Mode (`mean-median-mode`)
-
-- Formula: `Mean = (x₁ + x₂ + … + xₙ) / n Median = middle value of the sorted readings (average of the two middle values when n is even) Mode = the value that occurs most often Range = largest − smallest`
-- Inputs: Reading 1; Reading 2; Reading 3; Reading 4; Reading 5; Reading 6; Reading 7; Reading 8; Reading 9; Reading 10; Reading 11; Reading 12
-- Outputs: Mean (average); Median; Mode (smallest, if several); Number of readings; Sum; Smallest reading; Largest reading; Range (largest − smallest)
-- Assumptions: Every reading counts equally; the calculator does not weight or discard any value; The readings share one unit, and the results have the same unit; A mode exists only when some value occurs more than once. When several values tie, the smallest is shown and all of them are listed in the warning; Values that differ in the last digit are different values, so 230.1 and 230.10 are the same but 230.1 and 230.11 are not
-- Notes: The mean uses every reading, so one bad reading moves it; the median does not. When the two differ a lot, look for an outlier or a drifting reading. For the spread of the readings use the standard deviation calculator, and for how far the mean is from a known true value use the percentage error calculator.
-- Independent vectors in the test suite: 26
 - [ ] Formula checked   [ ] Assumptions checked   [ ] Worked example checked   [ ] Approved
 
 ### Quadratic Equation Solver (`quadratic-solver`)

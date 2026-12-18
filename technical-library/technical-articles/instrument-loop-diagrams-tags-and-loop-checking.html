@@ -1,0 +1,1789 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Instrument Loop Diagrams, Tags and Loop Checking | Elecmetric</title><meta name="description" content="Learn instrument loop diagrams, tag numbering such as PT-101, signal tracing from field to PLC or DCS, 4-20 mA scaling, loop voltage budget, loop-check procedure and check sheets."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/instrument-loop-diagrams-tags-and-loop-checking.html"><meta property="og:title" content="Instrument Loop Diagrams, Tags and Loop Checking | Elecmetric"><meta property="og:description" content="Learn instrument loop diagrams, tag numbering such as PT-101, signal tracing from field to PLC or DCS, 4-20 mA scaling, loop voltage budget, loop-check procedure and check sheets."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/instrument-loop-diagrams-tags-and-loop-checking.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Instrument Loop Diagrams, Tags and Loop Checking | Elecmetric"><meta name="twitter:description" content="Learn instrument loop diagrams, tag numbering such as PT-101, signal tracing from field to PLC or DCS, 4-20 mA scaling, loop voltage budget, loop-check procedure and check sheets."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}.task-list{list-style:none;padding-left:0}.task-list input{margin-right:8px}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Instrument Loop Diagrams, Tags and Loop Checking", "description": "Learn instrument loop diagrams, tag numbering such as PT-101, signal tracing from field to PLC or DCS, 4-20 mA scaling, loop voltage budget, loop-check procedure and check sheets.", "dateModified": "2026-12-14", "inLanguage": "en", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/instrument-loop-diagrams-tags-and-loop-checking.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Instrument Loop Diagrams, Tags and Loop Checking", "item": "https://elecmetric.com/technical-library/technical-articles/instrument-loop-diagrams-tags-and-loop-checking.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an instrument loop diagram?", "acceptedAnswer": {"@type": "Answer", "text": "An instrument loop diagram is an engineering drawing showing the physical connections and associated installation information for an instrument loop. It commonly includes field instruments, cables, junction boxes, terminals, signal interfaces and PLC/DCS I/O connections."}}, {"@type": "Question", "name": "What is the difference between a P&ID and a loop diagram?", "acceptedAnswer": {"@type": "Answer", "text": "A P&ID primarily shows process equipment, piping and instrumentation/control functions. A loop diagram shows how the individual instruments in a loop are physically interconnected."}}, {"@type": "Question", "name": "What is an instrument tag?", "acceptedAnswer": {"@type": "Answer", "text": "An instrument tag is an identification assigned to an instrument or control function. It enables the device to be identified consistently across engineering drawings, equipment records, control-system databases and maintenance documentation."}}, {"@type": "Question", "name": "What is the meaning of PT-101?", "acceptedAnswer": {"@type": "Answer", "text": "PT-101 commonly identifies a pressure transmitter associated with loop number 101. The exact tag convention must be confirmed using the project tagging procedure and applicable identification standard."}}, {"@type": "Question", "name": "What is the purpose of a junction box in an instrument loop?", "acceptedAnswer": {"@type": "Answer", "text": "A junction box provides a convenient location for terminating and interconnecting field instrument cables with multicore cables or other field wiring."}}, {"@type": "Question", "name": "What is the purpose of a marshalling cabinet?", "acceptedAnswer": {"@type": "Answer", "text": "A marshalling cabinet provides organised termination of field signals before they connect to control-system I/O. It may also contain interface components such as barriers and signal isolators."}}, {"@type": "Question", "name": "What is the difference between AI, AO, DI and DO?", "acceptedAnswer": {"@type": "Answer", "text": "AI means analogue input, AO means analogue output, DI means digital input and DO means digital output. These terms describe the type and direction of signals handled by the PLC or DCS."}}, {"@type": "Question", "name": "What is loop checking?", "acceptedAnswer": {"@type": "Answer", "text": "Loop checking is the verification of installed instrumentation connections and the intended signal path through the control system. It helps confirm that the actual measurement or command is transmitted and interpreted correctly."}}, {"@type": "Question", "name": "Is loop checking the same as calibration?", "acceptedAnswer": {"@type": "Answer", "text": "No. Calibration checks the measurement performance of an instrument against a reference. Loop checking verifies the installed connection and signal path. Both may be required for an instrument before commissioning."}}, {"@type": "Question", "name": "Why is 4\u201320 mA widely used?", "acceptedAnswer": {"@type": "Answer", "text": "It is a standard analogue current signal used for industrial measurement and control. It allows a measurement to be represented by a defined current range and can support fault detection through configured low-current or high-current conditions."}}, {"@type": "Question", "name": "Why is 4 mA used instead of 0 mA as the lower measuring point?", "acceptedAnswer": {"@type": "Answer", "text": "Four milliamperes provides a live zero for a standard 4\u201320 mA loop. This helps distinguish the normal lower measuring point from certain open-circuit or fault conditions, depending on the transmitter's configured fault behaviour."}}, {"@type": "Question", "name": "What is a point-to-point check?", "acceptedAnswer": {"@type": "Answer", "text": "A point-to-point check confirms continuity and correct termination between specified electrical connection points. It does not necessarily verify the complete instrument measurement or control function."}}, {"@type": "Question", "name": "What is the difference between a loop diagram and a wiring diagram?", "acceptedAnswer": {"@type": "Answer", "text": "A loop diagram combines instrument identification and loop connection information. A wiring diagram focuses more specifically on electrical connections and terminal wiring. Some projects include the required wiring detail directly in loop diagrams."}}, {"@type": "Question", "name": "What is a loop check sheet?", "acceptedAnswer": {"@type": "Answer", "text": "A loop check sheet is the documented test record for an instrument loop. It records test conditions, injected signals, expected readings, actual readings, acceptance results, defects and approvals."}}, {"@type": "Question", "name": "What causes a PLC/DCS indication to differ from a field instrument reading?", "acceptedAnswer": {"@type": "Answer", "text": "Possible causes include incorrect signal scaling, wrong range configuration, wiring faults, loop resistance, signal interference, incorrect engineering units or an instrument calibration issue."}}, {"@type": "Question", "name": "Does a successful loop check prove that a safety instrumented function is fully validated?", "acceptedAnswer": {"@type": "Answer", "text": "No. An ordinary loop check is not a substitute for SIS validation or the required functional safety lifecycle activities. Safety instrumented functions require their own approved verification and test procedures."}}, {"@type": "Question", "name": "Should the cable shield always be grounded at one end?", "acceptedAnswer": {"@type": "Answer", "text": "No universal rule applies to every circuit and installation. Shield termination must follow the approved project grounding philosophy, device manufacturer's instructions and any applicable intrinsic safety or EMC requirements."}}, {"@type": "Question", "name": "When should loop checking be performed?", "acceptedAnswer": {"@type": "Answer", "text": "It is commonly performed after loop construction, installation and point-to-point checks are complete, and before the applicable cold commissioning activities begin. The exact sequence must follow the approved project commissioning plan."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{fill:none;stroke:var(--ink);stroke-width:2.5}.part.bg{fill:var(--field)}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}.ladder{font:13px/1.35 var(--mono);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}</style><style>.fig .w2{stroke:var(--ink);stroke-width:2.5;fill:none}.fig .win{fill:var(--orange);fill-opacity:.5;stroke:var(--ink);stroke-width:1.5}.fig .cv3{stroke:var(--orange);stroke-width:2.5;fill:none;stroke-dasharray:6 4}.fig .bg{fill:var(--field)}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Instrumentation &amp; Control</p><h1>Instrument Loop Diagrams, Tags and Loop Checking</h1><p class="lede">How instrument loops are drawn, tagged and proved: loop diagrams, tag identification, signal tracing, 4–20 mA calculations, loop-check procedure and commissioning records.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-152</span><span class="tl-badge b-id">Instrumentation Loops</span><span class="tl-badge b-id">Intermediate to advanced</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Technical review completed 14 Dec 2026 (Rahul Sharma).</strong><p>Version 1.0. The worked examples, scaling tables and figures have been checked, and the status and scope of IEC 62382:2024 have been confirmed. Examples, tags and tolerances are illustrative. Confirm them against project documents, data sheets and the applicable standard editions.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. What is an instrument loop?</a></li><li><a href="#s4">4. What is an instrument loop diagram?</a></li><li><a href="#s5">5. Difference between P&amp;ID, loop diagram and wiring diagram</a></li><li><a href="#s6">6. Instrument tagging and identification</a></li><li><a href="#s7">7. Understanding instrument loop diagram symbols</a></li><li><a href="#s8">8. Tracing a typical 4–20 mA instrument loop</a></li><li><a href="#s9">9. PLC and DCS I/O assignment</a></li><li><a href="#s10">10. 4–20 mA signal scaling calculations</a></li><li><a href="#s11">11. Loop power and voltage budget calculation</a></li><li><a href="#s12">12. What is loop checking?</a></li><li><a href="#s13">13. Pre-loop-check requirements</a></li><li><a href="#s14">14. Step-by-step loop-checking procedure</a></li><li><a href="#s15">15. Loop checking for different instrument types</a></li><li><a href="#s16">16. Worked example: Loop check for a pressure transmitter</a></li><li><a href="#s17">17. Loop checking of control valves</a></li><li><a href="#s18">18. Common loop-checking problems and troubleshooting</a></li><li><a href="#s19">19. Loop check sheet: Practical documentation format</a></li><li><a href="#s20">20. Loop check versus FAT, SAT and commissioning</a></li><li><a href="#s21">21. Loop checking for Safety Instrumented Systems</a></li><li><a href="#s22">22. Practical engineering checklist</a></li><li><a href="#s23">23. Frequently asked questions</a></li><li><a href="#s24">24. Key engineering takeaways</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></details><section class="tl-panel panel" id="s0"><h2 class="nonum" id="key-takeaways-at-a-glance">Key takeaways</h2><p>A calibrated transmitter does not prove a correct loop. Verify the whole path against the approved documents.</p><div class="qgrid"><div class="qcard"><p><strong>Loop diagram</strong> <span class="sym">the physical path</span> Shows cables, terminals, junction boxes and I/O channels from the field device to the control system.</p></div><div class="qcard"><p><strong>Tags</strong> <span class="sym">one identity</span> A tag such as PT-101 must match across the P&amp;ID, index, drawings and <a href="plc-architecture-scan-cycle-and-input-output-modules.html">PLC</a> or DCS database.</p></div><div class="qcard"><p><strong>Loop check</strong> <span class="sym">prove it works</span> Confirms wiring, channel, scaling and indication. It is not calibration or SIS validation.</p></div></div></section><section class="tl-panel panel" id="s1"><h2 id="1-introduction">1. Introduction</h2><p>Instrumentation and control systems depend on reliable communication between field instruments, control panels, PLCs, DCSs and final control elements.</p>
+<p>A pressure transmitter may measure pipeline pressure, a level transmitter may monitor a storage tank, and a control valve may regulate the flow of a process fluid. However, correct instrument selection alone does not guarantee that the measurement or control function will work.</p>
+<p>The complete instrument loop must be designed, installed, wired, configured and tested correctly.</p>
+<p>Three important engineering activities support this process:</p>
+<ol type="1">
+<li><p><strong>Instrument loop diagrams:</strong> Show how the instruments and associated components are physically interconnected.</p></li>
+<li><p><strong>Instrument tagging:</strong> Provides a consistent identification system for instruments, functions and control devices.</p></li>
+<li><p><strong>Loop checking:</strong> Verifies that the installed instrument loop operates correctly from the field device to the control system and, where applicable, through the final control element.</p></li>
+</ol>
+<p>These activities are essential during detailed engineering, construction, pre-commissioning, commissioning, maintenance and plant modifications.</p>
+<p>For example, consider a pressure transmitter connected to a PLC:</p>
+<ul>
+<li><p>The transmitter measures pressure in the field.</p></li>
+<li><p>Its electrical signal travels through a field cable and junction box.</p></li>
+<li><p>The cable terminates in a control-system cabinet.</p></li>
+<li><p>The PLC analogue input receives the signal.</p></li>
+<li><p>The PLC converts the input into an engineering value.</p></li>
+<li><p>The value is displayed on an operator screen and may be used by a controller or alarm function.</p></li>
+</ul>
+<p>If the field wiring is incorrect, the transmitter range is mismatched, the PLC input is incorrectly configured or the instrument tag is not consistent across documents, the displayed process value may be incorrect even when the transmitter itself is functioning.</p>
+<p>A properly prepared loop diagram and a documented loop-check procedure help engineers identify and prevent these problems.</p>
+<p>This guide explains instrument loop diagrams, tag identification, field wiring, signal paths, loop-checking procedures, calculations and commissioning documentation.</p>
+</section>
+<section class="tl-panel panel" id="s2"><h2 id="2-learning-objectives">2. Learning objectives</h2><p>After studying this article, readers should be able to:</p>
+<ol type="1">
+<li><p>Explain the purpose of an instrument loop diagram.</p></li>
+<li><p>Differentiate between P&amp;IDs, loop diagrams, wiring diagrams and termination drawings.</p></li>
+<li><p>Understand common instrumentation tag identification conventions.</p></li>
+<li><p>Interpret common pressure, flow, temperature and level instrument tags.</p></li>
+<li><p>Trace a signal from a field device to a PLC or DCS.</p></li>
+<li><p>Identify cables, junction boxes, terminals, barriers and I/O channels.</p></li>
+<li><p>Understand analogue, digital and pneumatic instrument loops.</p></li>
+<li><p>Perform basic 4–20 mA signal calculations.</p></li>
+<li><p>Calculate the voltage budget of a two-wire instrument loop.</p></li>
+<li><p>Perform field-to-control-room loop checks.</p></li>
+<li><p>Identify common loop-checking failures and their causes.</p></li>
+<li><p>Prepare a practical loop check sheet and commissioning record.</p></li>
+</ol>
+</section>
+<section class="tl-panel panel" id="s3"><h2 id="3-what-is-an-instrument-loop">3. What is an instrument loop?</h2><p>An instrument loop is a connected set of instruments and associated components that performs a measurement, monitoring or control function.</p>
+<p>A typical measurement loop may contain:</p>
+<ul>
+<li><p>Primary sensing element.</p></li>
+<li><p>Transmitter.</p></li>
+<li><p>Field junction box.</p></li>
+<li><p>Field cable.</p></li>
+<li><p>Marshalling terminals.</p></li>
+<li><p>Signal isolator or intrinsic safety barrier, where applicable.</p></li>
+<li><p>PLC or DCS analogue input.</p></li>
+<li><p>Control-system software.</p></li>
+<li><p>Operator display or alarm.</p></li>
+</ul>
+<p>A control loop may include additional components such as:</p>
+<ul>
+<li><p>Controller.</p></li>
+<li><p>Output signal.</p></li>
+<li><p>I/P converter or positioner.</p></li>
+<li><p>Actuator.</p></li>
+<li><p>Control valve.</p></li>
+<li><p>Process feedback instrument.</p></li>
+</ul>
+<h3 id="example-of-a-pressure-measurement-loop">3.1 Example of a pressure measurement loop</h3>
+<p>Consider a pressure transmitter measuring the discharge pressure of a pump.</p>
+<div class="tw"><figure class="fig"><svg viewBox="0 0 560 246" role="img" aria-labelledby="at ad" xmlns="http://www.w3.org/2000/svg"><title id="at">Pressure measurement loop</title><desc id="ad">Signal path from the process pipeline and pressure sensor through the PT-101 transmitter, junction box, cable, marshalling terminals and signal interface to the PLC or DCS AI card, control system and HMI.</desc><rect class="part bg" x="12" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="60.0" y="74" text-anchor="middle">Process</text><text class="lbl s" x="60.0" y="90" text-anchor="middle">pipeline</text><path class="w2" d="M108 77H114"/><path class="fill-ink" d="M122 77l-9 -5v10z"/><rect class="part bg" x="122" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="170.0" y="74" text-anchor="middle">Pressure</text><text class="lbl s" x="170.0" y="90" text-anchor="middle">sensor</text><path class="w2" d="M218 77H224"/><path class="fill-ink" d="M232 77l-9 -5v10z"/><rect class="win" x="232" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="280.0" y="74" text-anchor="middle">PT-101</text><text class="lbl s" x="280.0" y="90" text-anchor="middle">transmitter</text><path class="w2" d="M328 77H334"/><path class="fill-ink" d="M342 77l-9 -5v10z"/><rect class="part bg" x="342" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="390.0" y="74" text-anchor="middle">Field</text><text class="lbl s" x="390.0" y="90" text-anchor="middle">junction box</text><path class="w2" d="M438 77H444"/><path class="fill-ink" d="M452 77l-9 -5v10z"/><rect class="part bg" x="452" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="500.0" y="74" text-anchor="middle">Field</text><text class="lbl s" x="500.0" y="90" text-anchor="middle">cable</text><path class="w2" d="M510 104V128H60V146"/><path class="fill-ink" d="M60 150l-5 -9h10z"/><rect class="part bg" x="12" y="150" width="96" height="54" rx="4"/><text class="lbl s" x="60.0" y="174" text-anchor="middle">Marshalling</text><text class="lbl s" x="60.0" y="190" text-anchor="middle">terminals</text><path class="w2" d="M108 177H114"/><path class="fill-ink" d="M122 177l-9 -5v10z"/><rect class="part bg" x="122" y="150" width="96" height="54" rx="4"/><text class="lbl s" x="170.0" y="174" text-anchor="middle">Signal</text><text class="lbl s" x="170.0" y="190" text-anchor="middle">interface*</text><path class="w2" d="M218 177H224"/><path class="fill-ink" d="M232 177l-9 -5v10z"/><rect class="win" x="232" y="150" width="96" height="54" rx="4"/><text class="lbl s" x="280.0" y="174" text-anchor="middle">PLC / DCS</text><text class="lbl s" x="280.0" y="190" text-anchor="middle">AI card</text><path class="w2" d="M328 177H334"/><path class="fill-ink" d="M342 177l-9 -5v10z"/><rect class="part bg" x="342" y="150" width="96" height="54" rx="4"/><text class="lbl s" x="390.0" y="174" text-anchor="middle">Control</text><text class="lbl s" x="390.0" y="190" text-anchor="middle">system</text><path class="w2" d="M438 177H444"/><path class="fill-ink" d="M452 177l-9 -5v10z"/><rect class="part bg" x="452" y="150" width="96" height="54" rx="4"/><text class="lbl s" x="500.0" y="174" text-anchor="middle">HMI</text><text class="lbl s" x="500.0" y="190" text-anchor="middle">display</text><text class="lbl s" x="280" y="226" text-anchor="middle">* only if required by the design</text></svg><figcaption>Pressure measurement loop: signal path from the process to the operator display. Original Elecmetric diagram.</figcaption></figure></div>
+<p>In this example, PT-101 is the field pressure transmitter. The loop diagram should identify the physical connections and the associated cable and terminal information.</p>
+<p>The complete measurement loop must be verified, not merely the transmitter's local reading.</p>
+<h3 id="open-loop-and-closed-loop-arrangements">3.2 Open-loop and closed-loop arrangements</h3>
+<p>An instrumentation measurement loop may simply transmit a measured value to a monitoring system.</p>
+<p>A closed-loop control arrangement uses the measured process value as feedback to a controller.</p>
+<p>For example:</p>
+<div class="tw"><figure class="fig"><svg viewBox="0 0 560 262" role="img" aria-labelledby="bt bd" xmlns="http://www.w3.org/2000/svg"><title id="bt">Closed control loop</title><desc id="bd">The measured process value goes to the controller, which drives a positioner, actuator and control valve; the process response is measured again.</desc><rect class="part bg" x="12" y="40" width="96" height="54" rx="4"/><text class="lbl s" x="60.0" y="64" text-anchor="middle">Process</text><text class="lbl s" x="60.0" y="80" text-anchor="middle">condition</text><path class="w2" d="M108 67H114"/><path class="fill-ink" d="M122 67l-9 -5v10z"/><rect class="part bg" x="122" y="40" width="96" height="54" rx="4"/><text class="lbl s" x="170.0" y="64" text-anchor="middle">Pressure</text><text class="lbl s" x="170.0" y="80" text-anchor="middle">transmitter</text><path class="w2" d="M218 67H224"/><path class="fill-ink" d="M232 67l-9 -5v10z"/><rect class="win" x="232" y="40" width="96" height="54" rx="4"/><text class="lbl s" x="280.0" y="64" text-anchor="middle">PLC / DCS</text><text class="lbl s" x="280.0" y="80" text-anchor="middle">controller</text><path class="w2" d="M328 67H334"/><path class="fill-ink" d="M342 67l-9 -5v10z"/><rect class="part bg" x="342" y="40" width="96" height="54" rx="4"/><text class="lbl s" x="390.0" y="64" text-anchor="middle">Output</text><text class="lbl s" x="390.0" y="80" text-anchor="middle">signal</text><path class="w2" d="M440 94V122H60V140"/><path class="fill-ink" d="M60 144l-5 -9h10z"/><rect class="part bg" x="12" y="144" width="96" height="54" rx="4"/><text class="lbl s" x="60.0" y="168" text-anchor="middle">Positioner</text><path class="w2" d="M108 171H114"/><path class="fill-ink" d="M122 171l-9 -5v10z"/><rect class="part bg" x="122" y="144" width="96" height="54" rx="4"/><text class="lbl s" x="170.0" y="168" text-anchor="middle">Actuator</text><path class="w2" d="M218 171H224"/><path class="fill-ink" d="M232 171l-9 -5v10z"/><rect class="win" x="232" y="144" width="96" height="54" rx="4"/><text class="lbl s" x="280.0" y="168" text-anchor="middle">Control</text><text class="lbl s" x="280.0" y="184" text-anchor="middle">valve</text><path class="w2" d="M328 171H334"/><path class="fill-ink" d="M342 171l-9 -5v10z"/><rect class="part bg" x="342" y="144" width="96" height="54" rx="4"/><text class="lbl s" x="390.0" y="168" text-anchor="middle">Process</text><text class="lbl s" x="390.0" y="184" text-anchor="middle">response</text><path class="cv3" d="M390 198V228H6V67H12"/><path class="fill-ink" d="M12 67l-9 -5v10z"/><text class="lbl s" x="280" y="246" text-anchor="middle">Closed loop: the process response is measured again</text></svg><figcaption>Closed-loop arrangement: measure, compare, act, and measure again. Original Elecmetric diagram.</figcaption></figure></div>
+<p>The controller adjusts the valve based on the difference between the process variable and its setpoint.</p>
+<p>A complete control-loop check must therefore address both the measurement input path and the control output path.</p>
+</section>
+<section class="tl-panel panel" id="s4"><h2 id="4-what-is-an-instrument-loop-diagram">4. What is an instrument loop diagram?</h2><p>An instrument loop diagram is an engineering drawing that shows the physical interconnection and associated installation information for the components of an instrumentation loop.</p>
+<p>It provides a practical connection between field instruments and the control system.</p>
+<p>A loop diagram is commonly used by:</p>
+<ul>
+<li><p>Instrumentation designers.</p></li>
+<li><p>Electrical and instrumentation construction teams.</p></li>
+<li><p>Commissioning engineers.</p></li>
+<li><p>Instrument technicians.</p></li>
+<li><p>Control-system engineers.</p></li>
+<li><p>Maintenance personnel.</p></li>
+<li><p>Plant operations and troubleshooting teams.</p></li>
+</ul>
+<h3 id="main-information-shown-on-a-loop-diagram">4.1 Main information shown on a loop diagram</h3>
+<p>A typical loop diagram may include:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Drawing information</strong></th>
+<th><strong>Purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrument tag number</td>
+<td>Identifies the instrument or control function</td>
+</tr>
+<tr>
+<td>Field instrument symbol</td>
+<td>Identifies the installed field device</td>
+</tr>
+<tr>
+<td>Instrument description</td>
+<td>Explains the measurement or control duty</td>
+</tr>
+<tr>
+<td>Cable number</td>
+<td>Identifies the cable used for signal transmission</td>
+</tr>
+<tr>
+<td>Cable core number</td>
+<td>Identifies the individual cable conductors</td>
+</tr>
+<tr>
+<td>Junction box number</td>
+<td>Identifies the field termination enclosure</td>
+</tr>
+<tr>
+<td>Terminal number</td>
+<td>Identifies the connection points</td>
+</tr>
+<tr>
+<td>Marshalling cabinet</td>
+<td>Shows the intermediate control-system termination</td>
+</tr>
+<tr>
+<td>Barrier or isolator</td>
+<td>Identifies signal interface equipment</td>
+</tr>
+<tr>
+<td>PLC/DCS cabinet</td>
+<td>Identifies the destination control-system cabinet</td>
+</tr>
+<tr>
+<td>I/O type</td>
+<td>Identifies analogue input, analogue output, digital input or digital output</td>
+</tr>
+<tr>
+<td>I/O channel</td>
+<td>Identifies the assigned controller channel</td>
+</tr>
+<tr>
+<td>Power supply</td>
+<td>Identifies instrument or loop supply requirements</td>
+</tr>
+<tr>
+<td>Signal type</td>
+<td>Identifies electrical, pneumatic or digital communication</td>
+</tr>
+<tr>
+<td>Shield and grounding</td>
+<td>Shows the required cable-screen arrangement</td>
+</tr>
+<tr>
+<td>Signal direction</td>
+<td>Indicates the signal transmission path</td>
+</tr>
+<tr>
+<td>Notes and references</td>
+<td>Provides installation and drawing cross-references</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact information depends on the project drawing standard and loop-diagram format.</p>
+<h3 id="why-loop-diagrams-are-important">4.2 Why loop diagrams are important</h3>
+<p>Loop diagrams help engineering and construction teams:</p>
+<ul>
+<li><p>Install field instruments correctly.</p></li>
+<li><p>Identify the correct field cables.</p></li>
+<li><p>Verify terminal connections.</p></li>
+<li><p>Trace signals through junction boxes.</p></li>
+<li><p>Locate the correct PLC/DCS I/O channel.</p></li>
+<li><p>Confirm power and signal arrangements.</p></li>
+<li><p>Perform pre-commissioning checks.</p></li>
+<li><p>Troubleshoot instrumentation faults.</p></li>
+<li><p>Maintain equipment throughout its operating life.</p></li>
+</ul>
+<p>Without reliable loop documentation, even a relatively simple instrument fault can require time-consuming field tracing.</p>
+</section>
+<section class="tl-panel panel" id="s5"><h2 id="5-difference-between-p-id-loop-diagram-and-wiring-diagram">5. Difference between P&amp;ID, loop diagram and wiring diagram</h2><p>Several instrumentation drawings describe different aspects of the same system.</p>
+<p>They should not be treated as interchangeable.</p>
+<h3 id="piping-and-instrumentation-diagram-pid">5.1 Piping and Instrumentation Diagram (P&amp;ID)</h3>
+<p>A P&amp;ID shows the process equipment, pipelines, valves, instruments and control functions associated with a process system.</p>
+<p>It focuses on process relationships and control philosophy.</p>
+<p>For example, a P&amp;ID may show:</p>
+<ul>
+<li><p>A pressure transmitter connected to a pump discharge line.</p></li>
+<li><p>A pressure controller.</p></li>
+<li><p>A control valve.</p></li>
+<li><p>An alarm or shutdown function.</p></li>
+<li><p>The relationship between the measurement and control devices.</p></li>
+</ul>
+<p>It does not normally provide every field cable core and termination detail.</p>
+<h3 id="instrument-loop-diagram">5.2 Instrument loop diagram</h3>
+<p>A loop diagram focuses on the physical connection of the instrument loop.</p>
+<p>It shows how a field device connects through cables, terminals, barriers and control-system I/O.</p>
+<p>It is particularly useful during installation, testing and maintenance.</p>
+<h3 id="instrument-wiring-diagram">5.3 Instrument wiring diagram</h3>
+<p>A wiring diagram shows the electrical connections between devices, terminals and equipment.</p>
+<p>Depending on the project, wiring information may be included in individual loop diagrams or in separate wiring drawings.</p>
+<h3 id="instrument-interconnection-diagram">5.4 Instrument interconnection diagram</h3>
+<p>An interconnection diagram identifies connections between equipment, junction boxes, cabinets and other system components.</p>
+<p>It commonly focuses on cable routing and equipment-to-equipment connections rather than the detailed operation of a single process loop.</p>
+<h3 id="typical-instrumentation-document-comparison">5.5 Typical instrumentation document comparison</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Document</strong></th>
+<th><strong>Main purpose</strong></th>
+<th><strong>Typical user</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PFD</td>
+<td>Shows main process flow and equipment relationships</td>
+<td>Process engineer</td>
+</tr>
+<tr>
+<td>P&amp;ID</td>
+<td>Shows process piping, instruments and control functions</td>
+<td>Process and instrumentation engineer</td>
+</tr>
+<tr>
+<td>Instrument index</td>
+<td>Lists instrument tags and associated information</td>
+<td>Instrumentation engineer</td>
+</tr>
+<tr>
+<td>Loop diagram</td>
+<td>Shows physical loop connections</td>
+<td>Instrumentation and commissioning teams</td>
+</tr>
+<tr>
+<td>Wiring diagram</td>
+<td>Shows electrical connections and terminal wiring</td>
+<td>Electrical and instrumentation technicians</td>
+</tr>
+<tr>
+<td>Cable schedule</td>
+<td>Lists cables, routes, core details and endpoints</td>
+<td>Electrical and instrumentation construction</td>
+</tr>
+<tr>
+<td>Junction box schedule</td>
+<td>Lists junction boxes and termination details</td>
+<td>Instrumentation construction</td>
+</tr>
+<tr>
+<td>I/O list</td>
+<td>Lists control-system input and output assignments</td>
+<td>Control-system engineer</td>
+</tr>
+<tr>
+<td>Cause-and-effect diagram</td>
+<td>Shows defined initiating conditions and resulting actions</td>
+<td>Process safety and control engineers</td>
+</tr>
+<tr>
+<td>Hook-up drawing</td>
+<td>Shows instrument mounting and installation details</td>
+<td>Instrumentation construction</td>
+</tr>
+</tbody>
+</table></div>
+<p>A complete project uses these documents together, with cross-references and revision control.</p>
+</section>
+<section class="tl-panel panel" id="s6"><h2 id="6-instrument-tagging-and-identification">6. Instrument tagging and identification</h2><p>Instrument tags provide unique identification for instruments and their related functions.</p>
+<p>Consistent tagging helps engineers identify equipment across:</p>
+<ul>
+<li><p>P&amp;IDs.</p></li>
+<li><p>Instrument indexes.</p></li>
+<li><p>Loop diagrams.</p></li>
+<li><p>Instrument data sheets.</p></li>
+<li><p>Cable schedules.</p></li>
+<li><p>PLC/DCS databases.</p></li>
+<li><p>Alarm lists.</p></li>
+<li><p>Cause-and-effect documents.</p></li>
+<li><p>Maintenance management systems.</p></li>
+</ul>
+<p>A consistent identification method reduces ambiguity during design, installation and operation.</p>
+<h3 id="common-instrument-tag-structure">6.1 Common instrument tag structure</h3>
+<p>Many process-industry projects use a letter-based identification convention in which the initial letter indicates the measured variable and subsequent letters indicate the instrument function or associated characteristic.</p>
+<p>A loop number or identification number is then assigned to distinguish the instrument.</p>
+<p>For example:</p>
+<p><strong>PT-101</strong></p>
+<p>This commonly identifies a pressure transmitter associated with loop number 101.</p>
+<p>Similarly:</p>
+<p><strong>FT-201</strong></p>
+<p>Commonly identifies a flow transmitter associated with loop number 201.</p>
+<p>The exact lettering, modifier usage, symbol presentation and tag rules must follow the project's approved identification standard and drawing legend.</p>
+<h3 id="common-instrument-tag-examples">6.2 Common instrument tag examples</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Instrument tag</strong></th>
+<th><strong>Common description</strong></th>
+<th><strong>Function</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PT-101</td>
+<td>Pressure transmitter</td>
+<td>Measures pressure</td>
+</tr>
+<tr>
+<td>PI-101</td>
+<td>Pressure indicator</td>
+<td>Displays pressure</td>
+</tr>
+<tr>
+<td>PIT-101</td>
+<td>Pressure indicating transmitter</td>
+<td>Measures and indicates pressure</td>
+</tr>
+<tr>
+<td>PIC-101</td>
+<td>Pressure indicating controller</td>
+<td>Indicates and controls pressure</td>
+</tr>
+<tr>
+<td>PSL-101</td>
+<td>Pressure switch, low</td>
+<td>Detects low pressure</td>
+</tr>
+<tr>
+<td>PSHH-101</td>
+<td>Pressure switch, high-high</td>
+<td>Detects a high-high pressure condition</td>
+</tr>
+<tr>
+<td>FT-201</td>
+<td>Flow transmitter</td>
+<td>Measures flow</td>
+</tr>
+<tr>
+<td>FI-201</td>
+<td>Flow indicator</td>
+<td>Displays flow</td>
+</tr>
+<tr>
+<td>FIC-201</td>
+<td>Flow indicating controller</td>
+<td>Indicates and controls flow</td>
+</tr>
+<tr>
+<td>LT-301</td>
+<td>Level transmitter</td>
+<td>Measures level</td>
+</tr>
+<tr>
+<td>LI-301</td>
+<td>Level indicator</td>
+<td>Displays level</td>
+</tr>
+<tr>
+<td>LIC-301</td>
+<td>Level indicating controller</td>
+<td>Indicates and controls level</td>
+</tr>
+<tr>
+<td>LSHH-301</td>
+<td>Level switch, high-high</td>
+<td>Detects high-high level</td>
+</tr>
+<tr>
+<td>TT-401</td>
+<td>Temperature transmitter</td>
+<td>Measures temperature</td>
+</tr>
+<tr>
+<td>TI-401</td>
+<td>Temperature indicator</td>
+<td>Displays temperature</td>
+</tr>
+<tr>
+<td>TIC-401</td>
+<td>Temperature indicating controller</td>
+<td>Indicates and controls temperature</td>
+</tr>
+<tr>
+<td>FV-201</td>
+<td>Flow control valve</td>
+<td>Regulates flow</td>
+</tr>
+<tr>
+<td>LV-301</td>
+<td>Level control valve</td>
+<td>Regulates level</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are common illustrative tag forms, not a substitute for the complete identification rules in the governing standard.</p>
+<h3 id="meaning-of-instrument-letters">6.3 Meaning of instrument letters</h3>
+<p>The identification system commonly uses letters associated with measured variables and instrument functions.</p>
+<p>Examples include:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Letter</strong></th>
+<th><strong>Common association</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>Pressure</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Flow</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Temperature</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Level</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Indication</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Transmission</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Control</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Switch</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Alarm</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Recording</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Valve or final control function, depending on the convention</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some letters have different meanings depending on their position and role in the tag.</p>
+<p>Therefore, engineers must consult the applicable identification table and project legend rather than interpret every letter independently.</p>
+<h3 id="loop-number-and-instrument-number">6.4 Loop number and instrument number</h3>
+<p>The number in a tag identifies the associated loop or instrument according to the project's numbering convention.</p>
+<p>For example:</p>
+<ul>
+<li><p>PT-101 may be the pressure transmitter in loop 101.</p></li>
+<li><p>PI-101 may be a pressure indicator associated with the same loop.</p></li>
+<li><p>PIC-101 may represent the pressure-indicating control function.</p></li>
+</ul>
+<p>The number helps associate related instruments, but the actual loop structure must be confirmed from the P&amp;ID and loop diagram.</p>
+<h3 id="instrument-suffixes">6.5 Instrument suffixes</h3>
+<p>Suffixes may be used to distinguish instruments or devices that share a common loop number or process function.</p>
+<p>Examples may include:</p>
+<ul>
+<li><p>PT-101A and PT-101B for two transmitters.</p></li>
+<li><p>XV-201A and XV-201B for separate valves.</p></li>
+<li><p>LS-301A and LS-301B for separate switches.</p></li>
+</ul>
+<p>The exact use of suffixes must be defined by the project's tagging procedure.</p>
+<h3 id="tagging-consistency-across-documents">6.6 Tagging consistency across documents</h3>
+<p>Consider a pressure control loop identified as PIC-101.</p>
+<p>The P&amp;ID, instrument index, loop drawing and PLC database should use consistent identifiers for the related devices and functions.</p>
+<p>A mismatch can lead to:</p>
+<ul>
+<li><p>Incorrect cable termination.</p></li>
+<li><p>Incorrect I/O assignment.</p></li>
+<li><p>Wrong alarm configuration.</p></li>
+<li><p>Commissioning delays.</p></li>
+<li><p>Maintenance confusion.</p></li>
+<li><p>Incorrect replacement of equipment.</p></li>
+</ul>
+<p>Tag consistency should therefore be checked during document reviews and before loop checking begins.</p>
+</section>
+<section class="tl-panel panel" id="s7"><h2 id="7-understanding-instrument-loop-diagram-symbols">7. Understanding instrument loop diagram symbols</h2><p>Loop diagrams use symbols and line conventions to show devices, connections and signal paths.</p>
+<p>The drawing legend is important because symbols and line styles may vary according to the project standard.</p>
+<h3 id="instrument-symbol">7.1 Instrument symbol</h3>
+<p>An instrument symbol identifies the instrument or function.</p>
+<p>The drawing may distinguish between:</p>
+<ul>
+<li><p>Field-mounted instruments.</p></li>
+<li><p>Panel-mounted instruments.</p></li>
+<li><p>Control-room functions.</p></li>
+<li><p>PLC/DCS software functions.</p></li>
+<li><p>Auxiliary or shared displays.</p></li>
+</ul>
+<p>The symbol and location convention should be interpreted using the drawing legend.</p>
+<h3 id="signal-line">7.2 Signal line</h3>
+<p>A signal line represents the transmission path between devices.</p>
+<p>Depending on the diagram convention, different line styles may indicate:</p>
+<ul>
+<li><p>Electrical signals.</p></li>
+<li><p>Pneumatic signals.</p></li>
+<li><p>Hydraulic signals.</p></li>
+<li><p>Digital communication.</p></li>
+<li><p>Capillary connections.</p></li>
+<li><p>Process impulse lines.</p></li>
+</ul>
+<p>Do not assume that every dashed line represents the same signal type across all projects.</p>
+<h3 id="junction-box-symbol">7.3 Junction box symbol</h3>
+<p>A junction box is an enclosure in which field cable connections are terminated and interconnected.</p>
+<p>It provides a convenient intermediate connection point between field instruments and control-room cables.</p>
+<p>Junction boxes should be identified by a unique project reference.</p>
+<h3 id="terminal-block">7.4 Terminal block</h3>
+<p>A terminal block provides electrical termination points for conductors.</p>
+<p>Loop drawings should identify relevant terminal numbers, especially where the field instrument, junction box and cabinet are connected through multiple terminal groups.</p>
+<h3 id="control-system-io-symbol">7.5 Control-system I/O symbol</h3>
+<p>The control-system end of the loop identifies the relevant input or output function.</p>
+<p>Typical types are:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>I/O type</strong></th>
+<th><strong>Full name</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI</td>
+<td>Analogue input</td>
+<td>Pressure transmitter</td>
+</tr>
+<tr>
+<td>AO</td>
+<td>Analogue output</td>
+<td>Control valve position command</td>
+</tr>
+<tr>
+<td>DI</td>
+<td>Digital input</td>
+<td>Limit switch status</td>
+</tr>
+<tr>
+<td>DO</td>
+<td>Digital output</td>
+<td>Solenoid valve command</td>
+</tr>
+</tbody>
+</table></div>
+<p>A project may also use specialised I/O types or digital communication interfaces.</p>
+</section>
+<section class="tl-panel panel" id="s8"><h2 id="8-tracing-a-typical-4-20-ma-instrument-loop">8. Tracing a typical 4–20 mA instrument loop</h2><p>A 4–20 mA analogue loop is widely used in industrial instrumentation.</p>
+<p>A typical two-wire transmitter uses the same pair of conductors for power and signal transmission.</p>
+<h3 id="basic-two-wire-transmitter-loop">8.1 Basic two-wire transmitter loop</h3>
+<div class="tw"><figure class="fig"><svg viewBox="0 0 560 300" role="img" aria-labelledby="tt td" xmlns="http://www.w3.org/2000/svg"><title id="tt">Basic two-wire transmitter loop</title><desc id="td">A 24 volt supply drives current through loop protection, the PT-101 transmitter and the analogue input circuit and back to the 0 volt return.</desc><path class="w2" d="M115 100V60H240M320 60H440V120M440 180V230H115V164"/><rect class="win" x="60" y="100" width="110" height="64" rx="4"/><text class="lbl s" x="115" y="128" text-anchor="middle">24 VDC</text><text class="lbl s" x="115" y="146" text-anchor="middle">supply</text><rect class="part bg" x="240" y="44" width="80" height="32" rx="4"/><text class="lbl s" x="280" y="64" text-anchor="middle">Protection</text><rect class="part bg" x="404" y="120" width="70" height="60" rx="4"/><text class="lbl s" x="439" y="144" text-anchor="middle">PT-101</text><text class="lbl s" x="439" y="162" text-anchor="middle">(+) to (−)</text><rect class="part bg" x="240" y="214" width="80" height="32" rx="4"/><text class="lbl s" x="280" y="234" text-anchor="middle">AI input</text><text class="lbl s" x="280" y="270" text-anchor="middle">Current flows: supply, protection, transmitter, input circuit, return to 0 V</text><text class="lbl s" x="280" y="288" text-anchor="middle">The same two wires carry power and the 4–20 mA signal</text><text class="lbl s" x="115" y="196" text-anchor="middle">0 V return</text></svg><figcaption>Two-wire loop: the same pair of wires carries the power and the 4–20 mA signal. Original Elecmetric diagram.</figcaption></figure></div>
+<p>The actual circuit arrangement depends on whether the loop is powered from the analogue input card, an external power supply or another approved interface.</p>
+<p>The loop diagram must show the actual design, including polarity, power source and signal return.</p>
+<h3 id="four-wire-transmitter-arrangement">8.2 Four-wire transmitter arrangement</h3>
+<p>A four-wire transmitter normally has separate power supply connections and signal output connections.</p>
+<p>For example, a transmitter may receive its operating power from a dedicated 24 VDC supply while providing a separate 4–20 mA output to the control system.</p>
+<p>The loop diagram should clearly show the power supply conductors and output signal conductors.</p>
+<h3 id="field-junction-box">8.3 Field junction box</h3>
+<p>A field junction box provides the connection point between individual field instrument cables and multicore field cables.</p>
+<p>For example:</p>
+<ul>
+<li><p>PT-101 may connect to junction box JB-01.</p></li>
+<li><p>The instrument cable may terminate on terminals 11 and 12.</p></li>
+<li><p>A multicore cable may carry the signal from JB-01 to the control-room cabinet.</p></li>
+</ul>
+<p>The terminal numbers used in this example are illustrative.</p>
+<h3 id="marshalling-cabinet">8.4 Marshalling cabinet</h3>
+<p>A marshalling cabinet provides an organised termination point for field cables and control-system wiring.</p>
+<p>The signals may pass through:</p>
+<ul>
+<li><p>Marshalling terminals.</p></li>
+<li><p>Fused terminals.</p></li>
+<li><p>Signal isolators.</p></li>
+<li><p>Intrinsic safety barriers.</p></li>
+<li><p>Surge protection devices.</p></li>
+<li><p>Interposing relays, where required.</p></li>
+</ul>
+<p>The exact arrangement depends on the control-system architecture and project design.</p>
+<h3 id="cable-shield-and-grounding">8.5 Cable shield and grounding</h3>
+<p>Instrument cable shielding helps reduce interference from electromagnetic noise.</p>
+<p>Correct installation of cable screens and grounding is important.</p>
+<p>Engineering checks should include:</p>
+<ul>
+<li><p>Cable-screen continuity.</p></li>
+<li><p>Correct termination method.</p></li>
+<li><p>Approved grounding point.</p></li>
+<li><p>Separation from power cables where required.</p></li>
+<li><p>Correct instrument and panel grounding.</p></li>
+<li><p>Intrinsic safety requirements.</p></li>
+<li><p>Manufacturer recommendations.</p></li>
+</ul>
+<p>Some designs use single-end screen grounding for particular analogue signal circuits, but this should not be treated as an automatic rule for every installation. The approved project grounding philosophy must be followed.</p>
+</section>
+<section class="tl-panel panel" id="s9"><h2 id="9-plc-and-dcs-i-o-assignment">9. PLC and DCS I/O assignment</h2><p>A loop diagram should identify the correct control-system input or output.</p>
+<h3 id="analogue-input">9.1 Analogue input</h3>
+<p>An analogue input receives a continuously varying signal.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>Pressure transmitter output.</p></li>
+<li><p>Flow transmitter output.</p></li>
+<li><p>Temperature transmitter output.</p></li>
+<li><p>Level transmitter output.</p></li>
+</ul>
+<p>A typical 4–20 mA input represents an engineering range configured in the control system.</p>
+<h3 id="analogue-output">9.2 Analogue output</h3>
+<p>An analogue output sends a control signal from the PLC or DCS to a field device.</p>
+<p>For example, a controller may send 4–20 mA to a valve positioner.</p>
+<p>The output value is converted into a commanded actuator or valve position according to the configured device relationship.</p>
+<h3 id="digital-input">9.3 Digital input</h3>
+<p>A digital input detects a discrete state.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>Open limit switch.</p></li>
+<li><p>Closed limit switch.</p></li>
+<li><p>Pressure switch.</p></li>
+<li><p>High-level switch.</p></li>
+<li><p>Motor running feedback.</p></li>
+</ul>
+<h3 id="digital-output">9.4 Digital output</h3>
+<p>A digital output sends a discrete command.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>Solenoid valve energisation.</p></li>
+<li><p>Motor start command.</p></li>
+<li><p>Relay operation.</p></li>
+<li><p>Actuator open/close command.</p></li>
+</ul>
+<h3 id="io-channel-identification">9.5 I/O channel identification</h3>
+<p>A complete loop record should identify the relevant:</p>
+<ul>
+<li><p>PLC/DCS cabinet.</p></li>
+<li><p>Rack or node.</p></li>
+<li><p>I/O card.</p></li>
+<li><p>Channel number.</p></li>
+<li><p>Terminal number.</p></li>
+<li><p>Signal type.</p></li>
+<li><p>Configured engineering range.</p></li>
+<li><p>Channel status or diagnostic details where applicable.</p></li>
+</ul>
+<p>For example:</p>
+<div class="tw"><figure class="fig"><svg viewBox="0 0 560 200" role="img" aria-labelledby="it id" xmlns="http://www.w3.org/2000/svg"><title id="it">I/O channel identification</title><desc id="id">Tag PT-101 is wired to controller PLC-01, rack R01, card AI-02, channel CH-05 on a 4 to 20 milliamp input ranged 0 to 16 bar.</desc><rect class="part bg" x="14" y="60" width="124" height="64" rx="4"/><text class="lbl s" x="76" y="86" text-anchor="middle">Controller</text><text class="lbl" x="76" y="110" text-anchor="middle">PLC-01</text><path class="w2" d="M138 92H144"/><path class="fill-ink" d="M152 92l-9 -5v10z"/><rect class="part bg" x="152" y="60" width="124" height="64" rx="4"/><text class="lbl s" x="214" y="86" text-anchor="middle">Rack</text><text class="lbl" x="214" y="110" text-anchor="middle">R01</text><path class="w2" d="M276 92H282"/><path class="fill-ink" d="M290 92l-9 -5v10z"/><rect class="part bg" x="290" y="60" width="124" height="64" rx="4"/><text class="lbl s" x="352" y="86" text-anchor="middle">Card</text><text class="lbl" x="352" y="110" text-anchor="middle">AI-02</text><path class="w2" d="M414 92H420"/><path class="fill-ink" d="M428 92l-9 -5v10z"/><rect class="win" x="428" y="60" width="124" height="64" rx="4"/><text class="lbl s" x="490" y="86" text-anchor="middle">Channel</text><text class="lbl" x="490" y="110" text-anchor="middle">CH-05</text><text class="lbl" x="280" y="160" text-anchor="middle">Tag PT-101 · AI · 4–20 mA · range 0–16 bar</text><text class="lbl s" x="280" y="182" text-anchor="middle">The channel address ties the field tag to a specific input terminal</text></svg><figcaption>I/O channel path for the example instrument. Original Elecmetric diagram.</figcaption></figure></div>
+<p>The values above are illustrative. Actual equipment identifiers must be taken from the approved I/O list and control-system configuration.</p>
+</section>
+<section class="tl-panel panel" id="s10"><h2 id="10-4-20-ma-signal-scaling-calculations">10. 4–20 mA signal scaling calculations</h2><p>Correct signal scaling is essential for accurate process indication and control.</p>
+<p>For a linear transmitter:</p>
+<ul>
+<li><p>4 mA represents the lower range value.</p></li>
+<li><p>20 mA represents the upper range value.</p></li>
+</ul>
+<p>The transmitter span is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>p</mi><mi>a</mi><mi>n</mi><mo>=</mo><mi>U</mi><mi>R</mi><mi>V</mi><mo>−</mo><mi>L</mi><mi>R</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">Span=URV−LRV</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>URV = upper range value.</p></li>
+<li><p>LRV = lower range value.</p></li>
+</ul>
+<p>The relationship between current and process value is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>L</mi><mi>R</mi><mi>V</mi><mo>+</mo><mfrac><mrow><mi>I</mi><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mi>R</mi><mi>V</mi><mo>−</mo><mi>L</mi><mi>R</mi><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">PV=LRV+\frac{I−4}{16}(URV−LRV)</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>PV = process value.</p></li>
+<li><p>I = measured current in mA.</p></li>
+</ul>
+<h3 id="worked-example-convert-420-ma-to-pressure">10.1 Worked example: Convert 4–20 mA to pressure</h3>
+<p><strong>Problem</strong></p>
+<p>A pressure transmitter has a range of 0–16 bar.</p>
+<p>The PLC analogue input receives 13.6 mA.</p>
+<p>Calculate the pressure indicated by the transmitter.</p>
+<p><strong>Given:</strong></p>
+<ul>
+<li><p>LRV = 0 bar.</p></li>
+<li><p>URV = 16 bar.</p></li>
+<li><p>Measured current = 13.6 mA.</p></li>
+</ul>
+<p><strong>Step 1: Apply the scaling formula.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>L</mi><mi>R</mi><mi>V</mi><mo>+</mo><mfrac><mrow><mi>I</mi><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mi>R</mi><mi>V</mi><mo>−</mo><mi>L</mi><mi>R</mi><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">PV=LRV+\frac{I−4}{16}(URV−LRV)</annotation></semantics></math></p>
+<p><strong>Step 2: Substitute the values.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mn>0</mn><mo>+</mo><mfrac><mrow><mn>13.6</mn><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>−</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">PV=0+\frac{13.6−4}{16}(16−0)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mfrac><mn>9.6</mn><mn>16</mn></mfrac><mo>×</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">PV=\frac{9.6}{16}×16</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mn>9.6</mn><mi>b</mi><mi>a</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">PV=9.6 bar</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mn>9.6</mn><mi>b</mi><mi>a</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">PV=9.6 bar</annotation></semantics></math></p>
+<p><strong>Result:</strong> The transmitter signal corresponds to 9.6 bar.</p>
+<h3 id="signal-percentage-conversion">10.2 Signal percentage conversion</h3>
+<p>The percentage of the 4–20 mA span can be calculated as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>S</mi><mi>p</mi><mi>a</mi><mi>n</mi><mo>=</mo><mfrac><mrow><mi>I</mi><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%Span=\frac{I−4}{16}×100</annotation></semantics></math></p>
+<p>For 13.6 mA:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>S</mi><mi>p</mi><mi>a</mi><mi>n</mi><mo>=</mo><mfrac><mrow><mn>13.6</mn><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%Span=\frac{13.6−4}{16}×100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>S</mi><mi>p</mi><mi>a</mi><mi>n</mi><mo>=</mo><mn>60</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\%Span=60\%</annotation></semantics></math></p>
+<p>The pressure is therefore 60% of the configured 0–16 bar span.</p>
+<h3 id="common-signal-reference-table">10.3 Common signal reference table</h3>
+<p>For a transmitter range of 0–16 bar:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Current</strong></th>
+<th><strong>Percentage of span</strong></th>
+<th><strong>Process value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 mA</td>
+<td>0%</td>
+<td>0 bar</td>
+</tr>
+<tr>
+<td>8 mA</td>
+<td>25%</td>
+<td>4 bar</td>
+</tr>
+<tr>
+<td>12 mA</td>
+<td>50%</td>
+<td>8 bar</td>
+</tr>
+<tr>
+<td>16 mA</td>
+<td>75%</td>
+<td>12 bar</td>
+</tr>
+<tr>
+<td>20 mA</td>
+<td>100%</td>
+<td>16 bar</td>
+</tr>
+</tbody>
+</table></div>
+<p>These values can be used during a basic simulated loop check.</p>
+<p>However, a real transmitter must also be checked against its specified accuracy, range configuration, fault behaviour and calibration requirements.</p>
+<figure class="fig"><svg viewBox="0 0 560 200" role="img" aria-labelledby="st sd" xmlns="http://www.w3.org/2000/svg"><title id="st">4 to 20 mA scaling</title><desc id="sd">A 4 to 20 milliamp signal mapped to 0 to 16 bar, with 13.6 milliamps marked at 9.6 bar or 60 percent of span.</desc><path class="w2" d="M60 70H500"/><path class="w2" d="M60.0 62V78"/><text class="lbl s" x="60.0" y="54" text-anchor="middle">4 mA</text><text class="lbl s" x="60.0" y="98" text-anchor="middle">0 bar</text><path class="w2" d="M170.0 62V78"/><text class="lbl s" x="170.0" y="54" text-anchor="middle">8 mA</text><text class="lbl s" x="170.0" y="98" text-anchor="middle">4 bar</text><path class="w2" d="M280.0 62V78"/><text class="lbl s" x="280.0" y="54" text-anchor="middle">12 mA</text><text class="lbl s" x="280.0" y="98" text-anchor="middle">8 bar</text><path class="w2" d="M390.0 62V78"/><text class="lbl s" x="390.0" y="54" text-anchor="middle">16 mA</text><text class="lbl s" x="390.0" y="98" text-anchor="middle">12 bar</text><path class="w2" d="M500.0 62V78"/><text class="lbl s" x="500.0" y="54" text-anchor="middle">20 mA</text><text class="lbl s" x="500.0" y="98" text-anchor="middle">16 bar</text><circle class="fill-ink" cx="324" cy="70" r="7"/><path class="cv3" d="M324 77V120"/><text class="lbl" x="324.0" y="140" text-anchor="middle">13.6 mA = 60 % = 9.6 bar</text><text class="lbl s" x="280" y="180" text-anchor="middle">PV = LRV + (I − 4) / 16 × (URV − LRV), here 0 to 16 bar</text></svg><figcaption>Linear scaling of the 4–20 mA signal (Section 10 example: 13.6 mA is 9.6 bar). Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s11"><h2 id="11-loop-power-and-voltage-budget-calculation">11. Loop power and voltage budget calculation</h2><p>A two-wire transmitter needs sufficient voltage to operate correctly.</p>
+<p>The supply voltage must account for voltage drops across:</p>
+<ul>
+<li><p>Transmitter.</p></li>
+<li><p>Field cable.</p></li>
+<li><p>Input resistance.</p></li>
+<li><p>Barrier or isolator.</p></li>
+<li><p>Additional series components.</p></li>
+</ul>
+<p>The voltage available at the transmitter must remain above the manufacturer's minimum operating voltage under the worst-case loop conditions.</p>
+<h3 id="basic-voltage-drop-equation">11.1 Basic voltage drop equation</h3>
+<p>For a resistive component:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">V=IR</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>V = voltage drop in volts.</p></li>
+<li><p>I = loop current in amperes.</p></li>
+<li><p>R = resistance in ohms.</p></li>
+</ul>
+<p>The total voltage drop across series resistances is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>d</mi><mi>r</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_{drop}=I(R_{1}+R_{2}+⋯+R_{n})</annotation></semantics></math></p>
+<p>A simplified voltage budget is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mi>s</mi></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>t</mi><mi>x</mi><mo>,</mo><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>d</mi><mi>r</mi><mi>o</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{margin}=V_{s}−V_{tx,min}−V_{drop}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><p>Vs = supply voltage.</p></li>
+<li><p>Vtx,min = minimum transmitter terminal voltage.</p></li>
+<li><p>Vdrop = voltage drop in external series components.</p></li>
+</ul>
+<h3 id="worked-example-verify-a-24-vdc-instrument-loop">11.2 Worked example: Verify a 24 VDC instrument loop</h3>
+<p><strong>Problem</strong></p>
+<p>A two-wire pressure transmitter is powered by a 24 VDC supply.</p>
+<p>The loop includes:</p>
+<ul>
+<li><p>Minimum transmitter operating voltage = 12 V.</p></li>
+<li><p>PLC input resistance = 250 Ω.</p></li>
+<li><p>Barrier resistance = 100 Ω.</p></li>
+<li><p>Total field cable loop resistance = 20 Ω.</p></li>
+</ul>
+<p>Assume a maximum loop current of 20 mA.</p>
+<p>Determine whether the simplified voltage budget is adequate.</p>
+<p><strong>Step 1: Calculate total series resistance.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>250</mn><mo>+</mo><mn>100</mn><mo>+</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">R_{total}=250+100+20</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>370</mn><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R_{total}=370 Ω</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate voltage drop.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>d</mi><mi>r</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">V_{drop}=IR</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>d</mi><mi>r</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>0.02</mn><mo>×</mo><mn>370</mn></mrow><annotation encoding="application/x-tex">V_{drop}=0.02×370</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>d</mi><mi>r</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>7.4</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">V_{drop}=7.4 V</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate the remaining voltage margin.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>24</mn><mo>−</mo><mn>12</mn><mo>−</mo><mn>7.4</mn></mrow><annotation encoding="application/x-tex">V_{margin}=24−12−7.4</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>4.6</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">V_{margin}=4.6 V</annotation></semantics></math></p>
+<p><strong>Result:</strong> The simplified calculation gives a positive voltage margin of 4.6 V.</p>
+<p>This indicates that the basic supply-voltage budget is potentially adequate under the stated assumptions.</p>
+<p>The final design check must also include the actual barrier or isolator voltage-drop characteristics, transmitter operating limits, supply tolerance, protective devices and any other series components. A positive calculated margin alone does not establish compatibility.</p>
+<figure class="fig"><svg viewBox="0 0 560 226" role="img" aria-labelledby="mt md" xmlns="http://www.w3.org/2000/svg"><title id="mt">Loop voltage budget</title><desc id="md">Of a 24 volt supply, 12 volts is the transmitter minimum, 7.4 volts drops across 370 ohms at 20 milliamps and 4.6 volts remains as margin.</desc><text class="lbl s" x="40" y="50" text-anchor="start">24 V supply</text><rect class="part bg" x="40" y="58" width="336" height="34" rx="4"/><text class="lbl s" x="40" y="118" text-anchor="start">Allocation of the 24 V</text><rect class="part bg" x="40" y="126" width="168" height="38" rx="4"/><text class="lbl s" x="124.0" y="150" text-anchor="middle">Tx min 12 V</text><rect class="part bg" x="208" y="126" width="103.60000000000001" height="38" rx="4"/><text class="lbl s" x="259.8" y="150" text-anchor="middle">Drop 7.4 V</text><rect class="win" x="311.6" y="126" width="64.39999999999999" height="38" rx="4"/><text class="lbl s" x="343.8" y="150" text-anchor="middle">4.6</text><text class="lbl s" x="343.59999999999997" y="184" text-anchor="middle">Margin 4.6 V</text><text class="lbl s" x="280" y="208" text-anchor="middle">Drop = 20 mA × (250 + 100 + 20 Ω) = 7.4 V, so margin = 24 − 12 − 7.4 = 4.6 V</text></svg><figcaption>Voltage budget for the Section 11 example. The margin is simplified and excludes supply tolerance. Original Elecmetric diagram.</figcaption></figure></section>
+<section class="tl-panel panel" id="s12"><h2 id="12-what-is-loop-checking">12. What is loop checking?</h2><p>Loop checking is the systematic verification of the installed electrical and instrumentation connections and the operation of the relevant signal path.</p>
+<p>The aim is to confirm that the actual field device communicates correctly with the intended control-system channel and that the displayed or commanded operation is consistent with the approved design.</p>
+<p>For an analogue input loop, the check may verify:</p>
+<ul>
+<li><p>Correct field instrument.</p></li>
+<li><p>Correct cable and terminals.</p></li>
+<li><p>Correct polarity.</p></li>
+<li><p>Correct signal path.</p></li>
+<li><p>Correct PLC/DCS input channel.</p></li>
+<li><p>Correct range and engineering units.</p></li>
+<li><p>Correct control-system indication.</p></li>
+<li><p>Correct alarm configuration, where included in the test scope.</p></li>
+</ul>
+<p>For an analogue output loop, it may verify:</p>
+<ul>
+<li><p>Correct output channel.</p></li>
+<li><p>Correct signal polarity.</p></li>
+<li><p>Correct output current.</p></li>
+<li><p>Correct positioner response.</p></li>
+<li><p>Correct valve travel.</p></li>
+<li><p>Correct feedback, where provided.</p></li>
+</ul>
+<p>IEC 62382:2024 addresses electrical and instrumentation loop checking between completion of loop construction, including installation and point-to-point checks, and the start of cold commissioning. Its scope also covers new plant construction and expansion or retrofit work. The project commissioning plan should define the precise boundaries of each activity.</p>
+<h3 id="difference-between-point-to-point-checking-and-loop-checking">12.1 Difference between point-to-point checking and loop checking</h3>
+<p><strong>Point-to-point checking</strong> verifies the physical continuity and connections between designated termination points.</p>
+<p><strong>Loop checking</strong> verifies the intended instrumentation signal path and relevant device operation from the field equipment through to the control system.</p>
+<p>A point-to-point check may confirm that a cable is correctly connected without proving that the transmitter is calibrated, the PLC range is correct or the control-system display shows the right process value.</p>
+<p>Both activities are important.</p>
+<h3 id="difference-between-calibration-and-loop-checking">12.2 Difference between calibration and loop checking</h3>
+<p>Calibration verifies an instrument's measurement performance against a suitable reference.</p>
+<p>Loop checking verifies the installed signal path and system response.</p>
+<p>For example:</p>
+<ul>
+<li><p>A pressure transmitter may pass its calibration test.</p></li>
+<li><p>However, its field cable may be terminated on the wrong PLC channel.</p></li>
+<li><p>The transmitter is calibrated correctly, but the installed loop is not correct.</p></li>
+</ul>
+<p>Conversely, a loop may pass a signal transmission check while the transmitter has an incorrect calibration.</p>
+<p>Calibration and loop checking should therefore be treated as separate but related verification activities.</p>
+</section>
+<section class="tl-panel panel" id="s13"><h2 id="13-pre-loop-check-requirements">13. Pre-loop-check requirements</h2><p>Loop checking should start only after the relevant installation and safety prerequisites have been confirmed.</p>
+<h3 id="documentation-required">13.1 Documentation required</h3>
+<p>Before testing, obtain the approved and current revisions of:</p>
+<ul>
+<li><p>P&amp;ID.</p></li>
+<li><p>Instrument loop diagram.</p></li>
+<li><p>Instrument index.</p></li>
+<li><p>Instrument data sheet.</p></li>
+<li><p>Cable schedule.</p></li>
+<li><p>Junction box schedule.</p></li>
+<li><p>Termination drawings.</p></li>
+<li><p>PLC/DCS I/O list.</p></li>
+<li><p>Control-system configuration.</p></li>
+<li><p>Cause-and-effect documents, where applicable.</p></li>
+<li><p>Control narrative or functional description.</p></li>
+<li><p>Calibration records.</p></li>
+<li><p>Project loop-check procedure.</p></li>
+<li><p>Approved test and inspection forms.</p></li>
+</ul>
+<h3 id="physical-installation-checks">13.2 Physical installation checks</h3>
+<p>Confirm the following as applicable:</p>
+<ul>
+<li><p>Instrument tag matches the drawing.</p></li>
+<li><p>Correct instrument is installed.</p></li>
+<li><p>Mounting arrangement is complete.</p></li>
+<li><p>Process connection is correct.</p></li>
+<li><p>Cable gland and enclosure installation are suitable.</p></li>
+<li><p>Cable identification is present.</p></li>
+<li><p>Terminations match the loop diagram.</p></li>
+<li><p>Cable screens and grounding follow the approved design.</p></li>
+<li><p>Junction box identification is correct.</p></li>
+<li><p>Instrument power supply is available.</p></li>
+<li><p>Pneumatic connections are complete for air-operated devices.</p></li>
+<li><p>Equipment is suitable for its specified hazardous-area environment.</p></li>
+</ul>
+<h3 id="safety-preparation">13.3 Safety preparation</h3>
+<p>Before beginning work:</p>
+<ul>
+<li><p>Obtain the required permit to work.</p></li>
+<li><p>Inform the control room and relevant operations personnel.</p></li>
+<li><p>Identify the process and equipment hazards.</p></li>
+<li><p>Isolate or depressurise process connections when required.</p></li>
+<li><p>Apply approved electrical isolation and <a href="safe-isolation-lockout-and-tagout-procedures.html">lockout</a> procedures.</p></li>
+<li><p>Confirm whether temporary bypasses or inhibits are necessary.</p></li>
+<li><p>Obtain authorisation for any bypass affecting alarms, trips or interlocks.</p></li>
+<li><p>Use test equipment suitable for the circuit and hazardous-area classification.</p></li>
+<li><p>Verify that the test method does not introduce an unsafe process condition.</p></li>
+</ul>
+<p>Never disconnect or inject a signal into a live circuit without understanding the circuit configuration and following the approved procedure.</p>
+</section>
+<section class="tl-panel panel" id="s14"><h2 id="14-step-by-step-loop-checking-procedure">14. Step-by-step loop-checking procedure</h2><p>A typical analogue transmitter loop-checking procedure can be organised into the following stages.</p>
+<p><strong>Step 1: Verify instrument identification</strong></p>
+<p>Check the installed tag number against the loop diagram and instrument index.</p>
+<p>For example:</p>
+<ul>
+<li><p>Drawing tag: PT-101.</p></li>
+<li><p>Field instrument: PT-101.</p></li>
+<li><p>PLC channel: AI-02, Channel 05.</p></li>
+</ul>
+<p>Confirm that the correct device is being tested.</p>
+<p><strong>Step 2: Inspect mechanical installation</strong></p>
+<p>Inspect the transmitter and associated installation.</p>
+<p>Check:</p>
+<ul>
+<li><p>Mounting.</p></li>
+<li><p>Process connection.</p></li>
+<li><p>Orientation.</p></li>
+<li><p>Impulse tubing, where applicable.</p></li>
+<li><p>Cable entry.</p></li>
+<li><p>Enclosure condition.</p></li>
+<li><p>Instrument accessibility.</p></li>
+<li><p>Identification plate.</p></li>
+</ul>
+<p><strong>Step 3: Inspect electrical connections</strong></p>
+<p>Verify the wiring against the approved loop drawing.</p>
+<p>Check:</p>
+<ul>
+<li><p>Terminal numbers.</p></li>
+<li><p>Core identification.</p></li>
+<li><p>Polarity.</p></li>
+<li><p>Cable continuity.</p></li>
+<li><p>Junction box terminations.</p></li>
+<li><p>Cabinet termination.</p></li>
+<li><p>Shield connections.</p></li>
+<li><p>Earth connections.</p></li>
+<li><p>Barriers or isolators, if fitted.</p></li>
+</ul>
+<p><strong>Step 4: Check instrument power supply</strong></p>
+<p>Verify the supply arrangement.</p>
+<p>For a two-wire transmitter, confirm that the loop supply and input circuit are configured correctly.</p>
+<p>For a four-wire instrument, confirm the separate power supply and signal-output connections.</p>
+<p>Check the available voltage under the required operating conditions.</p>
+<p><strong>Step 5: Verify transmitter configuration</strong></p>
+<p>Where applicable, check:</p>
+<ul>
+<li><p>Instrument tag.</p></li>
+<li><p>Measurement range.</p></li>
+<li><p>LRV.</p></li>
+<li><p>URV.</p></li>
+<li><p>Engineering units.</p></li>
+<li><p>Damping.</p></li>
+<li><p>Output configuration.</p></li>
+<li><p>Alarm or fault-current settings.</p></li>
+<li><p>Communication configuration.</p></li>
+<li><p>Direction or linearisation settings.</p></li>
+</ul>
+<p>The instrument configuration should match the approved data sheet and control-system engineering.</p>
+<p><strong>Step 6: Apply a suitable test signal</strong></p>
+<p>A simulated current may be injected using an approved loop calibrator or current source.</p>
+<p>The test method must ensure that the signal is injected at the correct location and that the field instrument is not unintentionally connected in a way that could interfere with the test.</p>
+<p>Use agreed test points such as:</p>
+<ul>
+<li><p>4 mA.</p></li>
+<li><p>8 mA.</p></li>
+<li><p>12 mA.</p></li>
+<li><p>16 mA.</p></li>
+<li><p>20 mA.</p></li>
+</ul>
+<p><strong>Step 7: Verify PLC/DCS indication</strong></p>
+<p>At each test point, check that the control system displays the corresponding engineering value.</p>
+<p>For a range of 0–16 bar, the expected values are:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Injected current</strong></th>
+<th><strong>Expected PLC/DCS value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 mA</td>
+<td>0 bar</td>
+</tr>
+<tr>
+<td>8 mA</td>
+<td>4 bar</td>
+</tr>
+<tr>
+<td>12 mA</td>
+<td>8 bar</td>
+</tr>
+<tr>
+<td>16 mA</td>
+<td>12 bar</td>
+</tr>
+<tr>
+<td>20 mA</td>
+<td>16 bar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compare the actual reading against the approved project acceptance tolerance.</p>
+<p><strong>Step 8: Verify alarms and status</strong></p>
+<p>Where included in the test scope, check:</p>
+<ul>
+<li><p>High alarm.</p></li>
+<li><p>High-high alarm.</p></li>
+<li><p>Low alarm.</p></li>
+<li><p>Low-low alarm.</p></li>
+<li><p>Bad-quality or fault status.</p></li>
+<li><p>Wire-break indication.</p></li>
+<li><p>Signal out-of-range detection.</p></li>
+</ul>
+<p>Alarm thresholds must be taken from the approved alarm schedule, control narrative or cause-and-effect document.</p>
+<p><strong>Step 9: Test the process function</strong></p>
+<p>Where the loop has a control function, confirm that the correct measured value is used by the intended controller and that the expected control-system response occurs.</p>
+<p>Functional logic testing, interlock testing and safety-system validation must be planned separately or included in an explicitly defined integrated test scope.</p>
+<p><strong>Step 10: Record the result</strong></p>
+<p>Document:</p>
+<ul>
+<li><p>Instrument tag.</p></li>
+<li><p>Loop number.</p></li>
+<li><p>Test instrument identification.</p></li>
+<li><p>Calibration status of test equipment.</p></li>
+<li><p>Test points.</p></li>
+<li><p>Expected values.</p></li>
+<li><p>Actual values.</p></li>
+<li><p>Error or deviation.</p></li>
+<li><p>Pass/fail result.</p></li>
+<li><p>Outstanding punch items.</p></li>
+<li><p>Date and signatures.</p></li>
+</ul>
+<p>Any deviation should be corrected, retested and documented.</p>
+</section>
+<section class="tl-panel panel" id="s15"><h2 id="15-loop-checking-for-different-instrument-types">15. Loop checking for different instrument types</h2><p>The specific checks depend on the device and signal type.</p>
+<h3 id="analogue-input-loop">15.1 Analogue input loop</h3>
+<p>Examples include pressure, temperature, flow and level transmitters.</p>
+<p>Typical checks:</p>
+<ul>
+<li><p>Confirm instrument tag.</p></li>
+<li><p>Verify supply and wiring.</p></li>
+<li><p>Check cable continuity and polarity.</p></li>
+<li><p>Inject or generate a suitable measurement signal.</p></li>
+<li><p>Verify PLC/DCS engineering value.</p></li>
+<li><p>Check scaling and alarms.</p></li>
+<li><p>Confirm signal quality and fault detection.</p></li>
+</ul>
+<h3 id="analogue-output-loop">15.2 Analogue output loop</h3>
+<p>An analogue output loop commonly operates a positioner or another control device.</p>
+<p>Typical checks:</p>
+<ul>
+<li><p>Confirm correct output channel.</p></li>
+<li><p>Verify output range and polarity.</p></li>
+<li><p>Command selected output values.</p></li>
+<li><p>Measure actual output current.</p></li>
+<li><p>Confirm positioner response.</p></li>
+<li><p>Verify valve travel or actuator response.</p></li>
+<li><p>Verify position feedback where fitted.</p></li>
+</ul>
+<p>For a standard 4–20 mA output configured for a 0–100% position command:</p>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Output current</strong></th>
+<th><strong>Commanded position</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 mA</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>8 mA</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>12 mA</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>16 mA</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>20 mA</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The actual valve movement direction depends on the actuator, positioner and control configuration.</p>
+<h3 id="digital-input-loop">15.3 Digital input loop</h3>
+<p>A digital input receives a discrete state from a field contact or switch.</p>
+<p>Typical checks:</p>
+<ul>
+<li><p>Correct switch identification.</p></li>
+<li><p>Contact type and normal state.</p></li>
+<li><p>Correct supply or wetting voltage where applicable.</p></li>
+<li><p>Wiring and polarity.</p></li>
+<li><p>Input-card status.</p></li>
+<li><p>PLC/DCS logic state.</p></li>
+<li><p>HMI indication.</p></li>
+<li><p>Alarm or interlock response within the approved test scope.</p></li>
+</ul>
+<h3 id="digital-output-loop">15.4 Digital output loop</h3>
+<p>A digital output sends a command to a discrete device.</p>
+<p>Examples include solenoid valves and relay-operated devices.</p>
+<p>Typical checks:</p>
+<ul>
+<li><p>Correct output channel.</p></li>
+<li><p>Supply voltage.</p></li>
+<li><p>Wiring and polarity.</p></li>
+<li><p>Output logic.</p></li>
+<li><p>Relay or solenoid operation.</p></li>
+<li><p>Feedback indication where provided.</p></li>
+<li><p>Expected field-device response.</p></li>
+</ul>
+<h3 id="control-valve-loop">15.5 Control valve loop</h3>
+<p>A control valve loop requires checks of the output signal and the mechanical response.</p>
+<p>Typical checks include:</p>
+<ul>
+<li><p>Correct valve tag.</p></li>
+<li><p>Correct positioner input.</p></li>
+<li><p>Air supply pressure.</p></li>
+<li><p>Actuator connection.</p></li>
+<li><p>Valve travel direction.</p></li>
+<li><p>Travel at agreed command points.</p></li>
+<li><p>Position feedback.</p></li>
+<li><p>Travel limits.</p></li>
+<li><p>Positioner diagnostics.</p></li>
+<li><p>Fail-action verification under the approved test conditions.</p></li>
+</ul>
+<p>Do not assume that checking the 4–20 mA command alone proves the valve operates correctly.</p>
+</section>
+<section class="tl-panel panel" id="s16"><h2 id="16-worked-example-loop-check-for-a-pressure-transmitter">16. Worked example: Loop check for a pressure transmitter</h2><div class="example"><p><strong>Problem</strong></p>
+<p>A pressure transmitter PT-101 measures 0–10 bar and sends a 4–20 mA signal to a PLC.</p>
+<p>During loop checking, the technician injects 12 mA into the receiving input circuit.</p>
+<p>Determine:</p>
+<ol type="1">
+<li><p>Expected pressure reading.</p></li>
+<li><p>Expected percentage of span.</p></li>
+<li><p>Whether a PLC reading of 5.1 bar is within an illustrative acceptance tolerance of ±0.1 bar.</p></li>
+</ol>
+<p><strong>Given:</strong></p>
+<ul>
+<li><p>LRV = 0 bar.</p></li>
+<li><p>URV = 10 bar.</p></li>
+<li><p>Test current = 12 mA.</p></li>
+<li><p>PLC displayed value = 5.1 bar.</p></li>
+<li><p>Illustrative acceptance tolerance = ±0.1 bar.</p></li>
+</ul>
+<p><strong>Step 1: Calculate the expected process value.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>L</mi><mi>R</mi><mi>V</mi><mo>+</mo><mfrac><mrow><mi>I</mi><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mi>R</mi><mi>V</mi><mo>−</mo><mi>L</mi><mi>R</mi><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">PV=LRV+\frac{I−4}{16}(URV−LRV)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mn>0</mn><mo>+</mo><mfrac><mrow><mn>12</mn><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mo>×</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">PV=0+\frac{12−4}{16}×10</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mn>0.5</mn><mo>×</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">PV=0.5×10</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mn>5.0</mn><mi>b</mi><mi>a</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">PV=5.0 bar</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate percentage of span.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>S</mi><mi>p</mi><mi>a</mi><mi>n</mi><mo>=</mo><mfrac><mrow><mn>12</mn><mo>−</mo><mn>4</mn></mrow><mn>16</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%Span=\frac{12−4}{16}×100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>S</mi><mi>p</mi><mi>a</mi><mi>n</mi><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\%Span=50\%</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate the displayed-value error.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi><mo>=</mo><mi>A</mi><mi>c</mi><mi>t</mi><mi>u</mi><mi>a</mi><mi>l</mi><mo>−</mo><mi>E</mi><mi>x</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">Error=Actual−Expected</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi><mo>=</mo><mn>5.1</mn><mo>−</mo><mn>5.0</mn></mrow><annotation encoding="application/x-tex">Error=5.1−5.0</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi><mo>=</mo><mo>+</mo><mn>0.1</mn><mi>b</mi><mi>a</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">Error=+0.1 bar</annotation></semantics></math></p>
+<p><strong>Step 4: Evaluate the result.</strong></p>
+<p>The absolute error is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mn>0.1</mn><mi>b</mi><mi>a</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">\lvert Error\rvert=0.1 bar</annotation></semantics></math></p>
+<p>The illustrative acceptance tolerance is ±0.1 bar.</p>
+<p>Therefore, the reading is at the stated tolerance boundary.</p>
+<p><strong>Result:</strong> The test point meets the illustrative limit if the project acceptance rule includes the boundary value.</p>
+<p>In a real commissioning procedure, the acceptance tolerance must be taken from the project specification, instrument accuracy requirements and applicable calibration or test procedure. The uncertainty and accuracy of the test equipment must also be appropriate.</p>
+</div></section>
+<section class="tl-panel panel" id="s17"><h2 id="17-loop-checking-of-control-valves">17. Loop checking of control valves</h2><p>Control valves require additional checks because they combine electrical or pneumatic signals with mechanical movement.</p>
+<h3 id="basic-control-valve-loop-arrangement">17.1 Basic control valve loop arrangement</h3>
+<div class="tw"><figure class="fig"><svg viewBox="0 0 560 226" role="img" aria-labelledby="vt vd" xmlns="http://www.w3.org/2000/svg"><title id="vt">Control valve loop</title><desc id="vd">The PLC or DCS analogue output sends 4 to 20 milliamps to a positioner, which drives the actuator and control valve; position feedback returns to an analogue input.</desc><rect class="part bg" x="12" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="60.0" y="74" text-anchor="middle">PLC / DCS</text><text class="lbl s" x="60.0" y="90" text-anchor="middle">AO</text><path class="w2" d="M108 77H114"/><path class="fill-ink" d="M122 77l-9 -5v10z"/><rect class="win" x="122" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="170.0" y="74" text-anchor="middle">Positioner</text><path class="w2" d="M218 77H224"/><path class="fill-ink" d="M232 77l-9 -5v10z"/><rect class="part bg" x="232" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="280.0" y="74" text-anchor="middle">Actuator</text><path class="w2" d="M328 77H334"/><path class="fill-ink" d="M342 77l-9 -5v10z"/><rect class="part bg" x="342" y="50" width="96" height="54" rx="4"/><text class="lbl s" x="390.0" y="74" text-anchor="middle">Control</text><text class="lbl s" x="390.0" y="90" text-anchor="middle">valve</text><path class="w2" d="M438 77H458"/><path class="fill-ink" d="M466 77l-9 -5v10z"/><text class="lbl s" x="498" y="60" text-anchor="start">Process</text><text class="lbl s" x="498" y="76" text-anchor="start">flow</text><text class="lbl s" x="70" y="44" text-anchor="middle">4–20 mA</text><text class="lbl s" x="180" y="44" text-anchor="middle">air output</text><path class="cv3" d="M425 104V150H70V166"/><path class="fill-ink" d="M70 170l-5 -9h10z"/><rect class="part bg" x="14" y="170" width="112" height="40" rx="4"/><text class="lbl s" x="70" y="194" text-anchor="middle">PLC / DCS AI</text><text class="lbl s" x="250" y="172" text-anchor="middle">Position feedback</text></svg><figcaption>Control valve loop with position feedback to the controller. Original Elecmetric diagram.</figcaption></figure></div>
+<p>This is a simplified representation. The actual design may use a positioner with digital communication, a separate position transmitter or a different feedback arrangement.</p>
+<h3 id="valve-travel-test">17.2 Valve travel test</h3>
+<p>A valve travel test may use selected commands such as 0%, 25%, 50%, 75% and 100%.</p>
+<p>At each command, record:</p>
+<ul>
+<li><p>Commanded position.</p></li>
+<li><p>Actual stem or shaft travel.</p></li>
+<li><p>Positioner feedback.</p></li>
+<li><p>Control-system indication.</p></li>
+<li><p>Travel direction.</p></li>
+<li><p>Abnormal friction or sticking.</p></li>
+</ul>
+<p>The test should verify that the valve moves smoothly and achieves the specified travel within the acceptance criteria.</p>
+<h3 id="fail-action-verification">17.3 Fail-action verification</h3>
+<p>Where required by the approved test procedure, verify the intended response to defined failure conditions.</p>
+<p>These may include:</p>
+<ul>
+<li><p>Loss of instrument air.</p></li>
+<li><p>Loss of electrical supply.</p></li>
+<li><p>Loss of control signal.</p></li>
+<li><p>Specified solenoid operation.</p></li>
+</ul>
+<p>The response must match the valve data sheet and control philosophy.</p>
+<p>Fail-action testing may cause process movement. It must be coordinated with operations and performed under approved isolation and test arrangements.</p>
+</section>
+<section class="tl-panel panel" id="s18"><h2 id="18-common-loop-checking-problems-and-troubleshooting">18. Common loop-checking problems and troubleshooting</h2><div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Problem</strong></th>
+<th><strong>Possible cause</strong></th>
+<th><strong>Recommended check</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No signal at PLC/DCS</td>
+<td>Open circuit, incorrect supply or termination</td>
+<td>Check loop continuity, supply and terminals</td>
+</tr>
+<tr>
+<td>Signal always reads zero</td>
+<td>Incorrect wiring, input configuration or instrument fault</td>
+<td>Verify polarity and channel configuration</td>
+</tr>
+<tr>
+<td>Signal is higher than expected</td>
+<td>Wrong scaling, wiring issue or incorrect transmitter configuration</td>
+<td>Check LRV, URV and wiring</td>
+</tr>
+<tr>
+<td>Signal fluctuates</td>
+<td>Loose termination, electrical noise or unstable transmitter</td>
+<td>Inspect terminals, shielding and instrument status</td>
+</tr>
+<tr>
+<td>PLC reading is different from local display</td>
+<td>Scaling or engineering-unit mismatch</td>
+<td>Compare transmitter configuration and PLC scaling</td>
+</tr>
+<tr>
+<td>Wrong instrument appears on HMI</td>
+<td>Incorrect tag assignment or channel mapping</td>
+<td>Verify I/O list and control-system database</td>
+</tr>
+<tr>
+<td>4 mA cannot be achieved</td>
+<td>Incorrect zero configuration or transmitter fault</td>
+<td>Check calibration and range settings</td>
+</tr>
+<tr>
+<td>Control valve does not move</td>
+<td>Insufficient air, incorrect wiring or actuator problem</td>
+<td>Check positioner, air supply and actuator</td>
+</tr>
+<tr>
+<td>Valve moves in the wrong direction</td>
+<td>Incorrect direct/reverse action configuration</td>
+<td>Verify approved control action</td>
+</tr>
+<tr>
+<td>Digital input remains fixed</td>
+<td>Wrong contact wiring or input logic</td>
+<td>Check contact state and input configuration</td>
+</tr>
+<tr>
+<td>Alarm does not activate</td>
+<td>Incorrect threshold or logic configuration</td>
+<td>Verify alarm setpoint and logic</td>
+</tr>
+<tr>
+<td>Interlock does not respond</td>
+<td>Incorrect logic, input mapping or test setup</td>
+<td>Follow approved cause-and-effect test procedure</td>
+</tr>
+<tr>
+<td>High current-loop resistance</td>
+<td>Poor connection, damaged cable or excessive load</td>
+<td>Measure circuit resistance and voltage budget</td>
+</tr>
+<tr>
+<td>Intermittent signal</td>
+<td>Moisture, corrosion or loose connections</td>
+<td>Inspect cable glands, junction boxes and terminals</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="troubleshooting-sequence">18.1 Troubleshooting sequence</h3>
+<p>When a loop does not pass testing:</p>
+<ol type="1">
+<li><p>Confirm the instrument tag and intended control-system channel.</p></li>
+<li><p>Check instrument power supply.</p></li>
+<li><p>Inspect field and cabinet terminations.</p></li>
+<li><p>Verify cable continuity and polarity.</p></li>
+<li><p>Check barriers or isolators.</p></li>
+<li><p>Confirm transmitter configuration.</p></li>
+<li><p>Inject a known test signal at an appropriate point.</p></li>
+<li><p>Compare local, cabinet and control-system readings.</p></li>
+<li><p>Check PLC/DCS scaling and logic.</p></li>
+<li><p>Record the fault, corrective action and retest result.</p></li>
+</ol>
+<p>Avoid changing transmitter ranges, alarm settings or controller configuration merely to make a loop pass. Corrections must be based on approved engineering documents and authorised change procedures.</p>
+</section>
+<section class="tl-panel panel" id="s19"><h2 id="19-loop-check-sheet-practical-documentation-format">19. Loop check sheet: Practical documentation format</h2><p>A loop check sheet is the record of the test activities and results for an individual instrument loop.</p>
+<p>It provides evidence that the installed loop has been checked against the approved engineering requirements.</p>
+<h3 id="general-information">19.1 General information</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Field</strong></th>
+<th><strong>Example or entry</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project</td>
+<td>Project name</td>
+</tr>
+<tr>
+<td>Plant area</td>
+<td>Process or unit identification</td>
+</tr>
+<tr>
+<td>Instrument tag</td>
+<td>PT-101</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Pump discharge pressure</td>
+</tr>
+<tr>
+<td>Loop number</td>
+<td>101</td>
+</tr>
+<tr>
+<td>P&amp;ID number</td>
+<td>Drawing reference</td>
+</tr>
+<tr>
+<td>Loop drawing number</td>
+<td>Drawing reference</td>
+</tr>
+<tr>
+<td>Instrument type</td>
+<td>Pressure transmitter</td>
+</tr>
+<tr>
+<td>Signal type</td>
+<td>4–20 mA</td>
+</tr>
+<tr>
+<td>I/O type</td>
+<td>Analogue input</td>
+</tr>
+<tr>
+<td>PLC/DCS panel</td>
+<td>Cabinet identification</td>
+</tr>
+<tr>
+<td>I/O card</td>
+<td>Card identification</td>
+</tr>
+<tr>
+<td>Channel number</td>
+<td>Channel identification</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="test-equipment-information">19.2 Test equipment information</h3>
+<p>Record:</p>
+<ul>
+<li><p>Loop calibrator or current source identification.</p></li>
+<li><p>Test equipment serial number.</p></li>
+<li><p>Calibration certificate reference.</p></li>
+<li><p>Calibration due date.</p></li>
+<li><p>Multimeter identification, where used.</p></li>
+<li><p>Test equipment suitability for the circuit and environment.</p></li>
+</ul>
+<p>The calibration status of the test equipment should be valid for the planned work.</p>
+<h3 id="analogue-input-test-record">19.3 Analogue input test record</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Test point</strong></th>
+<th><strong>Injected current</strong></th>
+<th><strong>Expected value</strong></th>
+<th><strong>Actual PLC/DCS value</strong></th>
+<th><strong>Error</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>4 mA</td>
+<td>0 bar</td>
+<td>Record</td>
+<td>Calculate</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>25%</td>
+<td>8 mA</td>
+<td>2.5 bar</td>
+<td>Record</td>
+<td>Calculate</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>12 mA</td>
+<td>5 bar</td>
+<td>Record</td>
+<td>Calculate</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>75%</td>
+<td>16 mA</td>
+<td>7.5 bar</td>
+<td>Record</td>
+<td>Calculate</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>100%</td>
+<td>20 mA</td>
+<td>10 bar</td>
+<td>Record</td>
+<td>Calculate</td>
+<td>Pass/Fail</td>
+</tr>
+</tbody>
+</table></div>
+<p>The values shown are for an illustrative transmitter range of 0–10 bar.</p>
+<h3 id="digital-input-test-record">19.4 Digital input test record</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Test item</strong></th>
+<th><strong>Expected condition</strong></th>
+<th><strong>Actual condition</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal contact state</td>
+<td>As per design</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>Operated contact state</td>
+<td>As per design</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>PLC/DCS status</td>
+<td>Correct state</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>HMI indication</td>
+<td>Correct display</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>Alarm response</td>
+<td>As per alarm schedule</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="analogue-output-and-valve-test-record">19.5 Analogue output and valve test record</h3>
+<div class="tw"><table class="eqt">
+<thead>
+<tr>
+<th><strong>Test point</strong></th>
+<th><strong>Command</strong></th>
+<th><strong>Actual valve travel</strong></th>
+<th><strong>Feedback</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>4 mA</td>
+<td>Record</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>25%</td>
+<td>8 mA</td>
+<td>Record</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>12 mA</td>
+<td>Record</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>75%</td>
+<td>16 mA</td>
+<td>Record</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+<tr>
+<td>100%</td>
+<td>20 mA</td>
+<td>Record</td>
+<td>Record</td>
+<td>Pass/Fail</td>
+</tr>
+</tbody>
+</table></div>
+<p>The actual travel tolerance and acceptable response should be taken from the approved valve and positioner documentation.</p>
+<h3 id="test-result-and-sign-off">19.6 Test result and sign-off</h3>
+<p>A loop check sheet should record:</p>
+<ul>
+<li><p>Test date.</p></li>
+<li><p>Test personnel.</p></li>
+<li><p>Witness or inspector.</p></li>
+<li><p>Result: pass, fail or incomplete.</p></li>
+<li><p>Defects and observations.</p></li>
+<li><p>Punch-list reference.</p></li>
+<li><p>Corrective action.</p></li>
+<li><p>Retest date.</p></li>
+<li><p>Final approval.</p></li>
+</ul>
+<p>A loop should not be marked complete when a required test remains outstanding.</p>
+</section>
+<section class="tl-panel panel" id="s20"><h2 id="20-loop-check-versus-fat-sat-and-commissioning">20. Loop check versus FAT, SAT and commissioning</h2><p>Several verification activities are carried out during a project lifecycle.</p>
+<h3 id="factory-acceptance-test-fat">20.1 Factory Acceptance Test (FAT)</h3>
+<p>FAT is conducted at the manufacturer's or system supplier's facility.</p>
+<p>It may verify:</p>
+<ul>
+<li><p>Control-system hardware.</p></li>
+<li><p>Application software.</p></li>
+<li><p>I/O configuration.</p></li>
+<li><p>Graphics.</p></li>
+<li><p>Alarm and logic behaviour.</p></li>
+<li><p>Interfaces.</p></li>
+<li><p>Selected simulated instrument loops.</p></li>
+</ul>
+<p>FAT does not normally prove the final installed field wiring and actual field-device operation at the plant.</p>
+<h3 id="site-acceptance-test-sat">20.2 Site Acceptance Test (SAT)</h3>
+<p>SAT verifies relevant equipment and systems after delivery and installation at site.</p>
+<p>The scope can include hardware, software, network, I/O and functional checks.</p>
+<h3 id="point-to-point-test">20.3 Point-to-point test</h3>
+<p>This verifies connections between defined terminal or connection points.</p>
+<h3 id="loop-check">20.4 Loop check</h3>
+<p>This verifies the installed instrumentation loop and associated signal path from the field device to the control system, within the agreed procedure scope.</p>
+<h3 id="functional-test">20.5 Functional test</h3>
+<p>A functional test verifies that the defined control or protection function operates as intended.</p>
+<p>For example, a high-pressure switch may be checked for the correct input status and associated logic response.</p>
+<h3 id="commissioning">20.6 Commissioning</h3>
+<p>Commissioning is the broader process of preparing and verifying plant systems for operation.</p>
+<p>It may include mechanical completion, pre-commissioning, cold commissioning, functional testing, process introduction and performance verification, according to the project's lifecycle plan.</p>
+<p>These terms may be defined differently in different project specifications. The approved commissioning procedure must establish the boundaries and acceptance criteria.</p>
+</section>
+<section class="tl-panel panel" id="s21"><h2 id="21-loop-checking-for-safety-instrumented-systems">21. Loop checking for Safety Instrumented Systems</h2><p>A Safety Instrumented System (SIS) performs safety functions intended to achieve or maintain a safe state when specified conditions occur.</p>
+<p>SIS instrumentation may include:</p>
+<ul>
+<li><p>Pressure transmitters.</p></li>
+<li><p>Temperature transmitters.</p></li>
+<li><p>Level switches.</p></li>
+<li><p>Logic solvers.</p></li>
+<li><p>Shutdown valves.</p></li>
+<li><p>Solenoid valves.</p></li>
+<li><p>Other final elements.</p></li>
+</ul>
+<p>Loop checking is important for verifying that the installed signal connections and associated equipment correspond to the approved design.</p>
+<p>However, an ordinary loop check is not automatically equivalent to:</p>
+<ul>
+<li><p>SIS validation.</p></li>
+<li><p>Functional safety assessment.</p></li>
+<li><p>Proof testing.</p></li>
+<li><p>Safety requirement verification.</p></li>
+<li><p>Verification of the complete Safety Instrumented Function.</p></li>
+</ul>
+<p>For SIS applications, testing must follow the approved functional safety lifecycle, safety requirements specification, proof-test procedure and bypass management process.</p>
+<p>IEC 61511 is a key reference for process-industry safety instrumented systems.</p>
+<p>Any bypass, inhibit, forced input or temporary logic change must be formally authorised, controlled and restored in accordance with the plant's safety procedures.</p>
+</section>
+<section class="tl-panel panel" id="s22"><h2 id="22-practical-engineering-checklist">22. Practical engineering checklist</h2><p>Use this checklist when preparing or reviewing an instrument loop diagram and carrying out loop checks.</p>
+<p><strong>Drawing and tag verification</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Confirm the latest approved P&amp;ID.</label></p></li>
+<li><p><label><input type="checkbox" />Confirm the latest approved loop diagram.</label></p></li>
+<li><p><label><input type="checkbox" />Verify the instrument tag and service description.</label></p></li>
+<li><p><label><input type="checkbox" />Confirm tag consistency across the instrument index and I/O list.</label></p></li>
+<li><p><label><input type="checkbox" />Check the drawing legend and symbol conventions.</label></p></li>
+<li><p><label><input type="checkbox" />Verify cable, junction box and terminal references.</label></p></li>
+<li><p><label><input type="checkbox" />Confirm PLC/DCS rack, card and channel assignments.</label></p></li>
+</ul>
+<p><strong>Installation verification</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Confirm correct instrument installation.</label></p></li>
+<li><p><label><input type="checkbox" />Check mechanical connections and mounting.</label></p></li>
+<li><p><label><input type="checkbox" />Verify cable glands and identification.</label></p></li>
+<li><p><label><input type="checkbox" />Check cable continuity and terminations.</label></p></li>
+<li><p><label><input type="checkbox" />Verify polarity and power supply.</label></p></li>
+<li><p><label><input type="checkbox" />Inspect barriers and isolators.</label></p></li>
+<li><p><label><input type="checkbox" />Check shield and grounding arrangements.</label></p></li>
+<li><p><label><input type="checkbox" />Confirm equipment suitability for the installation environment.</label></p></li>
+</ul>
+<p><strong>Loop-check verification</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Confirm approved test procedure and permits.</label></p></li>
+<li><p><label><input type="checkbox" />Verify test equipment calibration status.</label></p></li>
+<li><p><label><input type="checkbox" />Confirm transmitter or device configuration.</label></p></li>
+<li><p><label><input type="checkbox" />Verify the required signal type.</label></p></li>
+<li><p><label><input type="checkbox" />Apply the agreed test points.</label></p></li>
+<li><p><label><input type="checkbox" />Check the control-system reading.</label></p></li>
+<li><p><label><input type="checkbox" />Verify engineering-unit scaling.</label></p></li>
+<li><p><label><input type="checkbox" />Check alarms and status where included.</label></p></li>
+<li><p><label><input type="checkbox" />Check final control element response where required.</label></p></li>
+<li><p><label><input type="checkbox" />Verify fail action under the authorised test procedure.</label></p></li>
+<li><p><label><input type="checkbox" />Record actual values and deviations.</label></p></li>
+<li><p><label><input type="checkbox" />Clear defects and complete retesting.</label></p></li>
+<li><p><label><input type="checkbox" />Obtain required signatures and approval.</label></p></li>
+</ul>
+</section>
+<section class="tl-panel panel" id="s23"><h2 id="23-frequently-asked-questions">23. Frequently asked questions</h2><div class="faq"><details><summary>What is an instrument loop diagram?</summary><p>An instrument loop diagram is an engineering drawing showing the physical connections and associated installation information for an instrument loop. It commonly includes field instruments, cables, junction boxes, terminals, signal interfaces and PLC/DCS I/O connections.</p>
+</details><details><summary>What is the difference between a P&amp;ID and a loop diagram?</summary><p>A P&amp;ID primarily shows process equipment, piping and instrumentation/control functions. A loop diagram shows how the individual instruments in a loop are physically interconnected.</p>
+</details><details><summary>What is an instrument tag?</summary><p>An instrument tag is an identification assigned to an instrument or control function. It enables the device to be identified consistently across engineering drawings, equipment records, control-system databases and maintenance documentation.</p>
+</details><details><summary>What is the meaning of PT-101?</summary><p>PT-101 commonly identifies a pressure transmitter associated with loop number 101. The exact tag convention must be confirmed using the project tagging procedure and applicable identification standard.</p>
+</details><details><summary>What is the purpose of a junction box in an instrument loop?</summary><p>A junction box provides a convenient location for terminating and interconnecting field instrument cables with multicore cables or other field wiring.</p>
+</details><details><summary>What is the purpose of a marshalling cabinet?</summary><p>A marshalling cabinet provides organised termination of field signals before they connect to control-system I/O. It may also contain interface components such as barriers and signal isolators.</p>
+</details><details><summary>What is the difference between AI, AO, DI and DO?</summary><p>AI means analogue input, AO means analogue output, DI means digital input and DO means digital output. These terms describe the type and direction of signals handled by the PLC or DCS.</p>
+</details><details><summary>What is loop checking?</summary><p>Loop checking is the verification of installed instrumentation connections and the intended signal path through the control system. It helps confirm that the actual measurement or command is transmitted and interpreted correctly.</p>
+</details><details><summary>Is loop checking the same as calibration?</summary><p>No. Calibration checks the measurement performance of an instrument against a reference. Loop checking verifies the installed connection and signal path. Both may be required for an instrument before commissioning.</p>
+</details><details><summary>Why is 4–20 mA widely used?</summary><p>It is a standard analogue current signal used for industrial measurement and control. It allows a measurement to be represented by a defined current range and can support fault detection through configured low-current or high-current conditions.</p>
+</details><details><summary>Why is 4 mA used instead of 0 mA as the lower measuring point?</summary><p>Four milliamperes provides a live zero for a standard 4–20 mA loop. This helps distinguish the normal lower measuring point from certain open-circuit or fault conditions, depending on the transmitter's configured fault behaviour.</p>
+</details><details><summary>What is a point-to-point check?</summary><p>A point-to-point check confirms continuity and correct termination between specified electrical connection points. It does not necessarily verify the complete instrument measurement or control function.</p>
+</details><details><summary>What is the difference between a loop diagram and a wiring diagram?</summary><p>A loop diagram combines instrument identification and loop connection information. A wiring diagram focuses more specifically on electrical connections and terminal wiring. Some projects include the required wiring detail directly in loop diagrams.</p>
+</details><details><summary>What is a loop check sheet?</summary><p>A loop check sheet is the documented test record for an instrument loop. It records test conditions, injected signals, expected readings, actual readings, acceptance results, defects and approvals.</p>
+</details><details><summary>What causes a PLC/DCS indication to differ from a field instrument reading?</summary><p>Possible causes include incorrect signal scaling, wrong range configuration, wiring faults, loop resistance, signal interference, incorrect engineering units or an instrument calibration issue.</p>
+</details><details><summary>Does a successful loop check prove that a safety instrumented function is fully validated?</summary><p>No. An ordinary loop check is not a substitute for SIS validation or the required functional safety lifecycle activities. Safety instrumented functions require their own approved verification and test procedures.</p>
+</details><details><summary>Should the cable shield always be grounded at one end?</summary><p>No universal rule applies to every circuit and installation. Shield termination must follow the approved project grounding philosophy, device manufacturer's instructions and any applicable intrinsic safety or EMC requirements.</p>
+</details><details><summary>When should loop checking be performed?</summary><p>It is commonly performed after loop construction, installation and point-to-point checks are complete, and before the applicable cold commissioning activities begin. The exact sequence must follow the approved project commissioning plan.</p>
+</details></div></section>
+<section class="tl-panel panel" id="s24"><h2 id="24-key-engineering-takeaways">24. Key engineering takeaways</h2><p>Instrument loop diagrams, tagging and loop checking are essential parts of successful instrumentation engineering.</p>
+<p><strong>Instrument loop diagrams</strong> explain the physical signal path between field devices and control systems.</p>
+<p><strong>Instrument tags</strong> provide consistent identification across drawings, databases and maintenance records.</p>
+<p><strong>Wiring and termination details</strong> allow construction teams to install field devices and cables correctly.</p>
+<p><strong>PLC/DCS I/O assignment</strong> ensures that each instrument signal is received or transmitted by the intended control-system channel.</p>
+<p><strong>Loop checking</strong> verifies the installed signal path, including signal transmission, scaling, status and relevant device response.</p>
+<p><strong>Documentation</strong> provides evidence that the installed loop has been checked and accepted under the defined project procedure.</p>
+<p>A successful instrumentation installation requires more than a correctly connected transmitter. It requires consistent documentation, correct identification, verified wiring, reliable signal transmission and a properly recorded loop-check result.</p>
+</section><section class="tl-panel panel" id="s-related"><h2 class="nonum" id="related-tools-and-learning-resources">Related tools and learning resources</h2><div class="rgrid"><p><a class="rcard" href="../../calculators/all-tools/"><strong>All Tools</strong> The searchable catalogue of Elecmetric calculators and converters.</a></p></div><p><strong>Related articles</strong></p><div class="rgrid"><p><a class="rcard" href="sensors-and-transducers-principles-types-and-selection.html"><strong>Sensors and Transducers</strong></a> <a class="rcard" href="4-20-ma-and-0-10-v-signals-scaling-and-troubleshooting.html"><strong>4–20 mA and 0–10 V Signals</strong></a> <a class="rcard" href="instrument-calibration-range-span-accuracy-and-traceability.html"><strong>Instrument Calibration</strong></a> <a class="rcard" href="pressure-flow-temperature-and-level-measurement.html"><strong>Pressure, Flow, Temperature and Level Measurement</strong></a></p></div></section><div class="panel" id="refs"><h2 class="nonum" id="25-references-and-technical-standards">25. References and technical standards</h2><p>The following standards and technical documents are relevant to instrument identification, loop-diagram preparation, reference designation, control-system interfaces and loop checking.</p>
+<p><strong>Instrument symbols and identification</strong></p>
+<ul>
+<li><p><strong>ANSI/ISA-5.1-2024</strong> — Instrumentation and Control – Symbols and Identification.</p></li>
+<li><p><strong>ISA-TR5.1.02-2024</strong> — Instrumentation and Control – Identification System Guidelines.</p></li>
+<li><p><strong>ISA-TR5.1.03-2024</strong> — Instrumentation and Control – Graphic Symbol Guidelines.</p></li>
+<li><p><strong>ISA-5.4-1991</strong> — Instrument Loop Diagrams.</p></li>
+</ul>
+<p><strong>Loop checking and process-control documentation</strong></p>
+<ul>
+<li><p><strong>IEC 62382:2024</strong> — Control systems in the process industry – Electrical and instrumentation loop check.</p></li>
+<li><p><strong>IEC 62424:2016</strong> — Representation of process control engineering – Requests in P&amp;I diagrams and data exchange between P&amp;ID tools and PCE-CAE tools.</p></li>
+</ul>
+<p><strong>Reference designation and control-system equipment</strong></p>
+<ul>
+<li><p><strong>IEC 81346-1:2022</strong> — Industrial systems, installations and equipment and industrial products – Structuring principles and reference designations – Part 1: Basic rules.</p></li>
+<li><p><strong>IEC 61131-2:2017</strong> — Industrial-process measurement and control – Programmable controllers – Part 2: Equipment requirements and tests.</p></li>
+</ul>
+<p><strong>Functional safety</strong></p>
+<ul>
+<li><strong>IEC 61511-1:2016 + AMD1:2017</strong> — Functional safety – Safety instrumented systems for the process industry sector – Part 1: Framework, definitions, system, hardware and application programming requirements.</li>
+</ul>
+<p><strong>Manufacturer and project references</strong></p>
+<ul>
+<li><p>PLC/DCS hardware and I/O module manuals.</p></li>
+<li><p>Transmitter installation and configuration manuals.</p></li>
+<li><p>Instrument calibration procedures.</p></li>
+<li><p>Control-system engineering standards.</p></li>
+<li><p>Project instrument tagging procedure.</p></li>
+<li><p>Project cable and grounding philosophy.</p></li>
+<li><p>Project commissioning and loop-checking procedure.</p></li>
+<li><p>Approved instrument data sheets, P&amp;IDs and loop drawings.</p></li>
+</ul>
+<p>The latest applicable edition, amendments, project-specific adoption and jurisdictional requirements must be verified before using these references for contractual or compliance purposes.</p>
+</div><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="interlocks-permissives-and-cause-and-effect-matrices.html">Interlocks, Permissives and Cause-and-Effect Matrices</a></li><li><a href="control-valve-characteristics-sizing-inputs-and-selection.html">Control Valve Characteristics, Sizing Inputs and Selection</a></li><li><a href="electrical-fat-sat-and-site-commissioning-documentation.html">Electrical FAT, SAT and Site Commissioning Documentation</a></li><li><a href="agl-testing-and-commissioning-inspection-and-test-records.html">AGL Testing and Commissioning: Inspection and Test Records</a></li><li><a href="relay-secondary-injection-testing-method-and-result-evaluation.html">Relay Secondary Injection Testing: Method and Result Evaluation</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. What is an instrument loop?</a></li><li><a href="#s4">4. What is an instrument loop diagram?</a></li><li><a href="#s5">5. Difference between P&amp;ID, loop diagram and wiring diagram</a></li><li><a href="#s6">6. Instrument tagging and identification</a></li><li><a href="#s7">7. Understanding instrument loop diagram symbols</a></li><li><a href="#s8">8. Tracing a typical 4–20 mA instrument loop</a></li><li><a href="#s9">9. PLC and DCS I/O assignment</a></li><li><a href="#s10">10. 4–20 mA signal scaling calculations</a></li><li><a href="#s11">11. Loop power and voltage budget calculation</a></li><li><a href="#s12">12. What is loop checking?</a></li><li><a href="#s13">13. Pre-loop-check requirements</a></li><li><a href="#s14">14. Step-by-step loop-checking procedure</a></li><li><a href="#s15">15. Loop checking for different instrument types</a></li><li><a href="#s16">16. Worked example: Loop check for a pressure transmitter</a></li><li><a href="#s17">17. Loop checking of control valves</a></li><li><a href="#s18">18. Common loop-checking problems and troubleshooting</a></li><li><a href="#s19">19. Loop check sheet: Practical documentation format</a></li><li><a href="#s20">20. Loop check versus FAT, SAT and commissioning</a></li><li><a href="#s21">21. Loop checking for Safety Instrumented Systems</a></li><li><a href="#s22">22. Practical engineering checklist</a></li><li><a href="#s23">23. Frequently asked questions</a></li><li><a href="#s24">24. Key engineering takeaways</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-152</dd><dt>Division</dt><dd>Instrumentation &amp; Control</dd><dt>Subject</dt><dd>Instrumentation loops</dd><dt>Level</dt><dd>Diploma, undergraduate and practising engineers</dd><dt>Reading time</dt><dd>About 23 to 28 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>8 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Rahul Sharma, 14 Dec 2026</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="4-20-ma-and-0-10-v-signals-scaling-and-troubleshooting.html"><span>Related: 4–20 mA and 0–10 V Signals</span><span aria-hidden="true">&rarr;</span></a><a href="instrument-calibration-range-span-accuracy-and-traceability.html"><span>Related: Instrument Calibration</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Tools</h3><div class="tl-cta"><a class="primary" href="../../calculators/all-tools/"><span>All Tools</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

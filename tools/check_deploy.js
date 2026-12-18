@@ -12,9 +12,9 @@ function check(files, baseRaw, opts) {
   if (!/^https:\/\/[^/\s]+(\/[^\s]*)?$/.test(base)) { problems.push('BASE_URL must be a full https address, e.g. https://yourdomain.com (got "' + (baseRaw || '') + '")'); return problems; }
   if (/(^|\.)example\.(com|org|net)(\/|$)|localhost|127\.0\.0\.1/.test(base.replace(/^https:\/\//, ''))) { problems.push('BASE_URL is a placeholder or local address: ' + base); return problems; }
   /* Calculator pages live at calculators/<slug>/index.html and are served at the clean URL calculators/<slug>/ */
-  const urlOf = (f) => f === 'index.html' ? base + '/' : base + '/' + (/^(calculators\/([^/]+\/)?|categories\/([^/]+\/)?|technical-library\/((category\/[^/]+|technical-articles)\/)?)index\.html$/.test(f) ? f.slice(0, -'index.html'.length) : f);
-  const fileOf = (u) => { const r = u.slice(base.length + 1); if (r === '') return 'index.html'; return /^(calculators\/([^/]+\/)?|lessons\/[^/]+\/|(about|accessibility|advertising-disclosure|calculation-engine|changelog|contact|corrections-policy|editorial-policy|faq|help|how-to-use|methodology|report-error|sources-references-policy|technical-review-policy|why-choose-elecmetric)\/|categories\/([^/]+\/)?|technical-library\/((category\/[^/]+|technical-articles)\/)?)$/.test(r) ? r + 'index.html' : r; };
-  const pageFiles = Object.keys(files).filter((f) => /^(index\.html|pages\/[^/]+\.html|converters\/[^/]+\.html|calculators\/([^/]+\/)?index\.html|categories\/([^/]+\/)?index\.html|technical-library\/((category\/[^/]+|technical-articles)\/)?index\.html)$/.test(f));
+  const urlOf = (f) => f === 'index.html' ? base + '/' : base + '/' + (/^(calculators\/([^/]+\/)?|categories\/([^/]+\/)?|technical-library\/((category\/[^/]+|technical-articles|formula-library)\/)?)index\.html$/.test(f) ? f.slice(0, -'index.html'.length) : f);
+  const fileOf = (u) => { const r = u.slice(base.length + 1); if (r === '') return 'index.html'; return /^(calculators\/([^/]+\/)?|lessons\/[^/]+\/|(about|accessibility|advertising-disclosure|calculation-engine|changelog|contact|corrections-policy|editorial-policy|faq|help|how-to-use|methodology|report-error|sources-references-policy|technical-review-policy|why-choose-elecmetric|learn|assurance|assurance\/register|assurance\/register\/[^/]+|assurance\/testing|assurance\/formula-standards|assurance\/reviewers|assurance\/revision-history)\/|categories\/([^/]+\/)?|technical-library\/((category\/[^/]+|technical-articles|formula-library)\/)?)$/.test(r) ? r + 'index.html' : r; };
+  const pageFiles = Object.keys(files).filter((f) => /^(index\.html|pages\/[^/]+\.html|converters\/[^/]+\.html|calculators\/([^/]+\/)?index\.html|categories\/([^/]+\/)?index\.html|technical-library\/((category\/[^/]+|technical-articles|formula-library)\/)?index\.html)$/.test(f));
   /* Redirect pages (a moved calculator's old address) are noindex, outside the sitemap and exempt from the page checks; each must point at a file that exists. */
   const isRedirect = (f) => /data-redirect="/.test(files[f] || '');
   pageFiles.filter(isRedirect).forEach((f) => { const t = (files[f].match(/data-redirect="([^"]+)"/) || [])[1]; if (!t || !(/^converters\//.test(t) ? files[t + '.html'] : files['calculators/' + t + '/index.html'])) problems.push(f + ': redirect target calculators/' + t + '/ has no page'); if (!/<meta name="robots" content="noindex">/.test(files[f])) problems.push(f + ': redirect page must be noindex'); });
@@ -37,13 +37,8 @@ function check(files, baseRaw, opts) {
       try {
         const j = JSON.parse(ld[1].replace(/\\u003c/g, '<'));
         if (!j['@context'] || !j['@graph'] || !j['@graph'].length) problems.push(f + ': JSON-LD has no @graph');
-        else if (h.indexOf('<h2>Frequently Asked Questions</h2>') > 0 && f !== 'index.html' && !/^technical-library\//.test(f) && !isSoon(f)) {
-          /* The home page and the Technical Library have an FAQ among many other H3 sections and carry no FAQPage markup; every calculator, conversion and directory page does. */
-          /* The visible FAQ and the FAQPage markup must be the same questions. */
-          const fq = j['@graph'].find((x) => x['@type'] === 'FAQPage'), shown = (h.slice(h.indexOf('<h2>Frequently Asked Questions</h2>')).split(/<h2>/)[1] || '').split('</h2>').slice(1).join('').match(/<h3>/g)?.length || 0; /* only the questions in the FAQ section itself: a page may carry other H3 sections */
-          if (!fq) problems.push(f + ': has a visible FAQ but no FAQPage JSON-LD');
-          else if (fq.mainEntity.length !== shown) problems.push(f + ': FAQPage lists ' + fq.mainEntity.length + ' questions but the page shows ' + shown);
-        }
+        /* FAQ rich results were discontinued in Google Search on 7 May 2026: the visible FAQs stay, the FAQPage markup must not ship. */
+        if (/"@type":\s*"FAQPage"/.test(h.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g).join(''))) problems.push(f + ': FAQPage JSON-LD present (removed from production since the 7 May 2026 FAQ rich result discontinuation)');
       } catch (e) { problems.push(f + ': JSON-LD does not parse'); }
     }
     const im = h.match(/<meta property="og:image" content="([^"]*)">/), ti = h.match(/<meta name="twitter:image" content="([^"]*)">/);
@@ -61,7 +56,7 @@ function check(files, baseRaw, opts) {
   else {
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     if (new Set(locs).size !== locs.length) problems.push('sitemap.xml has duplicate URLs');
-    pageFiles.forEach((f) => { if (!isSoon(f) && !(/^categories\//.test(f) && /<meta name="robots" content="noindex[^"]*">/.test(files[f])) && locs.indexOf(urlOf(f)) < 0) problems.push('sitemap.xml does not list ' + f); });
+    pageFiles.forEach((f) => { if (/<!--noindex-duplicate-->/.test(files[f] || '')) { if (!/<meta name="robots" content="noindex[^"]*">/.test(files[f]) || locs.indexOf(urlOf(f)) >= 0) problems.push(f + ': a noindex duplicate must be noindex and outside sitemap.xml'); return; } if (!isSoon(f) && !(/^categories\//.test(f) && /<meta name="robots" content="noindex[^"]*">/.test(files[f])) && locs.indexOf(urlOf(f)) < 0) problems.push('sitemap.xml does not list ' + f); });
     locs.forEach((u) => { if (u.indexOf(base + '/') !== 0 || !files[fileOf(u)]) problems.push('sitemap.xml lists a URL with no file: ' + u); });
     if (opts.requireLastmod) {
       /* tools/add_lastmod.js gives each URL the date of its own last commit and leaves a URL undated when it has none. If no URL has a date, that step did not run. */
@@ -89,9 +84,16 @@ function readDir(dir) {
   const td = path.join(dir, 'technical-library');
   if (fs.existsSync(path.join(td, 'index.html'))) files['technical-library/index.html'] = fs.readFileSync(path.join(td, 'index.html'), 'utf8');
   if (fs.existsSync(path.join(td, 'technical-articles', 'index.html'))) files['technical-library/technical-articles/index.html'] = fs.readFileSync(path.join(td, 'technical-articles', 'index.html'), 'utf8');
+  if (fs.existsSync(path.join(td, 'formula-library', 'index.html'))) files['technical-library/formula-library/index.html'] = fs.readFileSync(path.join(td, 'formula-library', 'index.html'), 'utf8');
+  /* Hand-written articles: read so the released ones in sitemap.xml resolve to a file. */
+  const artDir = path.join(td, 'technical-articles');
+  if (fs.existsSync(artDir)) fs.readdirSync(artDir).filter((f) => /\.html$/.test(f)).forEach((f) => { files['technical-library/technical-articles/' + f] = fs.readFileSync(path.join(artDir, f), 'utf8'); });
   const tc = path.join(td, 'category');
   if (fs.existsSync(tc)) fs.readdirSync(tc, { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(tc, d.name, 'index.html'))).forEach((d) => { files['technical-library/category/' + d.name + '/index.html'] = fs.readFileSync(path.join(tc, d.name, 'index.html'), 'utf8'); });
-  ['about', 'accessibility', 'advertising-disclosure', 'calculation-engine', 'changelog', 'contact', 'corrections-policy', 'editorial-policy', 'faq', 'help', 'how-to-use', 'methodology', 'report-error', 'sources-references-policy', 'technical-review-policy', 'why-choose-elecmetric'].forEach((k) => { const f = path.join(dir, k, 'index.html'); if (fs.existsSync(f)) files[k + '/index.html'] = fs.readFileSync(f, 'utf8'); });
+  ['about', 'accessibility', 'advertising-disclosure', 'calculation-engine', 'changelog', 'contact', 'corrections-policy', 'editorial-policy', 'faq', 'help', 'how-to-use', 'methodology', 'report-error', 'sources-references-policy', 'technical-review-policy', 'why-choose-elecmetric', 'learn'].forEach((k) => { const f = path.join(dir, k, 'index.html'); if (fs.existsSync(f)) files[k + '/index.html'] = fs.readFileSync(f, 'utf8'); });
+  /* Technical Assurance Centre (tools/etaf_build.js): hub, five section pages and one verification record per calculator. */
+  const ad = path.join(dir, 'assurance');
+  if (fs.existsSync(ad)) { const walkA = (rel) => { const d = path.join(dir, rel); if (fs.existsSync(path.join(d, 'index.html'))) files[rel + '/index.html'] = fs.readFileSync(path.join(d, 'index.html'), 'utf8'); fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).forEach((e) => walkA(rel + '/' + e.name)); }; walkA('assurance'); }
   const ld = path.join(dir, 'lessons');
   if (fs.existsSync(ld)) fs.readdirSync(ld, { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(ld, d.name, 'index.html'))).forEach((d) => { files['lessons/' + d.name + '/index.html'] = fs.readFileSync(path.join(ld, d.name, 'index.html'), 'utf8'); });
   const cd = path.join(dir, 'calculators');

@@ -35,8 +35,8 @@ L1.forEach((c) => {
   x.also.forEach(([p]) => ok(fs.existsSync(path.join(ROOT, p)) || fs.existsSync(path.join(ROOT, p, 'index.html')), s + ': related page exists: ' + p));
   const mine = ARCH.tools.filter((t) => t.l1 === c.id);
   x.best.forEach((id) => ok(mine.some((t) => t.id === id), s + ': best tool ' + id + ' is in this category'));
-  ok(x.best.length === 0 ? mine.length < CAT.MIN_LIVE || true : x.best.length >= 5, s + ': a category with best tools lists at least 5');
-  if (mine.length >= CAT.MIN_LIVE) ok(x.best.length >= 5, s + ': a category with at least ' + CAT.MIN_LIVE + ' live tools names its best tools');
+  ok(x.best.length === 0 ? mine.length < CAT.MIN_LIVE || true : x.best.length >= Math.min(5, mine.length), s + ': a category with best tools lists at least 5 (or all of its tools when it has fewer)');
+  if (mine.length >= CAT.MIN_LIVE) ok(x.best.length >= Math.min(5, mine.length), s + ': a category with at least ' + CAT.MIN_LIVE + ' live tools names its best tools');
 });
 
 /* 2. page content */
@@ -115,9 +115,13 @@ const cd = require('../tools/check_deploy.js');
 const files = {}; Object.keys(dep.pages).forEach((k) => { files['pages/' + k] = dep.pages[k]; }); Object.keys(dep.root).forEach((k) => { files[k] = dep.root[k]; }); Object.keys(dep.legal).forEach((k) => { files[k] = dep.legal[k]; });
 Object.keys(dep.calc.pages).forEach((k) => { files['calculators/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.calc.pages[k]; }); Object.keys(dep.conv.pages).forEach((k) => { files['converters/' + k] = dep.conv.pages[k]; });
 Object.keys(dep.future.pages).forEach((k) => { files['calculators/' + k + '/index.html'] = dep.future.pages[k]; });
-Object.keys(dep.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html').forEach((k) => { files['technical-library/' + k] = dep.lib.pages[k]; });
+Object.keys(dep.lib.pages).filter((k) => !/^[^/]+\/index\.html$/.test(k) || k === 'index.html' || k === 'technical-articles/index.html' || k === 'formula-library/index.html').forEach((k) => { files['technical-library/' + k] = dep.lib.pages[k]; });
+/* Hand-written articles live on disk, not in the generator output; the sitemap lists the released ones. */
+{ const fsA = require('fs'), dir = require('path').join(__dirname, '..', 'technical-library', 'technical-articles'); fsA.readdirSync(dir).filter((f) => f.endsWith('.html') && f !== 'index.html').forEach((f) => { files['technical-library/technical-articles/' + f] = fsA.readFileSync(require('path').join(dir, f), 'utf8'); }); }
 Object.keys(dep.cats.pages).forEach((k) => { files['categories/' + (k === 'index' ? '' : k + '/') + 'index.html'] = dep.cats.pages[k]; });
 Object.keys(dep.lessons.pages).forEach((k) => { files['lessons/' + k + '/index.html'] = dep.lessons.pages[k]; }); Object.keys(dep.info.pages).forEach((k) => { files[k + '/index.html'] = dep.info.pages[k]; });
+/* the real build strips FAQPage JSON-LD in tools/site_graph.js; do the same to this in-memory copy before the guard sees it */
+Object.keys(files).forEach((k) => { if (typeof files[k] === 'string' && /\.html$/.test(k)) files[k] = require('../tools/site_graph.js').stripFaq(files[k]); });
 ok(cd.check(files, BASE).length === 0, 'the deploy guard passes with the category pages: ' + cd.check(files, BASE).slice(0, 2).join('; '));
 { const f = Object.assign({}, files); f['categories/chemistry/index.html'] = f['categories/chemistry/index.html'].replace('<meta name="robots" content="noindex,follow">', ''); ok(cd.check(f, BASE).some((p) => /indexable category page must be in sitemap/.test(p)), 'the guard catches a thin category page made indexable without a sitemap entry'); }
 { const f = Object.assign({}, files); f['sitemap.xml'] = f['sitemap.xml'].replace('</urlset>', '<url><loc>' + BASE + '/categories/chemistry/</loc></url></urlset>'); ok(cd.check(f, BASE).some((p) => /noindex category page must not be in sitemap/.test(p)), 'the guard catches a noindex category page listed in the sitemap'); }

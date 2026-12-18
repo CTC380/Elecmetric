@@ -3,7 +3,7 @@
 **Electrical Engineering Calculations & Tools**  
 Calculate. Convert. Understand.
 
-Elecmetric is a browser-based electrical engineering calculator platform. It includes 246 calculators, a searchable calculator library, conversion tools, formula references, and AGL-related engineering calculators.
+Elecmetric is a browser-based electrical engineering calculator platform. It includes 487 calculators and tools (244 engine calculators plus 243 standalone tools), a searchable calculator library, conversion tools, formula references, and AGL-related engineering calculators.
 
 Website: [https://elecmetric.com](https://elecmetric.com)
 
@@ -22,7 +22,7 @@ Website: [https://elecmetric.com](https://elecmetric.com)
 | `tests/` | Built-in, reference-vector, property, and route tests |
 | `.github/workflows/pages.yml` | GitHub Actions test, build, and deployment workflow |
 
-The production build generates 763 sitemap URLs: the home page, 79 pages in `pages/`, 368 in `calculators/`, 303 in `converters/`, 2 in `technical-library/` and 10 in `categories/` (the index and nine live category pages).
+The production build generates 928 sitemap URLs: the home page, 79 pages in `pages/`, 475 in `calculators/`, 332 in `converters/`, 3 in `technical-library/`, 10 in `categories/` (the index and nine live category pages), 12 in `lessons/` and 16 info pages at the site root. Regenerate these figures from a production build (`BASE_URL=https://elecmetric.com node tools/build_pages.js`, then `node tools/build_master_architecture.js`) rather than editing them by hand; `docs/COUNT_RECONCILIATION.md` is the generated record.
 
 The Technical Library landing page (`technical-library/index.html`) is generated from `tools/library_catalogue.json` (the 200-article master catalogue). Articles are written by hand, one file each, in `technical-library/technical-articles/` (no further sub-folders), named `<slug>.html` as listed in `tools/library_tracker.csv`. Start each one from `tools/library_article_template.html`. After adding a file, run `node tools/build_pages.js`: its card on the landing page changes from "Coming soon" to "Published" and links to it. Hand-written article pages are not added to the sitemap automatically.
 

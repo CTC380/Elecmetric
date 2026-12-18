@@ -1,0 +1,1069 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Electrical Panel Design: Ratings, Busbars and Component Selection</title><meta name="description" content="Learn LV panel design: IEC 61439 ratings, busbar sizing, temperature rise, short-circuit withstand, component selection and verification, with worked examples."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/electrical-panel-design-ratings-busbars-and-component-selection.html"><meta property="og:title" content="Electrical Panel Design: Ratings, Busbars and Component Selection | Elecmetric"><meta property="og:description" content="Learn LV panel design: IEC 61439 ratings, busbar sizing, temperature rise, short-circuit withstand, component selection and verification, with worked examples."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/electrical-panel-design-ratings-busbars-and-component-selection.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Electrical Panel Design: Ratings, Busbars and Component Selection | Elecmetric"><meta name="twitter:description" content="Learn LV panel design: IEC 61439 ratings, busbar sizing, temperature rise, short-circuit withstand, component selection and verification, with worked examples."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Electrical Panel Design: Ratings, Busbars and Component Selection", "description": "Learn LV panel design: IEC 61439 ratings, busbar sizing, temperature rise, short-circuit withstand, component selection and verification, with worked examples.", "dateModified": "2026-12-15", "inLanguage": "en", "proficiencyLevel": "Beginner to Advanced", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/electrical-panel-design-ratings-busbars-and-component-selection.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Electrical Panel Design: Ratings, Busbars and Component Selection", "item": "https://elecmetric.com/technical-library/technical-articles/electrical-panel-design-ratings-busbars-and-component-selection.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an electrical panel?", "acceptedAnswer": {"@type": "Answer", "text": "An electrical panel is an assembly used to distribute, control, protect and monitor electrical power."}}, {"@type": "Question", "name": "What is IEC 61439?", "acceptedAnswer": {"@type": "Answer", "text": "IEC 61439 is the international standards series covering low-voltage switchgear and controlgear assembly requirements and verification."}}, {"@type": "Question", "name": "What is the difference between IEC 61439-1 and IEC 61439-2?", "acceptedAnswer": {"@type": "Answer", "text": "IEC 61439-1 provides general rules, while IEC 61439-2 provides specific requirements for power switchgear and controlgear assemblies."}}, {"@type": "Question", "name": "What is the rated current of an electrical panel?", "acceptedAnswer": {"@type": "Answer", "text": "It is the rated current of the complete assembly under its specified conditions."}}, {"@type": "Question", "name": "What is Icw?", "acceptedAnswer": {"@type": "Answer", "text": "Icw is the rated short-time withstand RMS current that an assembly or circuit can withstand for a specified duration."}}, {"@type": "Question", "name": "What is Ipk?", "acceptedAnswer": {"@type": "Answer", "text": "Ipk is the rated peak withstand current of the assembly under specified short-circuit conditions."}}, {"@type": "Question", "name": "What is Icc?", "acceptedAnswer": {"@type": "Answer", "text": "Icc is the rated conditional short-circuit current of an assembly when used with the specified short-circuit protective device under defined conditions."}}, {"@type": "Question", "name": "What is the formula for busbar cross-sectional area?", "acceptedAnswer": {"@type": "Answer", "text": "A = W × T, where W is the busbar width and T the busbar thickness, both in mm, giving the area in mm². The area alone does not establish current-carrying capacity."}}, {"@type": "Question", "name": "Can current density alone be used for busbar selection?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is only a preliminary estimation method. Actual suitability requires temperature-rise and short-circuit verification of the complete assembly."}}, {"@type": "Question", "name": "What is the difference between copper and aluminium busbars?", "acceptedAnswer": {"@type": "Answer", "text": "Copper has higher electrical conductivity for equivalent dimensions, while aluminium provides lower material weight and may offer cost advantages."}}, {"@type": "Question", "name": "Why is busbar temperature-rise verification important?", "acceptedAnswer": {"@type": "Answer", "text": "It establishes whether busbars, connections and associated components can operate within the applicable temperature limits."}}, {"@type": "Question", "name": "Why is busbar support design important?", "acceptedAnswer": {"@type": "Answer", "text": "Busbar supports must withstand electrodynamic forces produced during short-circuit events."}}, {"@type": "Question", "name": "What is form of separation in an electrical panel?", "acceptedAnswer": {"@type": "Answer", "text": "It describes the degree of internal separation between busbars, functional units and terminals."}}, {"@type": "Question", "name": "What is the difference between an ACB and MCCB?", "acceptedAnswer": {"@type": "Answer", "text": "An ACB is commonly used for higher-current incomers and switchboards, while an MCCB is widely used for outgoing feeders and distribution circuits. Their actual selection depends on ratings and application."}}, {"@type": "Question", "name": "What is the purpose of a CT in an electrical panel?", "acceptedAnswer": {"@type": "Answer", "text": "A current transformer provides a reduced current signal for metering and protective devices."}}, {"@type": "Question", "name": "What is an IP rating?", "acceptedAnswer": {"@type": "Answer", "text": "An IP rating defines enclosure protection against access to hazardous parts and ingress of solid objects and water."}}, {"@type": "Question", "name": "What is design verification under IEC 61439?", "acceptedAnswer": {"@type": "Answer", "text": "It is the process of establishing that an assembly design satisfies the relevant construction and performance requirements."}}, {"@type": "Question", "name": "What is routine verification?", "acceptedAnswer": {"@type": "Answer", "text": "It is the verification performed on each manufactured assembly to identify defects and confirm correct construction and operation."}}, {"@type": "Question", "name": "Is a 100 × 10 mm copper busbar always suitable for 1,000 A?", "acceptedAnswer": {"@type": "Answer", "text": "No. Its suitability depends on the complete assembly configuration, temperature-rise conditions and verified design."}}, {"@type": "Question", "name": "Can a busbar sizing calculator certify an electrical panel?", "acceptedAnswer": {"@type": "Answer", "text": "No. It can provide preliminary engineering calculations, but full IEC 61439 assembly verification remains necessary."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}.fig .dash{stroke:var(--muted);stroke-width:2;fill:none;stroke-dasharray:6 4}.bx{fill:var(--field);stroke:var(--ink);stroke-width:1.6}.bxa{fill:var(--gold-fill);stroke:var(--orange);stroke-width:2}.t1{font:700 12.5px var(--body);fill:var(--ink)}.t2{font:500 11.5px var(--body);fill:var(--muted)}.t3{font:600 11.5px var(--body);fill:var(--muted)}.ar{stroke:var(--ink);stroke-width:1.8;fill:none;marker-end:url(#arw1)}.arw{stroke:var(--ink);stroke-width:1.6;fill:none}.tl-main .panel h4{margin-top:16px}.fig svg text{font-family:var(--body)}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Electrical Design</p><h1>Electrical Panel Design: Ratings, Busbars and Component Selection</h1><p class="lede">A complete engineering guide to LV switchboard design, rated current, busbar sizing, short-circuit withstand and electrical component selection, with four worked examples.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-137</span><span class="tl-badge b-id">Panel Design</span><span class="tl-badge b-id">Beginner to advanced</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 15 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples and figures were checked.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. What Is an Electrical Panel?</a></li><li><a href="#s4">4. Types of Electrical Panels</a></li><li><a href="#s5">5. IEC 61439 and Electrical Panel Design</a></li><li><a href="#s6">6. Important Electrical Panel Ratings</a></li><li><a href="#s7">7. Short-Circuit Ratings of Electrical Panels</a></li><li><a href="#s8">8. Electrical Panel Design Workflow</a></li><li><a href="#s9">9. Busbar Fundamentals</a></li><li><a href="#s10">10. Busbar Current Calculation</a></li><li><a href="#s11">11. Busbar Cross-Sectional Area</a></li><li><a href="#s12">12. Busbar Sizing Approaches</a></li><li><a href="#s13">13. Preliminary Busbar Sizing Example</a></li><li><a href="#s14">14. Multiple Busbar Arrangements</a></li><li><a href="#s15">15. Busbar Temperature-Rise Design</a></li><li><a href="#s16">16. Busbar Short-Circuit Thermal Withstand</a></li><li><a href="#s17">17. Electrodynamic Forces on Busbars</a></li><li><a href="#s18">18. Busbar Neutral and Earth Design</a></li><li><a href="#s19">19. Electrical Panel Component Selection</a></li><li><a href="#s20">20. Component Rating Selection Example</a></li><li><a href="#s21">21. Enclosure Selection and IP Rating</a></li><li><a href="#s22">22. Form of Internal Separation</a></li><li><a href="#s23">23. Panel Wiring and Internal Connections</a></li><li><a href="#s24">24. Electrical Panel Protection and Interlocking</a></li><li><a href="#s25">25. Design Verification and Routine Verification</a></li><li><a href="#s26">26. Panel Design Documentation</a></li><li><a href="#s27">27. Common Electrical Panel Design Mistakes</a></li><li><a href="#s28">28. Frequently Asked Questions</a></li><li><a href="#s29">29. Practical Electrical Panel Design Checklist</a></li><li><a href="#s30">30. Key Engineering Takeaways</a></li><li><a href="#s31">31. Related tools and articles</a></li><li><a href="#refs">Technical references</a></li></ol></details><section class="tl-panel panel" id="s0"><h2 class="nonum" id="key-takeaways-at-a-glance">Key takeaways</h2><p>Panel design starts with the design current and the prospective fault level, then moves through assembly ratings, busbars and components to verification. A busbar area or current density is only a screening step. The assembly rating comes from verification under IEC 61439.</p><div class="qgrid"><div class="qcard"><p><strong>Main current</strong> <span class="sym">I = P / (√3 V<sub>L</sub> PF)</span> Basis for the assembly rated current.</p></div><div class="qcard"><p><strong>Busbar area</strong> <span class="sym">A = W × T</span> Geometry only, not a rating.</p></div><div class="qcard"><p><strong>Current density</strong> <span class="sym">J = I / A</span> Preliminary screening, not an IEC limit.</p></div><div class="qcard"><p><strong>Resistive loss</strong> <span class="sym">P = I²R</span> Heat the enclosure must dissipate.</p></div><div class="qcard"><p><strong>Busbar force</strong> <span class="sym">F/L ≈ 2×10<sup>−7</sup> I<sub>pk</sub>² / d</span> Elementary two-conductor illustration.</p></div><div class="qcard"><p><strong>Short-circuit duty</strong> <span class="sym">I<sub>cw</sub>, I<sub>pk</sub></span> Compare with the verified assembly ratings.</p></div></div><ul><li>Example 1: 800 kW at 415 V and 0.90 power factor is about 1,236.6 A, so roughly 1,237 A.</li><li>Example 2: a 100 × 10 mm bar has 1,000 mm² and carries 1.25 A/mm² at 1,250 A. That is a candidate, not an approved rating.</li><li>Section 14: two 100 × 10 mm bars per phase give 2,000 mm² and 0.8 A/mm² at 1,600 A.</li><li>Example 3: a 50 kA peak current at 100 mm spacing gives about 5,000 N per metre.</li><li>Example 4: 900 kW at 415 V is about 1,391 A, so a 1,600 A assembly and ACB are considered, with a 35 kA fault level checked against I<sub>cw</sub> 50 kA for 1 s and I<sub>pk</sub> 105 kA.</li><li>Do not apply the cable adiabatic k-factor equation to certify a busbar.</li></ul></section><section class="tl-panel panel" id="s1"><h2 id="introduction">1. Introduction</h2><p>Electrical panels are essential components of electrical power distribution and control systems.</p><p>They receive electrical power from transformers, generators or utility supplies and distribute it to outgoing feeders, motors, lighting systems and other electrical equipment.</p><p>An electrical panel also provides protection, isolation, control, measurement and monitoring functions.</p><p>The design of an electrical panel requires careful selection of:</p><ul>
+<li>Main incomer circuit breakers.</li>
+<li>Outgoing circuit breakers.</li>
+<li>Copper or aluminium busbars.</li>
+<li>Neutral and protective earth busbars.</li>
+<li>Current transformers.</li>
+<li>Metering instruments.</li>
+<li>Contactors and motor starters.</li>
+<li>Protection relays.</li>
+<li>Surge protection devices.</li>
+<li>Control and auxiliary equipment.</li>
+<li>Enclosure and internal segregation.</li>
+</ul><p>All components must operate safely under the specified electrical and environmental conditions.</p><p>For example, a main distribution panel connected to a 1,000 kVA transformer must be designed for the expected load current and the available short-circuit fault level.</p><p>Selecting a 1,600 A circuit breaker does not automatically mean that the complete panel is suitable for 1,600 A continuous operation.</p><p>The busbars, connections, circuit arrangements, enclosure ventilation and temperature-rise performance must also support the declared assembly rating.</p><p>Similarly, selecting a busbar based only on its cross-sectional area does not establish its short-circuit withstand capability.</p><p>Electrical panel design therefore requires a coordinated assessment of electrical, thermal, mechanical and safety requirements.</p><p>The IEC 61439 series provides the primary framework for low-voltage switchgear and controlgear assembly design and verification.</p><p>This article explains the principles of panel design, important electrical ratings, busbar sizing, short-circuit performance, component selection and practical engineering checks.</p></section><section class="tl-panel panel" id="s2"><h2 id="learning-objectives">2. Learning Objectives</h2><p>After studying this article, readers should be able to:</p><ol type="1">
+<li>Understand the purpose and construction of electrical panels.</li>
+<li>Identify different types of electrical switchboards.</li>
+<li>Understand the requirements of IEC 61439.</li>
+<li>Differentiate between equipment ratings and assembly ratings.</li>
+<li>Understand rated operational voltage and rated insulation voltage.</li>
+<li>Explain rated current of an assembly.</li>
+<li>Understand rated diversity factor.</li>
+<li>Understand rated short-time withstand current.</li>
+<li>Differentiate between Icw, Ipk and Icc.</li>
+<li>Calculate electrical panel design current.</li>
+<li>Understand copper and aluminium busbar properties.</li>
+<li>Perform preliminary busbar cross-sectional area calculations.</li>
+<li>Understand busbar temperature-rise verification.</li>
+<li>Evaluate electrodynamic forces during short circuits.</li>
+<li>Select suitable ACBs and MCCBs.</li>
+<li>Understand circuit breaker breaking capacity.</li>
+<li>Select contactors and motor starters.</li>
+<li>Understand current transformer selection.</li>
+<li>Select panel metering and protective components.</li>
+<li>Understand neutral and earth busbar requirements.</li>
+<li>Evaluate enclosure IP ratings and internal segregation.</li>
+<li>Understand panel design verification and routine verification.</li>
+<li>Perform preliminary electrical panel sizing.</li>
+<li>Use the ELECMETRIC Busbar Sizing Calculator.</li>
+</ol></section><section class="tl-panel panel" id="s3"><h2 id="what-is-an-electrical-panel">3. What Is an Electrical Panel?</h2><p>An electrical panel is an assembly of electrical equipment used to receive, distribute, control, protect and monitor electrical power.</p><p>It normally contains a combination of:</p><ul>
+<li>Busbars.</li>
+<li>Circuit breakers.</li>
+<li>Switch disconnectors.</li>
+<li>Fuses.</li>
+<li>Contactors.</li>
+<li>Protection relays.</li>
+<li>Current transformers.</li>
+<li>Voltage transformers, where applicable.</li>
+<li>Energy meters.</li>
+<li>Control devices.</li>
+<li>Terminal blocks.</li>
+<li>Auxiliary power supplies.</li>
+<li>Earthing arrangements.</li>
+</ul><p>An electrical panel may be designed for:</p><ul>
+<li>Main power distribution.</li>
+<li>Motor control.</li>
+<li>Lighting distribution.</li>
+<li>Power factor correction.</li>
+<li>Generator control.</li>
+<li>Automation.</li>
+<li>Industrial process control.</li>
+</ul><h3 id="s3_1">3.1 Basic Electrical Panel Arrangement</h3><p>TRANSFORMER</p><p>|</p><p>|</p><p>INCOMING CABLE</p><p>|</p><p>|</p><p>MAIN ACB</p><p>|</p><p>|</p><p>MAIN BUSBAR</p><p>|</p><p>__________|__________</p><p>| | |</p><p>| | |</p><p>MCCB MCCB MCCB</p><p>| | |</p><p>| | |</p><p>MOTOR DB MCC</p><p>LOAD LOAD FEEDER</p><p>The main busbar distributes electrical power from the incomer to outgoing circuits.</p><p>Protective devices isolate the relevant circuit when an electrical fault occurs.</p><figure class="fig"><svg viewBox="0 0 560 312" role="img" aria-labelledby="pAt pAd" xmlns="http://www.w3.org/2000/svg"><title id="pAt">Basic electrical panel single-line arrangement</title><desc id="pAd">Power flows from a transformer through the incoming cable and main ACB to the main busbar, which supplies three outgoing MCCBs feeding a motor load, a distribution board and an MCC feeder.</desc><rect class="part bg" x="215" y="8" width="130" height="34" rx="6"/><text class="lbl s" x="280.0" y="29.0" text-anchor="middle">Transformer</text><path d="M280 42V62" class="wire"/><text class="lbl s" x="292" y="56" text-anchor="start">incoming cable</text><rect class="part bg" x="215" y="62" width="130" height="34" rx="6" style="fill:var(--orange);fill-opacity:.25"/><text class="lbl s" x="280.0" y="83.0" text-anchor="middle">Main ACB</text><path d="M280 96V128" class="wire"/><rect x="60" y="128" width="440" height="12" rx="3" style="fill:var(--ink);fill-opacity:.75"/><text class="lbl s" x="500" y="122" text-anchor="end">main busbar</text><path d="M110 140V172" class="wire"/><rect class="part bg" x="65" y="172" width="90" height="34" rx="6" style="fill:var(--cyan);fill-opacity:.25"/><text class="lbl s" x="110.0" y="193.0" text-anchor="middle">MCCB</text><path d="M110 206V232" class="wire"/><rect class="part bg" x="50" y="232" width="120" height="34" rx="6"/><text class="lbl s" x="110.0" y="253.0" text-anchor="middle">Motor load</text><path d="M280 140V172" class="wire"/><rect class="part bg" x="235" y="172" width="90" height="34" rx="6" style="fill:var(--cyan);fill-opacity:.25"/><text class="lbl s" x="280.0" y="193.0" text-anchor="middle">MCCB</text><path d="M280 206V232" class="wire"/><rect class="part bg" x="220" y="232" width="120" height="34" rx="6"/><text class="lbl s" x="280.0" y="253.0" text-anchor="middle">DB</text><path d="M450 140V172" class="wire"/><rect class="part bg" x="405" y="172" width="90" height="34" rx="6" style="fill:var(--cyan);fill-opacity:.25"/><text class="lbl s" x="450.0" y="193.0" text-anchor="middle">MCCB</text><path d="M450 206V232" class="wire"/><rect class="part bg" x="390" y="232" width="120" height="34" rx="6"/><text class="lbl s" x="450.0" y="253.0" text-anchor="middle">MCC feeder</text><text class="lbl s" x="280" y="284" text-anchor="middle">The busbar distributes power from the incomer to the outgoing circuits;</text><text class="lbl s" x="280" y="302" text-anchor="middle">each protective device isolates its own circuit.</text></svg><figcaption>Figure 1. Basic panel arrangement (Section 3.1): incomer, main busbar and outgoing protective devices.</figcaption></figure>
+<h3 id="s3_2">3.2 Main Functions of an Electrical Panel</h3><p><strong>Power distribution:</strong> Distributes electrical power to multiple outgoing circuits.</p><p><strong>Protection:</strong> Protects electrical equipment against overloads and short circuits through appropriately selected protective devices.</p><p><strong>Isolation:</strong> Provides safe electrical isolation for maintenance.</p><p><strong>Control:</strong> Controls the operation of motors, pumps and other electrical equipment.</p><p><strong>Measurement:</strong> Provides information about voltage, current, power, frequency and energy.</p><p><strong>Monitoring:</strong> Helps identify abnormal operating conditions.</p><p><strong>Safety:</strong> Provides appropriate barriers, enclosure protection, protective earthing and segregation.</p></section><section class="tl-panel panel" id="s4"><h2 id="types-of-electrical-panels">4. Types of Electrical Panels</h2><p>Different electrical installations require different panel arrangements.</p><h3 id="s4_1">4.1 Main Distribution Board (MDB)</h3><p>An MDB receives power from a transformer, generator or utility supply.</p><p>It distributes power to secondary distribution boards and major outgoing feeders.</p><p>Typical components include:</p><ul>
+<li>Main ACB or MCCB.</li>
+<li>Main busbar.</li>
+<li>Outgoing MCCBs.</li>
+<li>Metering instruments.</li>
+<li>Protection relays.</li>
+<li>Surge protection devices.</li>
+<li>Neutral busbar.</li>
+<li>Earth busbar.</li>
+</ul><h3 id="s4_2">4.2 Power Control Centre (PCC)</h3><p>A PCC is a main power distribution and control assembly used in industrial installations.</p><p>Typical applications include:</p><ul>
+<li>Manufacturing plants.</li>
+<li>Industrial substations.</li>
+<li>Process facilities.</li>
+<li>Large commercial buildings.</li>
+</ul><p>PCCs commonly contain higher-current incomers, busbars and outgoing feeder compartments.</p><h3 id="s4_3">4.3 Motor Control Centre (MCC)</h3><p>An MCC distributes power to motors and provides motor control and protection.</p><p>Typical equipment includes:</p><ul>
+<li>Motor circuit breakers.</li>
+<li>MCCBs.</li>
+<li>Contactors.</li>
+<li>Thermal overload relays.</li>
+<li>Soft starters.</li>
+<li>Variable-frequency drives.</li>
+<li>Control transformers.</li>
+<li>Control relays.</li>
+</ul><h3 id="s4_4">4.4 Distribution Board (DB)</h3><p>A distribution board distributes electrical power to smaller outgoing circuits.</p><p>Typical applications include:</p><ul>
+<li>Lighting.</li>
+<li>Socket outlets.</li>
+<li>Small power circuits.</li>
+<li>Office equipment.</li>
+<li>Residential installations.</li>
+</ul><p>Distribution boards intended to be operated by ordinary persons are covered by the relevant IEC 61439-3 requirements.</p><h3 id="s4_5">4.5 Automatic Power Factor Correction Panel</h3><p>An APFC panel controls capacitor banks to maintain a selected <a href="power-factor-calculation-causes-and-correction.html">power factor</a>.</p><p>Typical components include:</p><ul>
+<li>Capacitor banks.</li>
+<li>Capacitor switching contactors.</li>
+<li>Detuned reactors, where required.</li>
+<li>Power factor controller.</li>
+<li>Current transformer.</li>
+<li>Protective devices.</li>
+</ul><h3 id="s4_6">4.6 Generator Synchronisation Panel</h3><p>This panel controls and monitors the operation of multiple generators operating in parallel or interacting with an electrical supply.</p><p>Its functions may include:</p><ul>
+<li>Synchronisation.</li>
+<li>Load sharing.</li>
+<li>Generator protection.</li>
+<li>Voltage control.</li>
+<li>Frequency control.</li>
+<li>Circuit breaker interlocking.</li>
+</ul><h3 id="s4_7">4.7 Automation and Control Panel</h3><p>These panels contain automation and control components such as:</p><ul>
+<li>PLCs.</li>
+<li>HMIs.</li>
+<li>Variable-frequency drives.</li>
+<li>Industrial communication devices.</li>
+<li>Control power supplies.</li>
+<li>Safety relays.</li>
+<li>Terminal blocks.</li>
+</ul><p>The applicable assembly standard depends on the panel's intended function and product scope.</p></section><section class="tl-panel panel" id="s5"><h2 id="iec-61439-and-electrical-panel-design">5. IEC 61439 and Electrical Panel Design</h2><p>IEC 61439 is the principal international standards series for low-voltage switchgear and controlgear assemblies.</p><p>It establishes requirements for construction, technical characteristics and verification of the complete assembly.</p><p>An important distinction is that a switchgear component may comply with its individual product standard while the complete panel still requires separate assembly verification.</p><p>For example:</p><ul>
+<li>An ACB may comply with IEC 60947-2.</li>
+<li>An MCCB may comply with IEC 60947-2.</li>
+<li>A contactor may comply with IEC 60947-4-1.</li>
+</ul><p>However, integrating these components into a panel does not automatically establish that the complete assembly complies with IEC 61439.</p><h3 id="s5_1">5.1 Main Parts of the IEC 61439 Series</h3><div class="tw"><table class="eqt"><caption class="sr">Main Parts of the IEC 61439 Series</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Standard</strong></th>
+<th scope="col"><strong>Application</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">IEC 61439-0</th>
+<td>Guidance to specifying assemblies</td>
+</tr>
+<tr>
+<th scope="row">IEC 61439-1</th>
+<td>General rules</td>
+</tr>
+<tr>
+<th scope="row">IEC 61439-2</th>
+<td>Power switchgear and controlgear assemblies</td>
+</tr>
+<tr>
+<th scope="row">IEC 61439-3</th>
+<td>Distribution boards intended to be operated by ordinary persons</td>
+</tr>
+<tr>
+<th scope="row">IEC 61439-4</th>
+<td>Assemblies for construction sites</td>
+</tr>
+<tr>
+<th scope="row">IEC 61439-5</th>
+<td>Assemblies for power distribution in public networks</td>
+</tr>
+<tr>
+<th scope="row">IEC 61439-6</th>
+<td>Busbar trunking systems</td>
+</tr>
+</tbody>
+</table></div><p>For a conventional industrial PCC or MCC, IEC 61439-1 and IEC 61439-2 are particularly important.</p><h3 id="s5_2">5.2 IEC 61439-1</h3><p>IEC 61439-1 provides the general rules for low-voltage switchgear and controlgear assemblies.</p><p>It covers:</p><ul>
+<li>Definitions.</li>
+<li>Service conditions.</li>
+<li>Construction.</li>
+<li>Electrical characteristics.</li>
+<li>Protection against electric shock.</li>
+<li>Temperature rise.</li>
+<li>Short-circuit withstand.</li>
+<li>Dielectric properties.</li>
+<li>Mechanical operation.</li>
+<li>Design verification.</li>
+<li>Routine verification.</li>
+</ul><h3 id="s5_3">5.3 IEC 61439-2</h3><p>IEC 61439-2 provides the specific requirements for power switchgear and controlgear assemblies.</p><p>It applies to relevant assemblies with rated voltages up to:</p><ul>
+<li>1,000 V AC.</li>
+<li>1,500 V DC.</li>
+</ul><p>It includes requirements concerning assembly ratings, construction, internal separation and verification.</p><h3 id="s5_4">5.4 Important Design Principle</h3><p>Panel design must be based on the verified characteristics of the complete assembly.</p><p>An individual component's rated current, breaking capacity or temperature rating cannot independently establish the capability of the complete switchboard.</p></section><section class="tl-panel panel" id="s6"><h2 id="important-electrical-panel-ratings">6. Important Electrical Panel Ratings</h2><p>Electrical panels have several important ratings.</p><p>These ratings define the operating limits and performance characteristics of the complete assembly.</p><h3 id="s6_1">6.1 Rated Operational Voltage (Ue)</h3><p>Rated operational voltage is the voltage at which the assembly is designed to operate under specified conditions.</p><p>Example:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>e</mi></msub><mo>=</mo><mn>415</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">U_{e} = 415\text{ V}</annotation></semantics></math></p><p>A low-voltage industrial panel may have a rated operational voltage of 415 V, subject to the project supply conditions.</p><h3 id="s6_2">6.2 Rated Insulation Voltage (Ui)</h3><p>Rated insulation voltage is associated with the insulation characteristics of the assembly.</p><p>It is an important reference for dielectric design and verification.</p><p>It should not automatically be treated as the normal operating voltage.</p><h3 id="s6_3">6.3 Rated Impulse Withstand Voltage (Uimp)</h3><p>Uimp represents the rated impulse withstand voltage of the assembly.</p><p>It relates to the ability of insulation to withstand specified transient overvoltage conditions.</p><p>It is particularly important when considering:</p><ul>
+<li>Lightning-related overvoltages.</li>
+<li>Switching surges.</li>
+<li>Insulation coordination.</li>
+<li>Surge protection.</li>
+</ul><h3 id="s6_4">6.4 Rated Current of the Assembly (InA)</h3><p>InA is the rated current of the complete assembly under the specified conditions.</p><p>It is not necessarily equal to the rating of the installed incomer circuit breaker.</p><p>The complete assembly must be able to operate at its declared rated current within its verified temperature-rise and construction conditions.</p><h3 id="s6_5">6.5 Rated Current of a Circuit (Inc)</h3><p>Inc is the rated current of an individual circuit within the assembly under specified conditions.</p><p>For example, a 1,600 A main assembly may contain outgoing circuits with ratings such as:</p><ul>
+<li>630 A.</li>
+<li>400 A.</li>
+<li>250 A.</li>
+<li>160 A.</li>
+</ul><p>The circuit ratings must be coordinated with the overall assembly arrangement and temperature-rise verification.</p><h3 id="s6_6">6.6 Rated Diversity Factor (RDF)</h3><p>RDF is the per-unit value of the rated current of the individual circuit, or group of circuits, that can be loaded continuously and simultaneously, considering the mutual thermal influences.</p><p>For example:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">RDF</mtext><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\text{RDF} = 0.8</annotation></semantics></math></p><p>For a circuit with a rated current of 500 A, an RDF of 0.8 corresponds to:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>500</mn><mo>×</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">I = 500 \times 0.8</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>I</mi><mo>=</mo><mn>400</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I = 400\text{ A}}</annotation></semantics></math></p><p>This is an illustration of the thermal loading concept, not permission to arbitrarily reduce a circuit protection setting.</p><p>The RDF must be declared and verified for the assembly's intended operating configuration.</p></section><section class="tl-panel panel" id="s7"><h2 id="short-circuit-ratings-of-electrical-panels">7. Short-Circuit Ratings of Electrical Panels</h2><p>Short-circuit ratings are essential when selecting switchgear assemblies.</p><p>The panel must withstand the electrical and mechanical effects of the prospective fault current until the relevant protective system clears the fault.</p><p>Three important characteristics are:</p><ul>
+<li>Icw.</li>
+<li>Ipk.</li>
+<li>Icc.</li>
+</ul><h3 id="s7_1">7.1 Rated Short-Time Withstand Current (Icw)</h3><p>Icw is the RMS value of current that an assembly or circuit can withstand for a specified short duration under the specified test or verification conditions.</p><p>Example:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cw</mtext></msub><mo>=</mo><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kA/1 s</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{cw}} = 50\text{ kA/1 s}</annotation></semantics></math></p><p>This indicates a rated short-time withstand current of 50 kA for one second.</p><h3 id="s7_2">7.2 Rated Peak Withstand Current (Ipk)</h3><p>Ipk is the rated peak current that the assembly can withstand under specified short-circuit conditions.</p><p>It addresses the electrodynamic forces generated by high peak currents.</p><h3 id="s7_3">7.3 Rated Conditional Short-Circuit Current (Icc)</h3><p>Icc is the prospective <a href="short-circuit-current-calculation-in-power-systems.html">short-circuit current</a> that an assembly, protected by a specified short-circuit protective device, can withstand under specified conditions.</p><p>It must be associated with the relevant protective device or combination.</p><h3 id="s7_4">7.4 Difference Between Icw, Ipk and Icc</h3><div class="tw"><table class="eqt"><caption class="sr">Difference Between Icw, Ipk and Icc</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Rating</strong></th>
+<th scope="col"><strong>Meaning</strong></th>
+<th scope="col"><strong>Main Concern</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Icw</th>
+<td>RMS short-time withstand current</td>
+<td>Thermal and mechanical short-time stress</td>
+</tr>
+<tr>
+<th scope="row">Ipk</th>
+<td>Peak withstand current</td>
+<td>Electrodynamic forces</td>
+</tr>
+<tr>
+<th scope="row">Icc</th>
+<td>Conditional short-circuit current</td>
+<td>Assembly withstand with specified protective device</td>
+</tr>
+</tbody>
+</table></div><p>These ratings are not interchangeable.</p><h3 id="s7_5">7.5 Example of Panel Fault Rating Selection</h3><p>Consider an installation with:</p><ul>
+<li>Calculated prospective symmetrical fault current = 35 kA.</li>
+<li>Required fault-clearing coordination.</li>
+<li>An assembly offered with Icw = 50 kA for 1 second.</li>
+<li>An offered Ipk = 105 kA.</li>
+</ul><p>The RMS withstand rating exceeds the calculated 35 kA fault level.</p><p>However, the peak withstand rating must also be checked against the calculated prospective peak current, using the actual network X/R ratio and the applicable short-circuit calculation method.</p><p>The assembly must also have the required short-circuit verification or conditional rating arrangement.</p><p><strong>Engineering Observation:</strong></p><p>A panel should never be selected using only its RMS fault rating while ignoring peak withstand and protective device coordination.</p><figure class="fig"><svg viewBox="0 0 560 256" role="img" aria-labelledby="pBt pBd" xmlns="http://www.w3.org/2000/svg"><title id="pBt">Fault level against Icw and Ipk ratings</title><desc id="pBd">A calculated prospective fault of 35 kA RMS is compared with an offered Icw of 50 kA for 1 second, while an offered Ipk of 105 kA must be checked against the calculated peak current.</desc><text class="lbl s" x="60" y="22" text-anchor="start">Example fault data (Section 7.5)</text><text class="lbl s" x="60" y="40" text-anchor="start">Calculated prospective fault (RMS symmetrical)</text><rect x="60" y="44" width="126.0" height="30" style="fill:var(--cyan);fill-opacity:.35;stroke:var(--ink);stroke-width:1.5"/><text class="lbl b" x="194.0" y="65" text-anchor="start">35 kA</text><text class="lbl s" x="60" y="96" text-anchor="start">Offered Icw (RMS) for 1 s</text><rect x="60" y="100" width="180.0" height="30" style="fill:var(--orange);fill-opacity:.35;stroke:var(--ink);stroke-width:1.5"/><text class="lbl b" x="248.0" y="121" text-anchor="start">50 kA</text><text class="lbl s" x="60" y="166" text-anchor="start">Offered Ipk (peak withstand)</text><rect x="60" y="170" width="378.0" height="30" style="fill:var(--ink);fill-opacity:.2;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 3"/><text class="lbl b" x="446.0" y="191" text-anchor="start">105 kA</text><text class="lbl s" x="280" y="226" text-anchor="middle">Icw is an RMS, time-based rating; Ipk is a peak rating. They are checked separately:</text><text class="lbl s" x="280" y="244" text-anchor="middle">the calculated peak current (from the actual X/R ratio) must not exceed Ipk.</text></svg><figcaption>Figure 2. Fault level against assembly ratings (Section 7.5). Icw is RMS for a stated time and Ipk is a peak value, so both checks are needed.</figcaption></figure>
+</section><section class="tl-panel panel" id="s8"><h2 id="electrical-panel-design-workflow">8. Electrical Panel Design Workflow</h2><p>A proper panel design follows a systematic engineering process.</p><p>PROJECT REQUIREMENTS</p><p>|</p><p>|</p><p>SYSTEM INFORMATION</p><p>|</p><p>|</p><p>LOAD SCHEDULE</p><p>|</p><p>|</p><p><a href="electrical-load-estimation-and-maximum-demand-calculation.html">MAXIMUM DEMAND</a></p><p>|</p><p>|</p><p>DETERMINE PANEL RATINGS</p><p>|</p><p>|</p><p>SELECT COMPONENTS</p><p>|</p><p>|</p><p>DESIGN BUSBAR SYSTEM</p><p>|</p><p>|</p><p>CHECK SHORT-CIRCUIT DUTY</p><p>|</p><p>|</p><p>CHECK TEMPERATURE RISE</p><p>|</p><p>|</p><p>SELECT ENCLOSURE AND FORM</p><p>|</p><p>|</p><p>DESIGN WIRING AND CONTROL</p><p>|</p><p>|</p><p>DESIGN VERIFICATION</p><p>|</p><p>|</p><p>ROUTINE VERIFICATION</p><p>|</p><p>|</p><p>FINAL PANEL</p><h3 id="s8_1">8.1 Establish the Design Basis</h3><p>Collect:</p><ul>
+<li>System voltage.</li>
+<li>Supply frequency.</li>
+<li>Number of phases.</li>
+<li>Earthing system.</li>
+<li>Transformer capacity.</li>
+<li>Short-circuit level.</li>
+<li>Maximum demand.</li>
+<li>Environmental conditions.</li>
+<li>Installation location.</li>
+<li>Ingress protection requirement.</li>
+<li>Future expansion requirement.</li>
+</ul><h3 id="s8_2">8.2 Determine Main Electrical Ratings</h3><p>Calculate or establish:</p><ul>
+<li>Rated operational voltage.</li>
+<li>Rated insulation voltage.</li>
+<li>Rated impulse withstand voltage.</li>
+<li>Assembly rated current.</li>
+<li>Individual circuit ratings.</li>
+<li>Rated short-time withstand current.</li>
+<li>Rated peak withstand current.</li>
+<li>Conditional short-circuit rating, where applicable.</li>
+</ul><h3 id="s8_3">8.3 Develop the Single-Line Diagram</h3><p>Identify:</p><ul>
+<li>Main incomer.</li>
+<li>Bus coupler.</li>
+<li>Main busbar.</li>
+<li>Outgoing feeders.</li>
+<li>Transformer supply.</li>
+<li>Generator supply.</li>
+<li>Metering.</li>
+<li>Protective devices.</li>
+<li>Earthing arrangement.</li>
+</ul><h3 id="s8_4">8.4 Select Components</h3><p>Select components according to electrical ratings, fault duty, functional requirements and manufacturer coordination.</p><h3 id="s8_5">8.5 Design Busbars</h3><p>Calculate preliminary busbar dimensions and perform the required assembly temperature-rise and short-circuit verification.</p><h3 id="s8_6">8.6 Complete Assembly Design Verification</h3><p>Verify that the proposed design satisfies the applicable IEC 61439 requirements.</p><figure class="fig"><svg aria-labelledby="f1t f1d" role="img" viewbox="0 0 560 170" xmlns="http://www.w3.org/2000/svg"><title id="f1t">Electrical panel design workflow</title><desc id="f1d">Five linked stages: design basis, assembly ratings, busbars, components, and verification.</desc><defs><marker id="arw1" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="fill-ink" d="M0 0L10 5L0 10z"></path></marker></defs>
+<rect class="bx" height="62" rx="8" width="100" x="6" y="30"></rect><text class="t1" text-anchor="middle" x="56" y="58">Design basis</text><text class="t2" text-anchor="middle" x="56" y="76">load, fault level</text>
+<rect class="bx bxa" height="62" rx="8" width="100" x="118" y="30"></rect><text class="t1" text-anchor="middle" x="168" y="58">Ratings</text><text class="t2" text-anchor="middle" x="168" y="76">In, Icw, Ipk</text>
+<rect class="bx" height="62" rx="8" width="100" x="230" y="30"></rect><text class="t1" text-anchor="middle" x="280" y="58">Busbars</text><text class="t2" text-anchor="middle" x="280" y="76">size and bracing</text>
+<rect class="bx" height="62" rx="8" width="100" x="342" y="30"></rect><text class="t1" text-anchor="middle" x="392" y="58">Components</text><text class="t2" text-anchor="middle" x="392" y="76">ACB, MCCB, CT</text>
+<rect class="bx" height="62" rx="8" width="100" x="454" y="30"></rect><text class="t1" text-anchor="middle" x="504" y="58">Verification</text><text class="t2" text-anchor="middle" x="504" y="76">IEC 61439 checks</text>
+<path class="ar" d="M106 61H116"></path><path class="ar" d="M218 61H228"></path><path class="ar" d="M330 61H340"></path><path class="ar" d="M442 61H452"></path>
+<text class="t3" text-anchor="middle" x="56" y="116">1</text><text class="t3" text-anchor="middle" x="168" y="116">2</text><text class="t3" text-anchor="middle" x="280" y="116">3</text><text class="t3" text-anchor="middle" x="392" y="116">4</text><text class="t3" text-anchor="middle" x="504" y="116">5</text>
+<text class="t2" text-anchor="middle" x="280" y="146">The assembly rating comes from verified design, not from one calculation.</text></svg><figcaption>Figure 3. The electrical panel design workflow, from the design basis to design verification.</figcaption></figure></section><section class="tl-panel panel" id="s9"><h2 id="busbar-fundamentals">9. Busbar Fundamentals</h2><p>Busbars are conductive metal bars used for distributing electrical power within switchgear assemblies.</p><p>They are generally manufactured using:</p><ul>
+<li>Copper.</li>
+<li>Aluminium.</li>
+</ul><p>Busbars provide common electrical connection points for incoming and outgoing circuits.</p><h3 id="s9_1">9.1 Advantages of Busbar Systems</h3><ul>
+<li>High current-carrying capability.</li>
+<li>Compact electrical distribution.</li>
+<li>Simplified connections.</li>
+<li>Modular switchboard construction.</li>
+<li>Better arrangement of outgoing circuits.</li>
+<li>Convenient maintenance.</li>
+<li>Suitability for high-current distribution.</li>
+</ul><h3 id="s9_2">9.2 Types of Busbars</h3><h4>A. Copper Busbars</h4><p>Copper busbars offer high electrical conductivity and are commonly used in industrial panels.</p><p>Advantages:</p><ul>
+<li>Lower electrical resistance for equivalent dimensions.</li>
+<li>Good conductivity.</li>
+<li>Established connection practices.</li>
+<li>Suitable mechanical properties.</li>
+</ul><h4>B. Aluminium Busbars</h4><p>Aluminium busbars offer:</p><ul>
+<li>Lower material weight.</li>
+<li>Lower material cost in many applications.</li>
+<li>Good conductivity relative to weight.</li>
+</ul><p>However, aluminium busbar connections require suitable surface preparation, compatible terminals, approved joining techniques and protection against oxidation-related contact problems.</p><h3 id="s9_3">9.3 Main Busbar Components</h3><p>A typical three-phase switchboard includes:</p><ul>
+<li>Phase L1 busbar.</li>
+<li>Phase L2 busbar.</li>
+<li>Phase L3 busbar.</li>
+<li>Neutral busbar.</li>
+<li>Protective earth busbar.</li>
+</ul><p>A simplified arrangement is:</p><p>MAIN INCOMER</p><p>|</p><p>|</p><p>__________________</p><p>| BUSBAR |</p><p>|________________|</p><p>| | |</p><p>L1 L2 L3</p><p>NEUTRAL BUSBAR</p><p>__________________</p><p>EARTH BUSBAR</p><p>__________________</p></section><section class="tl-panel panel" id="s10"><h2 id="busbar-current-calculation">10. Busbar Current Calculation</h2><p>Before sizing a busbar, determine the maximum current that the assembly must carry.</p><p>For a balanced three-phase installation:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mi>P</mi><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub><mi>P</mi><mi>F</mi></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I = \frac{P}{\sqrt{3}V_{L}PF}}</annotation></semantics></math></p><p>Alternatively:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>S</mi><mo>×</mo><mn>1000</mn></mrow><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mi>L</mi></msub></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I = \frac{S \times 1000}{\sqrt{3}V_{L}}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> = active power.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> = apparent power in kVA.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>L</mi></msub><annotation encoding="application/x-tex">V_{L}</annotation></semantics></math> = line-to-line voltage.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">PF</mtext><annotation encoding="application/x-tex">\text{PF}</annotation></semantics></math> = power factor.</li>
+</ul><h3 id="s10_1">10.1 Worked Example 1: Main Panel Current</h3><div class="example"><p>An industrial switchboard supplies a maximum demand of 800 kW.</p><p>Given:</p><div class="tw"><table class="eqt"><caption class="sr">Worked Example 1: Main Panel Current</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Maximum active power</th>
+<td>800 kW</td>
+</tr>
+<tr>
+<th scope="row">Supply voltage</th>
+<td>415 V</td>
+</tr>
+<tr>
+<th scope="row">Power factor</th>
+<td>0.90</td>
+</tr>
+<tr>
+<th scope="row">System</th>
+<td>Three-phase</td>
+</tr>
+</tbody>
+</table></div><p>Calculate the main current.</p><p>Step 1:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mn>800000</mn><mrow><msqrt><mn>3</mn></msqrt><mo>×</mo><mn>415</mn><mo>×</mo><mn>0.90</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I = \frac{800000}{\sqrt{3} \times 415 \times 0.90}</annotation></semantics></math></p><p>Step 2:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mn>800000</mn><mn>646.92</mn></mfrac></mrow><annotation encoding="application/x-tex">I = \frac{800000}{646.92}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>I</mi><mo>≈</mo><mn>1236.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I \approx 1236.6\text{ A}}</annotation></semantics></math></p><div class="callout"><p><strong>Engineering observation:</strong> The panel must support approximately 1,237 A under the specified balanced operating condition.</p><p>A suitable assembly rated current may be selected above this demand, subject to the complete panel design and temperature-rise verification.</p></div></div></section><section class="tl-panel panel" id="s11"><h2 id="busbar-cross-sectional-area">11. Busbar Cross-Sectional Area</h2><p>The cross-sectional area of a rectangular busbar is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>A</mi><mo>=</mo><mi>W</mi><mo>×</mo><mi>T</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{A = W \times T}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> = busbar area in mm².</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> = busbar width in mm.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> = busbar thickness in mm.</li>
+</ul><p>For example, a busbar measuring 100 mm wide and 10 mm thick has:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>100</mn><mo>×</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">A = 100 \times 10</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>A</mi><mo>=</mo><mn>1000</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{A = 1000\text{ mm}^{2}}</annotation></semantics></math></p><p>This determines the geometric conductive area, but does not independently establish current-carrying capacity.</p><h3 id="s11_1">11.1 Preliminary Current Density</h3><p>A preliminary screening relationship is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{J = \frac{I}{A}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> = current density in A/mm².</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> = current in A.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> = conductor cross-sectional area.</li>
+</ul><p>For example, if:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>1250</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I = 1250\text{ A}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1250</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A = 1250\text{ mm}^{2}</annotation></semantics></math></p><p>Then:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac><mn>1250</mn><mn>1250</mn></mfrac></mrow><annotation encoding="application/x-tex">J = \frac{1250}{1250}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>J</mi><mo>=</mo><mn>1</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A/mm</mtext></mrow><mn>2</mn></msup></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{J = 1\text{ A/mm}^{2}}</annotation></semantics></math></p><div class="callout"><p><strong>Important:</strong> A current density such as 1 A/mm² is not a universal IEC design rule or a guaranteed busbar rating.</p></div><p>Actual busbar current capacity depends on:</p><ul>
+<li>Busbar material.</li>
+<li>Cross-sectional geometry.</li>
+<li>Orientation.</li>
+<li>Surface area.</li>
+<li>Enclosure design.</li>
+<li>Ambient temperature.</li>
+<li>Ventilation.</li>
+<li>Number of adjacent bars.</li>
+<li>Phase spacing.</li>
+<li>Joint resistance.</li>
+<li>Connection arrangements.</li>
+<li>Temperature-rise limits.</li>
+</ul><p>The current-density method is suitable only for preliminary estimation.</p><p>Final assembly verification must follow IEC 61439.</p></section><section class="tl-panel panel" id="s12"><h2 id="busbar-sizing-approaches">12. Busbar Sizing Approaches</h2><p>Busbar design involves several interconnected checks.</p><h3 id="s12_1">12.1 Current-Carrying Capacity</h3><p>The busbar must be suitable for the continuous current under the specified enclosure and operating conditions.</p><h3 id="s12_2">12.2 Temperature Rise</h3><p>The busbar and associated components must remain within the applicable temperature-rise limits.</p><p>Temperature-rise verification can use the methods permitted by IEC 61439.</p><p>IEC TR 60890 provides a calculation method for temperature rise inside low-voltage enclosures within its applicable scope.</p><h3 id="s12_3">12.3 Short-Circuit Thermal Withstand</h3><p>The busbar must withstand heat generated by short-circuit current during the applicable fault duration.</p><h3 id="s12_4">12.4 Electrodynamic Withstand</h3><p>The busbar supports and mounting system must withstand the mechanical forces produced by the peak short-circuit current.</p><h3 id="s12_5">12.5 Connection and Joint Design</h3><p>Busbar joints can create additional heating because of contact resistance.</p><p>The engineer must consider:</p><ul>
+<li>Contact surface.</li>
+<li>Contact pressure.</li>
+<li>Fastener arrangement.</li>
+<li>Surface preparation.</li>
+<li>Joining method.</li>
+<li>Thermal expansion.</li>
+<li>Manufacturer recommendations.</li>
+</ul></section><section class="tl-panel panel" id="s13"><h2 id="preliminary-busbar-sizing-example">13. Preliminary Busbar Sizing Example</h2><h3 id="s13_1">13.1 Worked Example 2: Select a Preliminary Copper Busbar Arrangement</h3><div class="example"><p>A switchboard has a calculated maximum operating current of 1,250 A.</p><p>For preliminary estimation, consider the following copper busbar arrangement per phase:</p><ul>
+<li>Width = 100 mm.</li>
+<li>Thickness = 10 mm.</li>
+</ul><p>Calculate the cross-sectional area and current density.</p><p><strong>Step 1: Calculate Cross-Sectional Area</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>100</mn><mo>×</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">A = 100 \times 10</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>A</mi><mo>=</mo><mn>1000</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{A = 1000\text{ mm}^{2}}</annotation></semantics></math></p><p><strong>Step 2: Calculate Preliminary Current Density</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac><mn>1250</mn><mn>1000</mn></mfrac></mrow><annotation encoding="application/x-tex">J = \frac{1250}{1000}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>J</mi><mo>=</mo><mn>1.25</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A/mm</mtext></mrow><mn>2</mn></msup></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{J = 1.25\text{ A/mm}^{2}}</annotation></semantics></math></p><p><strong>Step 3: Interpret the Result</strong></p><p>The proposed arrangement has a geometric conductive area of 1,000 mm² and a preliminary current density of 1.25 A/mm².</p><p>This is not sufficient to certify the arrangement for 1,250 A.</p><p>The complete panel design must verify temperature rise using the specified mounting position, bar arrangement, enclosure, ventilation and loading conditions.</p><div class="callout"><p><strong>Engineering observation:</strong> The 100 × 10 mm busbar is a preliminary design candidate, not an approved 1,250 A busbar rating.</p><p>A manufacturer-verified reference design, permissible comparison or other method accepted under IEC 61439 must be used to establish the actual assembly rating.</p></div></div></section><section class="tl-panel panel" id="s14"><h2 id="multiple-busbar-arrangements">14. Multiple Busbar Arrangements</h2><p>Higher current requirements may require multiple busbars per phase.</p><p>For example:</p><ul>
+<li>One bar per phase.</li>
+<li>Two bars per phase.</li>
+<li>Three bars per phase.</li>
+<li>Multiple parallel bars with different orientations.</li>
+</ul><h3 id="s14_1">14.1 Two-Bar Arrangement</h3><p>Suppose a phase uses two busbars, each measuring 100 × 10 mm.</p><p>Total nominal copper area:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>2</mn><mo>×</mo><mn>100</mn><mo>×</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">A_{\text{total}} = 2 \times 100 \times 10</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>A</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>2000</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mn>2</mn></msup></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{A_{\text{total}} = 2000\text{ mm}^{2}}</annotation></semantics></math></p><p>At 1,600 A:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac><mn>1600</mn><mn>2000</mn></mfrac></mrow><annotation encoding="application/x-tex">J = \frac{1600}{2000}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>J</mi><mo>=</mo><mn>0.8</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A/mm</mtext></mrow><mn>2</mn></msup></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{J = 0.8\text{ A/mm}^{2}}</annotation></semantics></math></p><p>However, doubling the busbar area does not automatically double its permissible current capacity.</p><p>The interaction between bars, spacing, proximity effect, mutual heating and cooling arrangement must be considered.</p><figure class="fig"><svg viewBox="0 0 560 254" role="img" aria-labelledby="pDt pDd" xmlns="http://www.w3.org/2000/svg"><title id="pDt">Busbar cross-sections and current density</title><desc id="pDd">A single 100 by 10 millimetre bar of 1000 square millimetres carries 1.25 amperes per square millimetre at 1250 amperes; two such bars per phase give 2000 square millimetres and 0.8 amperes per square millimetre at 1600 amperes.</desc><text class="lbl b" x="60" y="22" text-anchor="start">Single bar per phase</text><rect x="60" y="44" width="200" height="20" style="fill:var(--orange);fill-opacity:.45;stroke:var(--ink);stroke-width:1.5"/><text class="lbl s" x="160" y="38" text-anchor="middle">100 mm</text><text class="lbl s" x="54" y="59" text-anchor="end">10 mm</text><text class="lbl s" x="290" y="50" text-anchor="start">A = 100 × 10 = 1,000 mm²</text><text class="lbl s" x="290" y="68" text-anchor="start">J = 1,250 ÷ 1,000 = 1.25 A/mm²</text><text class="lbl b" x="60" y="106" text-anchor="start">Two bars per phase</text><rect x="60" y="126" width="200" height="20" style="fill:var(--orange);fill-opacity:.45;stroke:var(--ink);stroke-width:1.5"/><rect x="60" y="160" width="200" height="20" style="fill:var(--orange);fill-opacity:.45;stroke:var(--ink);stroke-width:1.5"/><text class="lbl s" x="54" y="141" text-anchor="end">10 mm</text><text class="lbl s" x="160" y="122" text-anchor="middle">100 mm</text><text class="lbl s" x="290" y="164" text-anchor="start">spacing set by the verified design</text><text class="lbl s" x="290" y="134" text-anchor="start">A = 2 × 100 × 10 = 2,000 mm²</text><text class="lbl s" x="290" y="196" text-anchor="start">J = 1,600 ÷ 2,000 = 0.8 A/mm²</text><text class="lbl s" x="280" y="224" text-anchor="middle">Doubling the area does not double the permissible current:</text><text class="lbl s" x="280" y="242" text-anchor="middle">proximity effect, spacing, mutual heating and cooling all matter.</text></svg><figcaption>Figure 4. Busbar cross-section and preliminary current density (Worked Example 2 and Section 14.1). Current density is a preliminary indicator, not a rating.</figcaption></figure>
+<h3 id="s14_2">14.2 Busbar Orientation</h3><p>Common arrangements include:</p><ul>
+<li>Horizontal busbars.</li>
+<li>Vertical busbars.</li>
+<li>Flat-mounted busbars.</li>
+<li>Edge-mounted busbars.</li>
+</ul><p>Orientation affects surface cooling and temperature distribution.</p><p>The actual assembly arrangement must be verified.</p></section><section class="tl-panel panel" id="s15"><h2 id="busbar-temperature-rise-design">15. Busbar Temperature-Rise Design</h2><p>Temperature rise is one of the major limitations in busbar sizing.</p><p>Current flowing through the busbar generates resistive heat.</p><p>The heat must be dissipated through the enclosure and surrounding environment.</p><h3 id="s15_1">15.1 Busbar Resistance</h3><p>For a simplified DC conductor:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{R = \rho\frac{L}{A}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> = resistance in ohms.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> = conductor resistivity.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> = conductor length.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> = cross-sectional area.</li>
+</ul><p>For copper, a commonly used approximate resistivity near 20°C is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≈</mo><mn>0.01724</mn><mspace width="0.222em"></mspace><mi>Ω</mi><mspace width="0.167em"></mspace><msup><mtext mathvariant="normal">mm</mtext><mn>2</mn></msup><mo>/</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\rho \approx 0.01724\ \Omega\,\text{mm}^{2}/\text{m}</annotation></semantics></math></p><p>Actual busbar design must consider operating temperature and AC effects.</p><h3 id="s15_2">15.2 Resistive Heating</h3><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{\text{loss}} = I^{2}R}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><annotation encoding="application/x-tex">P_{\text{loss}}</annotation></semantics></math> = conductor power loss.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> = current.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> = conductor resistance.</li>
+</ul><p>Temperature increases as the conductor dissipates this heat.</p><h3 id="s15_3">15.3 Factors Affecting Temperature Rise</h3><ul>
+<li>Current magnitude.</li>
+<li>Busbar material.</li>
+<li>Conductor cross-section.</li>
+<li>Arrangement.</li>
+<li>Enclosure size.</li>
+<li>Ventilation.</li>
+<li>Ambient temperature.</li>
+<li>Heat from adjacent components.</li>
+<li>Connection resistance.</li>
+<li>Number of loaded outgoing circuits.</li>
+<li>Harmonic current.</li>
+</ul><h3 id="s15_4">15.4 Temperature-Rise Verification Methods</h3><p>IEC 61439 permits applicable design verification approaches.</p><p>Depending on the assembly design and the scope of the method, verification may involve:</p><ul>
+<li>Testing.</li>
+<li>Comparison with a reference design.</li>
+<li>Calculation.</li>
+</ul><p>IEC TR 60890:2022 provides a calculation method for air temperature rise inside enclosures for suitable low-voltage assemblies.</p><p>The calculation method must be used within its applicability limits and with the required supporting information.</p></section><section class="tl-panel panel" id="s16"><h2 id="busbar-short-circuit-thermal-withstand">16. Busbar Short-Circuit Thermal Withstand</h2><p>During a short circuit, very high current may flow through the busbars.</p><p>The resulting I²R heating can increase the conductor temperature significantly.</p><p>The busbar must withstand this thermal stress until the fault is interrupted.</p><h3 id="s16_1">16.1 Short-Time Withstand Current</h3><p>The assembly may have a specified:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">cw</mtext></msub><annotation encoding="application/x-tex">I_{\text{cw}}</annotation></semantics></math></p><p>For example:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">cw</mtext></msub><mo>=</mo><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kA/1 s</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{cw}} = 50\text{ kA/1 s}</annotation></semantics></math></p><p>This is a short-time withstand rating subject to the specified test and verification conditions.</p><p>The fault current and duration must be compared with the assembly's verified rating.</p><h3 id="s16_2">16.2 Rated Peak Withstand Current</h3><p>The busbar system must also withstand the peak current:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">pk</mtext></msub><annotation encoding="application/x-tex">I_{\text{pk}}</annotation></semantics></math></p><p>The peak current produces mechanical forces between conductors and at their supports.</p><h3 id="s16_3">16.3 Important Design Checks</h3><ul>
+<li>Short-time withstand current.</li>
+<li>Peak withstand current.</li>
+<li>Busbar support spacing.</li>
+<li>Busbar bracing.</li>
+<li>Insulating support strength.</li>
+<li>Joint mechanical integrity.</li>
+<li>Electrodynamic force.</li>
+<li>Protective device clearing characteristics.</li>
+</ul><div class="callout"><p><strong>Engineering Note:</strong> Do not apply the cable adiabatic k-factor equation directly to certify a busbar arrangement. Busbar and assembly short-circuit verification must follow the applicable assembly design verification requirements.</p></div></section><section class="tl-panel panel" id="s17"><h2 id="electrodynamic-forces-on-busbars">17. Electrodynamic Forces on Busbars</h2><p>A short-circuit current produces magnetic fields around conductors.</p><p>When high currents flow through adjacent busbars, magnetic forces develop between them.</p><p>These forces can cause:</p><ul>
+<li>Busbar movement.</li>
+<li>Mechanical deformation.</li>
+<li>Insulator damage.</li>
+<li>Support failure.</li>
+<li>Joint stress.</li>
+<li>Phase-to-phase contact.</li>
+</ul><h3 id="s17_1">17.1 Approximate Force Between Parallel Conductors</h3><p>For two long parallel conductors separated by distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, a simplified magnetic-force relationship is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>I</mi><mn>1</mn></msub><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn><mi>π</mi><mi>d</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{\mu_{0}I_{1}I_{2}}{2\pi d}</annotation></semantics></math></p><p>For an illustrative equal-current magnitude:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mfrac><mi>F</mi><mi>L</mi></mfrac><mo>≈</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msubsup><mi>I</mi><mtext mathvariant="normal">pk</mtext><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><mi>π</mi><mi>d</mi></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\frac{F}{L} \approx \frac{\mu_{0}I_{\text{pk}}^{2}}{2\pi d}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>/</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">F/L</annotation></semantics></math> = force per unit length.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\mu_{0}</annotation></semantics></math> = permeability of free space.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mtext mathvariant="normal">pk</mtext></msub><annotation encoding="application/x-tex">I_{\text{pk}}</annotation></semantics></math> = peak current.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> = conductor centre-to-centre spacing.</li>
+</ul><p>For this simple idealised arrangement:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn><mi>π</mi><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> H/m</mtext></mrow></mrow><annotation encoding="application/x-tex">\mu_{0} = 4\pi \times 10^{- 7}\text{ H/m}</annotation></semantics></math></p><p>Therefore:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mfrac><mi>F</mi><mi>L</mi></mfrac><mo>≈</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mfrac><msubsup><mi>I</mi><mtext mathvariant="normal">pk</mtext><mn>2</mn></msubsup><mi>d</mi></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\frac{F}{L} \approx 2 \times 10^{- 7}\frac{I_{\text{pk}}^{2}}{d}}</annotation></semantics></math></p><p>This is an elementary magnetic-force illustration, not a complete three-phase busbar support design equation.</p><h3 id="s17_2">17.2 Worked Example 3: Approximate Busbar Force</h3><div class="example"><p>Assume:</p><ul>
+<li>Peak current = 50 kA.</li>
+<li>Distance between parallel conductors = 100 mm.</li>
+</ul><p>Convert:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">pk</mtext></msub><mo>=</mo><mn>50000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{pk}} = 50000\text{ A}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">d = 0.1\text{ m}</annotation></semantics></math></p><p>Apply:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mo>×</mo><mfrac><msup><mn>50000</mn><mn>2</mn></msup><mn>0.1</mn></mfrac></mrow><annotation encoding="application/x-tex">2 \times 10^{- 7} \times \frac{50000^{2}}{0.1}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mo>×</mo><mn>25</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">2 \times 10^{- 7} \times 25 \times 10^{9}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mfrac><mi>F</mi><mi>L</mi></mfrac><mo>=</mo><mn>5000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N/m</mtext></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\frac{F}{L} = 5000\text{ N/m}}</annotation></semantics></math></p><div class="callout"><p><strong>Engineering observation:</strong> The simplified example gives a force of approximately 5,000 N per metre between the assumed parallel conductors.</p><p>Actual three-phase busbar forces depend on phase arrangement, conductor geometry, current direction, fault waveform and support configuration.</p><p>Assembly short-circuit verification must account for the complete mechanical arrangement.</p></div></div><figure class="fig"><svg aria-labelledby="f2t f2d" role="img" viewbox="0 0 560 230" xmlns="http://www.w3.org/2000/svg"><title id="f2t">Force between parallel busbars</title><desc id="f2d">Two parallel busbars carrying opposite currents, 100 millimetres apart centre to centre, pushed apart by a force of about 5000 newtons per metre at 50 kA peak.</desc><defs><marker id="arw3" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="fill-ink" d="M0 0L10 5L0 10z"></path></marker></defs>
+<rect class="bx bxa" height="110" rx="3" width="30" x="190" y="40"></rect><rect class="bx bxa" height="110" rx="3" width="30" x="340" y="40"></rect>
+<text class="t1" text-anchor="middle" x="205" y="100">I</text><text class="t1" text-anchor="middle" x="355" y="100">I</text>
+<text class="t2" text-anchor="middle" x="205" y="124">out</text><text class="t2" text-anchor="middle" x="355" y="124">back</text>
+<path class="arw" d="M186 95H140" style="marker-end:url(#arw3)"></path><path class="arw" d="M374 95H420" style="marker-end:url(#arw3)"></path>
+<text class="t1" text-anchor="end" x="132" y="99">F</text><text class="t1" x="428" y="99">F</text>
+<path class="arw" d="M205 178H355" style="marker-start:url(#arw3);marker-end:url(#arw3)"></path><text class="t1" text-anchor="middle" x="280" y="198">d = 100 mm, centre to centre</text>
+<text class="t2" text-anchor="middle" x="280" y="28">F/L ≈ 2 × 10⁻⁷ × Ipk² / d</text>
+<text class="t2" text-anchor="middle" x="280" y="220">Example 3: Ipk = 50 kA gives about 5,000 N per metre.</text></svg><figcaption>Figure 5. Opposite currents push parallel busbars apart. The force grows with the square of the peak current.</figcaption></figure></section><section class="tl-panel panel" id="s18"><h2 id="busbar-neutral-and-earth-design">18. Busbar Neutral and Earth Design</h2><p>The neutral and protective earth systems require separate engineering consideration.</p><h3 id="s18_1">18.1 Neutral Busbar</h3><p>The neutral conductor may carry current due to:</p><ul>
+<li>Single-phase load imbalance.</li>
+<li>Harmonic currents.</li>
+<li>Unequal phase loading.</li>
+<li>Nonlinear electronic loads.</li>
+</ul><p>Triplen harmonics can add in the neutral conductor in suitable three-phase four-wire systems.</p><p>Therefore, a reduced neutral busbar size should not be selected without a justified neutral current calculation.</p><p>Depending on the load characteristics, a full-size neutral or a higher-capacity neutral arrangement may be necessary.</p><h3 id="s18_2">18.2 Protective Earth Busbar</h3><p>The protective earth busbar provides a common connection for protective conductors and relevant exposed conductive parts.</p><p>It must be designed for:</p><ul>
+<li>Fault current.</li>
+<li>Fault clearing duration.</li>
+<li>Thermal withstand.</li>
+<li>Mechanical strength.</li>
+<li>Connection continuity.</li>
+<li>Corrosion resistance.</li>
+<li>Accessibility for inspection.</li>
+</ul><p>The protective earth busbar is not sized merely by using the main phase busbar area.</p><p>Its design must follow the applicable earthing and assembly requirements.</p></section><section class="tl-panel panel" id="s19"><h2 id="electrical-panel-component-selection">19. Electrical Panel Component Selection</h2><p>The selection of individual panel components must match the electrical and functional requirements of the assembly.</p><h3 id="s19_1">19.1 Air Circuit Breaker (ACB)</h3><p>ACBs are commonly used for higher-current incomers and bus couplers.</p><p>Typical applications:</p><ul>
+<li>Main LT incomers.</li>
+<li>Generator incomers.</li>
+<li>Bus couplers.</li>
+<li>Large industrial feeders.</li>
+</ul><p>Important selection parameters:</p><ul>
+<li>Rated current.</li>
+<li>Rated operational voltage.</li>
+<li>Number of poles.</li>
+<li>Rated ultimate short-circuit breaking capacity.</li>
+<li>Rated service short-circuit breaking capacity.</li>
+<li>Short-time withstand current.</li>
+<li>Rated making capacity.</li>
+<li>Trip unit characteristics.</li>
+<li>Electrical and mechanical endurance.</li>
+<li>Selectivity.</li>
+</ul><p>The breaker rating must be coordinated with the assembly and distribution design.</p><h3 id="s19_2">19.2 Moulded Case Circuit Breaker (MCCB)</h3><p>MCCBs are used for outgoing feeders and medium-current distribution circuits.</p><p>Important parameters:</p><ul>
+<li>Rated current.</li>
+<li>Frame size.</li>
+<li>Rated operational voltage.</li>
+<li>Breaking capacity.</li>
+<li>Trip unit characteristics.</li>
+<li>Adjustable pickup settings.</li>
+<li>Number of poles.</li>
+<li>Short-circuit coordination.</li>
+</ul><h3 id="s19_3">19.3 Miniature Circuit Breaker (MCB)</h3><p>MCBs are commonly used for smaller distribution circuits.</p><p>Applications include:</p><ul>
+<li>Lighting circuits.</li>
+<li>Socket circuits.</li>
+<li>Small control supplies.</li>
+<li>Auxiliary distribution.</li>
+</ul><p>Important selection parameters include:</p><ul>
+<li>Rated current.</li>
+<li>Rated voltage.</li>
+<li>Breaking capacity.</li>
+<li>Trip characteristic.</li>
+<li>Number of poles.</li>
+<li>Applicable product standard.</li>
+</ul><h3 id="s19_4">19.4 Fuse and Fuse Switch</h3><p>Fuses provide overcurrent protection through a melting element.</p><p>They may be used in:</p><ul>
+<li>Motor feeders.</li>
+<li>Control circuits.</li>
+<li>Capacitor circuits.</li>
+<li>Distribution feeders.</li>
+<li>Semiconductor protection arrangements, where specifically designed.</li>
+</ul><p>The fuse must be selected for the circuit's fault level, operating current, coordination and application category.</p><h3 id="s19_5">19.5 Contactors</h3><p>Contactors are electromechanical switching devices used to control electrical loads.</p><p>Common applications include:</p><ul>
+<li>Motors.</li>
+<li>Heaters.</li>
+<li>Capacitor banks.</li>
+<li>Lighting.</li>
+<li>Process equipment.</li>
+</ul><p>Selection parameters:</p><ul>
+<li>Rated operational voltage.</li>
+<li>Rated operational current.</li>
+<li>Utilisation category.</li>
+<li>Load type.</li>
+<li>Switching frequency.</li>
+<li>Electrical endurance.</li>
+<li>Coil voltage.</li>
+</ul><p>For motor switching, the utilisation category must match the motor duty.</p><h3 id="s19_6">19.6 Thermal Overload Relays</h3><p>Thermal overload relays provide motor overload protection.</p><p>Their settings should be coordinated with:</p><ul>
+<li>Motor rated current.</li>
+<li>Starting time.</li>
+<li>Motor thermal characteristics.</li>
+<li>Starter arrangement.</li>
+<li>Protective device coordination.</li>
+</ul><p>They are not substitutes for short-circuit protection.</p><h3 id="s19_7">19.7 Current Transformers (CTs)</h3><p>CTs provide reduced current signals for metering and protective devices.</p><p>For example:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">CT Ratio</mtext><mo>=</mo><mn>1600</mn><mo>/</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\text{CT Ratio} = 1600/5</annotation></semantics></math></p><p>This means that 1,600 A primary current corresponds to 5 A secondary current at the corresponding rated condition.</p><p>Selection parameters include:</p><ul>
+<li>Primary rated current.</li>
+<li>Secondary rated current.</li>
+<li>Accuracy class.</li>
+<li>Rated burden.</li>
+<li>Protection class.</li>
+<li>Instrument security factor.</li>
+<li>Knee-point characteristics, where applicable.</li>
+</ul><p>Metering and protection CT requirements may be different.</p><h3 id="s19_8">19.8 Voltmeter and Ammeter</h3><p>Panel metering commonly includes:</p><ul>
+<li>Voltmeter.</li>
+<li>Ammeter.</li>
+<li>Frequency meter.</li>
+<li>Multifunction power meter.</li>
+<li>Energy meter.</li>
+<li>Power factor meter.</li>
+</ul><p>The measurement devices should be suitable for the selected CT and VT arrangement.</p><h3 id="s19_9">19.9 Surge Protection Device (SPD)</h3><p>SPDs protect equipment against transient overvoltages.</p><p>Selection depends on:</p><ul>
+<li>Earthing arrangement.</li>
+<li>Lightning protection arrangement.</li>
+<li>Nominal operating voltage.</li>
+<li>Maximum continuous operating voltage.</li>
+<li>Protection level.</li>
+<li>Discharge current rating.</li>
+<li>Short-circuit withstand.</li>
+<li>Coordination with upstream protective devices.</li>
+</ul><p>Applicable IEC 61643 product requirements and IEC 60364 installation provisions should be considered.</p><h3 id="s19_10">19.10 Protection Relays</h3><p>Protection relays may include:</p><ul>
+<li>Overcurrent protection.</li>
+<li>Earth-fault protection.</li>
+<li>Undervoltage protection.</li>
+<li>Overvoltage protection.</li>
+<li>Phase-failure protection.</li>
+<li>Motor protection.</li>
+<li>Differential protection, where applicable.</li>
+</ul><p>The actual functions depend on the power system architecture and protection philosophy.</p></section><section class="tl-panel panel" id="s20"><h2 id="component-rating-selection-example">20. Component Rating Selection Example</h2><h3 id="s20_1">20.1 Worked Example 4: Preliminary Component Selection for an Industrial MDB</h3><div class="example"><p>An MDB is connected to an industrial transformer.</p><p>Given:</p><div class="tw"><table class="eqt"><caption class="sr">Worked Example 4: Preliminary Component Selection for an Industrial MDB</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Supply voltage</th>
+<td>415 V</td>
+</tr>
+<tr>
+<th scope="row">Maximum demand</th>
+<td>900 kW</td>
+</tr>
+<tr>
+<th scope="row">Power factor</th>
+<td>0.90</td>
+</tr>
+<tr>
+<th scope="row">System</th>
+<td>Three-phase</td>
+</tr>
+<tr>
+<th scope="row">Prospective fault level</th>
+<td>35 kA RMS symmetrical</td>
+</tr>
+</tbody>
+</table></div><p>Calculate the operating current and establish preliminary panel component requirements.</p><p><strong>Step 1: Calculate Main Current</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mn>900000</mn><mrow><msqrt><mn>3</mn></msqrt><mo>×</mo><mn>415</mn><mo>×</mo><mn>0.90</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I = \frac{900000}{\sqrt{3} \times 415 \times 0.90}</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>I</mi><mo>≈</mo><mn>1391</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I \approx 1391\text{ A}}</annotation></semantics></math></p><p><strong>Step 2: Consider Assembly Rated Current</strong></p><p>A preliminary assembly rating of:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>I</mi><mtext mathvariant="normal">nA</mtext></msub><mo>=</mo><mn>1600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{\text{nA}} = 1600\text{ A}}</annotation></semantics></math></p><p>may be considered.</p><p>It must be supported by the assembly temperature-rise verification.</p><p><strong>Step 3: Consider Main Incomer</strong></p><p>A 1,600 A ACB may be considered, subject to:</p><ul>
+<li>Load current.</li>
+<li>Protection settings.</li>
+<li>Breaking capacity.</li>
+<li>Short-time withstand.</li>
+<li>Coordination.</li>
+<li>Assembly verification.</li>
+</ul><p>The actual trip setting must be established from the system protection study.</p><p><strong>Step 4: Determine Short-Circuit Rating</strong></p><p>The calculated prospective fault level is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">sc</mtext></msub><mo>=</mo><mn>35</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kA</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{sc}} = 35\text{ kA}</annotation></semantics></math></p><p>The complete assembly must have a suitable verified short-circuit rating for the required duration and peak current.</p><p>For example, an assembly offered with:</p><ul>
+<li>Icw = 50 kA for 1 second.</li>
+<li>Ipk = 105 kA.</li>
+</ul><p>would require confirmation that the calculated peak fault current does not exceed 105 kA and that the applicable assembly short-circuit verification supports the configuration.</p><p><strong>Step 5: Preliminary Component Schedule</strong></p><div class="tw"><table class="eqt"><caption class="sr">Worked Example 4: Preliminary Component Selection for an Industrial MDB</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Component</strong></th>
+<th scope="col"><strong>Preliminary Selection</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Assembly rated current</th>
+<td>1,600 A</td>
+</tr>
+<tr>
+<th scope="row">Main incomer</th>
+<td>1,600 A ACB</td>
+</tr>
+<tr>
+<th scope="row">Rated operational voltage</th>
+<td>415 V</td>
+</tr>
+<tr>
+<th scope="row">Assembly fault rating</th>
+<td>Based on verified short-circuit duty</td>
+</tr>
+<tr>
+<th scope="row">Main busbar</th>
+<td>Copper or aluminium, verified design</td>
+</tr>
+<tr>
+<th scope="row">CT</th>
+<td>Selected from rated current and protection/metering requirements</td>
+</tr>
+<tr>
+<th scope="row">Multifunction meter</th>
+<td>Suitable for 415 V three-phase system</td>
+</tr>
+<tr>
+<th scope="row">Outgoing protection</th>
+<td>Based on individual feeder loads</td>
+</tr>
+<tr>
+<th scope="row">Neutral busbar</th>
+<td>Based on neutral and harmonic current</td>
+</tr>
+<tr>
+<th scope="row">Earth busbar</th>
+<td>Based on protective conductor and fault requirements</td>
+</tr>
+</tbody>
+</table></div><div class="callout"><p><strong>Engineering observation:</strong> The component values are preliminary design selections, not a complete approved panel specification.</p><p>The main breaker, assembly rating, busbar arrangement, peak withstand and temperature-rise verification must all be coordinated.</p></div></div><figure class="fig"><svg viewBox="0 0 560 270" role="img" aria-labelledby="pCt pCd" xmlns="http://www.w3.org/2000/svg"><title id="pCt">Operating current against preliminary assembly and incomer rating</title><desc id="pCd">A calculated main current of 1391 amperes is compared with a preliminary assembly rating of 1600 amperes and a 1600 ampere main ACB.</desc><text class="lbl s" x="60" y="22" text-anchor="start">Worked Example 4: 900 kW, 415 V, power factor 0.90</text><text class="lbl s" x="60" y="40" text-anchor="start">Calculated main current</text><rect x="60" y="44" width="417.3" height="30" style="fill:var(--cyan);fill-opacity:.35;stroke:var(--ink);stroke-width:1.5"/><text class="lbl b" x="469.3" y="65" text-anchor="end">1,391 A</text><text class="lbl s" x="60" y="96" text-anchor="start">Preliminary assembly rating InA</text><rect x="60" y="100" width="480.0" height="30" style="fill:var(--orange);fill-opacity:.35;stroke:var(--ink);stroke-width:1.5"/><text class="lbl b" x="532.0" y="121" text-anchor="end">1,600 A</text><text class="lbl s" x="60" y="152" text-anchor="start">Preliminary main incomer (ACB)</text><rect x="60" y="156" width="480.0" height="30" style="fill:var(--orange);fill-opacity:.35;stroke:var(--ink);stroke-width:1.5"/><text class="lbl b" x="532.0" y="177" text-anchor="end">1,600 A</text><text class="lbl s" x="280" y="222" text-anchor="middle">Preliminary selection only. Still to confirm: temperature rise,</text><text class="lbl s" x="280" y="240" text-anchor="middle">protection settings, breaking capacity, short-time withstand</text><text class="lbl s" x="280" y="258" text-anchor="middle">and coordination.</text></svg><figcaption>Figure 6. Calculated current and preliminary ratings in Worked Example 4 (Section 20): ratings are chosen above the load, then verified.</figcaption></figure>
+</section><section class="tl-panel panel" id="s21"><h2 id="enclosure-selection-and-ip-rating">21. Enclosure Selection and IP Rating</h2><p>Electrical panel enclosures provide mechanical protection and protection against environmental exposure.</p><p>Enclosure selection depends on the panel installation location.</p><p>Typical environments include:</p><ul>
+<li>Indoor electrical rooms.</li>
+<li>Outdoor substations.</li>
+<li>Industrial manufacturing areas.</li>
+<li>Dusty locations.</li>
+<li>Wet environments.</li>
+<li>Coastal installations.</li>
+<li>Hazardous classified locations.</li>
+</ul><h3 id="s21_1">21.1 IP Rating</h3><p>The IP code is defined under IEC 60529.</p><p>It identifies the protection provided by an enclosure against:</p><ul>
+<li>Access to hazardous parts.</li>
+<li>Ingress of solid foreign objects.</li>
+<li>Ingress of water.</li>
+</ul><p>Examples:</p><div class="tw"><table class="eqt"><caption class="sr">IP Rating</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>IP Rating</strong></th>
+<th scope="col"><strong>General Application</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">IP30</th>
+<td>Indoor electrical areas with limited exposure</td>
+</tr>
+<tr>
+<th scope="row">IP42</th>
+<td>Protection against larger solid objects and water drips</td>
+</tr>
+<tr>
+<th scope="row">IP54</th>
+<td>Dust-protected and splash-protected applications</td>
+</tr>
+<tr>
+<th scope="row">IP55</th>
+<td>Dust-protected and water-jet-protected applications</td>
+</tr>
+<tr>
+<th scope="row">IP65</th>
+<td>Dust-tight and water-jet-protected applications</td>
+</tr>
+</tbody>
+</table></div><p>The complete IP designation must be interpreted using IEC 60529.</p><p>The actual required rating depends on the site environment and project specification.</p><h3 id="s21_2">21.2 IK Rating</h3><p>The IK code indicates the degree of protection provided by an enclosure against external mechanical impacts.</p><p>IEC 62262 provides the relevant framework.</p><p>This is particularly important for panels installed in exposed industrial areas.</p><h3 id="s21_3">21.3 Enclosure Material</h3><p>Common materials include:</p><ul>
+<li>Mild steel.</li>
+<li>Stainless steel.</li>
+<li>Aluminium.</li>
+<li>Non-metallic engineering materials.</li>
+</ul><p>Selection should consider:</p><ul>
+<li>Corrosion.</li>
+<li>Mechanical strength.</li>
+<li>Weight.</li>
+<li>Ambient conditions.</li>
+<li>Cooling.</li>
+<li>Accessibility.</li>
+</ul></section><section class="tl-panel panel" id="s22"><h2 id="form-of-internal-separation">22. Form of Internal Separation</h2><p>Electrical panel construction may include different forms of internal separation.</p><p>Internal separation helps segregate functional units, busbars and terminals.</p><p>Common forms include:</p><ul>
+<li>Form 1.</li>
+<li>Form 2.</li>
+<li>Form 3.</li>
+<li>Form 4.</li>
+</ul><p>The appropriate form depends on the intended assembly design and applicable standard definitions.</p><h3 id="s22_1">22.1 Form 1</h3><p>No internal separation between busbars, functional units and terminals beyond the basic assembly arrangement.</p><h3 id="s22_2">22.2 Form 2</h3><p>Busbars are separated from functional units.</p><p>This can provide additional protection during maintenance activities.</p><h3 id="s22_3">22.3 Form 3</h3><p>Busbars are separated from functional units, and functional units are separated from each other.</p><p>Terminals are treated according to the specific subdivision.</p><h3 id="s22_4">22.4 Form 4</h3><p>Provides a higher level of separation, including separation of terminals associated with individual functional units as defined by the relevant arrangement.</p><h3 id="s22_5">22.5 Important Design Consideration</h3><p>A higher form of separation does not automatically make an electrical panel safer or better for every application.</p><p>The form should be selected according to:</p><ul>
+<li>Maintenance requirements.</li>
+<li>Operational continuity.</li>
+<li>Internal access.</li>
+<li>Risk assessment.</li>
+<li>Fault containment objectives.</li>
+<li>Cost.</li>
+<li>Panel construction.</li>
+</ul><p>IEC 61439-2 establishes the relevant requirements for power switchgear assemblies.</p></section><section class="tl-panel panel" id="s23"><h2 id="panel-wiring-and-internal-connections">23. Panel Wiring and Internal Connections</h2><p>Panel wiring must be designed for both electrical performance and ease of maintenance.</p><p>Important considerations include:</p><ul>
+<li>Conductor cross-section.</li>
+<li>Insulation type.</li>
+<li>Voltage rating.</li>
+<li>Temperature rating.</li>
+<li>Colour identification.</li>
+<li>Terminal selection.</li>
+<li>Wire routing.</li>
+<li>Separation of power and control wiring.</li>
+<li>Mechanical support.</li>
+<li>Ferrules and identification.</li>
+<li>Adequate bending radius.</li>
+</ul><h3 id="s23_1">23.1 Power Wiring</h3><p>Power conductors connect:</p><ul>
+<li>Main incomers.</li>
+<li>Busbars.</li>
+<li>Circuit breakers.</li>
+<li>Contactors.</li>
+<li>Motor feeders.</li>
+<li>Outgoing distribution circuits.</li>
+</ul><p>They must be suitable for the expected current and thermal conditions.</p><h3 id="s23_2">23.2 Control Wiring</h3><p>Control wiring is used for:</p><ul>
+<li>Relay circuits.</li>
+<li>Contactor coils.</li>
+<li>PLC signals.</li>
+<li>Interlocking.</li>
+<li>Alarm circuits.</li>
+<li>Monitoring.</li>
+<li>Control logic.</li>
+</ul><p>Power and control wiring should be arranged to minimise interference and maintain accessibility.</p><h3 id="s23_3">23.3 Terminal Blocks</h3><p>Terminal blocks should be selected according to:</p><ul>
+<li>Rated current.</li>
+<li>Rated voltage.</li>
+<li>Conductor size.</li>
+<li>Short-circuit requirements, where applicable.</li>
+<li>Connection method.</li>
+<li>Environmental conditions.</li>
+</ul></section><section class="tl-panel panel" id="s24"><h2 id="electrical-panel-protection-and-interlocking">24. Electrical Panel Protection and Interlocking</h2><p>Protection and interlocking are critical to safe panel operation.</p><h3 id="s24_1">24.1 Electrical Protection</h3><p>Depending on the system, panel protection may include:</p><ul>
+<li>Overload protection.</li>
+<li>Short-circuit protection.</li>
+<li>Earth-fault protection.</li>
+<li>Undervoltage protection.</li>
+<li>Overvoltage protection.</li>
+<li>Reverse power protection.</li>
+<li>Phase-failure protection.</li>
+<li>Motor thermal protection.</li>
+</ul><h3 id="s24_2">24.2 Mechanical Interlocking</h3><p>Mechanical interlocking can prevent unsuitable switching combinations.</p><p>Typical examples:</p><ul>
+<li>Preventing parallel connection of incompatible sources.</li>
+<li>Interlocking incomer and bus-coupler breakers.</li>
+<li>Preventing access to live compartments where the design requires isolation.</li>
+</ul><h3 id="s24_3">24.3 Electrical Interlocking</h3><p>Electrical interlocking uses auxiliary contacts and control circuits to prevent prohibited switching operations.</p><p>Examples:</p><ul>
+<li>Generator and utility incomer interlocking.</li>
+<li>Bus coupler logic.</li>
+<li>Motor starter interlocking.</li>
+<li>Changeover system control.</li>
+</ul><p>Interlocking logic must be reviewed against the actual system operating philosophy.</p></section><section class="tl-panel panel" id="s25"><h2 id="design-verification-and-routine-verification">25. Design Verification and Routine Verification</h2><p>One of the most important requirements of IEC 61439 is distinguishing between design verification and routine verification.</p><h3 id="s25_1">25.1 Design Verification</h3><p>Design verification establishes whether the assembly design satisfies the applicable standard requirements.</p><p>The verification may include the permitted methods for relevant characteristics:</p><ul>
+<li>Testing.</li>
+<li>Comparison with a reference design.</li>
+<li>Assessment or calculation, where permitted.</li>
+</ul><p>Relevant characteristics include:</p><ul>
+<li>Strength of materials and parts.</li>
+<li>Degree of protection.</li>
+<li>Clearances and creepage distances.</li>
+<li>Protection against electric shock.</li>
+<li>Incorporation of switching devices.</li>
+<li>Internal circuits and connections.</li>
+<li>Terminals.</li>
+<li>Dielectric properties.</li>
+<li>Temperature rise.</li>
+<li>Short-circuit withstand.</li>
+<li>Electromagnetic compatibility.</li>
+<li>Mechanical operation.</li>
+</ul><h3 id="s25_2">25.2 Routine Verification</h3><p>Routine verification is conducted on each completed assembly to identify manufacturing and workmanship defects.</p><p>Typical checks include:</p><ul>
+<li>Enclosure inspection.</li>
+<li>Wiring inspection.</li>
+<li>Protective circuit continuity.</li>
+<li>Component installation.</li>
+<li>Mechanical operation.</li>
+<li>Electrical connections.</li>
+<li>Dielectric verification or other applicable insulation checks.</li>
+<li>Functional checks.</li>
+<li>Correct marking.</li>
+</ul><h3 id="s25_3">25.3 Why Are Both Required?</h3><p>Design verification demonstrates the suitability of the design.</p><p>Routine verification checks that the manufactured assembly has been constructed correctly in accordance with the verified design.</p><p>A panel cannot be considered compliant merely because its individual components carry recognised product approvals.</p></section><section class="tl-panel panel" id="s26"><h2 id="panel-design-documentation">26. Panel Design Documentation</h2><p>A professional electrical panel design package should include the following documents.</p><h3 id="s26_1">26.1 Electrical Drawings</h3><ul>
+<li>Single-line diagram.</li>
+<li>Power circuit diagram.</li>
+<li>Control circuit diagram.</li>
+<li>General arrangement drawing.</li>
+<li>Internal layout drawing.</li>
+<li>Busbar arrangement drawing.</li>
+<li>Terminal plan.</li>
+<li>Cable entry plan.</li>
+<li>Earthing drawing.</li>
+</ul><h3 id="s26_2">26.2 Calculation Documents</h3><ul>
+<li>Load calculation.</li>
+<li>Main current calculation.</li>
+<li>Busbar sizing.</li>
+<li>Short-circuit analysis.</li>
+<li>Temperature-rise verification.</li>
+<li>Voltage-drop calculation.</li>
+<li>Protection coordination.</li>
+<li>CT sizing.</li>
+<li>Neutral conductor sizing.</li>
+</ul><h3 id="s26_3">26.3 Technical Documents</h3><ul>
+<li>Bill of materials.</li>
+<li>Component datasheets.</li>
+<li>Enclosure specification.</li>
+<li>Equipment rating schedule.</li>
+<li>Wiring schedule.</li>
+<li>Cable schedule.</li>
+<li>Assembly verification records.</li>
+<li>Routine verification records.</li>
+<li>Inspection and testing documents.</li>
+</ul></section><section class="tl-panel panel" id="s27"><h2 id="common-electrical-panel-design-mistakes">27. Common Electrical Panel Design Mistakes</h2><p><strong>Mistake 1: Selecting Busbars Only by Current Density</strong></p><p>Current density alone does not establish the current rating of an assembly.</p><p>Temperature-rise verification is essential.</p><p><strong>Mistake 2: Confusing Breaker Rating With Assembly Rating</strong></p><p>An installed 1,600 A ACB does not automatically make the panel a verified 1,600 A assembly.</p><p><strong>Mistake 3: Ignoring Short-Circuit Peak Current</strong></p><p>RMS short-circuit withstand does not replace peak electrodynamic withstand verification.</p><p><strong>Mistake 4: Ignoring Busbar Support Spacing</strong></p><p>Insufficient mechanical support may result in busbar deformation during a fault.</p><p><strong>Mistake 5: Ignoring Joint Resistance</strong></p><p>Poor busbar connections can cause localised heating.</p><p><strong>Mistake 6: Undersizing the Neutral Busbar</strong></p><p>Nonlinear and unbalanced loads may produce significant neutral current.</p><p><strong>Mistake 7: Ignoring Enclosure Temperature Rise</strong></p><p>Even correctly sized busbars can operate at excessive temperatures inside an unsuitable enclosure.</p><p><strong>Mistake 8: Selecting Inadequate Circuit Breaker Breaking Capacity</strong></p><p>Protective devices must be suitable for the prospective short-circuit current.</p><p><strong>Mistake 9: Ignoring the Coordination Between Components</strong></p><p>Component ratings must be coordinated with cables, busbars and other protective devices.</p><p><strong>Mistake 10: Selecting an IP Rating Without Site Assessment</strong></p><p>The enclosure must match the actual installation environment.</p><p><strong>Mistake 11: Assuming Higher Form of Separation Is Always Better</strong></p><p>Internal separation should meet the project's maintenance and operational requirements.</p><p><strong>Mistake 12: Ignoring Assembly Verification</strong></p><p>Component certificates do not replace complete assembly design verification.</p><p><strong>Mistake 13: Ignoring CT Burden and Accuracy</strong></p><p>Incorrect CT selection can affect protection and metering performance.</p><p><strong>Mistake 14: Ignoring Harmonic Effects</strong></p><p>Harmonic currents can increase heating in busbars, neutrals and associated equipment.</p><p><strong>Mistake 15: Treating a Preliminary Busbar Calculator as Compliance Certification</strong></p><p>A calculator result is not a substitute for complete IEC 61439 verification.</p></section><section class="tl-panel panel" id="s28"><h2 id="frequently-asked-questions">28. Frequently asked questions</h2><p>Answers to common questions about electrical panel design, busbars and component selection.</p><div class="faq"><details><summary>What is an electrical panel?</summary><p>An electrical panel is an assembly used to distribute, control, protect and monitor electrical power.</p></details><details><summary>What is IEC 61439?</summary><p>IEC 61439 is the international standards series covering low-voltage switchgear and controlgear assembly requirements and verification.</p></details><details><summary>What is the difference between IEC 61439-1 and IEC 61439-2?</summary><p>IEC 61439-1 provides general rules, while IEC 61439-2 provides specific requirements for power switchgear and controlgear assemblies.</p></details><details><summary>What is the rated current of an electrical panel?</summary><p>It is the rated current of the complete assembly under its specified conditions.</p></details><details><summary>What is Icw?</summary><p>Icw is the rated short-time withstand RMS current that an assembly or circuit can withstand for a specified duration.</p></details><details><summary>What is Ipk?</summary><p>Ipk is the rated peak withstand current of the assembly under specified short-circuit conditions.</p></details><details><summary>What is Icc?</summary><p>Icc is the rated conditional short-circuit current of an assembly when used with the specified short-circuit protective device under defined conditions.</p></details><details><summary>What is the formula for busbar cross-sectional area?</summary><p>A = W × T, where W is the busbar width and T the busbar thickness, both in mm, giving the area in mm². The area alone does not establish current-carrying capacity.</p></details><details><summary>Can current density alone be used for busbar selection?</summary><p>No. It is only a preliminary estimation method. Actual suitability requires temperature-rise and short-circuit verification of the complete assembly.</p></details><details><summary>What is the difference between copper and aluminium busbars?</summary><p>Copper has higher electrical conductivity for equivalent dimensions, while aluminium provides lower material weight and may offer cost advantages.</p></details><details><summary>Why is busbar temperature-rise verification important?</summary><p>It establishes whether busbars, connections and associated components can operate within the applicable temperature limits.</p></details><details><summary>Why is busbar support design important?</summary><p>Busbar supports must withstand electrodynamic forces produced during short-circuit events.</p></details><details><summary>What is form of separation in an electrical panel?</summary><p>It describes the degree of internal separation between busbars, functional units and terminals.</p></details><details><summary>What is the difference between an ACB and MCCB?</summary><p>An ACB is commonly used for higher-current incomers and switchboards, while an MCCB is widely used for outgoing feeders and distribution circuits. Their actual selection depends on ratings and application.</p></details><details><summary>What is the purpose of a CT in an electrical panel?</summary><p>A <a href="current-transformers-accuracy-burden-and-saturation.html">current transformer</a> provides a reduced current signal for metering and protective devices.</p></details><details><summary>What is an IP rating?</summary><p>An IP rating defines enclosure protection against access to hazardous parts and ingress of solid objects and water.</p></details><details><summary>What is design verification under IEC 61439?</summary><p>It is the process of establishing that an assembly design satisfies the relevant construction and performance requirements.</p></details><details><summary>What is routine verification?</summary><p>It is the verification performed on each manufactured assembly to identify defects and confirm correct construction and operation.</p></details><details><summary>Is a 100 × 10 mm copper busbar always suitable for 1,000 A?</summary><p>No. Its suitability depends on the complete assembly configuration, temperature-rise conditions and verified design.</p></details><details><summary>Can a busbar sizing calculator certify an electrical panel?</summary><p>No. It can provide preliminary engineering calculations, but full IEC 61439 assembly verification remains necessary.</p></details></div></section><section class="tl-panel panel" id="s29"><h2 id="practical-electrical-panel-design-checklist">29. Practical Electrical Panel Design Checklist</h2><div class="tw"><table class="eqt"><caption class="sr">Practical Electrical Panel Design Checklist</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Verification Item</strong></th>
+<th scope="col"><strong>Engineering Check</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Design requirements</th>
+<td>Confirm project specifications</td>
+</tr>
+<tr>
+<th scope="row">Supply voltage</th>
+<td>Verify rated operational voltage</td>
+</tr>
+<tr>
+<th scope="row">Insulation rating</th>
+<td>Verify Ui</td>
+</tr>
+<tr>
+<th scope="row">Impulse withstand</th>
+<td>Verify Uimp</td>
+</tr>
+<tr>
+<th scope="row">Assembly current</th>
+<td>Establish InA</td>
+</tr>
+<tr>
+<th scope="row">Circuit ratings</th>
+<td>Establish Inc</td>
+</tr>
+<tr>
+<th scope="row">Diversity</th>
+<td>Document RDF</td>
+</tr>
+<tr>
+<th scope="row">Fault rating</th>
+<td>Establish Icw, Ipk or Icc as applicable</td>
+</tr>
+<tr>
+<th scope="row">Transformer details</th>
+<td>Confirm kVA and impedance</td>
+</tr>
+<tr>
+<th scope="row">Main incomer</th>
+<td>Verify breaker selection</td>
+</tr>
+<tr>
+<th scope="row">Outgoing breakers</th>
+<td>Check current and breaking capacity</td>
+</tr>
+<tr>
+<th scope="row">Busbar material</th>
+<td>Confirm copper or aluminium</td>
+</tr>
+<tr>
+<th scope="row">Busbar dimensions</th>
+<td>Calculate preliminary cross-section</td>
+</tr>
+<tr>
+<th scope="row">Temperature rise</th>
+<td>Complete applicable verification</td>
+</tr>
+<tr>
+<th scope="row">Short-circuit duty</th>
+<td>Verify thermal and peak withstand</td>
+</tr>
+<tr>
+<th scope="row">Busbar support</th>
+<td>Verify mechanical performance</td>
+</tr>
+<tr>
+<th scope="row">Joints</th>
+<td>Verify connection quality and heating</td>
+</tr>
+<tr>
+<th scope="row">Neutral busbar</th>
+<td>Consider load imbalance and harmonics</td>
+</tr>
+<tr>
+<th scope="row">Earth busbar</th>
+<td>Verify protective circuit requirements</td>
+</tr>
+<tr>
+<th scope="row">CTs</th>
+<td>Check ratio, burden and accuracy</td>
+</tr>
+<tr>
+<th scope="row">Metering</th>
+<td>Verify instrument ratings</td>
+</tr>
+<tr>
+<th scope="row">Contactors</th>
+<td>Check utilisation category</td>
+</tr>
+<tr>
+<th scope="row">Overload relays</th>
+<td>Verify motor coordination</td>
+</tr>
+<tr>
+<th scope="row">SPDs</th>
+<td>Verify voltage and protection requirements</td>
+</tr>
+<tr>
+<th scope="row">Enclosure</th>
+<td>Confirm material and construction</td>
+</tr>
+<tr>
+<th scope="row">IP rating</th>
+<td>Match installation environment</td>
+</tr>
+<tr>
+<th scope="row">IK rating</th>
+<td>Consider mechanical exposure</td>
+</tr>
+<tr>
+<th scope="row">Internal separation</th>
+<td>Select appropriate form</td>
+</tr>
+<tr>
+<th scope="row">Wiring</th>
+<td>Verify conductor and terminal ratings</td>
+</tr>
+<tr>
+<th scope="row">Earthing</th>
+<td>Verify continuity and bonding</td>
+</tr>
+<tr>
+<th scope="row">Interlocking</th>
+<td>Verify operational logic</td>
+</tr>
+<tr>
+<th scope="row">Documentation</th>
+<td>Complete drawings and schedules</td>
+</tr>
+<tr>
+<th scope="row">Design verification</th>
+<td>Confirm assembly verification</td>
+</tr>
+<tr>
+<th scope="row">Routine verification</th>
+<td>Complete manufacturing checks</td>
+</tr>
+</tbody>
+</table></div></section><section class="tl-panel panel" id="s30"><h2 id="key-engineering-takeaways">30. Key Engineering Takeaways</h2><p>Electrical panel design requires the coordinated selection of components, busbars, enclosure systems and protective equipment.</p><p>The important electrical panel parameters include:</p><ul>
+<li>Rated operational voltage.</li>
+<li>Rated insulation voltage.</li>
+<li>Rated impulse withstand voltage.</li>
+<li>Rated current of the assembly.</li>
+<li>Rated current of individual circuits.</li>
+<li>Rated diversity factor.</li>
+<li>Rated short-time withstand current.</li>
+<li>Rated peak withstand current.</li>
+<li>Rated conditional short-circuit current.</li>
+</ul><p>The fundamental busbar area relationship is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>A</mi><mo>=</mo><mi>W</mi><mo>×</mo><mi>T</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{A = W \times T}</annotation></semantics></math></p><p>The preliminary current density is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{J = \frac{I}{A}}</annotation></semantics></math></p><p>The resistive heating relationship is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{\text{loss}} = I^{2}R}</annotation></semantics></math></p><p>The idealised magnetic force relationship between parallel conductors is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mfrac><mi>F</mi><mi>L</mi></mfrac><mo>≈</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mfrac><msubsup><mi>I</mi><mtext mathvariant="normal">pk</mtext><mn>2</mn></msubsup><mi>d</mi></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\frac{F}{L} \approx 2 \times 10^{- 7}\frac{I_{\text{pk}}^{2}}{d}}</annotation></semantics></math></p><p>However, these equations are only parts of the complete design process.</p><p>A reliable electrical panel must also satisfy:</p><ul>
+<li>Continuous current requirements.</li>
+<li>Temperature-rise limits.</li>
+<li>Short-circuit thermal withstand.</li>
+<li>Electrodynamic withstand.</li>
+<li>Dielectric requirements.</li>
+<li>Enclosure protection.</li>
+<li>Component coordination.</li>
+<li>Earthing requirements.</li>
+<li>Mechanical integrity.</li>
+<li>Design verification.</li>
+<li>Routine verification.</li>
+</ul><p>The objective is not simply to select a circuit breaker and calculate busbar dimensions.</p><p>It is to design and verify a complete electrical assembly capable of distributing power safely and reliably under its specified operating and fault conditions.</p><p><strong>A properly designed electrical panel is a verified assembly, not merely a collection of individually rated electrical components.</strong></p></section><section class="tl-panel panel" id="s31"><h2 id="related-elecmetric-calculators-and-learning-resources">31. Related Elecmetric calculators and learning resources</h2><div class="callout"><p>Use the checklist in Section 29 before issuing a panel specification, and keep the busbar sizing results labelled as preliminary until the assembly design verification is complete.</p></div><div class="rgrid"><p><a class="rcard" href="../../calculators/"><strong>All Tools</strong> The searchable catalogue of Elecmetric calculators and converters.</a> <a class="rcard" href="../../calculators/breaker-size/"><strong>Breaker Size</strong> Preliminary breaker rating from load current.</a> <a class="rcard" href="../../calculators/cable-size/"><strong>Cable Size</strong> Size the outgoing feeders from the panel.</a> <a class="rcard" href="../../calculators/transformer-sizing/"><strong>Transformer Sizing</strong> Supply capacity behind the main incomer.</a> <a class="rcard" href="../../calculators/pf-correction-kvar/"><strong>Power Factor Correction</strong> Capacitor bank rating for the APFC section.</a></p></div><p><strong>Read first</strong></p><div class="rgrid"><p><a class="rcard" href="electrical-load-calculation-and-equipment-sizing-workflow.html"><strong>Electrical Load Calculation and Equipment Sizing Workflow</strong> The maximum demand and current used in Section 10.</a></p></div><p><strong>Related articles</strong></p><div class="rgrid"><p><a class="rcard" href="power-factor-correction-capacitor-bank-sizing.html"><strong>Power Factor Correction: Capacitor Bank Sizing</strong> Capacitor panels and APFC design.</a> <a class="rcard" href="harmonics-thd-and-power-quality-analysis.html"><strong>Harmonics, THD and Power Quality Analysis</strong> Harmonic loading of neutral busbars.</a> <a class="rcard" href="power-quality-monitoring-parameters-instruments-and-reports.html"><strong>Power Quality Monitoring</strong> Measure panel loading and power factor in service.</a></p></div></section><div class="panel" id="refs" role="list"><h2 class="nonum" id="technical-references-and-standards">Technical References and Standards</h2><p>The following standards provide the technical framework for low-voltage switchboard construction, ratings, temperature-rise verification, component selection and protection.</p><p>Exact editions, amendments and Indian adoptions should be verified before publication and project approval.</p><h3 style="margin:18px 0 6px">International Electrotechnical Commission (IEC)</h3><ol><li value="1"><strong>IEC 61439-1:2020 — Third Edition</strong> Low-voltage switchgear and controlgear assemblies — Part 1: General rules. <em>Relevant subjects:</em> Assembly ratings; Rated current; Rated diversity factor; Construction; Temperature rise; Short-circuit withstand; Dielectric verification; Design verification; Routine verification. This edition includes Corrigendum 1:2021 and Corrigendum 2:2023. <a href="https://webstore.iec.ch/en/publication/32338">webstore.iec.ch</a></li><li value="2"><strong>IEC 61439-2:2020 — Third Edition</strong> Low-voltage switchgear and controlgear assemblies — Part 2: Power switchgear and controlgear assemblies. <em>Relevant subjects:</em> PCC assemblies; Industrial power switchboards; Assembly ratings; Internal separation; Temperature-rise verification; Short-circuit characteristics; Power distribution assemblies. <a href="https://webstore.iec.ch/en/publication/30043">webstore.iec.ch</a></li><li value="3"><strong>IEC 61439-3:2024</strong> Low-voltage switchgear and controlgear assemblies — Part 3: Distribution boards intended to be operated by ordinary persons (DBO). <em>Relevant subjects:</em> Distribution boards; Rated currents; Construction; Protection; Verification.</li><li value="4"><strong>IEC TR 60890:2022 — Third Edition</strong> A method of temperature-rise verification of low-voltage switchgear and controlgear assemblies by calculation. <em>Relevant subjects:</em> Enclosure temperature rise; Heat dissipation; Ventilation; Power losses; Enclosure cooling; Temperature calculation. <a href="https://webstore.iec.ch/en/publication/66007">webstore.iec.ch</a></li><li value="5"><strong>IEC 60947-1:2020 — Sixth Edition</strong> Low-voltage switchgear and controlgear — Part 1: General rules. <em>Relevant subjects:</em> General component characteristics; Rated voltage; Rated current; Switching equipment characteristics; Electrical performance; Verification. Includes applicable corrigenda. <a href="https://webstore.iec.ch/en/publication/26973">webstore.iec.ch</a></li><li value="6"><strong>IEC 60947-2:2024 — Sixth Edition</strong> Low-voltage switchgear and controlgear — Part 2: Circuit-breakers. <em>Relevant subjects:</em> Circuit breaker characteristics; Breaking capacity; Rated current; Short-circuit performance; Protection and coordination. <a href="https://webstore.iec.ch/en/publication/66277">webstore.iec.ch</a></li><li value="7"><strong>IEC 60947-4-1:2023</strong> Low-voltage switchgear and controlgear — Part 4-1: Contactors and motor-starters — Electromechanical contactors and motor-starters. <em>Relevant subjects:</em> Motor contactors; Utilisation categories; Motor starters; Switching performance; Overload coordination.</li><li value="8"><strong>IEC 60529:1989 + AMD1:1999 + AMD2:2013</strong> Degrees of protection provided by enclosures (IP Code). <em>Relevant subjects:</em> Enclosure protection; Ingress protection; Solid object protection; Water protection.</li><li value="9"><strong>IEC 62262:2002 + AMD1:2021</strong> Degrees of protection provided by enclosures for electrical equipment against external mechanical impacts (IK Code). <em>Relevant subjects:</em> Mechanical impact protection; Enclosure resistance; Equipment protection.</li><li value="10"><strong>IEC 61643-11:2011</strong> Low-voltage surge protective devices — Part 11: Surge protective devices connected to low-voltage power systems — Requirements and test methods. <em>Relevant subjects:</em> Surge protection; Low-voltage SPD selection; Performance and testing. Verify the currently applicable edition and status before specifying.</li></ol><h3 style="margin:18px 0 6px">Bureau of Indian Standards (BIS)</h3><ol><li value="11"><strong>IS/IEC 61439 (Part 1):2020</strong> Low-voltage switchgear and controlgear assemblies — Part 1: General rules (First Revision). BIS lists this standard as reviewed in 2023.</li><li value="12"><strong>IS/IEC 61439 (Part 2):2020</strong> Low-voltage switchgear and controlgear assemblies — Part 2: Power switchgear and controlgear assemblies (First Revision). BIS lists this standard as reviewed in 2023.</li><li value="13"><strong>IS/IEC 61439 (Part 3):2024</strong> Low-voltage switchgear and controlgear assemblies — Part 3: Distribution boards intended to be operated by ordinary persons (DBO).</li><li value="14"><strong>IS/IEC 61439 (Part 4):2024</strong> Low-voltage switchgear and controlgear assemblies — Part 4: Assemblies for construction sites.</li><li value="15"><strong>IS/IEC 61439 (Part 5):2023</strong> Low-voltage switchgear and controlgear assemblies — Part 5: Assemblies for power distribution in public networks. <a href="https://standards.bis.gov.in/">standards.bis.gov.in</a></li></ol><h3 style="margin:18px 0 6px">Additional Engineering References</h3><ol><li value="16"><strong>IEC 60364-5-52:2009 + AMD1:2024</strong> Selection and erection of electrical equipment — Wiring systems. Relevant to incoming and outgoing cable selection and panel connections.</li><li value="17"><strong>IEC 60364-5-54:2011 + AMD1:2021</strong> Selection and erection of electrical equipment — Earthing arrangements and protective conductors. Relevant to panel earth busbars and protective bonding.</li><li value="18"><strong>IEC 60909-0:2026 — Third Edition</strong> Short-circuit currents in three-phase AC systems — Part 0: Calculation of currents. Relevant to prospective short-circuit current calculations for panel design.</li></ol><div class="callout warn"><p><strong>Publication note:</strong> This article is an original educational engineering draft. All worked examples use illustrative values and stated assumptions. They do not establish a certified assembly rating, busbar size or component selection. Final panel design must be verified using IEC 61439, the verified design data of the assembly manufacturer, utility requirements, project specifications and signed engineering calculations.</p></div></div><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="distribution-board-design-and-circuit-schedule-preparation.html">Distribution Board Design and Circuit Schedule Preparation</a></li><li><a href="circuit-breaker-ratings-and-selection.html">Circuit Breaker Ratings and Selection</a></li><li><a href="fuses-mcbs-mccbs-and-acbs-selection-and-coordination.html">Fuses, MCBs, MCCBs and ACBs: Selection and Coordination</a></li><li><a href="industrial-plant-electrical-distribution-from-utility-to-loads.html">Industrial Plant Electrical Distribution: From Utility to Loads</a></li><li><a href="ev-charging-station-load-assessment-and-electrical-design.html">EV Charging Station Load Assessment and Electrical Design</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. What Is an Electrical Panel?</a></li><li><a href="#s4">4. Types of Electrical Panels</a></li><li><a href="#s5">5. IEC 61439 and Electrical Panel Design</a></li><li><a href="#s6">6. Important Electrical Panel Ratings</a></li><li><a href="#s7">7. Short-Circuit Ratings of Electrical Panels</a></li><li><a href="#s8">8. Electrical Panel Design Workflow</a></li><li><a href="#s9">9. Busbar Fundamentals</a></li><li><a href="#s10">10. Busbar Current Calculation</a></li><li><a href="#s11">11. Busbar Cross-Sectional Area</a></li><li><a href="#s12">12. Busbar Sizing Approaches</a></li><li><a href="#s13">13. Preliminary Busbar Sizing Example</a></li><li><a href="#s14">14. Multiple Busbar Arrangements</a></li><li><a href="#s15">15. Busbar Temperature-Rise Design</a></li><li><a href="#s16">16. Busbar Short-Circuit Thermal Withstand</a></li><li><a href="#s17">17. Electrodynamic Forces on Busbars</a></li><li><a href="#s18">18. Busbar Neutral and Earth Design</a></li><li><a href="#s19">19. Electrical Panel Component Selection</a></li><li><a href="#s20">20. Component Rating Selection Example</a></li><li><a href="#s21">21. Enclosure Selection and IP Rating</a></li><li><a href="#s22">22. Form of Internal Separation</a></li><li><a href="#s23">23. Panel Wiring and Internal Connections</a></li><li><a href="#s24">24. Electrical Panel Protection and Interlocking</a></li><li><a href="#s25">25. Design Verification and Routine Verification</a></li><li><a href="#s26">26. Panel Design Documentation</a></li><li><a href="#s27">27. Common Electrical Panel Design Mistakes</a></li><li><a href="#s28">28. Frequently Asked Questions</a></li><li><a href="#s29">29. Practical Electrical Panel Design Checklist</a></li><li><a href="#s30">30. Key Engineering Takeaways</a></li><li><a href="#s31">31. Related tools and articles</a></li><li><a href="#refs">Technical references</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-137</dd><dt>Division</dt><dd>Electrical Design</dd><dt>Subject</dt><dd>Panel ratings, busbars and components</dd><dt>Level</dt><dd>Beginner to advanced</dd><dt>Reading time</dt><dd>30 to 35 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>8 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 15 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="electrical-load-calculation-and-equipment-sizing-workflow.html"><span>Before: Load Calculation Workflow</span><span aria-hidden="true">&larr;</span></a><a href="power-factor-correction-capacitor-bank-sizing.html"><span>Related: Capacitor Bank Sizing</span><span aria-hidden="true">&rarr;</span></a><a href="harmonics-thd-and-power-quality-analysis.html"><span>Related: Harmonics and THD</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Tools</h3><div class="tl-cta"><a class="primary" href="../../calculators/"><span>All Tools</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/breaker-size/"><span>Breaker Size</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/cable-size/"><span>Cable Size</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/transformer-sizing/"><span>Transformer Sizing</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

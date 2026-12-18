@@ -102,7 +102,7 @@ module.exports = [
     pages: ['cable-size', 'transformer-sizing', 'motor-current'], app: ['feeder-designer', 'cable-sc-withstand', 'breaker-size']
   },
   {
-    slug: 'ac-voltage-drop', calc: 'ac-voltage-drop', name: 'AC Voltage Drop', group: 'Cables',
+    slug: 'ac-voltage-drop', calc: 'ac-voltage-drop', name: 'AC Voltage Drop from Conductor Size', group: 'Cables',
     desc: 'Calculate single-phase or three-phase AC voltage drop from current, length, conductor size, power factor and reactance, with the formula and worked example.',
     head: [['Vd', 'V'], ['pct', '']], vary: ['L', 'm', [10, 25, 50, 100, 150, 200]],
     intro: 'Use this when the circuit carries AC and the power factor and cable reactance matter, so a simple resistive estimate is not good enough. It takes the conductor size as an area, AWG number or diameter, and corrects the resistance for conductor temperature.',
@@ -123,7 +123,12 @@ module.exports = [
     faq: [
       ['Why does the generator size depend on power factor?', 'Generators are rated in kVA, while loads are usually known in kW. The same kW at a lower power factor needs more kVA, so the calculator divides the running load by the power factor.'],
       ['Does this allow for motor starting?', 'No. Large motors can pull the voltage down at start and may need a larger set. Check them with the motor starting current and voltage dip calculators.'],
-      ['What design margin should I add?', 'It is a design choice that covers growth and uncertainty in the load figure. Use the figure your specification or client sets; the calculator adds it as a percentage.']
+      ['What design margin should I add?', 'It is a design choice that covers growth and uncertainty in the load figure. Use the figure your specification or client sets; the calculator adds it as a percentage.'],
+      ['What is the difference between running load and starting load?', 'Running load is the steady power the connected equipment draws. Starting load is the short, higher demand when a motor or transformer is energised. A motor can draw several times its rated current for a few seconds, so the generator must carry that starting kVA without the voltage or frequency falling too far. This calculator sizes for the running load only.'],
+      ['How does load diversity change the result?', 'Not every load runs at the same time. If you enter the sum of all nameplate loads you will oversize the set, and if you apply a diversity factor you must be able to justify it from how the plant is actually operated. Enter the load that can really run together, then add the margin.'],
+      ['Do altitude and temperature affect the rating?', 'Yes. A generator set is rated at reference site conditions set out in ISO 8528-1. Above those conditions of altitude or ambient temperature the engine and alternator output falls. Use the manufacturer\u2019s derating curves for your site, and raise the required rating accordingly.'],
+      ['What are prime, standby and continuous ratings?', 'They describe how many hours a year and at what load the set may run. A standby rating suits emergency supply with limited running hours, while a prime or continuous rating suits long running hours. Take the rating class from the manufacturer\u2019s data sheet and match it to the duty.'],
+      ['What are the limits of this simplified sizing?', 'It gives a first estimate of the kVA rating. It does not model motor starting kVA, voltage dip, non-linear or harmonic loads, step load acceptance, parallel sets or fuel and cooling. Treat the result as a starting point for a full generator specification.']
     ],
     pages: ['transformer-sizing', 'motor-starting', 'battery-bank-sizing'], app: ['generator-fuel', 'breaker-size', 'motor-start-dip']
   },

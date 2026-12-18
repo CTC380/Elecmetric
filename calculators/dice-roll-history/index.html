@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dice Roll History | Track Rolls, Totals and Averages</title>
+<meta name="description" content="Dice roll history: keep every roll with individual dice and totals, see your score and average against the exact average, filter, and export CSV or JSON."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:title" content="Dice Roll History | Track Rolls, Totals and Averages"><meta property="og:description" content="Dice roll history: keep every roll with individual dice and totals, see your score and average against the exact average, filter, and export CSV or JSON."><meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:static}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style><style>:root{--curve:#043B79;--area:rgba(0,98,222,.28);--sh:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--cyan:#4DA3FF;--num:#FFB066;--curve:#8FC2FF;--area:rgba(77,163,255,.32);--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--ring:0 0 0 3px rgba(77,163,255,.34)}}
+:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--cyan:#4DA3FF;--num:#FFB066;--curve:#8FC2FF;--area:rgba(77,163,255,.32);--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--ring:0 0 0 3px rgba(77,163,255,.34)}
+html{-webkit-text-size-adjust:100%}
+.hero{background:linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);color:#fff;padding:26px 16px 30px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero .wrap{padding:0}
+.eyebrow{font:600 13px var(--display);letter-spacing:.09em;text-transform:uppercase;color:#FFB066;margin:0 0 6px}
+.hero p{margin:0;max-width:64ch;color:#DCE5F5}
+.grid>*{min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+label,.lab{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+.hint{font-weight:400;color:var(--muted)}
+input[type=text],select{width:100%;font:17px var(--mono);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);min-height:46px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+input[aria-invalid=true]{border-color:var(--err)}
+.field{margin:0 0 14px}
+.err{color:var(--err);font-size:14px;margin:4px 0 0;min-height:0}
+.seg{position:relative;display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0;pointer-events:none}
+.seg label{flex:1;margin:0;padding:10px 8px;text-align:center;cursor:pointer;font-weight:600;background:var(--field);border-right:1px solid var(--line)}
+.seg label:last-of-type{border-right:0}
+.seg input:checked+label{background:var(--navy);color:var(--on-navy)}
+.seg input:focus-visible+label{box-shadow:inset var(--ring)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:600 15px var(--body);padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px}
+button.primary{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+button:hover{border-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font-size:13px;padding:6px 12px;min-height:34px;border-radius:999px;color:var(--cyan)}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 18px;padding:16px;border-radius:12px;background:var(--gold-fill);border:1px solid var(--line);margin:0 0 14px}
+.big .k{font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.big .v{font:700 clamp(34px,7vw,52px)/1 var(--mono);color:var(--num);word-break:break-all}
+.big .s{flex:1 1 260px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+td.kv{font-family:var(--mono);text-align:right;overflow-wrap:anywhere}
+th.n{text-align:right}
+.tw{overflow-x:auto}
+ol.steps{padding-left:22px;margin:0}
+ol.steps li{margin:0 0 6px}
+.pill{display:inline-block;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);margin-left:8px;vertical-align:middle}
+svg.curve{width:100%;height:auto;display:block}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.empty{color:var(--muted);padding:26px 4px;text-align:center}
+.sr{position:absolute;left:-9999px}</style>
+<style>.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style><style>.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}.fmodes .ns-l{font:600 13px var(--body);margin:0 4px 0 0}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{max-width:1060px}.wrap{max-width:none;margin:0;padding:0}.eyebrow{color:var(--gold)}.pill{color:var(--muted)!important;border-color:var(--line)!important}@media print{.fmodes{display:none}}</style><style>.chk{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;margin:0}.chk input{width:20px;height:20px;accent-color:var(--navy);margin:0}.dice{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.die{display:inline-block;width:56px;height:56px;line-height:0}.die svg{display:block}.die .dp{fill:var(--surface);stroke:var(--cyan);stroke-width:2.5;stroke-linejoin:round}.die .dt{fill:var(--num)}.die .dn{fill:var(--num);font-family:var(--mono);font-weight:700}.die.rolling{animation:tumble .6s ease-in-out infinite}@keyframes tumble{0%{transform:rotate(0) scale(.92)}50%{transform:rotate(180deg) scale(1.08)}100%{transform:rotate(360deg) scale(.92)}}@media(prefers-reduced-motion:reduce){.die.rolling{animation:none}}.more{align-self:center;color:var(--muted);font-size:13px;line-height:1.4}.dchart{width:100%;height:auto;display:block;margin:6px 0 10px}.dchart .bb{fill:var(--cyan);opacity:.6}.dchart .bh{fill:var(--orange)}.dchart .ax{font:11px var(--mono);fill:var(--muted)}.dchart .axl{stroke:var(--line)}tr.hit td{background:var(--gold-fill);font-weight:700}ol.hl{list-style:none;margin:0 0 8px;padding:0}ol.hl li{padding:6px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}ol.hl time{color:var(--muted);float:right;margin-left:8px}.all{font:13px var(--mono);overflow-wrap:anywhere;max-height:9em;overflow:auto}th[scope=row]{text-transform:none;letter-spacing:0;font:600 14px var(--body);color:var(--ink);width:52%}td.n,th.n{text-align:right}.f{font:600 17px var(--mono);color:var(--num);overflow-wrap:anywhere;margin:8px 0}.tw table{min-width:0}.chips button.on{background:var(--gold-fill);border-color:var(--gold)}.note{color:var(--muted);font-size:14px;margin:8px 0}.big .v{word-break:break-all}@media print{.fmodes,.btns,.chips,#faq,.fb,.totop{display:none!important}}.fmodes .chip.soon{opacity:.6;cursor:default}.empty{color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}select{width:100%;font:16px var(--body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);min-height:46px}.row2 .field{margin-bottom:10px}button:disabled{opacity:.5;cursor:default}.vv{font:13px var(--mono);overflow-wrap:anywhere;min-width:120px}.del{padding:4px 10px;min-height:32px;font-size:13px}.filebtn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--field);min-height:44px}.filebtn:focus-within{outline:2px solid var(--navy)}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style><style id="chip-suite">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.jump{margin:8px 0 4px}.jump a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}.fmodes a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}.jump a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}.fmodes a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}.jump a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}.fmodes a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}.jump a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}.fmodes a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}.jump a.chip:active{box-shadow:none}.fmodes a.chip:active{box-shadow:none}:root:not([data-theme="light"]) .jump a.chip{--chip-on:var(--ac-on,#06142E)}:root:not([data-theme="light"]) .fmodes a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] .jump a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] .fmodes a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}.jump a.chip,.fmodes a.chip{margin:3px 6px 3px 0;padding:5px 12px;font-size:14px}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/dice-roll-history/" data-pin-n="Dice Roll History"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#probability">Probability</a></li><li><span aria-current="page">Dice Roll History</span></li></ol></nav><div class="wrap"><p class="eyebrow">Mathematics &middot; Dice Roller &amp; Probability <span class="pill">Mode 07 of 08</span></p><h1>Dice Roll History</h1><p class="lede">Every roll you make in any Elecmetric dice mode is kept here, with the individual dice and the total. Filter by expression or mode, see your running total score, compare your average with the exact average, and export or import the list. It all stays in your browser.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#how">How the history works</a><a class="chip" href="#rules">Rules this page follows</a><a class="chip" href="#mistakes">Common mistakes</a><a class="chip" href="#faq">FAQ</a><a class="chip" href="#related">Related Calculators and Tools</a></nav><nav class="fmodes noprint" aria-label="Dice roller modes"><span class="ns-l">Dice &amp; Probability</span><a class="chip" href="../dice-roller/">01 Dice Roller</a><a class="chip" href="../polyhedral-dice-roller/">02 Polyhedral Dice</a><a class="chip" href="../dice-notation-calculator/">03 RPG Dice Calculator</a><a class="chip" href="../dice-probability-calculator/">04 Dice Probability</a><a class="chip" href="../dice-simulator/">05 Simulation &amp; Statistics</a><a class="chip" href="../dice-combination-calculator/">06 Keep / Drop Dice</a><a class="chip on" href="../dice-roll-history/" aria-current="page">07 Roll History</a><a class="chip" href="../random-decision-tools/">08 Random Decision Tools</a></nav><section class="card" aria-labelledby="q-h"><h2 id="q-h">Roll and record</h2><div class="row2"><div class="field"><label for="qx">Dice expression <span class="hint">(for example 2d6+3, 4d6dl1)</span></label><input type="text" id="qx" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="qx-e" value="1d20"><p class="err" id="qx-e" role="alert"></p></div><div class="field"><label for="qn">Times <span class="hint">(1 to 20)</span></label><input type="text" id="qn" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="qn-e" value="1"><p class="err" id="qn-e" role="alert"></p></div></div><div class="btns"><button type="button" class="primary" id="qroll">Roll and add to history</button></div></section><section class="card" aria-labelledby="h-h"><h2 id="h-h">Your history <span class="pill" id="count"></span></h2><div class="row2"><div class="field"><label for="fe">Expression</label><select id="fe"></select></div><div class="field"><label for="fs">Dice mode</label><select id="fs"></select></div></div><div id="sum" aria-live="polite"></div><div id="per"></div><div id="list"></div><div id="pager"></div><div class="btns"><button type="button" id="csv">Download CSV</button><button type="button" id="json">Download JSON</button><label class="filebtn" for="imp">Import JSON<input type="file" id="imp" accept=".json,application/json" hidden></label><button type="button" id="clear">Clear all history</button></div><p class="note" id="msg" role="status" aria-live="polite"></p></section><section class="card" id="how"><h2>How the history works</h2><ul><li><b>Newest first.</b> Each row shows the time, the expression, the individual dice that counted (dropped dice are not listed), and the total.</li><li><b>Total score.</b> The sum of the totals shown after filtering. The table by expression gives each expression its own count, score, average, lowest, highest and exact average.</li><li><b>Shared across modes.</b> The Dice Roller, Polyhedral Dice Roller, RPG Dice Calculator and Keep / Drop Calculator all write here.</li><li><b>Private.</b> The list lives in your browser storage only. Export it to keep it.</li></ul></section><section class="card" id="rules"><h2>Rules this page follows</h2><ul><li>Newest 100 rolls kept; older ones fall off the end.</li><li>Imports must be a JSON list in the format this page exports. Each entry is validated (a time, an expression up to 200 characters, a finite total, and at most 100 numeric dice values). Duplicates are skipped and invalid entries are reported and ignored.</li><li>Clearing needs a second click so it cannot happen by accident.</li><li>Rolls made here use Web Crypto with rejection sampling.</li></ul></section><section class="card" id="mistakes"><h2>Common mistakes</h2><ul><li><b>Reading too much into a short history.</b> Ten rolls say very little about fairness. Use the simulator for thousands.</li><li><b>Expecting history on another device.</b> Each browser keeps its own list. Export and import to move it.</li><li><b>Assuming a hot streak is due to change.</b> Dice have no memory.</li></ul></section><div class="card"><section id="faq"><h2>Frequently Asked Questions</h2><h3>Where is my roll history stored?</h3><p>Only in this browser, in local storage on your device. Nothing is sent to a server. The history is shared by every Elecmetric dice mode, so a roll made in the Dice Roller or the RPG Dice Calculator appears here. This page also loads Google Tag Manager; data collected by tags depends on its configuration.</p><h3>How many rolls are kept?</h3><p>The newest 100 rolls. When a new roll arrives and the list is full, the oldest one is dropped. Export a file first if you need to keep more.</p><h3>What is the total score?</h3><p>The sum of the totals of the rolls currently shown. Use the filters to score one expression or one dice mode. Rolls whose total is too large to add exactly (huge products, for example) are listed but left out of the score.</p><h3>What does &quot;exact average&quot; mean in the table?</h3><p>It is the long-run average of that expression, worked out by counting every outcome. Your own rolls will scatter around it. With 100 rolls the observed average is usually within a few percent; with 5 it can be far off.</p><h3>Can I move my history to another device?</h3><p>Yes. Download the JSON file, then import it on the other device with the Import button. Imported rolls are checked, duplicates are skipped, and only valid entries are added.</p><h3>Will clearing my browser data delete the history?</h3><p>Yes. Browsers can also clear storage in private windows. Export a copy if the history matters to you.</p><h3>Is the rolling here fair?</h3><p>Yes. Rolls use the Web Crypto API with rejection sampling: no modulo bias and no Math.random. The history simply records what was rolled.</p><h3>Why are some rolls missing individual results?</h3><p>Very large rolls store at most the first 100 dice values. The total is always stored in full.</p></section></div><div class="card"><section id="related"><h2>Related Calculators and Tools</h2><p><a class="chip" href="../dice-roller/">Dice Roller (Mode 01)</a> <a class="chip" href="../dice-notation-calculator/">RPG Dice Calculator (Mode 03)</a> <a class="chip" href="../dice-simulator/">Dice Simulator (Mode 05)</a> <a class="chip" href="../dice-combination-calculator/">Keep / Drop Calculator (Mode 06)</a> <a class="chip" href="../polyhedral-dice-roller/">Polyhedral Dice Roller</a><a class="chip" href="../random-decision-tools/">Random Decision Tools</a><a class="chip" href="../dice-probability-calculator/">Dice Probability Calculator</a></p></section></div></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+<script>/* Elecmetric Dice Roller & Probability Platform: shared engine (global DICE in the browser, module.exports in Node).
+   Two separate engines, as the CEO note requires:
+     1. RANDOM GENERATION  - Web Crypto getRandomValues + rejection sampling (no modulo bias). Math.random is never used.
+     2. PROBABILITY        - exact discrete convolution with BigInt counts (no simulation, no floating-point drift).
+   Also here: validated dice-notation parser (2d6+3, 4d6kh3, 4d6dl1, 2d20kh1 ...), keep/drop exact distributions,
+   chi-square goodness of fit, and the shared roll-history store used by every dice mode. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.DICE = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* ---------- documented limits ---------- */
+  var L = {
+    MAX_DICE: 1000,            // dice in one group
+    MAX_SIDES: 1000000,        // faces on one die
+    MIN_SIDES: 2,              // chosen model: a die needs at least two faces (a 1-sided die is not random)
+    MAX_MOD: 1000000000,       // |modifier| or constant
+    MAX_TERMS: 20,             // terms in one expression
+    MAX_EXPR_LEN: 200,
+    MAX_EXACT_DICE: 100,       // exact distribution limits (sum of identical dice)
+    MAX_EXACT_RANGE: 20000,    // N x S
+    MAX_KEEP_DICE: 12,         // exact keep/drop distribution limits
+    MAX_KEEP_SIDES: 100,
+    MAX_KEEP_RANGE: 500,
+    MAX_CONV_WORK: 4000000,    // len1 x len2 for one convolution
+    MAX_HISTORY: 100
+  };
+
+  /* =====================================================================
+     1. RANDOM NUMBER GENERATION
+     ===================================================================== */
+  var TWO32 = 4294967296, TWO53 = 9007199254740992;
+
+  /* Returns function() -> uniformly distributed unsigned 32-bit integer from crypto.getRandomValues.
+     A buffer is refilled 1,024 words at a time (the API allows 65,536 bytes per call). */
+  function cryptoSource(cryptoObj) {
+    var c = cryptoObj || (typeof globalThis !== 'undefined' && globalThis.crypto && globalThis.crypto.getRandomValues ? globalThis.crypto : null);
+    if (!c && typeof require === 'function') { try { c = require('crypto').webcrypto; } catch (e) { c = null; } }
+    if (!c || typeof c.getRandomValues !== 'function') throw new Error('The Web Crypto API (crypto.getRandomValues) is not available in this browser.');
+    var buf = new Uint32Array(1024), i = 1024;
+    return function () { if (i >= 1024) { c.getRandomValues(buf); i = 0; } return buf[i++]; };
+  }
+
+  /* Uniform integer in [0, n) for 1 <= n <= 2^53, by rejection sampling.
+     Accept only values below the largest multiple of n that fits in the generator range, so every residue is equally likely.
+     n <= 2^32 uses one 32-bit word per attempt; larger n uses a 53-bit value built from two words. */
+  function randBelow(n, src) {
+    if (!(n >= 1) || n > TWO53 || Math.floor(n) !== n) throw new RangeError('randBelow needs a whole number from 1 to 2^53.');
+    if (n === 1) return 0;
+    var u;
+    if (n <= TWO32) {
+      var lim = TWO32 - (TWO32 % n);           // multiple of n; values >= lim are rejected
+      do { u = src(); } while (u >= lim);
+      return u % n;
+    }
+    var lim53 = Number(BigInt(TWO53) - (BigInt(TWO53) % BigInt(n)));
+    do { u = (src() & 0x1FFFFF) * TWO32 + src(); } while (u >= lim53);
+    return u % n;
+  }
+  function acceptLimit(n) { return n <= TWO32 ? TWO32 - (TWO32 % n) : Number(BigInt(TWO53) - (BigInt(TWO53) % BigInt(n))); }
+  function rollDie(sides, src) { return randBelow(sides, src) + 1; }
+
+  /* ---------- strict whole-number parsing for form fields ---------- */
+  function parseIntStrict(text) {
+    var t = String(text == null ? '' : text).trim().replace(/[,_\s]/g, '');
+    if (t === '') return { ok: false, empty: true, error: 'Enter a whole number.' };
+    if (/^[+-]?\d+\.\d*$|^[+-]?\d*\.\d+$/.test(t)) return { ok: false, error: 'Use a whole number, without a decimal point.' };
+    if (!/^[+-]?\d+$/.test(t)) return { ok: false, error: 'Use digits only, for example 6.' };
+    if (t.replace(/^[+-]/, '').replace(/^0+/, '').length > 15) return { ok: false, error: 'That number is too large.' };
+    return { ok: true, value: parseInt(t, 10) };
+  }
+  function checkDice(text) {
+    var r = parseIntStrict(text); if (!r.ok) return r;
+    if (r.value < 1) return { ok: false, error: r.value === 0 ? 'Roll at least 1 die (0 dice is not a roll).' : 'The number of dice cannot be negative.' };
+    if (r.value > L.MAX_DICE) return { ok: false, error: 'At most ' + L.MAX_DICE.toLocaleString('en-US') + ' dice can be rolled at once.' };
+    return r;
+  }
+  function checkSides(text) {
+    var r = parseIntStrict(text); if (!r.ok) return r;
+    if (r.value < 0) return { ok: false, error: 'The number of sides cannot be negative.' };
+    if (r.value < L.MIN_SIDES) return { ok: false, error: 'A die needs at least 2 sides (a 1-sided die always shows 1, so it is not random).' };
+    if (r.value > L.MAX_SIDES) return { ok: false, error: 'At most ' + L.MAX_SIDES.toLocaleString('en-US') + ' sides per die.' };
+    return r;
+  }
+  function checkModifier(text) {
+    var t = String(text == null ? '' : text).trim(); if (t === '') return { ok: true, value: 0 };
+    var r = parseIntStrict(t); if (!r.ok) return r;
+    if (Math.abs(r.value) > L.MAX_MOD) return { ok: false, error: 'The modifier must be between -' + L.MAX_MOD.toLocaleString('en-US') + ' and ' + L.MAX_MOD.toLocaleString('en-US') + '.' };
+    return r;
+  }
+
+  /* ---------- rolling plain dice ---------- */
+  function rollDice(n, sides, src) {
+    var v = new Array(n), i; for (i = 0; i < n; i++) v[i] = randBelow(sides, src) + 1;
+    return v;
+  }
+  function sumOf(v) { var s = 0, i; for (i = 0; i < v.length; i++) s += v[i]; return s; }
+  function productOf(v) { var p = 1n, i; for (i = 0; i < v.length; i++) p *= BigInt(v[i]); return p; }
+
+  /* =====================================================================
+     2. DICE NOTATION PARSER
+     expression = term { ("+" | "-") term }       term = [N] "d" (S | "%") [keep/drop]  |  integer
+     keep/drop  = kh[k] | kl[k] | dh[k] | dl[k] | k[k] (same as kh)       d% = d100
+     ===================================================================== */
+  function perr(msg, pos) { return { ok: false, error: msg, pos: pos == null ? -1 : pos }; }
+  function readInt(src, i) { var j = i; while (j < src.length && src.charCodeAt(j) >= 48 && src.charCodeAt(j) <= 57) j++; return { text: src.slice(i, j), end: j }; }
+
+  function parseNotation(input) {
+    var raw = String(input == null ? '' : input);
+    if (/\d\s+\d/.test(raw)) return perr('A space cannot separate two numbers. Join them (for example 12) or put + or - between them.');
+    var src = raw.replace(/\s+/g, '').toLowerCase();
+    if (src === '') return perr('Enter a dice expression such as 2d6+3.');
+    if (src.length > L.MAX_EXPR_LEN) return perr('The expression is too long (limit ' + L.MAX_EXPR_LEN + ' characters).');
+    var i = 0, terms = [], sign = 1, nDice = 0, diceTerms = 0;
+    for (;;) {
+      var start = i;
+      if (src[i] === '+' || src[i] === '-') { sign = src[i] === '-' ? -1 : 1; i++; } else if (terms.length) return perr("Expected + or - before '" + src[i] + "' at position " + (i + 1) + '.', i);
+      else sign = 1;
+      if (i >= src.length) return perr("The expression ends with '" + src[i - 1] + "'. Add a number or dice group after it.", i);
+      var a = readInt(src, i);
+      if (a.text.length > 10) return perr('A number in the expression is too large.', i);
+      if (src[a.end] === 'd') {
+        var n = a.text === '' ? 1 : parseInt(a.text, 10);
+        if (n < 1) return perr('A dice group needs at least 1 die (found ' + n + 'd...).', i);
+        if (n > L.MAX_DICE) return perr('At most ' + L.MAX_DICE.toLocaleString('en-US') + ' dice per group (found ' + n.toLocaleString('en-US') + ').', i);
+        var j = a.end + 1, sides;
+        if (src[j] === '%') { sides = 100; j++; } else {
+          var b = readInt(src, j);
+          if (b.text === '') return perr(j >= src.length ? "Missing number of sides after 'd'." : "The number of sides must be a positive whole number (found '" + src[j] + "').", j);
+          if (b.text.length > 10) return perr('The number of sides is too large.', j);
+          sides = parseInt(b.text, 10); j = b.end;
+        }
+        if (sides < L.MIN_SIDES) return perr('A die needs at least 2 sides (found d' + sides + ').', a.end);
+        if (sides > L.MAX_SIDES) return perr('At most ' + L.MAX_SIDES.toLocaleString('en-US') + ' sides per die.', a.end);
+        var keep = null, m = /^(kh|kl|dh|dl|k)(\d*)/.exec(src.slice(j));
+        if (m) {
+          var op = m[1] === 'k' ? 'kh' : m[1], cnt = m[2] === '' ? 1 : parseInt(m[2], 10);
+          if (m[2].length > 6) return perr('The keep/drop count is too large.', j);
+          if ((op === 'kh' || op === 'kl') && (cnt < 1 || cnt > n)) return perr('Keep between 1 and ' + n + ' dice (found ' + m[0] + ' on ' + n + ' dice).', j);
+          if ((op === 'dh' || op === 'dl') && (cnt < 1 || cnt > n - 1)) return perr(n === 1 ? 'Cannot drop dice from a single die.' : 'Drop between 1 and ' + (n - 1) + ' dice so at least one remains (found ' + m[0] + ' on ' + n + ' dice).', j);
+          keep = { op: op, k: cnt, dir: (op === 'kh' || op === 'dl') ? 'high' : 'low', count: (op === 'kh' || op === 'kl') ? cnt : n - cnt };
+          j += m[0].length;
+          if (/^(kh|kl|dh|dl|k)\d*/.test(src.slice(j))) return perr('Only one keep/drop modifier is allowed per dice group.', j);
+        }
+        terms.push({ kind: 'dice', sign: sign, n: n, s: sides, keep: keep, text: src.slice(a.end - a.text.length, j) });
+        nDice += n; diceTerms++; i = j;
+      } else {
+        if (a.text === '') return perr("Unexpected '" + (src[i] || '') + "' at position " + (i + 1) + '. Expected a number or a dice group such as 2d6.', i);
+        var val = parseInt(a.text, 10);
+        if (val > L.MAX_MOD) return perr('A constant must not exceed ' + L.MAX_MOD.toLocaleString('en-US') + '.', i);
+        terms.push({ kind: 'const', sign: sign, value: val, text: a.text }); i = a.end;
+      }
+      if (terms.length > L.MAX_TERMS) return perr('At most ' + L.MAX_TERMS + ' terms in one expression.', i);
+      if (i >= src.length) break;
+      if (src[i] !== '+' && src[i] !== '-') {
+        if (src[i] === 'd' || src[i] === 'k') return perr("Unexpected '" + src.slice(i, i + 2) + "' at position " + (i + 1) + '. Use kh, kl, dh or dl (for example 4d6kh3 or 4d6dl1), once per dice group.', i);
+        return perr("Unexpected '" + src[i] + "' at position " + (i + 1) + '. Use only digits, d, kh, kl, dh, dl, + and -.', i);
+      }
+    }
+    if (nDice === 0) return perr('Add at least one dice group, for example 1d20.');
+    if (nDice > L.MAX_DICE) return perr('At most ' + L.MAX_DICE.toLocaleString('en-US') + ' dice in total (found ' + nDice.toLocaleString('en-US') + ').');
+    return { ok: true, terms: terms, diceCount: nDice, diceTerms: diceTerms, canonical: canonical(terms) };
+  }
+  function canonical(terms) {
+    return terms.map(function (t, k) { return (t.sign < 0 ? '-' : (k ? '+' : '')) + t.text; }).join('');
+  }
+
+
+  /* Advantage / disadvantage: the first positive single-die group becomes 2 dice keeping the highest (adv) or lowest (dis). */
+  function withAdvantage(p, mode) {
+    for (var i = 0; i < p.terms.length; i++) {
+      var t = p.terms[i];
+      if (t.kind === 'dice' && t.sign > 0) {
+        if (t.n !== 1 || t.keep) return perr('Advantage and disadvantage need the first dice group to be a single die, such as 1d20+5.');
+        var hi = mode === 'adv', terms = p.terms.slice();
+        terms[i] = { kind: 'dice', sign: 1, n: 2, s: t.s, keep: { op: hi ? 'kh' : 'kl', k: 1, dir: hi ? 'high' : 'low', count: 1 }, text: '2d' + t.s + (hi ? 'kh1' : 'kl1') };
+        return { ok: true, terms: terms, diceCount: p.diceCount + 1, diceTerms: p.diceTerms, canonical: canonical(terms) };
+      }
+    }
+    return perr('Advantage and disadvantage need a dice group to apply to.');
+  }
+
+  /* Smallest and largest possible total of a parsed expression (closed form, no distribution needed). */
+  function rangeOf(p) {
+    var lo = 0, hi = 0, i, t, c;
+    for (i = 0; i < p.terms.length; i++) {
+      t = p.terms[i];
+      if (t.kind === 'const') { lo += t.sign * t.value; hi += t.sign * t.value; continue; }
+      c = t.keep ? t.keep.count : t.n;
+      if (t.sign > 0) { lo += c; hi += c * t.s; } else { lo -= c * t.s; hi -= c; }
+    }
+    return { min: lo, max: hi };
+  }
+  /* One total of a parsed expression with no per-die bookkeeping (fast path for simulation). Same statistics as rollExpr. */
+  function sampleTotal(p, src) {
+    var tot = 0, i, t, k, s, v, sub;
+    for (i = 0; i < p.terms.length; i++) {
+      t = p.terms[i];
+      if (t.kind === 'const') { tot += t.sign * t.value; continue; }
+      if (!t.keep) { s = 0; for (k = 0; k < t.n; k++) s += randBelow(t.s, src) + 1; tot += t.sign * s; continue; }
+      v = new Array(t.n); for (k = 0; k < t.n; k++) v[k] = randBelow(t.s, src) + 1;
+      v.sort(function (a, b) { return a - b; }); sub = 0;
+      if (t.keep.dir === 'high') { for (k = t.n - t.keep.count; k < t.n; k++) sub += v[k]; } else { for (k = 0; k < t.keep.count; k++) sub += v[k]; }
+      tot += t.sign * sub;
+    }
+    return tot;
+  }
+
+  var WORD = { 4: 'four', 6: 'six', 8: 'eight', 10: 'ten', 12: 'twelve', 20: 'twenty', 100: 'hundred' };
+  /* Plain-English interpretation of each term, one sentence per term. */
+  function describe(p) {
+    return p.terms.map(function (t) {
+      if (t.kind === 'const') return (t.sign < 0 ? 'Subtract ' : 'Add ') + t.value.toLocaleString('en-US') + '.';
+      var s = (t.sign < 0 ? 'Subtract the total of ' : 'Roll ') + t.n.toLocaleString('en-US') + ' ' + t.s.toLocaleString('en-US') + '-sided ' + (t.n === 1 ? 'die' : 'dice') + ' (d' + t.s + ', faces 1 to ' + t.s.toLocaleString('en-US') + ')';
+      if (t.keep) {
+        var which = t.keep.dir === 'high' ? 'highest' : 'lowest', other = t.keep.dir === 'high' ? 'lowest' : 'highest';
+        if (t.keep.op === 'kh' || t.keep.op === 'kl') s += ', keep the ' + which + ' ' + (t.keep.k === 1 ? 'die' : t.keep.k + ' dice') + ' and drop the other ' + (t.n - t.keep.k);
+        else s += ', drop the ' + other + ' ' + (t.keep.k === 1 ? 'die' : t.keep.k + ' dice') + ' and keep the ' + t.keep.count + ' ' + which;
+      }
+      return s + (t.n > 1 || t.keep ? ', then add the kept dice.' : '.');
+    });
+  }
+
+  /* ---------- rolling an expression ---------- */
+  function rollExpr(p, src) {
+    var out = [], total = 0, i, t, k;
+    for (i = 0; i < p.terms.length; i++) {
+      t = p.terms[i];
+      if (t.kind === 'const') { out.push({ kind: 'const', sign: t.sign, value: t.value, subtotal: t.sign * t.value, text: t.text }); total += t.sign * t.value; continue; }
+      var v = rollDice(t.n, t.s, src), kept = new Array(t.n);
+      for (k = 0; k < t.n; k++) kept[k] = true;
+      if (t.keep) {
+        var idx = []; for (k = 0; k < t.n; k++) idx.push(k);
+        idx.sort(function (x, y) { return (t.keep.dir === 'high' ? v[y] - v[x] : v[x] - v[y]) || (x - y); });
+        for (k = 0; k < t.n; k++) kept[k] = false;
+        for (k = 0; k < t.keep.count; k++) kept[idx[k]] = true;
+      }
+      var sub = 0; for (k = 0; k < t.n; k++) if (kept[k]) sub += v[k];
+      out.push({ kind: 'dice', sign: t.sign, n: t.n, s: t.s, keep: t.keep, text: t.text, values: v, kept: kept, subtotal: t.sign * sub });
+      total += t.sign * sub;
+    }
+    return { terms: out, total: total };
+  }
+
+  /* =====================================================================
+     3. EXACT PROBABILITY (BigInt counts, discrete convolution)
+        p_n(t) = (1/S) * sum_{j=1..S} p_{n-1}(t-j),  p_0(0) = 1
+        Counts c_n(t) = S^n * p_n(t) are integers; a sliding window (prefix sums) makes each die O(range).
+     ===================================================================== */
+  function tooLarge(msg) { var e = new Error(msg); e.tooLarge = true; return e; }
+
+  function sumDist(n, s) {                       // n identical dice, each 1..s
+    if (n * s > L.MAX_EXACT_RANGE || n > L.MAX_EXACT_DICE) throw tooLarge('Exact distributions are available for up to ' + L.MAX_EXACT_DICE + ' dice with at most ' + L.MAX_EXACT_RANGE.toLocaleString('en-US') + ' possible totals (dice x sides).');
+    var cur = [1n], total = 1n, bs = BigInt(s), d, len, nl, pre, t, hi, lo, nxt;
+    for (d = 0; d < n; d++) {
+      len = cur.length; nl = len + s - 1; pre = new Array(len + 1); pre[0] = 0n;
+      for (t = 0; t < len; t++) pre[t + 1] = pre[t] + cur[t];
+      nxt = new Array(nl);
+      for (t = 0; t < nl; t++) { hi = t + 1 < len ? t + 1 : len; lo = t - s + 1 > 0 ? t - s + 1 : 0; nxt[t] = pre[hi] - pre[lo]; }
+      cur = nxt; total *= bs;
+    }
+    return { min: n, counts: cur, total: total };
+  }
+
+  var BINOM = [[1n]];
+  function binom(a, b) { while (BINOM.length <= a) { var r = BINOM.length, row = [1n], k; for (k = 1; k < r; k++) row.push(BINOM[r - 1][k - 1] + BINOM[r - 1][k]); row.push(1n); BINOM.push(row); } return b < 0 || b > a ? 0n : BINOM[a][b]; }
+
+  /* Sum of the highest K of n dice (faces 1..s), exact. Faces are processed from the top; m dice are placed so far. */
+  function keepHighDist(n, s, K) {
+    if (n > L.MAX_KEEP_DICE || s > L.MAX_KEEP_SIDES || n * s > L.MAX_KEEP_RANGE) throw tooLarge('Exact keep/drop distributions are available for up to ' + L.MAX_KEEP_DICE + ' dice and ' + L.MAX_KEEP_SIDES + ' sides (dice x sides at most ' + L.MAX_KEEP_RANGE + '). Use the simulator for larger cases.');
+    var dp = [], m, v, c, key, nd, add, ways, prev, nm, ns;
+    for (m = 0; m <= n; m++) dp.push(new Map()); dp[0].set(0, 1n);
+    for (v = s; v >= 1; v--) {
+      nd = []; for (m = 0; m <= n; m++) nd.push(new Map(dp[m]));          // c = 0 dice show v
+      for (m = 0; m < n; m++) {
+        dp[m].forEach(function (cnt, sum) {
+          for (var cc = 1; cc <= n - m; cc++) {
+            var kept = Math.max(0, Math.min(cc, K - m)), tgt = nd[m + cc], ks = sum + kept * v, w = binom(n - m, cc) * cnt;
+            tgt.set(ks, (tgt.get(ks) || 0n) + w);
+          }
+        });
+      }
+      dp = nd;
+    }
+    var fin = dp[n], mn = Infinity, mx = -Infinity;
+    fin.forEach(function (_, sum) { if (sum < mn) mn = sum; if (sum > mx) mx = sum; });
+    var counts = new Array(mx - mn + 1).fill(0n);
+    fin.forEach(function (cnt, sum) { counts[sum - mn] = cnt; });
+    return { min: mn, counts: counts, total: BigInt(s) ** BigInt(n) };
+  }
+  function reverseDist(d, shiftMin) { return { min: shiftMin, counts: d.counts.slice().reverse(), total: d.total }; }
+  function keepDist(n, s, keep) {                // keep = parsed keep object, or null for the plain sum
+    if (!keep) return sumDist(n, s);
+    var K = keep.count;
+    if (keep.dir === 'high') return keepHighDist(n, s, K);
+    // keep lowest K: map face f -> s+1-f, sum_low = K*(s+1) - sum_high
+    var h = keepHighDist(n, s, K);
+    return { min: K * (s + 1) - (h.min + h.counts.length - 1), counts: h.counts.slice().reverse(), total: h.total };
+  }
+
+  function convolve(a, b) {
+    if (a.counts.length * b.counts.length > L.MAX_CONV_WORK) throw tooLarge('This expression has too many possible totals for an exact distribution.');
+    var out = new Array(a.counts.length + b.counts.length - 1).fill(0n), i, j, x;
+    for (i = 0; i < a.counts.length; i++) { x = a.counts[i]; if (x === 0n) continue; for (j = 0; j < b.counts.length; j++) out[i + j] += x * b.counts[j]; }
+    return { min: a.min + b.min, counts: out, total: a.total * b.total };
+  }
+  function negate(d) { return { min: -(d.min + d.counts.length - 1), counts: d.counts.slice().reverse(), total: d.total }; }
+  function shift(d, k) { return { min: d.min + k, counts: d.counts, total: d.total }; }
+
+  /* Exact distribution of the whole expression (independent terms are convolved). */
+  function exprDist(p) {
+    var acc = { min: 0, counts: [1n], total: 1n }, i, t, d, cst = 0;
+    for (i = 0; i < p.terms.length; i++) {
+      t = p.terms[i];
+      if (t.kind === 'const') { cst += t.sign * t.value; continue; }
+      d = keepDist(t.n, t.s, t.keep); if (t.sign < 0) d = negate(d);
+      acc = convolve(acc, d);
+    }
+    return shift(acc, cst);
+  }
+
+  /* ---------- exact ratios and number formatting ---------- */
+  function ratioParts(num, den, sig) {          // value = m x 10^e, m has `sig` digits (string d.ddd)
+    if (num === 0n) return null;
+    var ln = num.toString().length, ld = den.toString().length, k = Math.max(0, ld - ln + sig + 2);
+    var q = (num * 10n ** BigInt(k)) / den, qs = q.toString(), e = qs.length - 1 - k;
+    var digs = qs.slice(0, sig), rest = qs.charCodeAt(sig) - 48;
+    if (qs.length > sig && rest >= 5) { var up = (BigInt(digs) + 1n).toString(); if (up.length > digs.length) { digs = up.slice(0, sig); e += 1; } else digs = up; }
+    while (digs.length < sig) digs += '0';
+    return { d: digs, e: e };
+  }
+  function fmtSci(parts) { var d = parts.d.replace(/0+$/, ''); if (d === '') d = '0'; return d[0] + (d.length > 1 ? '.' + d.slice(1) : '') + 'e' + (parts.e < 0 ? '-' : '+') + Math.abs(parts.e); }
+  function fmtRatio(num, den, sig) {            // positional for 1e-5 <= value < 1e15, else scientific
+    sig = sig || 6; var p = ratioParts(num, den, sig); if (!p) return '0';
+    if (p.e < -5 || p.e > 14) return fmtSci(p);
+    var d = p.d, s;
+    if (p.e >= 0) { var ip = d.slice(0, p.e + 1); while (ip.length < p.e + 1) ip += '0'; var fp = d.slice(p.e + 1).replace(/0+$/, ''); s = ip + (fp ? '.' + fp : ''); }
+    else { s = '0.' + '0'.repeat(-p.e - 1) + d.replace(/0+$/, ''); }
+    return s;
+  }
+  function fmtPct(num, den, sig) { return fmtRatio(num * 100n, den, sig || 6) + '%'; }
+  function toNumber(num, den) { var p = ratioParts(num, den, 15); return p ? parseFloat(p.d[0] + '.' + p.d.slice(1) + 'e' + p.e) : 0; }
+  function fmtBig(b, maxDigits) {
+    var s = b.toString(), neg = s[0] === '-'; if (neg) s = s.slice(1); maxDigits = maxDigits || 30;
+    if (s.length <= maxDigits) return (neg ? '-' : '') + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s[0] + '.' + s.slice(1, 6) + ' x 10^' + (s.length - 1) + ' (' + s.length + ' digits)';
+  }
+  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+  function fracStr(num, den) { if (num === 0n) return '0'; var g = gcd(num, den); num /= g; den /= g; return fmtBig(num, 24) + '/' + fmtBig(den, 24); }
+
+  /* ---------- statistics of an exact distribution ---------- */
+  function distStats(d) {
+    var s0 = 0n, s1 = 0n, s2 = 0n, i, t, c;
+    for (i = 0; i < d.counts.length; i++) { c = d.counts[i]; t = BigInt(d.min + i); s0 += c; s1 += t * c; s2 += t * t * c; }
+    var T = d.total, varNum = T * s2 - s1 * s1, varDen = T * T;
+    return { total: T, min: d.min, max: d.min + d.counts.length - 1, meanNum: s1, meanDen: T, varNum: varNum, varDen: varDen,
+      mean: toNumber(s1 < 0n ? -s1 : s1, T) * (s1 < 0n ? -1 : 1), variance: toNumber(varNum, varDen), sd: Math.sqrt(toNumber(varNum, varDen)), sumCounts: s0 };
+  }
+  function countAt(d, t) { var i = t - d.min; return i < 0 || i >= d.counts.length ? 0n : d.counts[i]; }
+  function countLE(d, t) { var s = 0n, i, lim = Math.min(d.counts.length - 1, t - d.min); for (i = 0; i <= lim; i++) s += d.counts[i]; return s; }
+  function countGE(d, t) { var s = 0n, i, st = Math.max(0, t - d.min); for (i = st; i < d.counts.length; i++) s += d.counts[i]; return s; }
+  /* Closed forms for N identical fair dice with modifier M (used as an independent cross-check). */
+  function theory(n, s, m) {
+    return { min: n + m, max: n * s + m, mean: n * (s + 1) / 2 + m, meanNum2: BigInt(n * (s + 1) + 2 * m), variance: n * (s * s - 1) / 12, sd: Math.sqrt(n * (s * s - 1) / 12), outcomes: BigInt(s) ** BigInt(n) };
+  }
+  /* Expected product of n independent dice: ((s+1)/2)^n, as an exact ratio (num/den). */
+  function expectedProduct(n, s) { return { num: BigInt(s + 1) ** BigInt(n), den: 2n ** BigInt(n) }; }
+
+  /* ---------- chi-square goodness of fit ---------- */
+  var LG = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  function lnGamma(x) {
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lnGamma(1 - x);
+    x -= 1; var a = LG[0], t = x + 7.5, i; for (i = 1; i < 9; i++) a += LG[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+  function gammaQ(a, x) {                       // regularised upper incomplete gamma Q(a, x)
+    if (x <= 0) return 1;
+    var gl = lnGamma(a), i;
+    if (x < a + 1) {                             // series for P
+      var ap = a, del = 1 / a, sum = del;
+      for (i = 0; i < 2000; i++) { ap += 1; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-16) break; }
+      return Math.max(0, 1 - sum * Math.exp(-x + a * Math.log(x) - gl));
+    }
+    var b = x + 1 - a, c = 1 / 1e-300, d = 1 / b, h = d, an;     // Lentz continued fraction for Q
+    for (i = 1; i < 2000; i++) {
+      an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+      d = 1 / d; var del2 = d * c; h *= del2; if (Math.abs(del2 - 1) < 1e-16) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - gl) * h;
+  }
+  function chiSqSf(x, df) { return gammaQ(df / 2, x / 2); }
+  /* observed counts vs probabilities; bins with expected < 5 are pooled into their neighbour. */
+  function chiSquareGOF(observed, probs, n) {
+    var bins = [], accO = 0, accE = 0, i;
+    for (i = 0; i < observed.length; i++) { accO += observed[i]; accE += probs[i] * n; if (accE >= 5) { bins.push([accO, accE]); accO = 0; accE = 0; } }
+    if (accE > 0) { if (bins.length) { bins[bins.length - 1][0] += accO; bins[bins.length - 1][1] += accE; } else bins.push([accO, accE]); }
+    var chi = 0; bins.forEach(function (b) { chi += (b[0] - b[1]) * (b[0] - b[1]) / b[1]; });
+    var df = bins.length - 1;
+    return { chi: chi, df: df, p: df > 0 ? chiSqSf(chi, df) : 1, bins: bins.length };
+  }
+
+  /* =====================================================================
+     4. ROLL HISTORY (shared by every dice mode; stored only in this browser)
+     ===================================================================== */
+  var HKEY = 'elecmetric.dice.history.v1';
+  function makeHistory(storage, key) {
+    key = key || HKEY;
+    function store() { try { return storage || (typeof localStorage !== 'undefined' ? localStorage : null); } catch (e) { return null; } }
+    function okEntry(x) { return x && typeof x === 'object' && typeof x.t === 'number' && typeof x.expr === 'string' && ((typeof x.total === 'number' && isFinite(x.total)) || (x.total === null && typeof x.totalText === 'string')) && Array.isArray(x.values); }
+    return {
+      load: function () { try { var s = store(); if (!s) return []; var a = JSON.parse(s.getItem(key) || '[]'); return Array.isArray(a) ? a.filter(okEntry).slice(0, L.MAX_HISTORY) : []; } catch (e) { return []; } },
+      save: function (a) { try { var s = store(); if (s) s.setItem(key, JSON.stringify(a.slice(0, L.MAX_HISTORY))); return true; } catch (e) { return false; } },
+      push: function (entry, retention) {
+        var a = this.load(); a.unshift(entry); a = a.slice(0, Math.max(1, Math.min(L.MAX_HISTORY, retention || L.MAX_HISTORY))); this.save(a); return a;
+      },
+      clear: function () { this.save([]); }
+    };
+  }
+
+  /* ---------- decision tools (Mode 08): unbiased shuffle, unique integers, coin statistics ---------- */
+  function shuffle(arr, src) { var a = arr.slice(), i, j, t; for (i = a.length - 1; i > 0; i--) { j = randBelow(i + 1, src); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* k distinct integers from lo..hi (inclusive), uniform over all k-subsets, in random order. Sparse Fisher-Yates, so a huge range costs O(k). */
+  function pickUnique(lo, hi, k, src) {
+    var n = hi - lo + 1, map = new Map(), out = [], i, j, vi, vj;
+    if (!(k >= 0) || k > n) throw new RangeError('Cannot pick ' + k + ' different numbers from ' + n + '.');
+    for (i = 0; i < k; i++) { j = i + randBelow(n - i, src); vj = map.has(j) ? map.get(j) : j; vi = map.has(i) ? map.get(i) : i; map.set(j, vi); out.push(lo + vj); }
+    return out;
+  }
+  function longestRun(a) { var best = 0, cur = 0, i; for (i = 0; i < a.length; i++) { cur = i > 0 && a[i] === a[i - 1] ? cur + 1 : 1; if (cur > best) best = cur; } return best; }
+  /* Fair coin, n flips, h heads: exact P(X = h) and the exact two-sided p-value (sum of P(X = k) over every k no more likely than h), as BigInt over 2^n. */
+  function coinExact(n, h) {
+    var c = [1n], k, tot = 0n, mine, atLeast = 0n; for (k = 0; k < n; k++) c.push(c[k] * BigInt(n - k) / BigInt(k + 1));
+    mine = c[h]; for (k = 0; k <= n; k++) if (c[k] <= mine) atLeast += c[k]; tot = 2n ** BigInt(n);
+    return { exact: mine, twoSided: atLeast, total: tot };
+  }
+
+  return {
+    LIMITS: L, cryptoSource: cryptoSource, randBelow: randBelow, acceptLimit: acceptLimit, rollDie: rollDie, rollDice: rollDice, sumOf: sumOf, productOf: productOf,
+    parseIntStrict: parseIntStrict, checkDice: checkDice, checkSides: checkSides, checkModifier: checkModifier,
+    parseNotation: parseNotation, withAdvantage: withAdvantage, rangeOf: rangeOf, sampleTotal: sampleTotal, describe: describe, rollExpr: rollExpr, canonical: canonical,
+    sumDist: sumDist, keepDist: keepDist, exprDist: exprDist, convolve: convolve, binom: binom,
+    ratioParts: ratioParts, fmtRatio: fmtRatio, fmtPct: fmtPct, fmtSci: fmtSci, toNumber: toNumber, fmtBig: fmtBig, fracStr: fracStr,
+    distStats: distStats, countAt: countAt, countLE: countLE, countGE: countGE, theory: theory, expectedProduct: expectedProduct,
+    chiSqSf: chiSqSf, chiSquareGOF: chiSquareGOF, makeHistory: makeHistory, shuffle: shuffle, pickUnique: pickUnique, longestRun: longestRun, coinExact: coinExact, HKEY: HKEY, WORD: WORD
+  };
+});
+
+/* Shared page-side helpers for dice modes 02-08 (inlined after dice_engine.js): escaping, die tiles, probability chart. Global DUI. */
+(function () {
+  'use strict';
+  var D = window.DICE;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function grp(n) { return Number(n).toLocaleString('en-US'); }
+  function signed(m) { return m === 0 ? '' : (m > 0 ? '+' : '-') + Math.abs(m); }
+  var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  var POLY = { 4: '28,4 54,51 2,51', 8: '28,2 52,28 28,54 4,28', 10: '28,2 53,24 28,54 3,24', 12: '28,3 53,21 43,52 13,52 3,21', 20: '28,3 51,15 51,41 28,53 5,41 5,15' };
+  function dieSvg(v, sides, extra) {
+    var shape = POLY[sides] ? '<polygon points="' + POLY[sides] + '" class="dp"/>' : '<rect x="3" y="3" width="50" height="50" rx="11" class="dp"/>', body = '';
+    if (sides === 6 && v >= 1 && v <= 6) body = PIPS[v].map(function (p) { return '<circle cx="' + (17 + (p % 3) * 11) + '" cy="' + (17 + Math.floor(p / 3) * 11) + '" r="4.2" class="dt"/>'; }).join('');
+    else { var L = String(v).length, fs = L <= 1 ? 24 : L === 2 ? 21 : L === 3 ? 17 : L === 4 ? 14 : L === 5 ? 11.5 : 9.5, y = sides === 4 ? 43 : 28 + fs * 0.35; body = '<text x="28" y="' + y.toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" class="dn">' + esc(v) + '</text>'; }
+    return '<svg viewBox="0 0 56 56" width="56" height="56" focusable="false">' + shape + body + '</svg>';
+  }
+  /* kept: optional boolean array; dropped dice are drawn faded */
+  function tiles(vals, sides, max, kept) {
+    var h = '', n = Math.min(vals.length, max || 120), i;
+    for (i = 0; i < n; i++) h += '<span class="die' + (kept && !kept[i] ? ' drop' : '') + '">' + dieSvg(vals[i], sides) + '</span>';
+    if (vals.length > n) h += '<span class="more">+ ' + grp(vals.length - n) + ' more dice (listed in the table)</span>';
+    return h;
+  }
+  function chart(d, hit) {
+    var len = d.counts.length, bins = Math.min(len, 200), per = Math.ceil(len / bins), nb = Math.ceil(len / per), vals = [], j, mx = 0, b;
+    for (b = 0; b < nb; b++) { var acc = 0n; for (j = b * per; j < Math.min(len, (b + 1) * per); j++) acc += d.counts[j]; var p = D.toNumber(acc, d.total); vals.push(p); if (p > mx) mx = p; }
+    var W = 600, H = 170, pl = 8, pr = 8, pt = 8, pb = 26, bw = (W - pl - pr) / nb, bars = '', hb = hit == null || typeof hit === 'object' ? -1 : Math.floor((hit - d.min) / per), r0 = typeof hit === 'object' && hit ? Math.floor((hit[0] - d.min) / per) : 1, r1 = typeof hit === 'object' && hit ? Math.floor((hit[1] - d.min) / per) : 0;
+    for (b = 0; b < nb; b++) { var h = mx ? Math.max(1, (vals[b] / mx) * (H - pt - pb)) : 0; bars += '<rect x="' + (pl + b * bw + (bw > 3 ? 0.5 : 0)).toFixed(2) + '" y="' + (H - pb - h).toFixed(2) + '" width="' + Math.max(0.6, bw - (bw > 3 ? 1 : 0)).toFixed(2) + '" height="' + h.toFixed(2) + '" class="' + (b === hb || (b >= r0 && b <= r1) ? 'bh' : 'bb') + '"/>'; }
+    var lo = d.min, hi = lo + len - 1, mid = Math.round((lo + hi) / 2 * 10) / 10;
+    return '<svg class="dchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Probability of each total from ' + lo + ' to ' + hi + (hit != null ? (typeof hit === 'object' ? '; the selected range ' + hit[0] + ' to ' + hit[1] + ' is highlighted' : '; your total ' + hit + ' is highlighted') : '') + '.">' + bars + '<line x1="' + pl + '" y1="' + (H - pb) + '" x2="' + (W - pr) + '" y2="' + (H - pb) + '" class="axl"/><text x="' + pl + '" y="' + (H - 8) + '" class="ax">' + grp(lo) + '</text><text x="' + (W / 2) + '" y="' + (H - 8) + '" text-anchor="middle" class="ax">' + grp(mid) + '</text><text x="' + (W - pr) + '" y="' + (H - 8) + '" text-anchor="end" class="ax">' + grp(hi) + '</text></svg>';
+  }
+  function copyText(t, note) {
+    var done = function () { note.textContent = 'Result copied.'; }, fail = function () { note.textContent = 'Copy was blocked. Select the results and copy them manually.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fail);
+    else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { fail(); } document.body.removeChild(ta); }
+  }
+  function histList(el, modeKey) {
+    var hist = D.makeHistory(), a = hist.load().slice(0, 10);
+    if (!a.length) { el.innerHTML = '<p class="empty">Your last ten rolls will appear here. They are kept only in this browser and are shared by all dice modes.</p>'; return; }
+    el.innerHTML = '<ol class="hl">' + a.map(function (x) { var vv = x.values.length > 12 ? x.values.slice(0, 12).join(', ') + ', ...' : x.values.join(', '); return '<li><b>' + esc(x.expr) + '</b> <span class="hv">[' + esc(vv) + ']</span> = <b>' + esc(x.totalText || x.total) + '</b> <time>' + esc(new Date(x.t).toLocaleTimeString()) + '</time></li>'; }).join('') + '</ol><div class="btns"><button type="button" id="hclear">Clear history</button></div>';
+    el.querySelector('#hclear').onclick = function () { hist.clear(); histList(el, modeKey); };
+  }
+  window.DUI = { esc: esc, grp: grp, signed: signed, dieSvg: dieSvg, tiles: tiles, chart: chart, copyText: copyText, histList: histList };
+})();
+
+/* Elecmetric Dice platform: page script for Mode 07 (Dice Roll History). Inlined after dice_engine.js and dice_ui_common.js.
+   Reads and writes the history shared by every dice mode (localStorage key elecmetric.dice.history.v1). Nothing leaves the browser. */
+(function () {
+  'use strict';
+  var D = window.DICE, U = window.DUI, $ = function (id) { return document.getElementById(id); }, esc = U.esc, grp = U.grp, L = D.LIMITS;
+  var hist = D.makeHistory(), PAGE = 25, page = 0, src = null, confirmClear = false, msgT = 0;
+  var SRC = { roller: 'Dice Roller', polyhedral: 'Polyhedral', rpg: 'RPG Dice', comb: 'Keep / Drop', hist: 'Roll History', coin: 'Decision tools' };
+  try { src = D.cryptoSource(); } catch (e) { src = null; }
+  function all() { return hist.load(); }
+  function fmtT(t) { try { return new Date(t).toLocaleString(); } catch (e) { return ''; } }
+  function say(m) { $('msg').textContent = m; clearTimeout(msgT); msgT = setTimeout(function () { $('msg').textContent = ''; }, 6000); }
+  function num(x) { return typeof x.total === 'number' && isFinite(x.total); }
+  function filtered(a) { var e = $('fe').value, s = $('fs').value; return a.filter(function (x) { return (e === '' || x.expr === e) && (s === '' || (x.src || 'other') === s); }); }
+  function theory(expr) {
+    try { var p = D.parseNotation(expr); if (!p.ok) return null; try { var d = D.exprDist(p), st = D.distStats(d); return { mean: st.mean, sd: st.sd }; } catch (e) { if (!(e && e.tooLarge)) throw e; }
+      if (p.terms.every(function (x) { return x.kind === 'const' || !x.keep; })) { var m = 0, v = 0; p.terms.forEach(function (x) { if (x.kind === 'const') m += x.sign * x.value; else { m += x.sign * x.n * (x.s + 1) / 2; v += x.n * (x.s * x.s - 1) / 12; } }); return { mean: m, sd: Math.sqrt(v) }; } } catch (e) { }
+    return null;
+  }
+  function r(x, k) { return String(Math.round(x * Math.pow(10, k)) / Math.pow(10, k)); }
+  function stats(a) { var n = 0, s = 0, mn = Infinity, mx = -Infinity; a.forEach(function (x) { if (num(x)) { n++; s += x.total; if (x.total < mn) mn = x.total; if (x.total > mx) mx = x.total; } }); return { n: n, sum: s, mean: n ? s / n : 0, min: mn, max: mx }; }
+  function syncFilters(a) {
+    var e = $('fe'), s = $('fs'), ev = e.value, sv = s.value, exprs = [], srcs = [];
+    a.forEach(function (x) { if (exprs.indexOf(x.expr) < 0) exprs.push(x.expr); var k = x.src || 'other'; if (srcs.indexOf(k) < 0) srcs.push(k); });
+    e.innerHTML = '<option value="">All expressions</option>' + exprs.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join(''); e.value = exprs.indexOf(ev) >= 0 ? ev : '';
+    s.innerHTML = '<option value="">All dice modes</option>' + srcs.map(function (x) { return '<option value="' + esc(x) + '">' + esc(SRC[x] || x) + '</option>'; }).join(''); s.value = srcs.indexOf(sv) >= 0 ? sv : '';
+  }
+  function render() {
+    var a = all(); syncFilters(a); var f = filtered(a), st = stats(f), pages = Math.max(1, Math.ceil(f.length / PAGE)); if (page >= pages) page = pages - 1;
+    $('count').textContent = a.length + ' of ' + L.MAX_HISTORY + ' stored';
+    if (!a.length) { $('sum').innerHTML = '<p class="empty">No rolls stored yet. Roll some dice below or in any other dice mode and they will appear here. History stays in this browser only.</p>'; $('list').innerHTML = ''; $('per').innerHTML = ''; $('pager').innerHTML = ''; setDisabled(true); return; }
+    setDisabled(false);
+    $('sum').innerHTML = '<div class="big"><span class="k">Total score</span><span class="v">' + grp(st.sum) + '</span><span class="s">' + grp(st.n) + ' roll' + (st.n === 1 ? '' : 's') + ' shown' + (f.length !== st.n ? ' (' + (f.length - st.n) + ' with a total too large to add are left out)' : '') + (st.n ? '. Average ' + r(st.mean, 4) + ', lowest ' + grp(st.min) + ', highest ' + grp(st.max) + '.' : '.') + '</span></div>';
+    // per-expression table
+    var by = {}, order = []; f.forEach(function (x) { if (!by[x.expr]) { by[x.expr] = []; order.push(x.expr); } by[x.expr].push(x); });
+    $('per').innerHTML = '<h3>By expression</h3><div class="tw"><table><thead><tr><th>Expression</th><th class="n">Rolls</th><th class="n">Total score</th><th class="n">Average</th><th class="n">Lowest</th><th class="n">Highest</th><th class="n">Exact average</th></tr></thead><tbody>' + order.map(function (e) { var s = stats(by[e]), t = theory(e); return '<tr><td><code>' + esc(e) + '</code></td><td class="n">' + by[e].length + '</td><td class="n">' + (s.n ? grp(s.sum) : '-') + '</td><td class="n">' + (s.n ? r(s.mean, 3) : '-') + '</td><td class="n">' + (s.n ? grp(s.min) : '-') + '</td><td class="n">' + (s.n ? grp(s.max) : '-') + '</td><td class="n">' + (t ? r(t.mean, 3) : '-') + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note">The exact average comes from the probability engine. With only a few rolls the observed average will differ from it. That is chance, not a fault. Mode 05 shows how it settles with more rolls.</p>';
+    var rows = f.slice(page * PAGE, page * PAGE + PAGE);
+    $('list').innerHTML = f.length ? '<h3>Rolls, newest first</h3><div class="tw"><table><thead><tr><th class="n">#</th><th>When</th><th>Expression</th><th>Individual results</th><th class="n">Total</th><th>From</th><th><span class="sr">Delete</span></th></tr></thead><tbody>' + rows.map(function (x, i) { var idx = a.indexOf(x), vv = x.values.length > 20 ? x.values.slice(0, 20).join(', ') + ', ... (' + x.values.length + ' shown)' : x.values.join(', '); return '<tr><td class="n">' + (f.length - (page * PAGE + i)) + '</td><td>' + esc(fmtT(x.t)) + '</td><td><code>' + esc(x.expr) + '</code></td><td class="vv">' + esc(vv) + '</td><td class="n"><b>' + esc(x.totalText || x.total) + '</b></td><td>' + esc(SRC[x.src] || x.src || 'Other') + '</td><td><button type="button" class="del" data-t="' + x.t + '" data-e="' + esc(x.expr) + '" aria-label="Delete this roll of ' + esc(x.expr) + '">Delete</button></td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">No rolls match these filters.</p>';
+    $('pager').innerHTML = pages > 1 ? '<div class="btns"><button type="button" id="pp"' + (page === 0 ? ' disabled' : '') + '>Previous</button><span class="note">Page ' + (page + 1) + ' of ' + pages + '</span><button type="button" id="pn"' + (page >= pages - 1 ? ' disabled' : '') + '>Next</button></div>' : '';
+    if ($('pp')) { $('pp').onclick = function () { page--; render(); }; $('pn').onclick = function () { page++; render(); }; }
+    Array.prototype.forEach.call(document.querySelectorAll('.del'), function (b) { b.onclick = function () { var t = +b.getAttribute('data-t'), e = b.getAttribute('data-e'), cur = all(), k = -1, i; for (i = 0; i < cur.length; i++) if (cur[i].t === t && cur[i].expr === e) { k = i; break; } if (k >= 0) { cur.splice(k, 1); hist.save(cur); say('Roll deleted.'); render(); } }; });
+  }
+  function setDisabled(on) { ['csv', 'json', 'clear'].forEach(function (k) { $(k).disabled = on; }); }
+  function dl(name, text, type) { try { var u = URL.createObjectURL(new Blob([text], { type: type })), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 500); } catch (e) { say('Download was blocked by the browser.'); } }
+  function q(s) { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function csv() { var f = filtered(all()).slice().reverse(), rows = ['number,time_iso,expression,individual_results,total,source']; f.forEach(function (x, i) { rows.push([i + 1, new Date(x.t).toISOString(), q(x.expr), q(x.values.join(' ')), q(x.totalText || x.total), q(x.src || '')].join(',')); }); dl('dice-roll-history.csv', rows.join('\n') + '\n', 'text/csv'); say('Downloaded ' + f.length + ' roll' + (f.length === 1 ? '' : 's') + ' as CSV.'); }
+  function okEntry(x) { return x && typeof x === 'object' && typeof x.t === 'number' && isFinite(x.t) && typeof x.expr === 'string' && x.expr.length > 0 && x.expr.length <= 200 && ((typeof x.total === 'number' && isFinite(x.total)) || (x.total === null && typeof x.totalText === 'string' && x.totalText.length <= 400)) && Array.isArray(x.values) && x.values.length <= 100 && x.values.every(function (v) { return typeof v === 'number' && isFinite(v); }); }
+  function clean(x) { var o = { t: x.t, expr: x.expr, mode: 'sum', total: x.total, values: x.values.slice(0, 100) }; if (x.total === null) o.totalText = x.totalText; else o.totalText = String(x.total); if (typeof x.src === 'string') o.src = x.src.slice(0, 20).replace(/[^a-z0-9_-]/gi, ''); return o; }
+  function importJson(text) {
+    var data; try { data = JSON.parse(text); } catch (e) { say('That file is not valid JSON, so nothing was imported.'); return; }
+    if (!Array.isArray(data)) { say('The file must contain a list of rolls, as exported by this page. Nothing was imported.'); return; }
+    var good = data.filter(okEntry).map(clean), bad = data.length - good.length, cur = all(), seen = {}, added = 0;
+    cur.forEach(function (x) { seen[x.t + '|' + x.expr + '|' + x.total] = 1; });
+    good.forEach(function (x) { var k = x.t + '|' + x.expr + '|' + x.total; if (!seen[k]) { seen[k] = 1; cur.push(x); added++; } });
+    cur.sort(function (a, b) { return b.t - a.t; }); var kept = cur.slice(0, L.MAX_HISTORY); hist.save(kept);
+    say('Imported ' + added + ' new roll' + (added === 1 ? '' : 's') + (bad ? '; skipped ' + bad + ' invalid entr' + (bad === 1 ? 'y' : 'ies') : '') + (cur.length > L.MAX_HISTORY ? '; only the newest ' + L.MAX_HISTORY + ' are kept' : '') + '.'); render();
+  }
+  function quick() {
+    if (!src) return; var p = D.parseNotation($('qx').value), qn = D.parseIntStrict($('qn').value), bad = false;
+    if (!p.ok) { $('qx-e').textContent = p.error; $('qx').setAttribute('aria-invalid', 'true'); bad = true; } else { $('qx-e').textContent = ''; $('qx').removeAttribute('aria-invalid'); }
+    if (!qn.ok || qn.value < 1 || qn.value > 20) { $('qn-e').textContent = qn.ok ? 'Roll between 1 and 20 times.' : qn.error; $('qn').setAttribute('aria-invalid', 'true'); bad = true; } else { $('qn-e').textContent = ''; $('qn').removeAttribute('aria-invalid'); }
+    if (bad) return; var now = Date.now(), i, last = 0;
+    for (i = 0; i < qn.value; i++) { var res = D.rollExpr(p, src), vals = [].concat.apply([], res.terms.filter(function (t) { return t.kind === 'dice'; }).map(function (t) { return t.values.filter(function (_, k) { return t.kept[k]; }).slice(0, 100); })).slice(0, 100); hist.push({ t: now + i, expr: p.canonical, mode: 'sum', total: res.total, totalText: String(res.total), values: vals, src: 'hist' }, L.MAX_HISTORY); last = res.total; }
+    say(qn.value === 1 ? 'Rolled ' + p.canonical + ' and got ' + last + '.' : 'Rolled ' + p.canonical + ' ' + qn.value + ' times. The last total was ' + last + '.'); page = 0; render();
+  }
+  if (!src) { $('qx-e').textContent = 'This browser does not provide the Web Crypto API, so rolling is disabled here. Existing history can still be viewed.'; $('qroll').disabled = true; }
+  $('qroll').addEventListener('click', quick); ['qx', 'qn'].forEach(function (k) { $(k).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); quick(); } }); });
+  $('fe').addEventListener('change', function () { page = 0; render(); }); $('fs').addEventListener('change', function () { page = 0; render(); });
+  $('csv').addEventListener('click', csv); $('json').addEventListener('click', function () { var f = filtered(all()); dl('dice-roll-history.json', JSON.stringify(f, null, 1), 'application/json'); say('Downloaded ' + f.length + ' roll' + (f.length === 1 ? '' : 's') + ' as JSON.'); });
+  $('imp').addEventListener('change', function () { var f = $('imp').files[0]; if (!f) return; if (f.size > 2000000) { say('That file is too large for a roll history.'); $('imp').value = ''; return; } var rd = new FileReader(); rd.onload = function () { importJson(String(rd.result)); }; rd.onerror = function () { say('The file could not be read.'); }; rd.readAsText(f); $('imp').value = ''; });
+  $('clear').addEventListener('click', function () { var b = $('clear'); if (!confirmClear) { confirmClear = true; b.textContent = 'Really clear all? Click again'; setTimeout(function () { confirmClear = false; b.textContent = 'Clear all history'; }, 4000); return; } confirmClear = false; b.textContent = 'Clear all history'; hist.clear(); page = 0; say('History cleared.'); render(); });
+  window.addEventListener('storage', function (e) { if (e.key === null || /history/.test(e.key || '')) render(); });
+  render();
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

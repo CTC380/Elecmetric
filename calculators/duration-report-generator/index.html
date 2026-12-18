@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Duration Report Generator | Print, CSV and Excel Export</title>
+<meta name="description" content="Free duration report generator. Enter start and end timestamps, get each interval total and the combined duration with the full calculation, then print, copy or export to CSV and Excel. No account needed.">
+<meta property="og:title" content="Duration Report Generator | Print, CSV and Excel Export">
+<meta property="og:description" content="Build a duration report from start and end timestamps. Printable summary, calculation breakdown, CSV and Excel export. No account needed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#043B79">
+<style>
+
+
+:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#fff;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--err-fill:#FDECEA;--ok:#0B6B3A;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--cyan:#0062DE;--num:#043B79;--ring:0 0 0 3px rgba(0,98,222,.26);--hero:radial-gradient(900px 320px at 90% -40%,rgba(0,98,222,.55),transparent 62%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--err-fill:#3A1512;--ok:#6FD79B;--cyan:#4DA3FF;--num:#FFB066;--ring:0 0 0 3px rgba(77,163,255,.34)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+a{color:inherit}
+header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}
+.w{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+header .brand{font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+header .tag{font-size:13px;opacity:.85}
+.hero{background:var(--hero);color:var(--on-navy)}
+.hero .w{padding-block:26px 30px}
+.hero h1{font:600 34px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;max-width:60ch;opacity:.92}
+main{padding-block:22px 56px}
+h2{font:600 20px var(--display);letter-spacing:.02em;margin:30px 0 8px}
+h3{font:600 16px var(--body);margin:18px 0 4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--field)}
+.side legend{font-weight:600;padding:0 6px}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.f{display:flex;flex-direction:column;gap:3px}
+.f label{font-size:12.5px;color:var(--muted)}
+input,select{font:16px var(--mono);padding:8px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+input[type=number]{width:72px;text-align:center}
+select{font-family:var(--body);font-size:15px}
+input:focus,select:focus,button:focus-visible{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+button{font:600 14px var(--body);padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.pri{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}
+button:hover{border-color:var(--cyan)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.chk input{width:auto}
+.msg{border-radius:6px;padding:10px 12px;margin:12px 0 0;font-size:14px}
+.msg.err{background:var(--err-fill);color:var(--err);border:1px solid var(--err)}
+.msg.warn{background:var(--gold-fill);color:var(--ink);border:1px solid var(--gold)}
+.msg button{margin-top:8px}
+.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+.big{font:600 34px/1.1 var(--display);color:var(--num)}
+.sub{color:var(--muted);font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.res div{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--surface)}
+.res b{display:block;font:600 20px var(--mono);color:var(--num);word-break:break-all}
+.res span{font-size:12.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{color:var(--muted);font-weight:600}
+td.ok{color:var(--ok);font-weight:600}td.bad{color:var(--err);font-weight:600}
+details{border:1px solid var(--line);border-radius:6px;background:var(--surface);margin:12px 0;padding:0 14px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+details[open]{padding-bottom:12px}
+code{font-family:var(--mono);background:var(--field);padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 30px}
+.vh{position:absolute;left:-9999px}
+@media print{header,.btns,.opts,details.tests,#inputs{display:none}.card{border-color:#999}}
+
+[hidden]{display:none!important}
+input[type=text]{font:16px var(--mono);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+input[type=text]:focus{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+.parts input[type=text]{width:112px;text-align:right}
+.seg{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.seg label{display:flex;gap:6px;align-items:center;font-size:14px}
+td.num{font-family:var(--mono);text-align:right;color:var(--num);font-weight:600;word-break:break-all}
+th.r{text-align:right}
+td.basis{color:var(--muted);font-size:13px}
+.tw{overflow-x:auto}
+
+
+.hd6,.r6{display:grid;grid-template-columns:28px minmax(90px,.7fr) minmax(228px,1.5fr) minmax(228px,1.5fr) 84px 32px;gap:6px;align-items:center}
+.hd6{font-size:12.5px;color:var(--muted);padding:0 0 4px}
+.r6{padding:6px 0;border-top:1px solid var(--line)}
+.r6 .n{color:var(--muted);text-align:center;font:13px var(--mono)}
+.r6 input[type=text],.r6 input[type=datetime-local]{width:100%;font:14px var(--mono);padding:7px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+.r6 input:focus{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+.r6 .ind{font:14px var(--mono);color:var(--num);font-weight:600;word-break:break-all}
+.r6.bad input{border-color:var(--err)}
+.r6 .em{grid-column:2 / 6;color:var(--err);font-size:13px}
+.r6 button.del{padding:6px 0;line-height:1}
+@media(max-width:960px){
+ .hd6{display:none}
+ .r6{grid-template-columns:30px 1fr 34px;grid-template-areas:"n lab del" "n st st" "n en en" "n ind ind" "n em em"}
+ .r6 .n{grid-area:n}.r6 .lab{grid-area:lab}.r6 .st{grid-area:st}.r6 .en{grid-area:en}.r6 .ind{grid-area:ind}.r6 .del{grid-area:del}.r6 .em{grid-area:em}
+}
+textarea{width:100%;min-height:72px;font:15px var(--body);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+textarea:focus{outline:none;box-shadow:var(--ring);border-color:var(--cyan)}
+.rep{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin:12px 0}
+.rep h2{margin:0 0 4px;font-size:24px;color:#043B79}
+.rep h3{font-size:15px;margin:20px 0 6px;color:#043B79;border-bottom:2px solid #B34A00;padding-bottom:3px}
+.rep .meta{color:#444;font-size:13px;margin:2px 0}
+.rep table{font-size:13px}
+.rep th{color:#333;background:#EEF3FA;border-bottom:1px solid #BBC8DC}
+.rep td{border-bottom:1px solid #DDE5F0;color:#111}
+.rep td.num{color:#043B79}
+.rep .sum{display:flex;flex-wrap:wrap;gap:6px 28px;margin:12px 0;padding:10px 14px;background:#FFF4E5;border-left:4px solid #B34A00;border-radius:4px}
+.rep .sum b{font:600 26px var(--display);color:#043B79;display:block}
+.rep .sum span{font-size:12.5px;color:#444}
+.rep pre{white-space:pre-wrap;font:12.5px/1.5 var(--mono);background:#F4F8FE;padding:10px;border-radius:4px;color:#111;margin:6px 0}
+.rep .basis{font-size:12px;color:#555;margin-top:14px}
+.tw{overflow-x:auto}
+@media print{
+ body{background:#fff}
+ header,.hero,.noprint,footer,details,h2.np,p.np,ol.np{display:none!important}
+ .rep{border:0;padding:0;margin:0}
+ .w{max-width:none;padding:0}
+ :root{padding:0}
+}
+
+</style>
+<style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/duration-report-generator/" data-pin-n="Duration Report Generator (Print, CSV and Excel Export, Mode 06)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+
+
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a></li><li><a href="../../categories/everyday-life-home/#date">Date</a></li><li><span aria-current="page">Duration Report &amp; Export</span></li></ol></nav><h1>Duration Report &amp; Export</h1><p class="lede">Turn start and end timestamps into a clean report: each interval, the combined duration and the full calculation. Print it, copy it, or export CSV and Excel. Nothing is uploaded and no account is needed.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#what-the-report-contains">What the report contains</a><a class="chip" href="#how-each-figure-is-calculated">How each figure is calculated</a><a class="chip" href="#calculation-basis-and-limits">Calculation basis and limits</a><a class="chip" href="#faq">FAQ</a></nav><nav class="fmodes" aria-label="Time Duration Calculator modes"><span class="ns-l">Time Duration Calculator</span><a class="chip" href="../time-duration-calculator/">Mode 01 · Time Between Two Times</a><a class="chip" href="../time-between-two-dates/">Mode 02 · Time Between Two Dates</a><a class="chip" href="../multiple-time-duration-calculator/">Mode 03 · Multiple Durations</a><a class="chip" href="../duration-in-hours-calculator/">Mode 04 · Duration Breakdown</a><a class="chip" href="../decimal-duration-calculator/">Mode 05 · Decimal Duration</a><a class="chip on" href="../duration-report-generator/" aria-current="page">Mode 06 · Duration Report</a></nav>
+<section class="card noprint" id="setup" aria-labelledby="mode6">
+<h2 id="mode6" style="margin-top:0">Report details</h2>
+<div class="grid">
+<div class="f"><label for="title">Report title</label><input id="title" type="text" maxlength="120" value="Duration Report"></div>
+<div class="f"><label for="by">Prepared by (optional)</label><input id="by" type="text" maxlength="120" placeholder="Name or team"></div>
+</div>
+<div class="f" style="margin-top:10px"><label for="notes">Notes (optional)</label><textarea id="notes" maxlength="1000" placeholder="Project, site, reference number or any comment to print with the report"></textarea></div>
+</section>
+
+<section class="card noprint" id="rowsCard" aria-labelledby="ints">
+<h2 id="ints" style="margin-top:0">Intervals</h2>
+<p class="sub" style="margin:0 0 8px">Pick a start and end date and time for each interval. Seconds are supported. Times are plain civil time (no time zone, no daylight saving).</p>
+<div id="rows" role="group" aria-label="Interval rows">
+<div class="hd6" aria-hidden="true"><span>#</span><span>Label</span><span>Start</span><span>End</span><span>Duration</span><span></span></div>
+</div>
+<div class="opts">
+<div class="f"><label for="prec">Decimal places</label>
+<select id="prec"><option>2</option><option>3</option><option>4</option><option selected>6</option></select></div>
+</div>
+<div class="btns">
+<button type="button" class="pri" id="add">Add interval</button>
+<button type="button" id="example">Load example</button>
+<button type="button" id="clear">Clear all</button>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card noprint" id="exportCard">
+<div class="btns" style="margin:0">
+<button type="button" class="pri" id="print">Print / save as PDF</button>
+<button type="button" id="copy">Copy report</button>
+<button type="button" id="csv">Download CSV</button>
+<button type="button" id="xlsx">Download Excel (.xlsx)</button>
+</div>
+<p class="sub" style="margin:8px 0 0">To save a PDF, choose "Save as PDF" as the printer in the print dialog. Exports keep exact seconds, so nothing is rounded before you analyse it.</p>
+</section>
+
+<section class="rep" id="report" aria-label="Duration report"></section>
+
+
+
+<details class="tests noprint"><summary>Verification cases (run live in your browser)</summary>
+<p class="sub">Independent checks run against the same engine this page uses.</p>
+<table><thead><tr><th>Case</th><th>Input</th><th>Expected</th><th>Got</th><th></th></tr></thead><tbody id="testBody"></tbody></table>
+</details>
+<section id="what-the-report-contains"><h2 class="np">What the report contains</h2>
+<p class="np">A header with the title and the time it was generated, a summary of the combined duration, a table of every interval with its start and end timestamps and individual total, the calculation breakdown, any notes you added, and a statement of the calculation basis.</p></section>
+<section id="how-each-figure-is-calculated"><h2 class="np">How each figure is calculated</h2>
+<ol class="np">
+<li>Each timestamp is converted to seconds from a fixed reference point.</li>
+<li>Interval duration = end − start, in whole seconds.</li>
+<li>Combined duration = the sum of the interval durations.</li>
+<li>Decimal hours and every other unit are derived from the final seconds, never from rounded inputs.</li>
+</ol></section>
+<section id="calculation-basis-and-limits"><h2 class="np">Calculation basis and limits</h2>
+<p class="np">This report uses ordinary civil time: no time zone, no daylight saving adjustment and no leap seconds. Every day is counted as exactly 24 hours. Use a time-zone-aware tool when the interval spans a clock change or two locations. A clock reading and a duration are different things: 10:00 PM is a time, 8 hours is a duration.</p></section>
+<section id="faq"><h2 class="np">Frequently Asked Questions</h2>
+<h3>Does the Excel file need a plug-in or account?</h3><p>No. The .xlsx file is generated in your browser and opens in Excel, LibreOffice and Google Sheets. It has numeric cells for seconds and decimal hours, so you can add your own formulas.</p>
+<h3>Is my data uploaded anywhere?</h3><p>No. Everything is calculated and exported locally in your browser. This page also loads Google Tag Manager; data collected by tags depends on its configuration.</p>
+<h3>What happens if an end is before its start?</h3><p>That interval is flagged and left out of the combined total, and it is listed under the table so you can correct it.</p></section>
+<section id="related"><h2>Related Calculators</h2><ul><li><a href="../hours-calculator/">Hours Calculator</a></li><li><a href="../add-subtract-time-calculator/">Add or Subtract Time Calculator</a></li><li><a href="../time-card-calculator/">Time Card Calculator</a></li><li><a href="../time-zone-duration-calculator/">Time Zone Duration Calculator</a></li></ul><a class="chip" href="../time-duration-calculator/">Time Duration Calculator (Time Between Two Times, Mode 01)</a><a class="chip" href="../time-between-two-dates/">Time Between Two Dates Calculator (Mode 02)</a><a class="chip" href="../multiple-time-duration-calculator/">Multiple Time Duration Calculator (Add Several Durations, Mode 03)</a><a class="chip" href="../duration-in-hours-calculator/">Duration Converter (Weeks, Days, Hours, Minutes, Seconds, Mode 04)</a><a class="chip" href="../decimal-duration-calculator/">Decimal Duration Calculator (Time to Decimal Hours and Back, Mode 05)</a></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script>
+/* ===== ENGINE:BEGIN (integer seconds; civil time; exports) ===== */
+var TD = (function(){
+  var DAY = 86400;
+  function pad(n, w){ var t = String(n); while(t.length < (w || 2)) t = '0' + t; return t; }
+  function group(big){ return big.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function parseStamp(str){
+    var t = String(str == null ? '' : str).trim();
+    if(!t) return {ok:false, empty:true};
+    var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(t);
+    if(!m) return {ok:false, error:'Enter a valid date and time.'};
+    var y = +m[1], mo = +m[2], d = +m[3], h = +m[4], mi = +m[5], s = m[6] === undefined ? 0 : +m[6];
+    if(h > 23 || mi > 59 || s > 59) return {ok:false, error:'Time must be between 00:00:00 and 23:59:59.'};
+    var dt = new Date(0); dt.setUTCFullYear(y, mo - 1, d); dt.setUTCHours(0, 0, 0, 0);
+    if(y < 1 || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return {ok:false, error:'That date does not exist.'};
+    return {ok:true, sec: dt.getTime()/1000 + h*3600 + mi*60 + s};
+  }
+  function fmtStamp(sec){ var iso = new Date(sec*1000).toISOString(); return iso.slice(0, 10) + ' ' + iso.slice(11, 19); }
+  function interval(a, b){
+    if(b < a) return {ok:false, error:'End is before start.'};
+    return {ok:true, sec:b - a};
+  }
+  function split(t){ return {days:Math.floor(t/DAY), h:Math.floor(t%DAY/3600), m:Math.floor(t%3600/60), s:t%60, hours:Math.floor(t/3600)}; }
+  function clock(t){ var neg = t < 0, a = Math.abs(t); return (neg ? '-' : '') + pad(Math.floor(a/3600)) + ':' + pad(Math.floor(a%3600/60)) + ':' + pad(a%60); }
+  function words(t){ var p = split(t); return (p.days ? p.days + (p.days === 1 ? ' day ' : ' days ') : '') + p.h + 'h ' + p.m + 'm ' + p.s + 's'; }
+  /* Exact decimal text of sec / unitSec to dp places, half up (BigInt). */
+  function dec(sec, unitSec, dp){
+    var a = BigInt(sec), u = BigInt(unitSec), sc = 10n ** BigInt(dp);
+    var q = (a*sc*2n + u) / (2n*u), ip = q / sc, fp = q % sc;
+    return group(ip) + (dp ? '.' + pad(fp, dp) : '');
+  }
+  function decPlain(sec, unitSec, dp){ return dec(sec, unitSec, dp).replace(/,/g, ''); }
+  function csvCell(v){
+    var t = String(v);
+    if(/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  function esc(v){ return String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function colName(i){ var s = ''; i++; while(i > 0){ var r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1)/26); } return s; }
+  /* ---- minimal XLSX writer: stored (uncompressed) ZIP, inline strings ---- */
+  var CRC = (function(){ var t = [], c, n, k; for(n = 0; n < 256; n++){ c = n; for(k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(bytes){ var c = 0xFFFFFFFF; for(var i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function utf8(s){ return new TextEncoder().encode(s); }
+  function zipStore(files){
+    var parts = [], central = [], offset = 0, time = 0, date = ((2026 - 1980) << 9) | (1 << 5) | 1;
+    files.forEach(function(f){
+      var name = utf8(f.name), data = typeof f.data === 'string' ? utf8(f.data) : f.data, crc = crc32(data);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, data);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, time, true); ch.setUint16(14, date, true); ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+      ch.setUint16(30, 0, true); ch.setUint16(32, 0, true); ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + data.length;
+    });
+    var cdSize = 0; central.forEach(function(p){ cdSize += p.length; });
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(4, 0, true); end.setUint16(6, 0, true);
+    end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdSize, true); end.setUint32(16, offset, true); end.setUint16(20, 0, true);
+    var all = parts.concat(central, [new Uint8Array(end.buffer)]), total = 0; all.forEach(function(p){ total += p.length; });
+    var out = new Uint8Array(total), pos = 0; all.forEach(function(p){ out.set(p, pos); pos += p.length; });
+    return out;
+  }
+  function sheetXml(rows){
+    var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+    rows.forEach(function(r, ri){
+      x += '<row r="' + (ri + 1) + '">';
+      r.forEach(function(c, ci){
+        if(c === null || c === undefined || c === '') return;
+        var ref = colName(ci) + (ri + 1);
+        if(typeof c === 'number' && isFinite(c)) x += '<c r="' + ref + '"><v>' + c + '</v></c>';
+        else x += '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + esc(c) + '</t></is></c>';
+      });
+      x += '</row>';
+    });
+    return x + '</sheetData></worksheet>';
+  }
+  function xlsxBuild(sheets){
+    var n = sheets.length, ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+    var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>';
+    var wr = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+    var files = [];
+    sheets.forEach(function(sh, i){
+      var k = i + 1;
+      ct += '<Override PartName="/xl/worksheets/sheet' + k + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      wb += '<sheet name="' + esc(sh.name) + '" sheetId="' + k + '" r:id="rId' + k + '"/>';
+      wr += '<Relationship Id="rId' + k + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + k + '.xml"/>';
+      files.push({name:'xl/worksheets/sheet' + k + '.xml', data:sheetXml(sh.rows)});
+    });
+    ct += '</Types>'; wb += '</sheets></workbook>'; wr += '</Relationships>';
+    var root = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    return zipStore([{name:'[Content_Types].xml', data:ct}, {name:'_rels/.rels', data:root}, {name:'xl/workbook.xml', data:wb}, {name:'xl/_rels/workbook.xml.rels', data:wr}].concat(files));
+  }
+  return {parseStamp:parseStamp, fmtStamp:fmtStamp, interval:interval, split:split, clock:clock, words:words, dec:dec, decPlain:decPlain,
+          csvCell:csvCell, esc:esc, colName:colName, crc32:crc32, utf8:utf8, zipStore:zipStore, xlsxBuild:xlsxBuild, pad:pad, group:group, DAY:DAY};
+})();
+/* ===== ENGINE:END ===== */
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var rowsEl = $('rows'), last = null;
+  var BASIS = 'Ordinary civil time: no time zone, no daylight saving adjustment, no leap seconds; every day counted as exactly 24 hours. Interval duration = end - start in whole seconds; combined duration = sum of intervals; decimal values are derived from the final seconds.';
+
+  function addRow(v){
+    v = v || {};
+    var r = document.createElement('div'); r.className = 'r6';
+    r.innerHTML = '<span class="n"></span>' +
+      '<input class="lab" type="text" maxlength="80" aria-label="Label" placeholder="Label">' +
+      '<input class="st" type="datetime-local" step="1" aria-label="Start date and time">' +
+      '<input class="en" type="datetime-local" step="1" aria-label="End date and time">' +
+      '<span class="ind" aria-label="Interval duration">&mdash;</span>' +
+      '<button type="button" class="del" aria-label="Remove interval">\u00D7</button><div class="em" hidden></div>';
+    r.querySelector('.lab').value = v.lab || ''; r.querySelector('.st').value = v.st || ''; r.querySelector('.en').value = v.en || '';
+    rowsEl.appendChild(r); return r;
+  }
+  function rows(){ return Array.prototype.slice.call(rowsEl.querySelectorAll('.r6')); }
+  function nowLocal(){ var d = new Date(); return d.getFullYear() + '-' + TD.pad(d.getMonth()+1) + '-' + TD.pad(d.getDate()) + ' ' + TD.pad(d.getHours()) + ':' + TD.pad(d.getMinutes()) + ':' + TD.pad(d.getSeconds()); }
+  function showMsg(h, c){ $('msg').innerHTML = h ? '<div class="msg ' + c + '">' + h + '</div>' : ''; }
+
+  function collect(){
+    var list = [], bad = 0;
+    rows().forEach(function(r, i){
+      var st = TD.parseStamp(r.querySelector('.st').value), en = TD.parseStamp(r.querySelector('.en').value);
+      var lab = r.querySelector('.lab').value.trim(), item = {i:i + 1, lab:lab || ('Interval ' + (i + 1))}, err = '';
+      r.querySelector('.n').textContent = i + 1;
+      if(st.empty && en.empty && !lab){ item.skip = true; }
+      else if(st.empty || en.empty){ err = 'Enter both a start and an end.'; }
+      else if(!st.ok){ err = 'Start: ' + st.error; }
+      else if(!en.ok){ err = 'End: ' + en.error; }
+      else {
+        var iv = TD.interval(st.sec, en.sec);
+        if(!iv.ok) err = iv.error + ' Swap the two or correct the dates.';
+        else { item.a = st.sec; item.b = en.sec; item.sec = iv.sec; }
+      }
+      item.err = err;
+      var em = r.querySelector('.em'); em.hidden = !err; em.textContent = err;
+      r.classList.toggle('bad', !!err);
+      r.querySelector('.ind').textContent = item.sec !== undefined ? TD.clock(item.sec) : '\u2014';
+      if(err) bad++;
+      list.push(item);
+    });
+    return {list:list, bad:bad};
+  }
+
+  function esc(x){ return TD.esc(x); }
+
+  function build(){
+    var c = collect(), dp = parseInt($('prec').value, 10);
+    var good = c.list.filter(function(x){ return x.sec !== undefined; }), total = 0;
+    good.forEach(function(x){ total += x.sec; });
+    var rep = {title: $('title').value.trim() || 'Duration Report', by: $('by').value.trim(), notes: $('notes').value.trim(),
+      generated: nowLocal(), list:c.list, good:good, bad:c.bad, total:total, dp:dp, avg: good.length ? Math.round(total/good.length) : 0};
+    last = rep; render(rep);
+    if(c.bad) showMsg(c.bad + (c.bad === 1 ? ' interval needs' : ' intervals need') + ' attention and ' + (c.bad === 1 ? 'is' : 'are') + ' left out of the totals. Details are shown on each row.', 'err');
+    else showMsg('', '');
+  }
+
+  function terms(good){
+    var t = good.slice(0, 12).map(function(x){ return x.sec; }).join(' + ');
+    return good.length > 12 ? t + ' + ... (' + (good.length - 12) + ' more)' : t;
+  }
+
+  function render(r){
+    var h = '<h2>' + esc(r.title) + '</h2>';
+    h += '<div class="meta">Generated: ' + esc(r.generated) + ' (device local time)</div>';
+    if(r.by) h += '<div class="meta">Prepared by: ' + esc(r.by) + '</div>';
+    h += '<div class="meta">Tool: Elecmetric Time Duration Calculator</div>';
+    if(!r.good.length){
+      h += '<p style="margin-top:16px">Add at least one interval with a start and an end to see the report.</p>';
+      $('report').innerHTML = h; return;
+    }
+    h += '<div class="sum"><div><span>Combined duration</span><b>' + esc(TD.words(r.total)) + '</b></div>' +
+      '<div><span>HH:MM:SS</span><b>' + TD.clock(r.total) + '</b></div>' +
+      '<div><span>Decimal hours</span><b>' + TD.dec(r.total, 3600, r.dp) + '</b></div>' +
+      '<div><span>Intervals counted</span><b>' + r.good.length + '</b></div></div>';
+    h += '<h3>Intervals</h3><div class="tw"><table><thead><tr><th>#</th><th>Label</th><th>Start</th><th>End</th><th>Duration</th><th>HH:MM:SS</th><th class="r">Decimal hours</th><th class="r">Seconds</th></tr></thead><tbody>';
+    r.good.forEach(function(x){
+      h += '<tr><td>' + x.i + '</td><td>' + esc(x.lab) + '</td><td>' + TD.fmtStamp(x.a) + '</td><td>' + TD.fmtStamp(x.b) + '</td><td>' + esc(TD.words(x.sec)) + '</td><td>' + TD.clock(x.sec) + '</td><td class="num">' + TD.dec(x.sec, 3600, r.dp) + '</td><td class="num">' + TD.group(BigInt(x.sec)) + '</td></tr>';
+    });
+    h += '<tr><th colspan="4">Combined</th><th>' + esc(TD.words(r.total)) + '</th><th>' + TD.clock(r.total) + '</th><th class="num">' + TD.dec(r.total, 3600, r.dp) + '</th><th class="num">' + TD.group(BigInt(r.total)) + '</th></tr></tbody></table></div>';
+    h += '<h3>Combined result in other units</h3><div class="tw"><table><tbody>' +
+      '<tr><th>Total minutes</th><td class="num">' + TD.dec(r.total, 60, r.dp) + '</td><th>Total days</th><td class="num">' + TD.dec(r.total, 86400, Math.max(r.dp, 4)) + '</td></tr>' +
+      '<tr><th>Total seconds</th><td class="num">' + TD.group(BigInt(r.total)) + '</td><th>Average per interval</th><td class="num">' + TD.clock(r.avg) + '</td></tr></tbody></table></div>';
+    h += '<h3>Calculation breakdown</h3><pre>';
+    var lines = [];
+    r.good.forEach(function(x){
+      lines.push(x.i + '. ' + x.lab + ': ' + TD.fmtStamp(x.b) + ' - ' + TD.fmtStamp(x.a) + '\n   ' + x.b + ' s - ' + x.a + ' s = ' + x.sec + ' s = ' + TD.words(x.sec));
+    });
+    lines.push('Combined: ' + terms(r.good) + ' = ' + r.total + ' s = ' + TD.words(r.total));
+    lines.push('Decimal hours: ' + r.total + ' / 3600 = ' + TD.decPlain(r.total, 3600, r.dp));
+    h += esc(lines.join('\n')) + '</pre>';
+    if(r.bad){
+      h += '<h3>Not included</h3><ul>';
+      r.list.filter(function(x){ return x.err; }).forEach(function(x){ h += '<li>' + x.i + '. ' + esc(x.lab) + ': ' + esc(x.err) + '</li>'; });
+      h += '</ul>';
+    }
+    if(r.notes) h += '<h3>Notes</h3><div style="white-space:pre-wrap">' + esc(r.notes) + '</div>';
+    h += '<div class="basis"><b>Calculation basis.</b> ' + esc(BASIS) + '</div>';
+    $('report').innerHTML = h;
+  }
+
+  /* ---------- exports ---------- */
+  function needData(){
+    if(!last || !last.good.length){ showMsg('Add at least one valid interval before exporting.', 'warn'); return false; }
+    return true;
+  }
+  function download(name, blob){
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function fileStem(){ return (last.title.replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'duration-report').toLowerCase().slice(0, 60); }
+
+  function csvText(r){
+    var q = TD.csvCell, L = [];
+    L.push([q('Report'), q(r.title)].join(','));
+    L.push([q('Generated (device local time)'), q(r.generated)].join(','));
+    if(r.by) L.push([q('Prepared by'), q(r.by)].join(','));
+    if(r.notes) L.push([q('Notes'), q(r.notes)].join(','));
+    L.push([q('Basis'), q(BASIS)].join(','));
+    L.push('');
+    L.push(['#','Label','Start','End','Duration','HH:MM:SS','Seconds (exact)','Decimal hours'].join(','));
+    r.good.forEach(function(x){
+      L.push([x.i, q(x.lab), TD.fmtStamp(x.a), TD.fmtStamp(x.b), q(TD.words(x.sec)), TD.clock(x.sec), x.sec, TD.decPlain(x.sec, 3600, r.dp)].join(','));
+    });
+    L.push(['', 'COMBINED', '', '', q(TD.words(r.total)), TD.clock(r.total), r.total, TD.decPlain(r.total, 3600, r.dp)].join(','));
+    return '\uFEFF' + L.join('\r\n') + '\r\n';
+  }
+  function xlsxBytes(r){
+    var iv = [['#','Label','Start','End','Duration','HH:MM:SS','Seconds (exact)','Decimal hours']];
+    r.good.forEach(function(x){ iv.push([x.i, x.lab, TD.fmtStamp(x.a), TD.fmtStamp(x.b), TD.words(x.sec), TD.clock(x.sec), x.sec, Number(TD.decPlain(x.sec, 3600, r.dp))]); });
+    iv.push(['', 'COMBINED', '', '', TD.words(r.total), TD.clock(r.total), r.total, Number(TD.decPlain(r.total, 3600, r.dp))]);
+    var sm = [['Report', r.title], ['Generated (device local time)', r.generated]];
+    if(r.by) sm.push(['Prepared by', r.by]);
+    if(r.notes) sm.push(['Notes', r.notes]);
+    sm.push(['Intervals counted', r.good.length], ['Combined duration', TD.words(r.total)], ['Combined HH:MM:SS', TD.clock(r.total)],
+      ['Combined seconds (exact)', r.total], ['Combined decimal hours', Number(TD.decPlain(r.total, 3600, r.dp))],
+      ['Combined decimal days', Number(TD.decPlain(r.total, 86400, Math.max(r.dp, 4)))], ['Basis', BASIS]);
+    return TD.xlsxBuild([{name:'Intervals', rows:iv}, {name:'Summary', rows:sm}]);
+  }
+  function textReport(r){
+    var L = [r.title, 'Generated: ' + r.generated + ' (device local time)'];
+    if(r.by) L.push('Prepared by: ' + r.by);
+    L.push('');
+    r.good.forEach(function(x){ L.push(x.i + '. ' + x.lab + ': ' + TD.fmtStamp(x.a) + ' -> ' + TD.fmtStamp(x.b) + ' = ' + TD.words(x.sec) + ' (' + TD.clock(x.sec) + ', ' + TD.decPlain(x.sec, 3600, r.dp) + ' h)'); });
+    L.push('', 'Combined: ' + TD.words(r.total) + ' (' + TD.clock(r.total) + ')', 'Total seconds: ' + r.total, 'Decimal hours: ' + TD.decPlain(r.total, 3600, r.dp));
+    if(r.notes) L.push('', 'Notes: ' + r.notes);
+    L.push('', 'Basis: ' + BASIS);
+    return L.join('\n');
+  }
+  function legacy(txt){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.className = 'vh'; document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); return ok;
+  }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return legacy(txt); });
+    return Promise.resolve(legacy(txt));
+  }
+
+  $('print').addEventListener('click', function(){ build(); if(needData()) window.print(); });
+  $('copy').addEventListener('click', function(){
+    build(); if(!needData()) return;
+    copyText(textReport(last)).then(function(ok){ var b = $('copy'); b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function(){ b.textContent = 'Copy report'; }, 1400); });
+  });
+  $('csv').addEventListener('click', function(){ build(); if(needData()) download(fileStem() + '.csv', new Blob([csvText(last)], {type:'text/csv;charset=utf-8'})); });
+  $('xlsx').addEventListener('click', function(){
+    build(); if(!needData()) return;
+    download(fileStem() + '.xlsx', new Blob([xlsxBytes(last)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  });
+
+  rowsEl.addEventListener('input', build);
+  rowsEl.addEventListener('change', build);
+  rowsEl.addEventListener('click', function(e){
+    if(e.target.classList.contains('del')){ var r = e.target.closest('.r6'); r.parentNode.removeChild(r); if(!rows().length) addRow(); build(); }
+  });
+  ['title','by','notes','prec'].forEach(function(id){ $(id).addEventListener('input', build); $(id).addEventListener('change', build); });
+  $('add').addEventListener('click', function(){ var r = addRow(); build(); r.querySelector('.lab').focus(); });
+  $('clear').addEventListener('click', function(){ rows().forEach(function(r){ r.remove(); }); addRow(); build(); });
+  function example(){
+    rows().forEach(function(r){ r.remove(); });
+    [['Test run A','2026-11-17T10:00:00','2026-11-17T14:35:00'],['Overnight shift','2026-11-17T22:00:00','2026-11-18T06:00:00'],['Leap day check','2024-02-28T23:00:00','2024-02-29T01:00:00'],['Multi-day task','2026-11-17T10:00:00','2026-11-20T18:30:00']]
+      .forEach(function(x){ addRow({lab:x[0], st:x[1], en:x[2]}); });
+    build();
+  }
+  $('example').addEventListener('click', example);
+
+  /* ---------- live verification cases ---------- */
+  (function(){
+    function P(s){ var r = TD.parseStamp(s); return r.ok ? r.sec : null; }
+    function dur(a, b){ var r = TD.interval(P(a), P(b)); return r.ok ? r.sec : r.error; }
+    function C(a, b){ var v = dur(a, b); return typeof v === 'number' ? TD.clock(v) : v; }
+    var d = '2026-03-03T';
+    var cases = [
+      ['Normal duration','13:57 - 09:22','04:35:00', function(){ return C(d+'09:22', d+'13:57'); }],
+      ['Minute borrowing','13:57 - 09:58','03:59:00', function(){ return C(d+'09:58', d+'13:57'); }],
+      ['Second borrowing, ordered','10:00:50 -> 10:01:15','00:00:25', function(){ return C(d+'10:00:50', d+'10:01:15'); }],
+      ['Second borrowing, wrong order','10:00:50 -> 10:00:15','End is before start.', function(){ return C(d+'10:00:50', d+'10:00:15'); }],
+      ['Overnight','22:00 -> 06:00 next day','08:00:00', function(){ return C(d+'22:00', '2026-03-04T06:00'); }],
+      ['Full day','10:00 -> next day 10:00','24:00:00', function(){ return C(d+'10:00', '2026-03-04T10:00'); }],
+      ['Extended interval','08:00 -> next day 16:00','32:00:00', function(){ return C(d+'08:00', '2026-03-04T16:00'); }],
+      ['Leap day','28 Feb 2024 23:00 -> 29 Feb 01:00','02:00:00', function(){ return C('2024-02-28T23:00', '2024-02-29T01:00'); }],
+      ['Leap year days','28 Feb -> 1 Mar 2024','48:00:00', function(){ return C('2024-02-28T00:00', '2024-03-01T00:00'); }],
+      ['Non-leap days','28 Feb -> 1 Mar 2023','24:00:00', function(){ return C('2023-02-28T00:00', '2023-03-01T00:00'); }],
+      ['Year crossover','31 Dec 23:00 -> 1 Jan 01:00','02:00:00', function(){ return C('2026-12-31T23:00', '2027-01-01T01:00'); }],
+      ['Decimal conversion','8h 30m','8.50', function(){ return TD.decPlain(8*3600 + 30*60, 3600, 2); }],
+      ['Multiple intervals','2h 30m + 3h 45m','06:15:00', function(){ return TD.clock(2*3600 + 30*60 + 3*3600 + 45*60); }],
+      ['Total seconds','2h 30m','9000', function(){ return String(dur(d+'10:00', d+'12:30')); }],
+      ['Zero duration','same timestamp','00:00:00', function(){ return C(d+'10:00', d+'10:00'); }],
+      ['Reverse interval','end before start','End is before start.', function(){ return C(d+'10:00', d+'09:00'); }],
+      ['Invalid time','25:75','Time must be between 00:00:00 and 23:59:59.', function(){ return TD.parseStamp(d+'25:75').error; }],
+      ['Invalid date','30 Feb 2026','That date does not exist.', function(){ return TD.parseStamp('2026-02-30T10:00').error; }],
+      ['Example combined','4 example intervals','95:05:00', function(){ return TD.clock(dur('2026-11-17T10:00:00','2026-11-17T14:35:00') + dur('2026-11-17T22:00:00','2026-11-18T06:00:00') + dur('2024-02-28T23:00:00','2024-02-29T01:00:00') + dur('2026-11-17T10:00:00','2026-11-20T18:30:00')); }],
+      ['Exact decimal hours','342300 s at 6 places','95.083333', function(){ return TD.decPlain(342300, 3600, 6); }],
+      ['CSV quoting','a,"b"','"a,""b"""', function(){ return TD.csvCell('a,"b"'); }],
+      ['CSV formula guard','=1+1',"'=1+1", function(){ return TD.csvCell('=1+1'); }],
+      ['XML escaping','<a & "b">','&lt;a &amp; &quot;b&quot;&gt;', function(){ return TD.esc('<a & "b">'); }],
+      ['Column names','0, 25, 26, 27','A,Z,AA,AB', function(){ return [0,25,26,27].map(TD.colName).join(','); }],
+      ['ZIP checksum','CRC-32 of 123456789','cbf43926', function(){ return TD.crc32(TD.utf8('123456789')).toString(16); }],
+      ['XLSX package','zip header and 6 parts','PK,6', function(){
+        var z = TD.xlsxBuild([{name:'A', rows:[['x', 1]]}, {name:'B', rows:[['y']]}]);
+        var str = ''; for(var i = 0; i < z.length; i++) str += String.fromCharCode(z[i]);
+        var n = (str.match(/PK\x03\x04/g) || []).length;
+        return String.fromCharCode(z[0], z[1]) + ',' + n;
+      }]
+    ];
+    var html = '';
+    cases.forEach(function(c){
+      var got; try{ got = String(c[3]()); }catch(e){ got = 'exception: ' + e.message; }
+      var ok = got === c[2];
+      html += '<tr><td>' + c[0] + '</td><td>' + TD.esc(c[1]) + '</td><td>' + TD.esc(c[2]) + '</td><td>' + TD.esc(got) + '</td><td class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Pass' : 'FAIL') + '</td></tr>';
+    });
+    $('testBody').innerHTML = html;
+  })();
+
+  example();
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

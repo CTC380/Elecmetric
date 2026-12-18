@@ -862,7 +862,7 @@ Scientific Calculator worksheet, the optional feature recommended in the v1.67.1
 
 ## v1.73.7
 - `tools/check_deploy.js`: new `siteInfoProblems()`. The production guard now fails when `operator_name`, `operator_location` or `contact_email` in `tools/site_info.json` is empty, or when the contact address is a free-mail address. A staging build can set `ALLOW_UNSET_SITE_INFO=1` to skip this (it prints a warning); do not set it for the public site. Before this, the build only warned about free-mail and an empty operator silently dropped the "operated by" line from the terms, privacy and footer.
-- `tools/build_pages.js`: footer wording "No independent technical review of the calculators has been carried out" (the earlier sentence read "carried out of the calculators").
+- `tools/build_pages.js`: footer wording "Independent technical review: none recorded" (the earlier sentence read "carried out of the calculators").
 - `tests/run_tests.js`: seven guard assertions added to section 11.
 - `tools/site_info.json` is deliberately unchanged. The operator name, location and a domain contact address are the site owner's to enter; the CI deploy will fail until they are set.
 
@@ -2375,3 +2375,14 @@ Scientific Calculator worksheet, the optional feature recommended in the v1.67.1
 - **Not changed, on purpose.** The audit flagged a missing canonical, `og:image`, `twitter:image`, structured data and `Sitemap:` line. The committed tree is deploy-independent (see `DEPLOY.md`); the production build already adds all of them (checked with `BASE_URL=https://elecmetric.com`), so nothing was added to the committed files.
 - **Version.** Engine and service-worker cache are both `1.99.127`.
 - **Still open.** Move the 543 KB verification register out of the home page head and load it with the Verification Report; focus and screen-reader announcement when the home content is replaced by a calculator; live announcements for search suggestions; consolidate the long collapsed directory.
+
+## v1.99.128
+- **SEO audit of 8 December 2026.** See `AUDIT_FIXES_v1.99.128_seo.md`. FAQPage JSON-LD is stripped from the production build (the visible FAQs stay) and the deploy guard fails if it returns; voltage-specific titles and a Quick answer block on the fixed-value conversion pages; dependency notes on the Priority B conversion and lighting pages; new descriptions for nine conversion pages and the Ratio, Percent & PPM Converter; energy converter and voltage-drop pages given distinct names and links; Formula Library page listing the 153 formula references in 12 disciplines (sitemap now 928 URLs); generator sizing FAQ extended.
+- **Version.** Engine and service-worker cache are both `1.99.128`.
+- **Still open.** `engine.js` lazy loading, content work on the Basic Calculator, CFM, current converter, date and discriminant pages, custom-temperature k in the short-circuit withstand calculator.
+
+## Mean, Median, Mode & Range suite (after v1.99.158, version not bumped)
+- **Added the five-mode Mean, Median, Mode & Range suite:** `mean-calculator`, `median-calculator`, `mode-calculator`, `range-calculator` and `mean-median-mode-range-calculator` (Statistics & Data Analysis, EM-00526 to EM-00530), registered in `tools/site_pages.json` with the suite's engine, builders, tests (`tests/mmmr_test.js`) and `docs/MMMR_WIRING.md`.
+- **Retired the 12-box `mean-median-mode` calculator, which the suite replaces.** The definition is removed from `engine.js`, `tools/master_register.json`, `tools/standard_applicability.json`, `tools/review_records.json`, `tools/team_review_approval.json` (scope 153 to 152) and the ETAF golden, derivation and peer-review records; its 26 vectors are removed from `tests/reference_vectors.json` (`tests/gen_vectors.py` skips the id). `/calculators/mean-median-mode/` is now a noindex redirect stub (`data-redirect`) to `mean-median-mode-range-calculator`, and is out of the sitemap.
+- Six `engine.js` Related lists, the hub, roadmap and article lists, the Random Number Generator Related chips, 20 standalone pages' Related chips and the registry's related and inbound lists no longer point at the old page. Four router cases were removed from `tests/router_test.js`.
+- Counts: 243 calculators, 6,951 vectors, 196 generated calculator pages (216 in `CALC_DATA`), 19 redirect stubs. `docs/API.md`, the review pack and the verification register were regenerated.

@@ -2,10 +2,10 @@
    Edit this file only. Each id is an engine calculator id or a standalone page id; build_pages.js resolves the link and the
    one-line description from the registry or the page itself, so nothing is typed twice. */
 const SECTIONS = [
-  { h2: 'Basic Mathematics Calculators', ids: ['basic-calculator', 'percentage-calculator', 'fraction-arithmetic', 'ratio-calculator', 'rounding-calculator', 'gcf-calculator', 'lcm-calculator'] },
+  { h2: 'Basic Mathematics Calculators', ids: ['basic-calculator', 'percentage-calculator', 'fraction-arithmetic', 'ratio-calculator', 'big-number-calculator', 'big-decimal-calculator', 'big-power-factorial-calculator', 'big-number-theory-calculator', 'big-number-analysis-calculator', 'rounding-calculator', 'round-to-significant-figures', 'rounding-methods-calculator', 'rounding-to-nearest-calculator', 'engineering-rounding-calculator', 'gcf-calculator', 'lcm-calculator'] },
   { h2: 'Algebra and Equation Calculators', ids: ['quadratic-solver', 'discriminant-calculator', 'exact-roots', 'simultaneous-equations', 'log-solver'] },
   { h2: 'Exponents, Powers and Roots', ids: ['exponent-calculator', 'exponent-laws-calculator', 'exponent-solver', 'square-root-calculator', 'nth-root-calculator', 'logarithm'] },
-  { h2: 'Probability and Statistics Calculators', ids: ['probability-calculator', 'permutations-combinations', 'binomial-distribution', 'mean-median-mode', 'standard-deviation-calculator', 'linear-regression'] }
+  { h2: 'Probability and Statistics Calculators', ids: ['probability-calculator', 'permutations-combinations', 'binomial-distribution', 'mean-median-mode-range-calculator', 'standard-deviation-calculator', 'outlier-detection-calculator', 'measurement-repeatability-calculator', 'standard-error-confidence-interval-calculator', 'linear-regression'] }
 ];
 const FORMULAS = [
   ['percentage-ratio-rounding-formulas.html', 'Percentage, Ratio and Rounding Formulas'],

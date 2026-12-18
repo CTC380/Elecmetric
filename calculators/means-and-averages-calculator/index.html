@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Mean, Median, Mode &amp; Averages Calculator | Geometric, Harmonic, Weighted</title>
+<meta name="description" content="Free averages calculator. Arithmetic, geometric, harmonic and weighted mean, median, mode (including several modes) and RMS, with frequency or analytical weights, domain checks and step-by-step formulas.">
+<meta property="og:title" content="Mean, Median, Mode &amp; Averages Calculator | Geometric, Harmonic, Weighted">
+<meta property="og:description" content="Free averages calculator. Arithmetic, geometric, harmonic and weighted mean, median, mode (including several modes) and RMS, with frequency or analytical weights, domain checks and step-by-step formulas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mean, Median, Mode &amp; Averages Calculator | Geometric, Harmonic, Weighted">
+<meta name="twitter:description" content="Free averages calculator. Arithmetic, geometric, harmonic and weighted mean, median, mode (including several modes) and RMS, with frequency or analytical weights, domain checks and step-by-step formulas.">
+
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#0f2a4a;--mut:#51627a;--line:#c9d6e8;--navy:#0b3a75;--acc:#e8700a;--accfg:#fff;--ok:#0a7a3d;--bad:#b3261e;--warn:#7a5200;--warnbg:#fff4d6;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1626;--card:#142238;--ink:#e6edf8;--mut:#9fb2cc;--line:#2a3f5f;--navy:#7fb2ff;--acc:#f28c2e;--accfg:#1a1206;--ok:#4cd68a;--bad:#ff8a80;--warn:#ffd88a;--warnbg:#3a2e12}}
+:root[data-theme="dark"]{--bg:#0d1626;--card:#142238;--ink:#e6edf8;--mut:#9fb2cc;--line:#2a3f5f;--navy:#7fb2ff;--acc:#f28c2e;--accfg:#1a1206;--ok:#4cd68a;--bad:#ff8a80;--warn:#ffd88a;--warnbg:#3a2e12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}main{padding:20px 0 48px}h1{font-size:28px;line-height:1.15;margin:0 0 6px}h2{font-size:19px;margin:0 0 10px}.lede{color:var(--mut);max-width:70ch;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px var(--mono);padding:10px}textarea{min-height:92px;resize:vertical}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:12px 0}.opts>div{min-width:150px}.radio{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.radio label{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button.b,button.g{min-height:42px;padding:8px 16px;border-radius:8px;font:600 15px system-ui;cursor:pointer;border:1px solid var(--navy)}button.b{background:var(--acc);color:var(--accfg);border-color:var(--acc)}button.g{background:var(--card);color:var(--ink)}button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.ex{font-size:14px;color:var(--mut);margin-top:8px}.ex button{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;padding:2px 4px}
+.err{border:1px solid var(--bad);color:var(--bad);border-radius:8px;padding:10px 12px;margin:12px 0;font-weight:600}.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}td.v{font-family:var(--mono);font-weight:700;word-break:break-all}td.n{color:var(--mut);font-size:13px}.gh td{background:var(--bg);font-weight:700;color:var(--navy);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.tw{overflow-x:auto}
+.hl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.hl div{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}.hl small{display:block;color:var(--mut);font-size:12px}.hl b{font:700 20px var(--mono);word-break:break-all}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
+.sorted{font:14px var(--mono);overflow-wrap:anywhere;color:var(--mut)}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.note{color:var(--mut);font-size:13px}
+ol#hist{padding-left:20px;margin:6px 0;font-size:14px}ol#hist li{margin:3px 0;overflow-wrap:anywhere}
+.sr{position:absolute;left:-9999px}@media print{header,.btns,.ex,#inputs,#histcard,.noprint{display:none}body{background:#fff;color:#000}.card{border:0;padding:0}}
+</style>
+<style id="st-theme">:root{--surface:var(--card);--gold:var(--acc);--gold-fill:#FFF3D6;--cyan:#0062DE}:root[data-theme="dark"]{--gold-fill:#3D2410;--cyan:#4DA3FF}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold-fill:#3D2410;--cyan:#4DA3FF}}</style><style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/means-and-averages-calculator/" data-pin-n="Means and Averages Calculator (Statistics Calculator, Mode 04)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#data-analysis">Data Analysis</a></li><li><span aria-current="page">Mean, Median, Mode &amp; Averages Calculator</span></li></ol></nav>
+<h1>Mean, Median, Mode &amp; Averages Calculator</h1>
+<p class="lede">Enter your values, and optionally a weight for each one. Get the arithmetic, geometric, harmonic and quadratic (RMS) means, the median and every mode, with the weighted versions and the working shown. Values the formulas cannot use are reported by position, never silently dropped.</p><nav class="fmodes" aria-label="Statistics modes"><span class="ns-l">Statistics</span><a class="chip" href="../standard-deviation-calculator/">Mode 01 · Standard Deviation &amp; Variance</a><a class="chip" href="../descriptive-statistics-calculator/">Mode 02 · Descriptive Statistics</a><a class="chip" href="../frequency-grouped-data-calculator/">Mode 03 · Frequency &amp; Grouped Data</a><a class="chip on" href="../means-and-averages-calculator/" aria-current="page">Mode 04 · Means &amp; Averages</a><a class="chip" href="../quartile-percentile-outlier-calculator/">Mode 05 · Quartiles, Percentiles &amp; Outliers</a><a class="chip" href="../distribution-shape-calculator/">Mode 06 · Distribution Shape</a><a class="chip" href="../statistical-charts/">Mode 07 · Charts &amp; Visualisation</a><a class="chip" href="../engineering-statistics/">Mode 08 · Engineering Statistical Analysis</a></nav>
+<p class="note">Elecmetric · Statistics Calculator · Mode 04 · Means &amp; Averages</p>
+
+<section class="card" id="inputs" aria-labelledby="in-h">
+<h2 id="in-h">Your data</h2>
+<div class="grid">
+<div><label for="vals">Values</label><textarea id="vals" spellcheck="false" placeholder="10, 2, 38, 23, 38, 23, 21, 23" aria-describedby="vhelp"></textarea><div class="note" id="vhelp">Separate with commas, spaces, tabs or new lines. Use a dot as the decimal point. Negatives, 1e-3 and 3/2 are accepted. <span id="vcount" aria-live="polite"></span></div></div>
+<div><label for="wts">Weights (optional)</label><textarea id="wts" spellcheck="false" placeholder="Leave empty for no weights, e.g. 2, 3, 5"></textarea><div class="note">One weight per value, in the same order. A weight of 0 leaves that value out of the weighted results.</div></div>
+</div>
+<div class="opts">
+<div><label id="wtl">Weight type</label><div class="radio" role="radiogroup" aria-labelledby="wtl"><label><input type="radio" name="wt" value="frequency" checked> Frequency (counts)</label><label><input type="radio" name="wt" value="analytical"> Analytical (importance)</label></div></div>
+<div><label for="dp">Decimal places</label><select id="dp"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></div>
+</div>
+<div class="btns"><button type="button" class="b" id="go">Calculate</button><button type="button" class="g" id="reset">Reset</button></div>
+<div class="ex">Try: <button type="button" data-ex="a">Calculator.net example</button><button type="button" data-ex="b">10, 20, 30</button><button type="button" data-ex="c">Weighted 80/90/100</button><button type="button" data-ex="d">Several modes</button><button type="button" data-ex="e">Includes a negative</button></div>
+<div id="msg" role="alert"></div>
+</section>
+
+<section class="card" id="out" hidden aria-labelledby="out-h" aria-live="polite">
+<h2 id="out-h">Results</h2>
+<div class="hl" id="hl"></div>
+<div id="warns"></div>
+<div class="tw"><table><thead><tr><th>Statistic</th><th>Value</th><th>Exact / note</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p id="ord" class="note"></p>
+<p class="sorted" id="sorted"></p>
+<div class="btns noprint"><button type="button" class="g" id="copy">Copy results</button><button type="button" class="g" id="csv">Download CSV</button><button type="button" class="g" id="print">Print</button></div>
+<h2 style="margin-top:18px">Working</h2><div id="steps"></div>
+<p class="note">Arithmetic, harmonic and quadratic means, median, mode, sums and weighted variance use exact rational arithmetic. The geometric mean uses logarithms in double precision and is shown to at most 13 significant digits. These are descriptive statistics of the data you entered; they do not estimate anything about a wider population.</p>
+</section>
+
+<section class="card" id="histcard"><h2>Recent calculations</h2><ol id="hist"></ol><div class="btns"><button type="button" class="g" id="hclear">Clear history</button></div><p class="note">Kept only in this browser, on this device.</p></section>
+
+<section class="card" id="how-the-averages-differ"><h2>How the averages differ</h2>
+<ul><li><b>Arithmetic mean</b> x̄ = Σx / n: the ordinary average.</li><li><b>Median</b>: the middle of the sorted data; resists extreme values.</li><li><b>Mode</b>: the most frequent value or values; there may be none, one or several.</li><li><b>Geometric mean</b> (Πx)<sup>1/n</sup>: growth factors and ratios; strictly positive values only.</li><li><b>Harmonic mean</b> n / Σ(1/x): rates over equal distances or equal work; strictly positive values only.</li><li><b>Quadratic mean (RMS)</b> √(Σx²/n): the effective value of an AC waveform sampled at equal intervals.</li><li><b>Weighted mean</b> Σwx / Σw: for example 80, 90, 100 with weights 2, 3, 5 gives (160 + 270 + 500) / 10 = 93.</li></ul>
+<p class="note">For positive data that are not all equal: harmonic &lt; geometric &lt; arithmetic &lt; quadratic.</p></section>
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 04 of the Elecmetric Statistics Calculator. The other modes are linked in the mode strip at the top of this page.<a class="chip" href="../quartile-percentile-outlier-calculator/">Quartile, Percentile and Outlier Calculator (Statistics Calculator, Mode 05)</a><a class="chip" href="../distribution-shape-calculator/">Distribution Shape Calculator (Statistics Calculator, Mode 06)</a><a class="chip" href="../descriptive-statistics-calculator/">Descriptive Statistics Calculator (Mode 02)</a><a class="chip" href="../standard-deviation-calculator/">Standard Deviation Calculator (Sample, Population and Variance, Mode 01)</a><a class="chip" href="../frequency-grouped-data-calculator/">Frequency and Grouped Data Statistics Calculator (Mode 03)</a><a class="chip" href="../mean-median-mode-range-calculator/">Mean, Median, Mode &amp; Range Calculator (Four-Measure Analysis, Mode 05)</a></p></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+<script>
+/* Elecmetric Statistics Calculator, Mode 04: Means & Averages (engine, global AVG).
+   Exact BigInt rational arithmetic for the arithmetic, harmonic and quadratic (RMS) means, the median, the mode(s), sums and weighted variance.
+   The geometric mean is computed from logarithms in float64 (Neumaier sums, log1p near 1) and shown to at most 13 significant digits.
+   Works in Node (module.exports) and in the browser (global AVG). No dependencies. */
+(function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.AVG = factory(); }(typeof self !== 'undefined' ? self : this, function () {
+'use strict';
+var VERSION = '1.0', MAXN = 5000, LN2 = Math.LN2, LN10 = Math.LN10;
+
+/* ---------- exact rationals ---------- */
+function gcd(a, b) { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) { var t = a % b; a = b; b = t; } return a; }
+function mk(n, d) { if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d); if (g > 1n) { n /= g; d /= g; } return { n: n, d: d }; }
+function add(a, b) { return mk(a.n * b.d + b.n * a.d, a.d * b.d); }
+function sub(a, b) { return mk(a.n * b.d - b.n * a.d, a.d * b.d); }
+function mul(a, b) { return mk(a.n * b.n, a.d * b.d); }
+function div(a, b) { return mk(a.n * b.d, a.d * b.n); }
+function cmp(a, b) { var l = a.n * b.d, r = b.n * a.d; return l < r ? -1 : l > r ? 1 : 0; }
+var ZERO = { n: 0n, d: 1n };
+function sgn(a) { return a.n < 0n ? -1 : a.n > 0n ? 1 : 0; }
+var P10c = {}; function p10(k) { return P10c[k] || (P10c[k] = 10n ** BigInt(k)); }
+function bits(x) { return (x < 0n ? -x : x).toString(2).length; }
+function isqrt(n) { if (n < 2n) return n; var x = 1n << BigInt(Math.ceil(bits(n) / 2)); for (;;) { var y = (x + n / x) >> 1n; if (y >= x) return x; x = y; } }
+
+/* ---------- parsing ---------- */
+function parseToken(t) {
+  t = t.replace(/\u2212/g, '-');
+  if (t.length > 60) return { err: 'is too long (limit 60 characters)' };
+  var m = /^([+-]?)(\d+)\/(\d+)$/.exec(t), r;
+  if (m) { var d = BigInt(m[3]); if (d === 0n) return { err: 'has a zero denominator' }; r = mk(BigInt(m[2]) * (m[1] === '-' ? -1n : 1n), d); }
+  else {
+    m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(t);
+    if (!m || (m[2] === '' && !m[3])) return { err: 'is not a number' };
+    var ip = m[2] || '', fp = m[3] || '', ex = m[4] ? parseInt(m[4], 10) : 0;
+    if (Math.abs(ex) > 300) return { err: 'has an exponent outside the range -300 to 300' };
+    var digits = BigInt((ip + fp) || '0'), e10 = ex - fp.length;
+    r = e10 >= 0 ? { n: digits * p10(e10), d: 1n } : mk(digits, p10(-e10));
+    if (m[1] === '-') r = { n: -r.n, d: r.d };
+  }
+  if (r.n !== 0n) { var e = bits(r.n) - bits(r.d); if (e > 1000 || e < -1000) return { err: 'is outside the range 1e-300 to 1e300' }; }
+  return { r: r };
+}
+function parseList(text, what) {
+  var raw = String(text == null ? '' : text).trim();
+  if (raw === '') return { error: what + ' are empty. Enter at least one number.' };
+  var toks = raw.split(/[\s,;]+/).filter(Boolean);
+  if (toks.length > MAXN) return { error: what + ': ' + toks.length + ' items entered; the limit is ' + MAXN + '.' };
+  var out = [];
+  for (var i = 0; i < toks.length; i++) {
+    var p = parseToken(toks[i]);
+    if (p.err) return { error: what + ': item ' + (i + 1) + ' ("' + toks[i].slice(0, 30) + '") ' + p.err + '. Use a dot as the decimal point; commas, spaces, tabs and new lines separate values.' };
+    out.push({ r: p.r, t: toks[i] });
+  }
+  return { items: out };
+}
+
+/* ---------- formatting ---------- */
+function scaled(q, dp, neg) { var s = q.toString(); if (dp > 0) { s = s.padStart(dp + 1, '0'); s = s.slice(0, s.length - dp) + '.' + s.slice(s.length - dp); } return (neg && q !== 0n ? '-' : '') + s; }
+function fmtDec(r, dp) { var neg = r.n < 0n, n = neg ? -r.n : r.n; return scaled((n * p10(dp) * 2n + r.d) / (2n * r.d), dp, neg); }
+function fmtSqrt(r, dp) { var m = isqrt(4n * r.n * p10(2 * dp) / r.d); return scaled((m + 1n) >> 1n, dp, false); }
+function canon(r) { var d = r.d, a = 0, b = 0; while (d % 2n === 0n) { d /= 2n; a++; } while (d % 5n === 0n) { d /= 5n; b++; } if (d !== 1n) return null; var k = Math.max(a, b), q = r.n * p10(k) / r.d; return scaled(q < 0n ? -q : q, k, q < 0n); }
+function fracText(r) { if (r.d === 1n) return null; var s = r.n.toString() + '/' + r.d.toString(); return s.length <= 28 ? s : null; }
+function sciRat(r, sig) {
+  var neg = r.n < 0n, a = neg ? { n: -r.n, d: r.d } : r, k = Math.floor((bits(a.n) - bits(a.d)) * 0.30103);
+  function ge(k) { return k >= 0 ? a.n >= p10(k) * a.d : a.n * p10(-k) >= a.d; }
+  while (!ge(k)) k--; while (ge(k + 1)) k++;
+  var e = sig - 1 - k, num = e >= 0 ? a.n * p10(e) : a.n, den = e >= 0 ? a.d : a.d * p10(-e), q = (num * 2n + den) / (2n * den);
+  if (q >= p10(sig)) { q /= 10n; k++; }
+  var s = q.toString(); return (neg ? '-' : '') + s[0] + (sig > 1 ? '.' + s.slice(1) : '') + ' \u00d7 10^' + k;
+}
+/* value rounded to dp; if a non-zero value would show as zero, show it in scientific form instead */
+function showRat(r, dp) { var s = fmtDec(r, dp); if (r.n !== 0n && /^-?[0.]*$/.test(s)) return '\u2248 ' + sciRat(r, 6); if (s.replace(/^-/, '').split('.')[0].length > 15) return '\u2248 ' + sciRat(r, 10); return s; }
+function showSqrt(r, dp) { var s = fmtSqrt(r, dp); if (s.split('.')[0].length > 15) return '\u2248 ' + sciRat(mk(isqrt(r.n * p10(2 * 20) / r.d), p10(20)), 10); if (r.n !== 0n && /^[0.]*$/.test(s)) return '\u2248 ' + sciRat(mk(isqrt(r.n * p10(2 * 60) / r.d), p10(60)), 6); return s; }
+function dataText(r, dp) { var c = canon(r); if (c !== null && c.length <= 40) return c; return '\u2248 ' + fmtDec(r, Math.max(dp, 6)); }
+
+/* ---------- float helpers (geometric mean only) ---------- */
+function pow2(k) { var r = 1; while (k > 1000) { r *= Math.pow(2, 1000); k -= 1000; } while (k < -1000) { r *= Math.pow(2, -1000); k += 1000; } return r * Math.pow(2, k); }
+function fdiv(x, y) { /* x/y as float64 with ~1e-16 relative accuracy, y > 0 */
+  if (x === 0n) return 0; var neg = x < 0n, ax = neg ? -x : x, k = 64 - (bits(ax) - bits(y)), q = k >= 0 ? (ax << BigInt(k)) / y : ax / (y << BigInt(-k));
+  var v = Number(q) * pow2(-k); return neg ? -v : v;
+}
+function lnRat(r) { /* ln of a positive rational */
+  var e = bits(r.n) - bits(r.d), a = r.n, b = r.d;
+  if (e >= 0) b = b << BigInt(e); else a = a << BigInt(-e);
+  return Math.log1p(fdiv(a - b, b)) + e * LN2;
+}
+function nsum() { var s = 0, c = 0; return { add: function (x) { var t = s + x; if (Math.abs(s) >= Math.abs(x)) c += (s - t) + x; else c += (x - t) + s; s = t; }, get: function () { return s + c; } }; }
+function geoFloat(L, dp) { /* text for exp(L), at most 13 significant digits, rounded to dp decimals */
+  if (L > 700 || L < -700) { var l10 = L / LN10, k = Math.floor(l10), m = Math.pow(10, l10 - k); if (m >= 9.9999999999995) { m = 1; k++; } return '\u2248 ' + m.toPrecision(13) + ' \u00d7 10^' + k; }
+  var v = Math.exp(L), s = Number(v.toPrecision(13));
+  if (s >= 1e15 || s < 1e-6) { var ex = s.toExponential(12).split('e'); return '\u2248 ' + ex[0] + ' \u00d7 10^' + parseInt(ex[1], 10); }
+  var intDigits = Math.max(1, Math.floor(Math.log10(s)) + 1), d = Math.min(dp, Math.max(0, 13 - intDigits));
+  var t = s.toFixed(d); if (/^[0.]*$/.test(t)) return '\u2248 ' + s.toExponential(6).replace('e', ' \u00d7 10^').replace('^+', '^');
+  return t;
+}
+/* ---------- statistics ---------- */
+function sortItems(items) { return items.slice().sort(function (a, b) { return cmp(a.r, b.r); }); }
+function groups(sorted, weightOf) { /* equal values (by exact comparison) merged, summing counts */
+  var out = [];
+  sorted.forEach(function (it, i) { var w = weightOf ? weightOf(i) : 1n; if (out.length && cmp(out[out.length - 1].r, it.r) === 0) out[out.length - 1].c += w; else out.push({ r: it.r, c: w }); });
+  return out;
+}
+function modeInfo(g) {
+  var max = 0n; g.forEach(function (x) { if (x.c > max) max = x.c; });
+  var modes = g.filter(function (x) { return x.c === max; });
+  var label = max <= 1n ? 'No mode (no value repeats)' : modes.length === 1 ? 'Unimodal' : modes.length === 2 ? 'Bimodal' : 'Multimodal (' + modes.length + ' modes)';
+  if (max > 1n && modes.length === g.length && g.length > 1) label = 'Multimodal (all ' + g.length + ' distinct values tie)';
+  return { max: max, modes: max <= 1n ? [] : modes, label: label };
+}
+function medianOfGroups(g, N) { /* g sorted groups with integer counts; N total */
+  function at(p) { var cum = 0n; for (var i = 0; i < g.length; i++) { cum += g[i].c; if (cum >= p) return g[i].r; } return g[g.length - 1].r; }
+  var lo = (N + 1n) / 2n, hi = N / 2n + 1n; if (N % 2n === 1n) hi = lo; else lo = N / 2n;
+  return mk((at(lo).n * at(hi).d + at(hi).n * at(lo).d), 2n * at(lo).d * at(hi).d);
+}
+function means(list, W, dp, steps, tag) {
+  /* list: [{r, w}] with w rational > 0; W = sum of weights. Returns arithmetic, geometric, harmonic and quadratic means. */
+  var out = {}, sx = ZERO, sx2 = ZERO, sinv = ZERO, positive = true, firstBad = -1, allEq = true, i;
+  for (i = 0; i < list.length; i++) {
+    var x = list[i].r, w = list[i].w;
+    sx = add(sx, mul(w, x)); sx2 = add(sx2, mul(w, mul(x, x)));
+    if (sgn(x) <= 0) { if (positive) firstBad = i; positive = false; } else if (positive) sinv = add(sinv, div(w, x));
+    if (cmp(x, list[0].r) !== 0) allEq = false;
+  }
+  out.sx = sx; out.sx2 = sx2; out.W = W;
+  out.am = div(sx, W); out.rmsSq = div(sx2, W); out.positive = positive; out.firstBad = firstBad;
+  if (positive) {
+    out.hm = div(W, sinv);
+    if (allEq) { out.gmExact = list[0].r; out.L = lnRat(list[0].r); out.gm = null; }
+    else { var s = nsum(); for (i = 0; i < list.length; i++) s.add(lnRat(list[i].r) * fdiv(list[i].w.n, list[i].w.d)); out.L = s.get() / fdiv(W.n, W.d); out.gm = geoFloat(out.L, dp); }
+  }
+  return out;
+}
+function fail(msg) { return { ok: false, error: msg }; }
+
+function analyse(opts) {
+  opts = opts || {};
+  var dp = parseInt(opts.decimals, 10); if (!(dp >= 0 && dp <= 12)) dp = 6;
+  var wt = opts.weightType === 'analytical' ? 'analytical' : 'frequency';
+  var vp = parseList(opts.values, 'Values'); if (vp.error) return fail(vp.error);
+  var X = vp.items, n = X.length, hasW = String(opts.weights == null ? '' : opts.weights).trim() !== '', Wt = null, i;
+  if (hasW) {
+    var wp = parseList(opts.weights, 'Weights'); if (wp.error) return fail(wp.error);
+    if (wp.items.length !== n) return fail('The number of weights (' + wp.items.length + ') must equal the number of values (' + n + '). Enter one weight for each value, in the same order.');
+    Wt = wp.items;
+    for (i = 0; i < n; i++) {
+      if (sgn(Wt[i].r) < 0) return fail('Weight ' + (i + 1) + ' ("' + Wt[i].t + '") is negative. Weights must be zero or positive.');
+      if (wt === 'frequency' && Wt[i].r.d !== 1n) return fail('Weight ' + (i + 1) + ' ("' + Wt[i].t + '") is not a whole number. Frequency weights are counts of repeated observations and must be whole numbers; choose analytical weights for other positive weights.');
+    }
+    if (!Wt.some(function (w) { return sgn(w.r) > 0; })) return fail('At least one weight must be greater than zero.');
+  }
+  var rows = [], steps = [], warnings = [];
+  function row(group, label, value, exact, note) { rows.push({ group: group, label: label, value: value, exact: exact || null, note: note || '' }); }
+  var one = { n: 1n, d: 1n }, N = big(n);
+  function big(k) { return { n: BigInt(k), d: 1n }; }
+
+  /* ----- unweighted ----- */
+  var sorted = sortItems(X), plainList = X.map(function (x) { return { r: x.r, w: one }; }), m = means(plainList, N, dp);
+  var sum = m.sx, g = groups(sorted), mi = modeInfo(g), med = medianOfGroups(g, BigInt(n));
+  row('Data', 'Count (n)', String(n));
+  row('Data', 'Sum (\u03a3x)', dataText(sum, dp));
+  row('Data', 'Minimum', dataText(sorted[0].r, dp)); row('Data', 'Maximum', dataText(sorted[n - 1].r, dp));
+  row('Averages', 'Arithmetic mean', showRat(m.am, dp), fracText(m.am), 'Sum of the values divided by n.');
+  row('Averages', 'Median', dataText(med, dp), null, n % 2 ? 'Middle value of the sorted data.' : 'Average of the two middle values of the sorted data.');
+  row('Averages', 'Mode', mi.modes.length ? mi.modes.map(function (x) { return dataText(x.r, dp); }).join(', ') : 'None', null, mi.label + (mi.modes.length ? '; each occurs ' + mi.max.toString() + ' time' + (mi.max === 1n ? '' : 's') + '.' : '.'));
+  var badNote = m.positive ? '' : 'Not defined: needs strictly positive values (value ' + (m.firstBad + 1) + ' is ' + dataText(X[m.firstBad].r, dp) + ').';
+  if (m.positive) {
+    row('Averages', 'Geometric mean', m.gmExact ? showRat(m.gmExact, dp) : m.gm, null, m.gmExact ? 'All values are equal.' : 'exp of the mean of ln(x); shown to at most 13 significant digits.');
+    row('Averages', 'Harmonic mean', showRat(m.hm, dp), fracText(m.hm), 'n divided by the sum of 1/x.');
+  } else {
+    row('Averages', 'Geometric mean', 'Not defined', null, badNote); row('Averages', 'Harmonic mean', 'Not defined', null, badNote);
+  }
+  row('Averages', 'Quadratic mean (RMS)', showSqrt(m.rmsSq, dp), null, 'Square root of the mean of the squares; the usual average for AC quantities.');
+  var ordering = null;
+  if (m.positive && n > 1) {
+    var lh = lnRat(m.hm), la = lnRat(m.am), lr = 0.5 * lnRat(m.rmsSq), lg = m.L, tol = 1e-12;
+    ordering = { ok: lh <= lg + tol && lg <= la + tol && la <= lr + tol, equalAll: !!m.gmExact };
+  }
+  steps.push({ title: 'Arithmetic mean', text: 'x\u0304 = \u03a3x / n = ' + dataText(sum, dp) + ' / ' + n + ' = ' + showRat(m.am, dp) });
+  steps.push({ title: 'Median', text: 'Sort the ' + n + ' values. ' + (n % 2 ? 'n is odd, so the median is the value in position ' + ((n + 1) / 2) + '.' : 'n is even, so the median is the average of positions ' + (n / 2) + ' and ' + (n / 2 + 1) + '.') + ' Median = ' + dataText(med, dp) });
+  steps.push({ title: 'Mode', text: 'Count how often each distinct value occurs (equal values are matched exactly, so 0.5 and 1/2 are the same). Highest count = ' + mi.max.toString() + '. ' + mi.label + '.' });
+  if (m.positive) {
+    steps.push({ title: 'Geometric mean', text: 'GM = (x\u2081x\u2082\u2026x\u2099)^(1/n) = exp( (1/n) \u03a3 ln x ) = exp(' + m.L.toPrecision(12) + ')' + (m.gmExact ? ' (all values equal, so GM equals that value exactly)' : '') + '. Defined for strictly positive values only, because ln x does not exist for x \u2264 0.' });
+    steps.push({ title: 'Harmonic mean', text: 'HM = n / \u03a3(1/x) = ' + n + ' / ' + showRat(div(N, m.hm), Math.max(dp, 6)) + ' = ' + showRat(m.hm, dp) + '. Defined for strictly positive values only (1/x is undefined at 0 and changes sign for negative x).' });
+  } else steps.push({ title: 'Geometric and harmonic means', text: badNote + ' Remove or correct that value, or use the arithmetic mean or the RMS.' });
+  steps.push({ title: 'Quadratic mean (RMS)', text: 'RMS = sqrt( \u03a3x\u00b2 / n ) = sqrt( ' + dataText(m.sx2, dp) + ' / ' + n + ' ) = ' + showSqrt(m.rmsSq, dp) });
+
+  /* ----- weighted ----- */
+  var wres = null;
+  if (hasW) {
+    var G = 'Weighted (' + (wt === 'frequency' ? 'frequency weights' : 'analytical weights') + ')';
+    var wl = [], idx = []; for (i = 0; i < n; i++) if (sgn(Wt[i].r) > 0) { wl.push({ r: X[i].r, w: Wt[i].r }); idx.push(i); }
+    var Wsum = wl.reduce(function (a, x) { return add(a, x.w); }, ZERO), wm = means(wl, Wsum, dp);
+    var zeroW = n - wl.length; if (zeroW) warnings.push(zeroW + ' value' + (zeroW === 1 ? ' has' : 's have') + ' weight 0 and ' + (zeroW === 1 ? 'is' : 'are') + ' left out of the weighted results (they still count in the unweighted ones above).');
+    row(G, wt === 'frequency' ? 'Total count (\u03a3f)' : 'Total weight (\u03a3w)', dataText(Wsum, dp));
+    row(G, 'Weighted arithmetic mean', showRat(wm.am, dp), fracText(wm.am), '\u03a3(w\u00b7x) / \u03a3w');
+    if (wm.positive) {
+      row(G, 'Weighted geometric mean', wm.gmExact ? showRat(wm.gmExact, dp) : wm.gm, null, 'exp( \u03a3(w\u00b7ln x) / \u03a3w )');
+      row(G, 'Weighted harmonic mean', showRat(wm.hm, dp), fracText(wm.hm), '\u03a3w / \u03a3(w/x)');
+    } else {
+      var bn = 'Not defined: needs strictly positive values (value ' + (idx[wm.firstBad] + 1) + ' is ' + dataText(X[idx[wm.firstBad]].r, dp) + ' and has a positive weight).';
+      row(G, 'Weighted geometric mean', 'Not defined', null, bn); row(G, 'Weighted harmonic mean', 'Not defined', null, bn);
+    }
+    row(G, 'Weighted quadratic mean (RMS)', showSqrt(wm.rmsSq, dp), null, 'sqrt( \u03a3(w\u00b7x\u00b2) / \u03a3w )');
+    var wsteps = ['Weighted arithmetic mean = \u03a3(w\u00b7x) / \u03a3w = ' + dataText(wm.sx, dp) + ' / ' + dataText(Wsum, dp) + ' = ' + showRat(wm.am, dp)];
+    if (wt === 'frequency') {
+      var srt = wl.slice().sort(function (a, b) { return cmp(a.r, b.r); }), cnt = [];
+      srt.forEach(function (x) { var c = x.w.n; if (cnt.length && cmp(cnt[cnt.length - 1].r, x.r) === 0) cnt[cnt.length - 1].c += c; else cnt.push({ r: x.r, c: c }); });
+      var Ntot = Wsum.n, wmi = modeInfo(cnt), wmed = medianOfGroups(cnt, Ntot);
+      row(G, 'Weighted median', dataText(wmed, dp), null, 'Median of the data with each value repeated f times.');
+      row(G, 'Weighted mode', wmi.modes.length ? wmi.modes.map(function (x) { return dataText(x.r, dp); }).join(', ') : 'None', null, wmi.label + (wmi.modes.length ? '; total frequency ' + wmi.max.toString() + '.' : '.'));
+      wsteps.push('Median and mode treat each value as repeated f times (N = ' + Ntot.toString() + ' observations in total).');
+    }
+    /* weighted spread about the weighted mean */
+    var ss = ZERO, v2 = ZERO; wl.forEach(function (x) { var d = sub(x.r, wm.am); ss = add(ss, mul(x.w, mul(d, d))); v2 = add(v2, mul(x.w, x.w)); });
+    var popVar = div(ss, Wsum), sd;
+    row(G, 'Weighted variance (\u03a3w(x\u2212x\u0304w)\u00b2 / \u03a3w)', showRat(popVar, dp), fracText(popVar), 'Population-style: divides by the total weight.');
+    row(G, 'Weighted standard deviation (population-style)', showSqrt(popVar, dp));
+    var den, denTxt;
+    if (wt === 'frequency') { den = sub(Wsum, one); denTxt = '\u03a3f \u2212 1'; } else { den = sub(Wsum, div(v2, Wsum)); denTxt = '\u03a3w \u2212 \u03a3w\u00b2/\u03a3w'; }
+    if (sgn(den) > 0) {
+      var sv = div(ss, den);
+      row(G, 'Weighted sample variance (\u00f7 ' + denTxt + ')', showRat(sv, dp), fracText(sv), wt === 'frequency' ? 'Unbiased when each weight is a count of repeated observations.' : 'Unbiased for reliability (analytical) weights.');
+      row(G, 'Weighted sample standard deviation', showSqrt(sv, dp));
+    } else { row(G, 'Weighted sample variance', 'Not defined', null, 'The denominator (' + denTxt + ') is not positive; at least two observations with positive weight are needed.'); }
+    if (wt === 'analytical') { var neff = div(mul(Wsum, Wsum), v2); row(G, 'Effective sample size', showRat(neff, dp), fracText(neff), '(\u03a3w)\u00b2 / \u03a3w\u00b2: how many equally weighted observations the weights are worth.'); }
+    wsteps.push('Weighted variance = \u03a3w(x \u2212 x\u0304w)\u00b2 / \u03a3w = ' + dataText(ss, Math.max(dp, 6)) + ' / ' + dataText(Wsum, dp) + ' = ' + showRat(popVar, dp));
+    if (wm.positive) wsteps.push('Weighted geometric mean = exp( \u03a3(w\u00b7ln x) / \u03a3w ) = exp(' + wm.L.toPrecision(12) + '); weighted harmonic mean = \u03a3w / \u03a3(w/x) = ' + showRat(wm.hm, dp));
+    wsteps.push('Frequency weights are counts: a weight of 3 means the value was observed three times, so \u03a3f is the sample size. Analytical weights say how much each value should count (precision, importance); they do not change the sample size.');
+    wsteps.forEach(function (t, k) { steps.push({ title: k === 0 ? 'Weighted means' : (k === wsteps.length - 1 ? 'Frequency weights and analytical weights' : 'Weighted calculations'), text: t }); });
+    wres = { am: wm.am, hm: wm.positive ? wm.hm : null, rmsSq: wm.rmsSq, W: Wsum, positive: wm.positive, L: wm.positive ? wm.L : null };
+  }
+  return {
+    ok: true, version: VERSION, n: n, decimals: dp, weighted: hasW, weightType: hasW ? wt : null, rows: rows, steps: steps, warnings: warnings, ordering: ordering,
+    sorted: sorted.map(function (x) { return dataText(x.r, dp); }),
+    raw: { am: m.am, hm: m.positive ? m.hm : null, rmsSq: m.rmsSq, median: med, sum: sum, positive: m.positive, L: m.positive ? m.L : null, gmText: m.positive ? (m.gmExact ? null : m.gm) : null, modes: mi.modes.map(function (x) { return x.r; }), modeCount: mi.max, weighted: wres }
+  };
+}
+return { VERSION: VERSION, MAXN: MAXN, analyse: analyse, parseList: parseList, parseToken: parseToken, fmtDec: fmtDec, canon: canon, mk: mk, lnRat: lnRat, fdiv: fdiv };
+}));
+
+</script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, last = null, HK = 'elecmetric-avg-hist';
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var EX = { a: ['10, 2, 38, 23, 38, 23, 21, 23', '', 'frequency'], b: ['10, 20, 30', '', 'frequency'], c: ['80, 90, 100', '2, 3, 5', 'frequency'], d: ['1, 2, 2, 3, 3, 4', '', 'frequency'], e: ['4, -2, 7, 0, 3', '', 'frequency'] };
+  function wtype() { return document.querySelector('input[name=wt]:checked').value; }
+  function readOpts() { return { values: $('vals').value, weights: $('wts').value, weightType: wtype(), decimals: $('dp').value }; }
+  function count() { var t = $('vals').value.trim(); $('vcount').textContent = t ? (t.split(/[\s,;]+/).filter(Boolean).length + ' values detected') : ''; }
+  function hist(op, r) { try { var h = JSON.parse(localStorage.getItem(HK) || '[]'); h.unshift({ v: op.values.slice(0, 200), w: op.weights.slice(0, 200), t: op.weightType, d: op.decimals, s: r.rows.filter(function (x) { return x.label === 'Arithmetic mean'; })[0].value }); localStorage.setItem(HK, JSON.stringify(h.slice(0, 10))); } catch (e) {} drawHist(); }
+  function drawHist() {
+    var ol = $('hist'); ol.textContent = ''; var h = []; try { h = JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) {}
+    if (!h.length) { ol.appendChild(el('li', null, 'No calculations yet.')); return; }
+    h.forEach(function (x) { var li = el('li'), b = el('button', null, (x.v.length > 50 ? x.v.slice(0, 50) + '\u2026' : x.v) + (x.w ? '  (weighted)' : '')); b.type = 'button'; b.style.cssText = 'background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;padding:0;text-align:left'; b.onclick = function () { $('vals').value = x.v; $('wts').value = x.w; $('dp').value = x.d; document.querySelector('input[name=wt][value=' + x.t + ']').checked = true; count(); run(); }; li.appendChild(b); li.appendChild(document.createTextNode(' \u2192 mean ' + x.s)); ol.appendChild(li); });
+  }
+  function run() {
+    var op = readOpts(), r = AVG.analyse(op), msg = $('msg'); msg.textContent = ''; msg.className = '';
+    if (!r.ok) { msg.className = 'err'; msg.textContent = r.error; $('out').hidden = true; last = null; return; }
+    last = r; $('out').hidden = false;
+    var hl = $('hl'); hl.textContent = '';
+    function pick(lbl) { return r.rows.filter(function (x) { return x.label === lbl; })[0]; }
+    ['Count (n)', 'Arithmetic mean', 'Median', 'Mode'].concat(r.weighted ? ['Weighted arithmetic mean'] : []).forEach(function (l) { var x = pick(l); if (!x) return; var d = el('div'); d.appendChild(el('small', null, l)); d.appendChild(el('b', null, x.value)); hl.appendChild(d); });
+    var w = $('warns'); w.textContent = ''; r.warnings.forEach(function (t) { w.appendChild(el('div', 'warn', t)); });
+    var tb = $('tb'); tb.textContent = ''; var g = '';
+    r.rows.forEach(function (x) {
+      if (x.group !== g) { g = x.group; var gr = el('tr', 'gh'), c = el('td', null, g); c.colSpan = 3; gr.appendChild(c); tb.appendChild(gr); }
+      var tr = el('tr'); tr.appendChild(el('td', null, x.label)); tr.appendChild(el('td', 'v', x.value));
+      tr.appendChild(el('td', 'n', (x.exact ? 'Exact: ' + x.exact + (x.note ? '. ' : '') : '') + x.note)); tb.appendChild(tr);
+    });
+    var o = $('ord'); o.className = 'note';
+    if (r.ordering) { o.textContent = r.ordering.equalAll ? 'All values are equal, so every mean equals that value.' : (r.ordering.ok ? 'Check passed: harmonic \u2264 geometric \u2264 arithmetic \u2264 quadratic mean.' : 'Check failed: the ordering harmonic \u2264 geometric \u2264 arithmetic \u2264 quadratic did not hold; please report this input.'); if (!r.ordering.ok) o.className = 'bad'; } else o.textContent = '';
+    $('sorted').textContent = 'Sorted data (' + r.n + '): ' + (r.sorted.length > 200 ? r.sorted.slice(0, 200).join(', ') + ' \u2026' : r.sorted.join(', '));
+    var st = $('steps'); st.textContent = '';
+    r.steps.forEach(function (s, i) { var d = el('details'); if (i === 0) d.open = true; d.appendChild(el('summary', null, s.title)); d.appendChild(el('p', null, s.text)); st.appendChild(d); });
+    hist(op, r);
+  }
+  function text() { if (!last) return ''; var L = ['Elecmetric Means & Averages (Mode 04)', 'Values: ' + $('vals').value.trim().replace(/\s+/g, ' ')]; if (last.weighted) L.push('Weights (' + last.weightType + '): ' + $('wts').value.trim().replace(/\s+/g, ' ')); last.rows.forEach(function (x) { L.push(x.label + ': ' + x.value + (x.exact ? ' (exact ' + x.exact + ')' : '')); }); return L.join('\n'); }
+  function csvq(s) { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  $('go').onclick = run;
+  $('vals').addEventListener('input', count); $('wts').addEventListener('keydown', kd); $('vals').addEventListener('keydown', kd);
+  function kd(e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } }
+  $('reset').onclick = function () { $('vals').value = ''; $('wts').value = ''; $('dp').value = '6'; document.querySelector('input[name=wt][value=frequency]').checked = true; $('msg').textContent = ''; $('msg').className = ''; $('out').hidden = true; last = null; count(); $('vals').focus(); };
+  [].forEach.call(document.querySelectorAll('[data-ex]'), function (b) { b.onclick = function () { var e = EX[b.getAttribute('data-ex')]; $('vals').value = e[0]; $('wts').value = e[1]; document.querySelector('input[name=wt][value=' + e[2] + ']').checked = true; count(); run(); }; });
+  $('copy').onclick = function () { var t = text(), b = $('copy'); function done() { var o = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1500); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {}); else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); } };
+  $('csv').onclick = function () { if (!last) return; var L = ['Statistic,Value,Exact,Note']; last.rows.forEach(function (x) { L.push([x.label, x.value, x.exact || '', x.note].map(csvq).join(',')); }); L.push(''); L.push('Values,' + csvq($('vals').value.trim().replace(/\s+/g, ' '))); if (last.weighted) L.push('Weights (' + last.weightType + '),' + csvq($('wts').value.trim().replace(/\s+/g, ' '))); var a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'elecmetric-averages.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  $('print').onclick = function () { window.print(); };
+  $('hclear').onclick = function () { try { localStorage.removeItem(HK); } catch (e) {} drawHist(); };
+  ($('theme') || {}).onclick = function () { var r = document.documentElement, dark = r.getAttribute('data-theme') ? r.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; r.setAttribute('data-theme', dark ? 'light' : 'dark'); };
+  drawHist(); count();
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

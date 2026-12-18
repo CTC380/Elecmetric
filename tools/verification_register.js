@@ -1,12 +1,12 @@
 /* Verification register: one entry per calculator, with a three-level classification.
-   Verified              independently reviewed (recorded reviewer, qualification, date), standard and edition named, exact reference given,
+   Verified              reviewed by a named qualified person other than the author (reviewer, qualification, date), standard and edition named, exact reference given,
                          documented independent test cases, next review date set and not passed.
    Engineering reference formula and method documented and tested against separately coded reference calculations, but still missing evidence required for Verified.
    Indicative            estimation or simplified model only; further engineering checks required.
    Nothing is "Verified" unless tools/review_records.json carries a complete record. Pure module, driven by the tests. */
 const LABEL = { verified: 'Verified', reference: 'Engineering reference', indicative: 'Indicative' };
 const MEANING = {
-  verified: 'Independently reviewed and supported by documented test evidence.',
+  verified: 'Reviewed by a named qualified person other than the author and supported by documented test evidence.',
   reference: 'Formula and method documented and tested against separately coded reference calculations. Not yet Verified: the evidence listed on this page is still needed.',
   indicative: 'Estimation only; further engineering checks are required.'
 };

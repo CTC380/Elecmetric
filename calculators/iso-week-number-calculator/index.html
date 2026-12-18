@@ -1,0 +1,473 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><title>ISO Week Number Calculator | Week, Week-Year and Weekday of Any Date</title><meta name="description" content="Free ISO 8601 week number calculator: week number, ISO week-year and weekday for any date, the Monday and Sunday of any ISO week, and whether a year has 52 or 53 weeks."><meta property="og:title" content="ISO Week Number Calculator | Week, Week-Year and Weekday of Any Date"><meta property="og:description" content="Free ISO 8601 week number calculator: week number, ISO week-year and weekday for any date, the Monday and Sunday of any ISO week, and whether a year has 52 or 53 weeks."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ISO Week Number Calculator | Week, Week-Year and Weekday of Any Date"><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}
+a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}
+a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}
+a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}
+a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}
+a.chip:active{box-shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}}
+:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .tact{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media print{.tact{display:none}}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.arow{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}.arow[hidden]{display:none}.arow legend{font-weight:700;font-size:13px;padding:0 6px}.arow .tgrid{margin-top:2px}.arow-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arow-bar .note{margin:0}.arow .rm{margin-top:10px}.mgrid{margin-top:10px}.mgrid .mbody[hidden]{display:none}.mgrid .tgrid{margin-top:8px}.mgrid .fillm{margin-top:10px}.tres .rchart{flex:0 0 100%;margin-top:12px}.rchart svg{display:block;width:100%;height:auto;font:12px var(--body)}.rchart h3{margin:0 0 6px;font-size:14px}.tres .carry{flex:0 0 100%;margin-top:10px}.carry .chip{display:inline-block;margin:4px 6px 0 0}.arow .rm[hidden],#add-row[hidden]{display:none}@media print{.arow-bar,.arow .rm{display:none}}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:8px 10px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:34px;width:auto}@media(max-width:600px){header .w>a.brand img{height:30px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0 0 26px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.mf-logo{display:block;flex:none;line-height:0;border-radius:12px}
+.mf-logo img{display:block;height:46px;width:auto;max-width:100%;background:#fff;border-radius:10px;padding:5px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
+.mf-logo:hover img{transform:translateY(-1px);box-shadow:0 5px 16px rgba(2,16,42,.5),0 0 0 1px rgba(255,255,255,.7)}
+.mf-tag{margin:0;flex:1 1 260px;max-width:56ch;color:#DCE5F5;font-size:14px;line-height:1.5}
+.mf-tag b{display:block;margin-bottom:2px;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}
+@media(max-width:600px){.mf-brand{gap:12px;margin-bottom:22px;padding-bottom:20px}.mf-logo img{height:42px}}
+.mf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid,.mf-brand{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}[hidden]{display:none!important}header{position:sticky;top:0;z-index:30}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header::after{height:3px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FFC37A)}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.calc{max-width:1120px;padding-top:18px}.calc h1{font-size:28px;margin-bottom:4px}.calc .lede{margin:0 0 10px;max-width:70ch}.calc-vb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 12.5px var(--body);color:var(--ink);text-decoration:none}.calc-vb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.calc-vb:hover,.calc-vb:focus-visible{border-color:var(--gold);outline:none}.calc #try{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:0 20px;align-items:start}.calc #try>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.calc #try>form{grid-column:1;margin:0}.calc #try>#try-out{grid-column:2;grid-row:1;position:sticky;top:64px;margin:0;flex-direction:column;align-items:stretch;gap:12px}.calc .tgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}.hd{margin-top:4px}.hd summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary::before{content:"\24D8  "}.hd[open]{font-size:12px;line-height:1.45}.hd[open] summary{margin-bottom:3px}.calc-limit{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);font-size:14px}.calc-limit h2{font:700 13px var(--body);margin:0 0 2px;letter-spacing:0;text-transform:none}.calc-limit h2::before{display:none}.calc-limit p{margin:0}.calc-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.calc-act .btn{margin:0}.calc-act .note{margin:0;flex:1 1 340px;font-size:12px}.calc .cref{max-width:860px;margin-top:6px}.calc .jump{position:sticky;top:52px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:10px 0 4px;border-bottom:1px solid var(--line)}.calc .jump::-webkit-scrollbar{display:none}.calc .jump .chip{flex:0 0 auto;margin:0}@media (max-width:980px){.calc #try{grid-template-columns:minmax(0,1fr)}.calc #try>#try-out{grid-column:1;grid-row:auto;position:static;margin-top:12px}}#mini-res{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:2px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 -8px 20px -10px rgba(5,20,50,.5);text-decoration:none}#mini-res span{display:block}#mini-res b{display:block;font:600 19px/1.2 var(--display)}#mini-res small{display:block;font-size:11px;color:var(--muted)}@media (min-width:981px){#mini-res{display:none!important}}@media (max-width:640px){main.calc{padding-top:12px}.calc h1{font-size:24px}.calc .jump{top:0}header{position:relative}header .w{flex-wrap:wrap;gap:4px 8px;padding-block:8px 4px}header nav{flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
+:root{--ok:#1B7A3E}
+@media(prefers-color-scheme:dark){:root{--ok:#6FD39A}}
+.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:13px}
+.chip.on{border-color:var(--gold);background:var(--gold-fill);font-weight:600}
+.chip.soon{color:var(--muted);border-style:dashed}
+.fmodes{margin:10px 0 4px}
+.ns-l{display:block;font-weight:600;font-size:13px;margin:0 0 4px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr 1fr}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:12px}
+.grid4{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin-top:12px}
+.grid>*,.grid2>*,.grid4>*{min-width:0}
+.in,.sel,textarea.in{display:block;width:100%;font:500 17px/1.3 var(--mono);padding:10px 12px;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+.sel{font:500 15px var(--body)}
+textarea.in{font:500 14px/1.5 var(--mono);resize:vertical}
+.in:focus,.sel:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.in.bad{border-color:var(--err)}
+.dwrap{display:flex;gap:6px}
+.dwrap .in{flex:1;min-width:0}
+.dpick{position:relative}
+.dpick input[type=date]{position:absolute;inset:0;opacity:0;pointer-events:none;width:100%}
+.btn2,.chipb{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer}
+.btn2:hover,.chipb:hover{background:var(--field)}
+.chipb{border-radius:999px;padding:5px 12px;min-height:32px;font-weight:500;margin:3px 4px 3px 0}
+.btn2:focus-visible,.chipb:focus-visible,.chk input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:40px}
+.chk input{width:20px;height:20px;accent-color:var(--navy)}
+.wk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.msg{min-height:1.4em;margin:8px 0 4px;color:var(--err);font-size:14px}
+.msg.hint{color:var(--muted)}
+details.hol{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 14px}
+details.hol>summary{cursor:pointer;font-weight:600;padding:12px 0}
+details.hol[open]{padding-bottom:12px}
+.res .big{font:700 30px/1.25 var(--mono);color:var(--num);overflow-wrap:anywhere}
+.res .sub{color:var(--muted);margin:2px 0 10px}
+.res{border-left:4px solid var(--gold)}
+td.r{font:600 15px var(--mono);color:var(--num)}
+td small{display:block;font:500 12px var(--mono);color:var(--muted)}
+tr.hi td{background:var(--gold-fill)}
+.pair{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--field)}
+.box b{font:700 22px var(--mono);color:var(--num)}
+.box.on{border-color:var(--gold);background:var(--gold-fill)}
+ol.steps{font:14px/1.6 var(--mono);padding-left:24px;overflow-wrap:anywhere}
+ul.ck{list-style:none;padding:0;margin:0}
+ul.ck li{padding:4px 0;font-size:14px}
+ul.ck li::before{content:"\2713\00a0";color:var(--ok);font-weight:700}
+ul.ck li.no::before{content:"\2717\00a0";color:var(--err)}
+details.q{border-bottom:1px solid var(--line);padding:2px 0}
+details.q>summary{cursor:pointer;font-weight:600;padding:10px 0}
+details.q p{margin:0 0 12px}
+code{font-family:var(--mono)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+section p,section li{max-width:72ch}
+@media(max-width:700px){.grid,.grid2,.pair{grid-template-columns:1fr}
+.grid4{grid-template-columns:1fr 1fr}
+.res .big{font-size:24px}}
+@media print{header,.jump,.fmodes,.card.inp,.act,details.hol,#how,#faq,#related,footer{display:none!important}}
+.fb button,.fb .btn,.totop{margin-top:0}.fb .btn{background:var(--gold-grad);color:#0A2347;border:0;border-radius:10px;font-weight:700;padding:9px 16px}.jump .chip[aria-current=page]{background:var(--gold-fill);border-color:var(--gold);font-weight:700}main.w{padding-top:36px;padding-bottom:64px}.mf-legal a,.mf-col a{font:inherit}.mf a{color:#DCE5F5}</style>
+<style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/iso-week-number-calculator/" data-pin-n="ISO Week Number Calculator (Mode 02)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+<main id="main" class="w"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a></li><li><a href="../../categories/everyday-life-home/#date">Date</a></li><li><span aria-current="page">ISO Week Number Calculator</span></li></ol></nav><h1>ISO Week Number Calculator</h1>
+<p class="lede">Find the ISO 8601 week number, ISO week-year and weekday of any date; turn a week number and year back into its Monday and Sunday; or find out whether a year has 52 or 53 ISO weeks. ISO weeks run Monday to Sunday, week 1 holds the first Thursday, and a late-December date can belong to week 1 of the next year.</p>
+<nav class="jump" aria-label="On this page"><a class="chip" href="#rules">Rules this calculator follows</a><a class="chip" href="#examples">Worked examples</a><a class="chip" href="#how">How it works</a><a class="chip" href="#faq">FAQ</a><a class="chip" href="#related">Related</a></nav>
+<nav class="fmodes" aria-label="Day of the Week Calculator modes"><span class="ns-l">Day of the Week Calculator</span><a class="chip" href="../day-of-the-week-calculator/">Mode 01 · Weekday Finder</a><a class="chip" href="../monthly-calendar/">Mode 02 · Monthly Calendar</a><a class="chip" href="../day-of-week-in-future-years/">Mode 03 · Future-Year Comparison</a><a class="chip on" href="../iso-week-number-calculator/" aria-current="page">Mode 04 · ISO Week</a><a class="chip" href="../leap-year-calculator/">Mode 05 · Leap Year &amp; Day Number</a><a class="chip" href="../zeller-weekday-calculator/">Mode 06 · Mathematical Weekday</a><a class="chip" href="../batch-weekday-calculator/">Mode 07 · Batch Dates</a></nav>
+
+<style>.wkstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}.wkstrip div{border:1px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center;background:var(--field);font:600 13px var(--mono)}.wkstrip small{display:block;font:500 11px var(--body);color:var(--muted)}.wkstrip .on{border-color:var(--gold);background:var(--gold-fill)}.wkstrip .we{color:var(--err)}.wkstrip .alt{border-style:dashed}@media(max-width:700px){.wkstrip{grid-template-columns:repeat(4,minmax(0,1fr))}}</style><section class="card inp" id="calc" aria-label="ISO week inputs">
+<div class="grid2"><div><label for="i-mode" class="ns-l">What do you want to find?</label><select id="i-mode" class="sel"><option value="d" selected>ISO week of a date</option><option value="w">Dates of an ISO week</option><option value="y">Weeks in an ISO year</option></select></div><div></div></div>
+<div id="i-pd"><div class="grid" style="margin-top:12px"><div><label for="i-d" class="ns-l">Day</label><input id="i-d" class="in" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1 to 31" aria-describedby="i-msg"></div><div><label for="i-m" class="ns-l">Month</label><select id="i-m" class="sel"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11" selected>November</option><option value="12">December</option></select></div><div><label for="i-y" class="ns-l">Year</label><input id="i-y" class="in" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4-digit year"></div></div></div>
+<div id="i-pw" hidden><div class="grid2" style="margin-top:12px"><div><label for="i-wy" class="ns-l">ISO week-year</label><input id="i-wy" class="in" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4-digit year"></div><div><label for="i-wn" class="ns-l">ISO week number</label><input id="i-wn" class="in" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1 to 53"></div></div></div>
+<div id="i-py" hidden><div class="grid2" style="margin-top:12px"><div><label for="i-yy" class="ns-l">ISO year</label><input id="i-yy" class="in" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4-digit year"></div><div></div></div></div>
+<div class="act"><button type="button" class="btn2" data-act="calc">Calculate</button><button type="button" class="btn2" data-act="today">Today</button><button type="button" class="btn2" data-act="reset">Reset</button><button type="button" class="btn2" data-act="clear">Clear all</button></div>
+<p class="msg" id="i-msg" role="status" aria-live="polite"></p>
+<div><span class="ns-l">Try</span><button type="button" class="chipb" data-ex="d|29|12|2025">29 Dec 2025</button><button type="button" class="chipb" data-ex="d|1|1|2027">1 Jan 2027</button><button type="button" class="chipb" data-ex="d|3|1|2021">3 Jan 2021</button><button type="button" class="chipb" data-ex="w|2026|53">Week 53 of 2026</button><button type="button" class="chipb" data-ex="y|2026">Weeks in 2026</button><button type="button" class="chipb" data-ex="y|2027">Weeks in 2027</button></div>
+<noscript><p class="note">This calculator needs JavaScript. Nothing is sent anywhere.</p></noscript></section>
+<div id="i-out" aria-live="polite"></div>
+<section class="card" id="i-work-card" hidden><h2 style="margin-top:0">Working</h2><div id="i-work"></div></section>
+<section class="card" id="i-check-card" hidden><h2 style="margin-top:0">Checks</h2><div id="i-check"></div></section>
+
+
+<section id="rules"><h2>Rules this calculator follows</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Scrollable table: Calculation, Convention used"><table><thead><tr><th>Calculation</th><th>Convention used</th></tr></thead><tbody>
+<tr><td>Standard</td><td>ISO 8601 week dates on the Gregorian calendar, years 1 to 9999. The Julian calendar is not used for ISO weeks.</td></tr>
+<tr><td>Weekday numbers</td><td>Monday = 1, Tuesday = 2, Wednesday = 3, Thursday = 4, Friday = 5, Saturday = 6, Sunday = 7.</td></tr>
+<tr><td>Week 1</td><td>The week that contains the year's first Thursday, which is also the week that contains 4 January. Equivalently, the first week with at least four days in the new year.</td></tr>
+<tr><td>Week-year</td><td>The year that contains the Thursday of the week. It can differ from the calendar year: 29 to 31 December can be in week 1 of the next year, and 1 to 3 January can be in week 52 or 53 of the previous year.</td></tr>
+<tr><td>Weeks in a year</td><td>52 or 53. An ISO year has 53 weeks when 1 January is a Thursday, or when it is a leap year with 1 January on a Wednesday. Otherwise it has 52. That is 364 or 371 days.</td></tr>
+<tr><td>Week to dates</td><td>The Monday is the Monday of week 1 plus 7 days for each week after the first; the Sunday is six days later. A week number above the year's total is refused.</td></tr>
+<tr><td>Week-date notation</td><td>YYYY-Www-D, for example 2026-W47-3 is Wednesday of week 47 of 2026.</td></tr>
+<tr><td>Other week systems</td><td>The US, Canada and some other countries count weeks from Sunday and call the week with 1 January week 1. Those numbers can differ from ISO by one. The headline result here is ISO; the table also shows the US week number so you can compare the two.</td></tr>
+</tbody></table></div></section>
+
+<section id="examples"><h2>Worked examples</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Scrollable table of worked examples"><table><thead><tr><th>Date</th><th>ISO week date</th><th>Week runs</th><th>Note</th></tr></thead><tbody>
+<tr><td>29 December 2025</td><td class="r">2026-W01-1</td><td>29 Dec 2025 to 4 Jan 2026</td><td>December date in week 1 of 2026</td></tr>
+<tr><td>31 December 2024</td><td class="r">2025-W01-2</td><td>30 Dec 2024 to 5 Jan 2025</td><td>December date in week 1 of 2025</td></tr>
+<tr><td>1 January 2027</td><td class="r">2026-W53-5</td><td>28 Dec 2026 to 3 Jan 2027</td><td>January date in week 53 of 2026</td></tr>
+<tr><td>3 January 2021</td><td class="r">2020-W53-7</td><td>28 Dec 2020 to 3 Jan 2021</td><td>January date in week 53 of 2020</td></tr>
+<tr><td>15 August 1947</td><td class="r">1947-W33-5</td><td>11 Aug to 17 Aug 1947</td><td>Friday of week 33</td></tr>
+<tr><td>18 November 2026</td><td class="r">2026-W47-3</td><td>16 Nov to 22 Nov 2026</td><td>Wednesday of week 47</td></tr>
+</tbody></table></div>
+<p class="note">Every row was calculated independently of the calculator and matches it. Years with 53 ISO weeks between 2000 and 2060 are 2004, 2009, 2015, 2020, 2026, 2032, 2037, 2043, 2048 and 2054.</p></section>
+
+<section id="how"><h2>How ISO week numbers are worked out</h2>
+<p>The calculator converts the date to a whole day number and finds its weekday. The Thursday of that Monday-to-Sunday week is three days after the Monday, and the year that holds the Thursday is the ISO week-year. The week number is the number of whole weeks between the Monday of week 1 of that year and the Monday of the date's week, plus 1.</p>
+<p>Week 1 is found from 4 January: the Monday on or before 4 January starts week 1. This is the same as saying week 1 contains the year's first Thursday. Going the other way, from a week number to its dates, the calculator adds 7 days for each week after the first to the Monday of week 1.</p>
+<h3>Why a year has 52 or 53 weeks</h3>
+<p>A normal year has 52 weeks and one extra day, and a leap year has two extra days. Those extra days accumulate, and every five or six years a 53rd week is needed. The calculator counts the days between the Monday of week 1 of this year and of the next year, and divides by 7.</p>
+<h3>Why the week-year can differ from the calendar year</h3>
+<p>A week that straddles 1 January belongs to the year that holds more of its days, which is the year containing its Thursday. That is why 1 January 2027, a Friday, is still in week 53 of 2026.</p>
+<h3>Cross-checks</h3>
+<p>The week number is checked against a second method, the week count rule for 52 and 53 weeks is checked against the day count, the Monday and Sunday are checked to be a Monday and a Sunday, and a week number converted back to dates must contain the original date.</p></section>
+
+<section id="faq"><h2>Frequently Asked Questions</h2>
+<h3>What is the ISO week number of today?</h3><p>Press Today. The result shows the week number, the ISO week-year and the weekday number for your device date.</p>
+<h3>Why is 1 January sometimes week 52 or 53?</h3><p>If 1 January falls on a Friday, Saturday or Sunday, its week has its Thursday in the previous year, so it is the last week of that year.</p>
+<h3>Why is 29 December sometimes week 1?</h3><p>If 29, 30 or 31 December falls in a week whose Thursday is in January, that week is week 1 of the new year.</p>
+<h3>How do I find the dates of a given ISO week?</h3><p>Choose Dates of an ISO week, enter the week-year and week number. You get the Monday, the Sunday and every day in between.</p>
+<h3>Does every year have 52 weeks?</h3><p>No. Some years have 53. Choose Weeks in an ISO year to see which, and when the first week starts and the last week ends.</p>
+<h3>Is ISO week 1 the week with 1 January?</h3><p>Not always. It is the week with the first Thursday, which is the week with 4 January. Week 1 can start as early as 29 December of the previous year.</p>
+<h3>Is the ISO week the same as the US week number?</h3><p>Not always. US-style numbering starts the week on Sunday and makes the week containing 1 January week 1, so its numbers can differ from ISO by one. The headline result on this page is ISO 8601, and the results table also shows the US week number for the same date.</p>
+<h3>What dates are supported?</h3><p>Years 1 to 9999 in the Gregorian calendar. ISO 8601 does not define week dates for the Julian calendar.</p></section>
+
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 04 of the Elecmetric Day of the Week Calculator. It uses the same date engine as <a href="../day-of-the-week-calculator/">Mode 01 · Weekday Finder</a>, <a href="../monthly-calendar/">Mode 02 · Monthly Calendar</a> and <a href="../day-of-week-in-future-years/">Mode 03 · Future-Year Comparison</a>, so they always agree.<a class="chip" href="../date-calculator/">Date Calculator</a><a class="chip" href="../add-subtract-date-calculator/">Add or Subtract Days from a Date Calculator</a><a class="chip" href="../batch-weekday-calculator/">Batch Weekday Calculator</a><a class="chip" href="../leap-year-calculator/">Leap Year Calculator (Mode 03)</a><a class="chip" href="../zeller-weekday-calculator/">Zeller's Congruence Calculator (Step by Step, Mode 04)</a><a class="chip" href="../age-calculator/">Age Calculator (Exact Age, Mode 01)</a></p></section>
+
+</main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+<script>/* Elecmetric Date Engine (Date Calculator, Mode 01: Date Difference).
+   Date-only arithmetic: every date is a whole day number (days since 1970-01-01, proleptic Gregorian).
+   No Date objects, no timestamps, no time zones, so daylight saving can never move a result by a day.
+   Supported range: 0001-01-01 to 9999-12-31. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.ElecDate = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var MIN_Y = 1, MAX_Y = 9999;
+  var ML = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function dim(y, m) { return m === 2 && isLeap(y) ? 29 : ML[m - 1]; }
+  function isInt(n) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
+  function validate(y, m, d) {
+    if (!isInt(y) || !isInt(m) || !isInt(d)) return 'Enter the year, month and day as whole numbers.';
+    if (y < MIN_Y || y > MAX_Y) return 'The year must be between ' + MIN_Y + ' and ' + MAX_Y + '.';
+    if (m < 1 || m > 12) return 'The month must be between 1 and 12.';
+    if (d < 1) return 'The day must be 1 or more.';
+    if (d > dim(y, m)) return d + ' ' + MN[m - 1] + ' ' + y + ' does not exist: ' + MN[m - 1] + ' ' + y + ' has ' + dim(y, m) + ' days.';
+    return null;
+  }
+  /* Howard Hinnant's days_from_civil / civil_from_days: exact integer arithmetic. */
+  function toDays(y, m, d) {
+    y -= m <= 2 ? 1 : 0;
+    var era = Math.floor(y / 400), yoe = y - era * 400;
+    var doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1;
+    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+    return era * 146097 + doe - 719468;
+  }
+  function fromDays(z) {
+    z += 719468;
+    var era = Math.floor(z / 146097), doe = z - era * 146097;
+    var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+    var y = yoe + era * 400, doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+    var mp = Math.floor((5 * doy + 2) / 153), d = doy - Math.floor((153 * mp + 2) / 5) + 1, m = mp < 10 ? mp + 3 : mp - 9;
+    return { y: y + (m <= 2 ? 1 : 0), m: m, d: d };
+  }
+  function weekday(days) { return (((days + 4) % 7) + 7) % 7; } /* 0 = Sunday ... 6 = Saturday; 1970-01-01 was a Thursday */
+  function dayOfYear(days) { var c = fromDays(days); return days - toDays(c.y, 1, 1) + 1; }
+  /* Calendar-month arithmetic from the ORIGINAL date: keep the day of month, otherwise the last day of the target month. */
+  function addMonthsDays(days, n) {
+    var c = fromDays(days), t = c.y * 12 + (c.m - 1) + n, ny = Math.floor(t / 12), nm = t - ny * 12 + 1;
+    return toDays(ny, nm, Math.min(c.d, dim(ny, nm)));
+  }
+  /* Whole years, whole months and remaining days from lo to hi (lo <= hi), anchored on lo. */
+  function ymdBetween(lo, hi) {
+    var a = fromDays(lo), b = fromDays(hi), months = (b.y - a.y) * 12 + (b.m - a.m);
+    if (addMonthsDays(lo, months) > hi) months--;
+    var rest = hi - addMonthsDays(lo, months);
+    return { y: Math.floor(months / 12), m: months % 12, d: rest, totalMonths: months };
+  }
+  function countWeekdays(a, b) { /* occurrences of each weekday (index 0 = Sunday) in the days a..b inclusive */
+    var c = [0, 0, 0, 0, 0, 0, 0], n = b - a + 1;
+    if (n <= 0) return c;
+    var full = Math.floor(n / 7), rem = n % 7, i;
+    for (i = 0; i < 7; i++) c[i] = full;
+    for (i = 0; i < rem; i++) c[weekday(a + i)]++;
+    return c;
+  }
+  function addDaysDate(days, n) { return fromDays(days + n); }
+
+  /* opts: { start:{y,m,d}, end:{y,m,d}, inclusive:bool, weekend:[0..6], holidays:[day numbers] } */
+  function difference(opts) {
+    var e1 = validate(opts.start.y, opts.start.m, opts.start.d); if (e1) return { ok: false, error: 'Start date: ' + e1 };
+    var e2 = validate(opts.end.y, opts.end.m, opts.end.d); if (e2) return { ok: false, error: 'End date: ' + e2 };
+    var weekend = (opts.weekend || [0, 6]).filter(function (w, i, a) { return isInt(w) && w >= 0 && w <= 6 && a.indexOf(w) === i; });
+    if (weekend.length === 7) return { ok: false, error: 'At least one day of the week must be a working day.' };
+    var s = toDays(opts.start.y, opts.start.m, opts.start.d), e = toDays(opts.end.y, opts.end.m, opts.end.d);
+    var reversed = e < s, lo = reversed ? e : s, hi = reversed ? s : e, inclusive = !!opts.inclusive;
+    var elapsed = hi - lo, incl = elapsed + 1, N = inclusive ? incl : elapsed;
+    var wa = inclusive ? lo : lo + 1, wb = hi; /* counting window: elapsed = after the start through the end; inclusive = start through end */
+    var wc = countWeekdays(wa, wb), weekendDays = 0, i;
+    for (i = 0; i < weekend.length; i++) weekendDays += wc[weekend[i]];
+    var seen = {}, hol = [], onWork = 0;
+    (opts.holidays || []).forEach(function (h) { if (isInt(h) && !seen[h]) { seen[h] = 1; if (h >= wa && h <= wb) { var onWe = weekend.indexOf(weekday(h)) >= 0; hol.push({ days: h, weekend: onWe }); if (!onWe) onWork++; } } });
+    var ymd = ymdBetween(lo, inclusive ? hi + 1 : hi);
+    var checks = [], nativeDiff = null;
+    /* independent route 1: re-add the whole months, then the days, and land on the end of the counted period */
+    var endPeriod = inclusive ? hi + 1 : hi;
+    checks.push(['Adding ' + ymd.totalMonths + ' calendar month(s) and ' + ymd.d + ' day(s) to the earlier date lands exactly on the end of the counted period', addMonthsDays(lo, ymd.totalMonths) + ymd.d === endPeriod]);
+    /* independent route 2: the platform date library (UTC, so no daylight saving), used only as a cross-check */
+    if (typeof Date !== 'undefined') {
+      var u = function (z) { var c = fromDays(z), dt = new Date(0); dt.setUTCFullYear(c.y, c.m - 1, c.d); dt.setUTCHours(0, 0, 0, 0); return Math.round(dt.getTime() / 86400000); };
+      nativeDiff = u(hi) - u(lo);
+      checks.push(['The elapsed day count equals the difference found with the browser’s UTC date library', nativeDiff === elapsed]);
+    }
+    var business = N - weekendDays - onWork, wn = Math.max(0, wb - wa + 1);
+    checks.push(['Per-weekday counts add up to the ' + wn + ' day(s) in the counting window', wc.reduce(function (p, q) { return p + q; }, 0) === wn]);
+    checks.push(['Business days (' + business + ') = weekdays (' + (N - weekendDays) + ') − holidays on working days (' + onWork + ')', business === (N - weekendDays) - onWork && business >= 0]);
+    checks.push(['Weeks × 7 + remaining days = the days counted (' + N + ')', Math.floor(N / 7) * 7 + (N % 7) === N]);
+    return {
+      ok: true, reversed: reversed, inclusive: inclusive, lo: lo, hi: hi, loDate: fromDays(lo), hiDate: fromDays(hi),
+      elapsed: elapsed, inclusiveDays: incl, days: N, ymd: ymd, totalMonths: ymd.totalMonths,
+      weeks: Math.floor(N / 7), weekRest: N % 7, weeksDecimal: N / 7, weekdays: N - weekendDays, weekendDays: weekendDays,
+      holidaysInPeriod: hol.length, holidaysOnWorkdays: onWork, holidaysOnWeekend: hol.length - onWork, holidayList: hol,
+      business: business, byWeekday: wc, weekend: weekend, windowStart: wa, windowEnd: wb, windowDays: Math.max(0, wb - wa + 1),
+      lastYearLeap: isLeap(fromDays(hi).y), leapDaysInSpan: leapDaysBetween(lo, hi), checks: checks,
+      checksOk: checks.every(function (c) { return c[1]; })
+    };
+  }
+
+  /* ISO 8601 week: weeks start on Monday, week 1 holds the year's first Thursday. Returns { week, year } (the ISO week-year can differ from the calendar year). */
+  function isoWeek(days) {
+    var wd = weekday(days) || 7, th = days + (4 - wd), y = fromDays(th).y;
+    return { week: Math.floor((th - toDays(y, 1, 1)) / 7) + 1, year: y };
+  }
+  /* Add or subtract a period. p = { years, months, weeks, days } (whole numbers, 0 or more), sign = +1 or -1.
+     Years and months are applied together as calendar months from the ORIGINAL date (day of month kept, otherwise the last valid day),
+     then weeks and days as calendar days. A zero period returns the original date. */
+  function addPeriod(date, p, sign) {
+    var e = validate(date.y, date.m, date.d); if (e) return { ok: false, error: 'Start date: ' + e };
+    var k = ['years', 'months', 'weeks', 'days'], i, v = {};
+    for (i = 0; i < 4; i++) {
+      var x = p[k[i]] == null || p[k[i]] === '' ? 0 : p[k[i]];
+      if (!isInt(x)) return { ok: false, error: 'Enter ' + k[i] + ' as a whole number.' };
+      if (x < 0) return { ok: false, error: 'Enter ' + k[i] + ' as 0 or more. Use Subtract to go backwards.' };
+      if (x > 100000) return { ok: false, error: 'Enter ' + k[i] + ' as 100,000 or less.' };
+      v[k[i]] = x;
+    }
+    sign = sign < 0 ? -1 : 1;
+    var s = toDays(date.y, date.m, date.d), tm = v.years * 12 + v.months, td = v.weeks * 7 + v.days;
+    var months = sign * tm, afterM = addMonthsDaysRaw(date, months);
+    if (afterM === null) return { ok: false, error: 'The result falls outside the supported range (year ' + MIN_Y + ' to ' + MAX_Y + ').' };
+    var r = afterM + sign * td, c = fromDays(r);
+    if (c.y < MIN_Y || c.y > MAX_Y) return { ok: false, error: 'The result falls outside the supported range (year ' + MIN_Y + ' to ' + MAX_Y + ').' };
+    var mc = fromDays(afterM), clamped = mc.d !== date.d;
+    return { ok: true, sign: sign, start: s, afterMonths: afterM, afterMonthsDate: mc, clamped: clamped, totalMonths: tm, totalDays: td,
+      result: r, date: c, weekday: weekday(r), dayOfYear: dayOfYear(r), iso: isoWeek(r), span: r - s, leap: isLeap(c.y), period: v };
+  }
+  function addMonthsDaysRaw(date, n) { /* like addMonthsDays but null when the year leaves 1..9999 */
+    var t = date.y * 12 + (date.m - 1) + n, ny = Math.floor(t / 12), nm = t - ny * 12 + 1;
+    if (ny < MIN_Y || ny > MAX_Y) return null;
+    return toDays(ny, nm, Math.min(date.d, dim(ny, nm)));
+  }
+  function leapDaysBetween(lo, hi) { /* number of 29 February dates in lo..hi inclusive */
+    var a = fromDays(lo).y, b = fromDays(hi).y, n = 0, y;
+    for (y = a; y <= b; y++) if (isLeap(y)) { var f = toDays(y, 2, 29); if (f >= lo && f <= hi) n++; }
+    return n;
+  }
+
+  /* ---- text parsing: formats 'dmy', 'mdy', 'ymd'. A 4-digit first number is always read as year-month-day (ISO). ---- */
+  var RX = /^\s*(\d{1,4})\s*[\/\-.]\s*(\d{1,4})\s*[\/\-.]\s*(\d{1,4})(?!\d)\s*(.*)$/;
+  function parseDate(text, fmt) {
+    var m = RX.exec(String(text == null ? '' : text));
+    if (!m) return { ok: false, error: 'Enter a date such as ' + example(fmt) + '.' };
+    var a = m[1], b = m[2], c = m[3], y, mo, d, f = fmt;
+    if (a.length === 4) f = 'ymd';
+    if (f === 'ymd') { if (a.length !== 4) return { ok: false, error: 'Write the year with 4 digits first, for example ' + example('ymd') + '.' }; y = +a; mo = +b; d = +c; }
+    else { if (c.length !== 4) return { ok: false, error: 'Write the year with 4 digits, for example ' + example(f) + '.' }; y = +c; if (f === 'dmy') { d = +a; mo = +b; } else { mo = +a; d = +b; } }
+    var err = validate(y, mo, d);
+    if (err) return { ok: false, error: err };
+    return { ok: true, y: y, m: mo, d: d, days: toDays(y, mo, d), rest: m[4] };
+  }
+  function pad(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+  function example(fmt) { return fmt === 'mdy' ? '08/14/2026' : fmt === 'ymd' ? '2026-08-14' : '14/08/2026'; }
+  function format(c, fmt) {
+    return fmt === 'mdy' ? pad(c.m, 2) + '/' + pad(c.d, 2) + '/' + pad(c.y, 4) : fmt === 'ymd' ? pad(c.y, 4) + '-' + pad(c.m, 2) + '-' + pad(c.d, 2) : pad(c.d, 2) + '/' + pad(c.m, 2) + '/' + pad(c.y, 4);
+  }
+  function longDate(c) { var z = toDays(c.y, c.m, c.d); return WN[weekday(z)] + ', ' + c.d + ' ' + MN[c.m - 1] + ' ' + c.y; }
+  /* One holiday per line: a date, then an optional name (separated by a comma, semicolon, tab or space). Blank lines and lines starting with # are skipped. */
+  function parseHolidays(text, fmt) {
+    var out = [], errors = [], lines = String(text || '').split(/\r?\n/), i;
+    for (i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (!ln.trim() || /^\s*#/.test(ln) || (i === 0 && /^\s*date\b/i.test(ln))) continue;
+      var r = parseDate(ln, fmt);
+      if (!r.ok) { errors.push('Line ' + (i + 1) + ': ' + r.error); continue; }
+      out.push({ days: r.days, name: String(r.rest || '').replace(/^[\s,;:\-\t]+/, '').trim(), y: r.y, m: r.m, d: r.d });
+    }
+    return { holidays: out, errors: errors };
+  }
+  return { MIN_Y: MIN_Y, MAX_Y: MAX_Y, MN: MN, WN: WN, isLeap: isLeap, dim: dim, validate: validate, toDays: toDays, fromDays: fromDays,
+    weekday: weekday, dayOfYear: dayOfYear, addMonthsDays: addMonthsDays, ymdBetween: ymdBetween, countWeekdays: countWeekdays,
+    difference: difference, isoWeek: isoWeek, addPeriod: addPeriod, parseDate: parseDate, parseHolidays: parseHolidays, format: format, longDate: longDate, example: example, addDaysDate: addDaysDate };
+});
+</script>
+<script>/* Elecmetric ISO Week Core (Day of the Week Calculator, Mode 04). ISO 8601 week dates on the Gregorian calendar. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
+  else root.ElecIso = factory(root.ElecDate);
+})(typeof self !== 'undefined' ? self : this, function (D) {
+  'use strict';
+  function isoWd(days) { var w = D.weekday(days); return w === 0 ? 7 : w; }           /* Monday = 1 ... Sunday = 7 */
+  function week1Monday(y) { var j4 = D.toDays(y, 1, 4); return j4 - (isoWd(j4) - 1); } /* week 1 contains 4 January */
+  function totalWeeks(y) { return (week1Monday(y + 1) - week1Monday(y)) / 7; }
+  /* independent rule: 53 weeks when 1 January is a Thursday, or a leap year whose 1 January is a Wednesday */
+  function p(y) { return (y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400)) % 7; }
+  function totalWeeksRule(y) { return (p(y) === 4 || p(y - 1) === 3) ? 53 : 52; }
+  /* ISO week date from a day number, computed from week-1 Mondays (independent of ElecDate.isoWeek) */
+  function fromDays(days) {
+    var mon = days - (isoWd(days) - 1), y = D.fromDays(days + (4 - isoWd(days))).y; /* the Thursday decides the ISO year */
+    var w = (mon - week1Monday(y)) / 7 + 1;
+    return { year: y, week: w, weekday: isoWd(days), monday: mon, sunday: mon + 6 };
+  }
+  function weekDates(y, w) { var mon = week1Monday(y) + (w - 1) * 7; return { monday: mon, sunday: mon + 6 }; }
+  function label(y, w, d) { return ('000' + y).slice(-4) + '-W' + ('0' + w).slice(-2) + (d ? '-' + d : ''); }
+  return { isoWd: isoWd, week1Monday: week1Monday, totalWeeks: totalWeeks, totalWeeksRule: totalWeeksRule, fromDays: fromDays, weekDates: weekDates, label: label };
+});
+</script>
+<script>/* Elecmetric US Week Core (Day of the Week Calculator, Mode 04 extra). US-style week numbering on the Gregorian calendar.
+   Weeks run Sunday to Saturday; week 1 is the week that contains 1 January (Excel WEEKNUM system 1). Weeks before the first
+   Sunday of the year are week 1, so a year can have weeks 1 to 53, or 54 when a leap year starts on a Saturday. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./date_engine.js'));
+  else root.ElecUsWeek = factory(root.ElecDate);
+})(typeof self !== 'undefined' ? self : this, function (D) {
+  'use strict';
+  function week1Sunday(y) { var j = D.toDays(y, 1, 1); return j - D.weekday(j); } /* Sunday on or before 1 January */
+  function fromDays(days) {
+    var y = D.fromDays(days).y, s = week1Sunday(y);
+    if (days < s) { y -= 1; s = week1Sunday(y); }               /* only reachable for year 1 minimum, kept for safety */
+    var next = week1Sunday(y + 1);
+    return { week: Math.floor((days - s) / 7) + 1, start: days - D.weekday(days), end: days - D.weekday(days) + 6, year: y, partialLastWeek: days >= next };
+  }
+  /* The week number of a date, using the calendar year of the date (US numbering has no separate week-year). */
+  function weekOf(y, m, d) {
+    var z = D.toDays(y, m, d), s = week1Sunday(y);
+    return { week: Math.floor((z - s) / 7) + 1, start: z - D.weekday(z), end: z - D.weekday(z) + 6, days: z };
+  }
+  function totalWeeks(y) { return weekOf(y, 12, 31).week; }
+  return { week1Sunday: week1Sunday, weekOf: weekOf, totalWeeks: totalWeeks, fromDays: fromDays };
+});
+</script>
+<script>
+(function(){
+var D=window.ElecDate,I=window.ElecIso,$=function(i){return document.getElementById(i)};
+var MODE=$('i-mode'),DI=$('i-d'),MI=$('i-m'),YI=$('i-y'),WY=$('i-wy'),WN=$('i-wn'),YY=$('i-yy'),MSG=$('i-msg'),OUT=$('i-out'),WORK=$('i-work'),CHK=$('i-check');
+var lastText='';
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function whole(el){var t=el.value.trim();return /^\d+$/.test(t)?+t:NaN}
+function row(l,v,n,c){return'<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td><td class="r">'+v+(n?'<small>'+n+'</small>':'')+'</td></tr>'}
+function ds(z){var c=D.fromDays(z);return D.WN[D.weekday(z)].slice(0,3)+' '+c.d+' '+D.MN[c.m-1].slice(0,3)+' '+c.y}
+function dl(z){var c=D.fromDays(z);return c.d+' '+D.MN[c.m-1]+' '+c.y}
+function none(m,h){MSG.textContent=m;MSG.className='msg'+(h?' hint':'');OUT.innerHTML='';$('i-work-card').hidden=true;$('i-check-card').hidden=true;lastText=''}
+function strip(mon,sel){var h='<div class="wkstrip">',k,y0=D.fromDays(mon).y;for(k=0;k<7;k++){var z=mon+k,c=D.fromDays(z);h+='<div class="'+(z===sel?'on ':'')+(k>=5?'we ':'')+(c.y!==y0?'alt':'')+'">'+D.WN[D.weekday(z)].slice(0,3)+'<br>'+c.d+' '+D.MN[c.m-1].slice(0,3)+'<small>'+c.y+' · day '+(k+1)+'</small></div>'}return h+'</div>'}
+function fin(h,work,cks,text){OUT.innerHTML=h;WORK.innerHTML=work;
+  CHK.innerHTML='<ul class="ck">'+cks.map(function(c){return'<li class="'+(c[1]?'':'no')+'">'+esc(c[0])+'</li>'}).join('')+'</ul>';
+  $('i-work-card').hidden=false;$('i-check-card').hidden=false;lastText=text;MSG.textContent='';MSG.className='msg'}
+var BTN='<div class="act"><button type="button" class="btn2" data-act="copy">Copy result</button><button type="button" class="btn2" data-act="print">Print</button></div><p class="note" id="i-cp" role="status"></p>';
+function yearOk(y,l){if(isNaN(y)||y<D.MIN_Y||y>D.MAX_Y)return l+': enter a whole number from 1 to 9999.';return null}
+function renderDate(){
+  if(DI.value.trim()===''||YI.value.trim()==='')return none('Enter the day and the four-digit year, then choose the month.',true);
+  var d=whole(DI),y=whole(YI),m=+MI.value;if(isNaN(d))return none('Day: enter a whole number from 1 to 31.');
+  var e=yearOk(y,'Year')||D.validate(y,m,d);if(e)return none(e);
+  var z=D.toDays(y,m,d),r=I.fromDays(z),eng=D.isoWeek(z),tot=I.totalWeeks(r.year),t=new Date(),today=D.toDays(t.getFullYear(),t.getMonth()+1,t.getDate()),ft=z-today;
+  var lab=I.label(r.year,r.week,r.weekday),diff=r.year!==y,us=window.ElecUsWeek.weekOf(y,m,d);
+  var h='<section class="card res"><div class="big">Week '+r.week+' of '+r.year+'</div><div class="sub">'+esc(D.longDate({y:y,m:m,d:d}))+' · ISO week date '+lab+'</div>'
+   +(diff?'<p class="note" style="margin:0 0 6px"><b>The ISO week-year ('+r.year+') differs from the calendar year ('+y+').</b> This week holds its Thursday in '+r.year+', so the date belongs to that ISO year.</p>':'')
+   +strip(r.monday,z)
+   +'<div class="tw"><table><tbody>'+row('ISO week number','Week '+r.week,'of '+tot+' weeks in ISO year '+r.year,'hi')+row('ISO week-year',r.year,diff?'differs from the calendar year '+y:'same as the calendar year')
+   +row('ISO weekday',r.weekday+' · '+D.WN[D.weekday(z)],'Monday = 1 to Sunday = 7')+row('ISO week date',lab)+row('US week number','Week '+us.week,'Sunday to Saturday weeks, week 1 holds 1 January · '+(us.week===r.week?'same number as the ISO week':'ISO week is '+r.week))
+   +row('Week starts (Monday)',esc(dl(r.monday)))+row('Week ends (Sunday)',esc(dl(r.sunday)))
+   +row('Days from today',(ft>0?'+':'')+ft,ft===0?'today':ft>0?'in '+ft+' day'+(ft===1?'':'s'):(-ft)+' day'+(ft===-1?'':'s')+' ago')+'</tbody></table></div>'+BTN+'</section>';
+  var th=z+(4-r.weekday);
+  fin(h,'<ol class="steps"><li>Date: '+esc(D.longDate({y:y,m:m,d:d}))+', day number '+z+', ISO weekday '+r.weekday+'.</li>'
+   +'<li>The Thursday of this week is '+esc(dl(th))+', in year '+r.year+', so the ISO week-year is '+r.year+'.</li>'
+   +'<li>Week 1 of '+r.year+' starts on '+esc(dl(I.week1Monday(r.year)))+' (the Monday on or before 4 January).</li>'
+   +'<li>This week starts on '+esc(dl(r.monday))+', '+(r.monday-I.week1Monday(r.year))+' days later = '+(r.week-1)+' whole weeks, so it is week '+r.week+'.</li></ol>',
+   [['The week number agrees with the engine’s separate ISO routine ('+eng.week+' of '+eng.year+')',eng.week===r.week&&eng.year===r.year],
+    ['The start is a Monday and the end is a Sunday',D.weekday(r.monday)===1&&D.weekday(r.sunday)===0],
+    ['Converting week '+r.week+' of '+r.year+' back to dates gives a week that contains the date',(function(){var w=I.weekDates(r.year,r.week);return z>=w.monday&&z<=w.sunday})()],
+    ['The week number is within 1 to '+tot,r.week>=1&&r.week<=tot],
+    ['The US week (week '+us.week+') runs Sunday to Saturday and contains the date',D.weekday(us.start)===0&&D.weekday(us.end)===6&&z>=us.start&&z<=us.end]],
+   'ISO Week Number Calculator (Elecmetric)\n'+D.longDate({y:y,m:m,d:d})+'\nISO week date: '+lab+'\nWeek '+r.week+' of '+r.year+', weekday '+r.weekday+'\nWeek runs '+dl(r.monday)+' to '+dl(r.sunday)+'\nUS week number: '+us.week);
+}
+function renderWeek(){
+  if(WY.value.trim()===''||WN.value.trim()==='')return none('Enter the ISO week-year and the week number.',true);
+  var y=whole(WY),w=whole(WN),e=yearOk(y,'ISO week-year');if(e)return none(e);
+  if(isNaN(w)||w<1)return none('Week number: enter a whole number from 1 to 53.');
+  var tot=I.totalWeeks(y);if(w>tot)return none('ISO year '+y+' has only '+tot+' weeks, so week '+w+' does not exist.');
+  var b=I.weekDates(y,w),a=D.fromDays(b.monday),c=D.fromDays(b.sunday);
+  var span=a.y!==c.y,h='<section class="card res"><div class="big">'+esc(ds(b.monday))+' to '+esc(ds(b.sunday))+'</div><div class="sub">Week '+w+' of ISO year '+y+' · '+I.label(y,w)+' · '+esc(dl(b.monday))+' to '+esc(dl(b.sunday))+'</div>'
+   +(span?'<p class="note" style="margin:0 0 6px">This week runs across two calendar years, '+a.y+' and '+c.y+'. Days in the other calendar year have a dashed border.</p>':'')
+   +strip(b.monday,-1)+'<div class="tw"><table><tbody>'+row('Monday (day 1)',esc(dl(b.monday)),I.label(y,w,1),'hi')+row('Sunday (day 7)',esc(dl(b.sunday)),I.label(y,w,7))
+   +row('Weeks in ISO year '+y,tot)+row('Week of the year','Week '+w+' of '+tot)+row('Calendar years touched',span?a.y+' and '+c.y:a.y)+'</tbody></table></div>'+BTN+'</section>';
+  var back=I.fromDays(b.monday),back7=I.fromDays(b.sunday);
+  fin(h,'<ol class="steps"><li>Week 1 of '+y+' starts on '+esc(dl(I.week1Monday(y)))+', the Monday on or before 4 January.</li><li>Week '+w+' starts '+(w-1)+' × 7 = '+(7*(w-1))+' days later: '+esc(dl(b.monday))+'.</li><li>The Sunday is 6 days after: '+esc(dl(b.sunday))+'.</li></ol>',
+   [['The Monday is a Monday and the Sunday is a Sunday',D.weekday(b.monday)===1&&D.weekday(b.sunday)===0],
+    ['Both ends convert back to week '+w+' of ISO year '+y,back.week===w&&back.year===y&&back7.week===w&&back7.year===y],
+    ['The engine’s separate ISO routine agrees for the Monday and the Sunday',D.isoWeek(b.monday).week===w&&D.isoWeek(b.sunday).week===w&&D.isoWeek(b.monday).year===y],
+    ['The year has '+tot+' weeks by day count and '+I.totalWeeksRule(y)+' by the 1 January rule',tot===I.totalWeeksRule(y)]],
+   'ISO Week Number Calculator (Elecmetric)\n'+I.label(y,w)+'\nMonday '+dl(b.monday)+'\nSunday '+dl(b.sunday));
+}
+function renderYear(){
+  if(YY.value.trim()==='')return none('Enter the four-digit ISO year.',true);
+  var y=whole(YY),e=yearOk(y,'ISO year');if(e)return none(e);
+  var tot=I.totalWeeks(y),m1=I.week1Monday(y),last=I.weekDates(y,tot),j1=D.weekday(D.toDays(y,1,1)),leap=D.isLeap(y);
+  var nxt=[],k;for(k=y+1;k<=D.MAX_Y&&nxt.length<4&&k<y+60;k++)if(I.totalWeeks(k)===53)nxt.push(k);
+  var why=tot===53?(j1===4?'1 January '+y+' is a Thursday':'It is a leap year and 1 January is a Wednesday'):'1 January '+y+' is a '+D.WN[j1]+(leap?' in a leap year':'')+', which does not give a 53rd week';
+  var h='<section class="card res"><div class="big">'+tot+' ISO weeks in '+y+'</div><div class="sub">'+(tot*7)+' days · '+esc(why)+'</div><div class="tw"><table><tbody>'
+   +row('Weeks in ISO year '+y,tot,tot===53?'a long year':'a normal year','hi')+row('Week 1 starts',esc(ds(m1)),I.label(y,1,1))+row('Week '+tot+' ends',esc(ds(last.sunday)),I.label(y,tot,7))
+   +row('Days in the ISO year',tot*7)+row('Calendar year '+y,leap?'Leap year':'Not a leap year','1 January is a '+D.WN[j1])
+   +row('Next years with 53 weeks',nxt.length?nxt.join(', '):'none within 60 years')+'</tbody></table></div>'+BTN+'</section>';
+  var nm=I.week1Monday(y+1);
+  fin(h,'<ol class="steps"><li>Week 1 of '+y+' starts on '+esc(dl(m1))+' (the Monday on or before 4 January '+y+').</li><li>Week 1 of '+(y+1)+' starts on '+esc(dl(nm))+'.</li><li>Days between them: '+(nm-m1)+' = '+tot+' × 7, so '+y+' has '+tot+' ISO weeks.</li></ol>',
+   [['The day count gives '+tot+' weeks, and the 1 January rule (Thursday, or leap year starting Wednesday) gives '+I.totalWeeksRule(y),tot===I.totalWeeksRule(y)],
+    ['Week 1 starts on a Monday and the last week ends on a Sunday',D.weekday(m1)===1&&D.weekday(last.sunday)===0],
+    ['The engine’s separate ISO routine puts the last Sunday in week '+tot+' of '+y,D.isoWeek(last.sunday).week===tot&&D.isoWeek(last.sunday).year===y],
+    ['The ISO year has '+(tot*7)+' days, which is 364 or 371',tot*7===364||tot*7===371]],
+   'ISO Week Number Calculator (Elecmetric)\nISO year '+y+': '+tot+' weeks\nWeek 1 starts '+dl(m1)+'; week '+tot+' ends '+dl(last.sunday));
+}
+function render(){var m=MODE.value;$('i-pd').hidden=m!=='d';$('i-pw').hidden=m!=='w';$('i-py').hidden=m!=='y';(m==='d'?renderDate:m==='w'?renderWeek:renderYear)()}
+function setd(d,mo,y){MODE.value='d';DI.value=d;MI.value=mo;YI.value=y;render()}
+[DI,YI,WY,WN,YY].forEach(function(e){e.addEventListener('input',render)});[MODE,MI].forEach(function(e){e.addEventListener('change',render)});
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.ex){var p=b.dataset.ex.split('|');if(p[0]==='d')setd(+p[1],+p[2],+p[3]);else if(p[0]==='w'){MODE.value='w';WY.value=p[1];WN.value=p[2];render()}else{MODE.value='y';YY.value=p[1];render()}return}
+  var a=b.dataset.act;if(!a)return;
+  if(a==='calc')render();
+  else if(a==='today'){var t=new Date(),z=D.toDays(t.getFullYear(),t.getMonth()+1,t.getDate()),r=I.fromDays(z);
+    if(MODE.value==='d')setd(t.getDate(),t.getMonth()+1,t.getFullYear());else if(MODE.value==='w'){WY.value=r.year;WN.value=r.week;render()}else{YY.value=r.year;render()}}
+  else if(a==='reset'){setd(18,11,2026);WY.value='';WN.value='';YY.value=''}
+  else if(a==='clear'){DI.value='';YI.value='';WY.value='';WN.value='';YY.value='';MI.value=1;render()}
+  else if(a==='print')window.print();
+  else if(a==='copy'){var cp=$('i-cp');function done(m){if(cp)cp.textContent=m}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lastText).then(function(){done('Copied.')},function(){done('Copy was blocked. Select the result and copy it manually.')});else done('Copy is not available in this browser.')}
+});
+setd(18,11,2026);
+})();
+</script>
+<script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body></html>

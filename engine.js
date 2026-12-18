@@ -2,7 +2,7 @@
 (function (root) {
 'use strict';
 const SQ3 = Math.sqrt(3);
-const VERSION = '1.99.127';
+const VERSION = '1.99.167';
 /* Exact definitions (v1.8.2). Earlier versions rounded these: HP by 5.6e-10, BTU by 2.5e-9 and CFM by 1.4e-8, relative.
    Mechanical horsepower = 550 ft·lbf/s; International Table BTU = 1055.05585262 J; CFM = 0.3048³ / 60 m³/s. */
 const HP_W = 550 * 0.3048 * 0.45359237 * 9.80665, BTU_J = 1055.05585262, CFM_M3S = 0.3048 * 0.3048 * 0.3048 / 60;
@@ -220,6 +220,8 @@ function circ(i) {
   return i.vt === 1 ? { k: 3, kt: '3 × ', pf: i.pf, name: 'three-phase, line-to-neutral' } : { k: SQ3, kt: '√3 × ', pf: i.pf, name: 'three-phase' };
 }
 const PF = (def) => I('pf', 'Power factor', 'number', '', def, { min: 0, max: 1, exMin: true, hint: 'Rough starting point only. Resistive heating and incandescent loads are 1.0; a fully loaded induction motor is typically 0.8 to 0.88 and falls sharply when lightly loaded; discharge lighting depends on its ballast or driver. For real work use the nameplate or a measured value.' });
+const PFlag = (def) => { const p = PF(def); return Object.assign({}, p, { hint: 'Lagging (inductive) power factor. A leading load is not supported: entering its magnitude overstates the voltage drop. ' + p.hint }); };
+const SHORT_T_WARN = 'Clearing time below 0.1 s: the adiabatic equation S = I√t / k may not hold for such short times. Compare the let-through energy (I²t) of the protective device with k²S² instead.';
 const kf = (ph) => (ph === 3 ? SQ3 : 1);
 
 const NB = (key, label, def, opts) => I(key, label, 'number', '', def, opts);
@@ -627,10 +629,10 @@ const CALCS = [
     inputs: [I('I', 'Load current', 'current', 'A', 160.4, { min: 0, exMin: true }), I('L', 'Route length', 'length', 'm', 120, { min: 0, exMin: true }),
       I('R', 'Cable resistance', 'resPerLen', 'Ω/km', 0.246, { min: 0, exMin: true, hint: 'From the cable data sheet at operating temperature (90 °C for XLPE, 70 °C for PVC). The 20 °C table value understates the drop.' }),
       I('X', 'Cable reactance', 'resPerLen', 'Ω/km', 0.08, { min: 0, mode: 'engineering' }),
-      I('V', 'System voltage (L-L)', 'voltage', 'V', 400, { min: 0, exMin: true }), PF(0.9), PHASE, PARALLEL_N],
+      I('V', 'System voltage (L-L)', 'voltage', 'V', 400, { min: 0, exMin: true }), PFlag(0.9), PHASE, PARALLEL_N],
     outputs: [{ key: 'Vd', label: 'Voltage drop', dim: 'voltage', unit: 'V', prec: 2 }, { key: 'pct', label: 'Drop as % of system voltage', dim: 'number', unit: '', prec: 2 }],
     formula: 'Vd = √3 × I × L × (R cos φ + X sin φ) / n     (single-phase: 2 × I × L × (…) / n; n = conductors per phase in parallel)',
-    assumptions: ['Balanced load', 'R and X are per-km values for one conductor, supplied by the user', 'Parallel conductors are identical, the same length and share the current equally; mutual effects between them are ignored', 'Single-phase uses out-and-return path, percentage taken on the given voltage'],
+    assumptions: ['Balanced load', 'Power factor is lagging (inductive); a leading load is not supported and its magnitude would overstate the drop', 'R and X are per-km values for one conductor, supplied by the user', 'Parallel conductors are identical, the same length and share the current equally; mutual effects between them are ignored', 'Single-phase uses out-and-return path, percentage taken on the given voltage'],
     notes: 'Cable R and X come from your data sheet. Standards-based sizing tables are not included; the calculation uses the General basis.',
     next: ['breaker-size'],
     compute(i) {
@@ -652,23 +654,44 @@ const CALCS = [
     id: 'breaker-size', title: 'Breaker Rating Selection', division: '16 Protection', version: '1.0.0',
     purpose: 'Smallest standard breaker rating at or above the design current.',
     keywords: ['breaker', 'mccb', 'mcb', 'protection', 'rating', 'size'],
-    inputs: [I('I', 'Design current', 'current', 'A', 400.94, { min: 0, exMin: true }), I('m', 'Margin factor', 'number', '', 1, { min: 1, max: 2, mode: 'engineering', hint: '1.0 selects on design current; 1.25 adds 25% for continuous loads' })],
+    inputs: [I('I', 'Design current', 'current', 'A', 400.94, { min: 0, exMin: true }), I('m', 'Margin factor', 'number', '', 1, { min: 1, max: 2, mode: 'engineering', hint: '1.0 selects on design current; 1.25 adds 25% for continuous loads' }), I('Iz', 'Cable current capacity (optional)', 'current', 'A', 0, { min: 0, hint: 'Enter the derated current-carrying capacity of the cable. 0 leaves the cable check out. When entered, the rating found is compared with it' })],
     outputs: [{ key: 'In', label: 'Breaker rating', dim: 'current', unit: 'A', prec: 0 }],
-    formula: 'In = smallest standard rating ≥ I × margin',
-    assumptions: ['Standard ratings: 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000 A', 'Rating must also not exceed the cable current capacity'],
-    notes: 'Selection on current only. Breaking capacity, trip curve and discrimination are separate checks.',
+    formula: 'In = smallest standard rating ≥ I × margin;  if a cable capacity Iz is entered, In must not exceed Iz',
+    assumptions: ['Standard ratings: 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000 A', 'The cable capacity is checked only when you enter one (optional input, 0 = not checked). It is compared as In ≤ Iz; the 1.45 Iz overload condition of the wiring rules is not tested here. When no cable capacity is entered the cable has not been checked. The margin factor is a design choice (for example 1.25 for continuous loads) and is separate from the cable rule', 'Standard ratings are common catalogue steps and vary between makers'],
+    notes: 'Selection on current, with an optional comparison of the rating against the cable capacity you enter. Cable protection coordination (1.45 Iz and I2t), breaking capacity, trip curve and discrimination are separate checks; use the Protective Device Selection tool for the cable window.',
     next: ['voltage-drop'],
     compute(i) {
-      const need = i.I * i.m, In = RATINGS.find((r) => r >= need), w = [];
+      const need = i.I * i.m, In = RATINGS.find((r) => r >= need), w = [], Iz = i.Iz > 0 ? i.Iz : 0;
       if (In == null) { w.push('Above 4000 A: use parallel feeders or a different frame.'); return { out: { In: NaN }, steps: [`Required ${fmt(need, 1)} A exceeds the list`], warnings: w, sentence: 'The required current is above the largest standard rating in the list.' }; }
-      return { out: { In }, steps: [`Required = I × margin = ${fmt(i.I, 2)} × ${fmt(i.m, 2)} = ${fmt(need, 2)} A`, `Next standard rating ≥ ${fmt(need, 2)} A is ${In} A`], warnings: w,
-        sentence: `A design current of ${fmt(i.I, 1)} A selects a ${In} A breaker.` };
+      const steps = [`Required = I × margin = ${fmt(i.I, 2)} × ${fmt(i.m, 2)} = ${fmt(need, 2)} A`, `Next standard rating ≥ ${fmt(need, 2)} A is ${In} A`];
+      if (!(Iz > 0)) steps.push('No cable capacity entered: the cable has not been checked');
+      let sentence = `A design current of ${fmt(i.I, 1)} A selects a ${In} A breaker.`;
+      if (Iz > 0) {
+        if (i.I > Iz + 1e-12) {
+          steps.push(`Cable capacity Iz = ${fmt(Iz, 1)} A is below the design current ${fmt(i.I, 1)} A`);
+          w.push('The cable capacity is below the design current. The cable is too small for this load: increase the cable size or reduce the load. No breaker rating can protect it.');
+          sentence += ` The cable capacity of ${fmt(Iz, 1)} A is below the design current, so this cable is too small for the load.`;
+        } else if (In > Iz + 1e-12) {
+          const fit = RATINGS.filter((r) => r <= Iz + 1e-12 && r >= i.I - 1e-12).pop();
+          steps.push(`Rating ${In} A exceeds the cable capacity ${fmt(Iz, 1)} A`);
+          w.push(fit != null ? `The ${In} A rating exceeds the cable capacity of ${fmt(Iz, 1)} A. A ${fit} A rating carries the design current without exceeding the cable, but it is below the rating with the margin applied: reduce the margin, or use a larger cable.` : `The ${In} A rating exceeds the cable capacity of ${fmt(Iz, 1)} A. Use a larger cable.`);
+          sentence += ` That rating is above the cable capacity of ${fmt(Iz, 1)} A, so it does not protect this cable.`;
+        } else {
+          steps.push(`Rating ${In} A does not exceed the cable capacity ${fmt(Iz, 1)} A`);
+          sentence += ` It does not exceed the cable capacity of ${fmt(Iz, 1)} A.`;
+        }
+      }
+      return { out: { In }, steps, warnings: w, sentence };
     },
     tests: [
       { name: '400.94 A selects 500 A', in: { I: [400.94, 'A'], m: 1 }, out: { In: 500 }, tol: 0 },
       { name: 'exactly 100 A selects 100 A', in: { I: [100, 'A'], m: 1 }, out: { In: 100 }, tol: 0 },
       { name: '100.1 A selects 125 A', in: { I: [100.1, 'A'], m: 1 }, out: { In: 125 }, tol: 0 },
-      { name: 'margin below 1 rejected', in: { I: [100, 'A'], m: 0.9 }, error: 'm' }
+      { name: 'margin below 1 rejected', in: { I: [100, 'A'], m: 0.9 }, error: 'm' },
+      { name: 'a cable capacity at the rating is accepted with no warning', in: { I: [100, 'A'], m: 1, Iz: [100, 'A'] }, out: { In: 100 }, tol: 0, noWarn: 'cable' },
+      { name: 'a rating above the cable capacity gives a warning', in: { I: [100.1, 'A'], m: 1, Iz: [110, 'A'] }, out: { In: 125 }, tol: 0, warn: 'exceeds the cable capacity' },
+      { name: 'a cable below the design current gives a warning', in: { I: [100, 'A'], m: 1, Iz: [80, 'A'] }, out: { In: 100 }, tol: 0, warn: 'below the design current' },
+      { name: 'a negative cable capacity is rejected', in: { I: [100, 'A'], m: 1, Iz: [-5, 'A'] }, error: 'Iz' }
     ]
   },
   {
@@ -1211,7 +1234,7 @@ const CALCS = [
       I('kg', 'Grouping factor', 'number', '', 0.8, { min: 0.1, max: 1, hint: 'From the grouping table for your installation method' }), I('ko', 'Other correction factor', 'number', '', 1, { min: 0.1, max: 1.5, mode: 'engineering', hint: 'Soil resistivity, depth, harmonics or similar' })],
     [{ key: 'kt', label: 'Temperature factor (approx.)', dim: 'number', unit: '', prec: 3 }, { key: 'Iz', label: 'Derated current capacity', dim: 'current', unit: 'A', prec: 1 }, { key: 'Ireq', label: 'Tabulated ampacity required', dim: 'current', unit: 'A', prec: 1 }, { key: 'Idev', label: 'Minimum device rating for this basis', dim: 'current', unit: 'A', prec: 1 }],
     'kt = √((θmax − Ta) / (θmax − Tref))     Iz = Itab × kt × kg × ko     Itab,req = In / (kt × kg × ko)',
-    ['Approximate temperature factor from a steady-state conductor heat-balance model; it is not a standard-table correction factor', 'Tabulated ampacity and grouping factor supplied by the user', 'Rule checked: cf × Ib ≤ In ≤ Iz, with cf set by the chosen basis (1.0 General, 1.25 NEC-style continuous)'],
+    ['Approximate temperature factor from a steady-state conductor heat-balance model; it is not a standard-table correction factor', 'Tabulated ampacity and grouping factor supplied by the user', 'Rule checked: cf × Ib ≤ In ≤ Iz, with cf set by the chosen basis (1.0 General, 1.25 NEC-style continuous). Only the rating against the capacity (In ≤ Iz) is tested: the conventional-operation condition (I2 ≤ 1.45 Iz) is not, and matters for fuses and some adjustable devices'],
     'The temperature multiplier is an engineering approximation, not a substitute for the ambient-temperature correction factor in the applicable wiring standard or cable-manufacturer tables. For final cable selection, use the prescribed factor for the actual cable type, installation method, ambient conditions and grouping. Tabulated ampacity values are not built in because they depend on installation method and may be protected data; read them from your data sheet or licensed standard.', ['voltage-drop', 'cable-size-vd', 'breaker-size'],
     (i) => { const tm = tmOf(i), kt = Math.sqrt((tm - i.Ta) / (tm - i.Tref)), f = kt * i.kg * i.ko, Iz = i.Itab * f, Ireq = i.In / f, w = [];
       const cf = cfOf(i), Idev = i.Ib * cf; if (i.In < Idev - 1e-9) w.push(cf > 1 ? 'Device rating is below ' + fmt(cf, 2) + ' × the design current required by this basis.' : 'Device rating is below the design current.');
@@ -1239,7 +1262,7 @@ const CALCS = [
       I('X', 'Cable reactance', 'resPerLen', 'Ω/km', 0.08, { min: 0, mode: 'engineering', hint: 'Typical 0.07 to 0.09 Ω/km for multicore cable' }), PHASE],
     [{ key: 'Amin', label: 'Minimum cross-section', dim: 'area', unit: 'mm²', prec: 1 }, { key: 'Astd', label: 'Standard size', dim: 'area', unit: 'mm²', prec: 1 }, { key: 'Vd', label: 'Drop at standard size', dim: 'voltage', unit: 'V', prec: 2 }, { key: 'pct', label: 'Drop as % of system voltage', dim: 'number', unit: '', prec: 2 }],
     'A = k × I × L × ρθ × cos φ / (Vmax − k × I × L × X × sin φ)     k = √3 (three-phase) or 2 (single-phase)',
-    ['Resistivity taken at the full-load conductor temperature (70 or 90 °C)', 'Reactance treated as constant, independent of size', 'Standard sizes from the IEC 60228 preferred series, 1.5 to 630 mm²', 'Copper 0.017241 and aluminium 0.02826 Ω·mm²/m at 20 °C'],
+    ['Resistivity is the 20 °C value corrected linearly to the full-load conductor temperature (70 or 90 °C), about 0.0206 and 0.0220 Ω·mm²/m for copper; some wiring-rule methods use higher tabulated values at operating temperature, so check against the method you follow, especially near a size boundary', 'Power factor is lagging (inductive); a leading load is not supported', 'Reactance treated as constant, independent of size', 'Standard sizes from the IEC 60228 preferred series, 1.5 to 630 mm²', 'Copper 0.017241 and aluminium 0.02826 Ω·mm²/m at 20 °C'],
     'This sizes for voltage drop only. Check the result against derated ampacity and short-circuit withstand before selecting a cable.', ['cable-derating', 'cable-sc-withstand', 'breaker-size'],
     (i) => { const th = i.ins === 1 ? 70 : 90, rho20 = i.mat === 1 ? 0.017241 : 0.02826, al = i.mat === 1 ? 0.00393 : 0.00403, rho = rho20 * (1 + al * (th - 20)), k = i.phase === 3 ? SQ3 : 2, sin = Math.sqrt(1 - i.pf * i.pf), Vmax = i.lim / 100 * i.V, xd = k * i.I * i.L * i.X * sin, Am = k * i.I * i.L * rho * i.pf / (Vmax - xd), Astd = STD_AREAS.find((a) => a >= Am - 1e-9), w = ['Voltage-drop size only, not a cable rating. Check the current capacity (derated ampacity) and short-circuit withstand before choosing a cable.'];
       let Vd = NaN, pct = NaN; if (Astd) { Vd = k * i.I * i.L * (rho / Astd * i.pf + i.X * sin); pct = Vd / i.V * 100; } else w.push('Above 630 mm². Use parallel cables per phase.');
@@ -1255,9 +1278,9 @@ const CALCS = [
       { key: 'mat', label: 'Conductor and insulation', type: 'enum', options: [1, 2, 3, 4], def: 2, labels: { 1: 'Copper / PVC (k = 115, 103 above 300 mm²)', 2: 'Copper / XLPE (k = 143)', 3: 'Aluminium / PVC (k = 76, 68 above 300 mm²)', 4: 'Aluminium / XLPE (k = 94)' } }],
     [{ key: 'Amin', label: 'Minimum cross-section', dim: 'area', unit: 'mm²', prec: 1 }, { key: 'Astd', label: 'Standard size', dim: 'area', unit: 'mm²', prec: 1 }, { key: 'k', label: 'Material constant k', dim: 'number', unit: '', prec: 0 }],
     'S = I × √t / k',
-    ['Adiabatic heating (clearing time up to 5 s)', 'k values at the normal starting temperature, as published in IEC 60364-4-43 and IEC 60364-5-54. For PVC the standard lowers k for conductors above 300 mm² (copper 103, aluminium 68), and this calculator applies that when the required area is above 300 mm²', 'Fault current is the prospective rms value at the cable', 'IEC-type k values apply on every basis. AS/NZS 3008.1.1:2025 uses its own K and final-temperature tables (for XLPE a higher K, reported as 167.4 for 250 °C), so do not use this result as an AS/NZS 3008 check'],
+    ['Adiabatic heating (clearing time up to 5 s; below about 0.1 s use the let-through energy of the protective device instead)', 'k values at the normal starting temperature, as published in IEC 60364-4-43 and IEC 60364-5-54. For PVC the standard lowers k for conductors above 300 mm² (copper 103, aluminium 68), and this calculator applies that when the required area is above 300 mm²', 'Fault current is the prospective rms value at the cable', 'IEC-type k values apply on every basis. AS/NZS 3008.1.1:2025 uses its own K and final-temperature tables (for XLPE a higher K, reported as 167.4 for 250 °C), so do not use this result as an AS/NZS 3008 check'],
     'Use the clearing time of the protective device at the fault level, not its trip setting.', ['fault-current', 'cable-size-vd', 'cable-derating'],
-    (i) => { const k = kShortCircuit(i.mat, i.Isc * Math.sqrt(i.t) / [0, 115, 143, 76, 94][i.mat]), Am = i.Isc * Math.sqrt(i.t) / k, Astd = STD_AREAS.find((a) => a >= Am - 1e-9), w = []; if (!Astd) w.push('Above 630 mm². Use parallel cables or a faster protective device.');
+    (i) => { const k = kShortCircuit(i.mat, i.Isc * Math.sqrt(i.t) / [0, 115, 143, 76, 94][i.mat]), Am = i.Isc * Math.sqrt(i.t) / k, Astd = STD_AREAS.find((a) => a >= Am - 1e-9), w = []; if (i.t < 0.1) w.push(SHORT_T_WARN); if (!Astd) w.push('Above 630 mm². Use parallel cables or a faster protective device.');
       return { out: { Amin: Am * 1e-6, Astd: Astd ? Astd * 1e-6 : NaN, k }, steps: [`k = ${k}`, `S = ${fmt(i.Isc, 0)} × √${fmt(i.t, 3)} / ${k} = ${fmt(Am, 2)} mm²`, Astd ? `Next standard size = ${Astd} mm²` : 'No standard single-core size is large enough'], warnings: w,
         sentence: Astd ? `A ${fmt(i.Isc / 1000, 1)} kA fault cleared in ${fmt(i.t, 3)} s needs at least ${fmt(Am, 1)} mm², so use ${Astd} mm².` : `The fault needs ${fmt(Am, 0)} mm², beyond a single 630 mm² conductor.` }; },
     [{ name: '25 kA for 1 s, copper XLPE', in: { Isc: [25, 'kA'], t: [1, 's'], mat: 2 }, out: { Amin: 174.8252, Astd: 185, k: 143 }, tol: 1e-5 },
@@ -1266,6 +1289,7 @@ const CALCS = [
       { name: 'copper PVC above 300 mm² uses k = 103 (40 kA, 1 s)', in: { Isc: [40, 'kA'], t: [1, 's'], mat: 1 }, out: { Amin: 388.3495, Astd: 400, k: 103 }, tol: 1e-5 },
       { name: 'aluminium PVC above 300 mm² uses k = 68 (30 kA, 1 s)', in: { Isc: [30, 'kA'], t: [1, 's'], mat: 3 }, out: { Amin: 441.1765, Astd: 500, k: 68 }, tol: 1e-5 },
       { name: 'XLPE keeps its k at every size (60 kA, 1 s copper)', in: { Isc: [60, 'kA'], t: [1, 's'], mat: 2 }, out: { Amin: 419.5804, Astd: 500, k: 143 }, tol: 1e-5 },
+      { name: 'a clearing time below 0.1 s gives a warning', in: { Isc: [25, 'kA'], t: [0.02, 's'], mat: 2 }, out: { Amin: 24.72401, Astd: 25, k: 143 }, tol: 1e-5, warn: 'below 0.1 s' },
       { name: 'clearing time above 5 s rejected', in: { Isc: [10, 'kA'], t: [6, 's'], mat: 2 }, error: 't' }]),
 
   C('earthing-conductor-size', 'Earthing Conductor Sizing (Protective Conductor Cross-Section)', '18 Earthing', 'Size an earthing (protective) conductor so that it withstands the earth fault current for the time the protective device takes to disconnect. Enter the earth fault current, the disconnection time, the conductor material and insulation and whether it is part of a cable or run separately. It gives the minimum cross-section from S = I√t / k, the next standard size after the mechanical minimum, the material constant k, the let-through energy and the current density, and, if you enter the phase conductor size, the size given by the phase-conductor table rule for comparison.',
@@ -1281,7 +1305,7 @@ const CALCS = [
       { key: 'St', label: 'Size by the phase-conductor table rule', dim: 'area', unit: 'mm²', prec: 1 }, { key: 'Sts', label: 'Standard size by the table rule', dim: 'area', unit: 'mm²', prec: 1 }],
     'S = √(I² t) / k     S must also be at least the mechanical minimum     I²t = I² t\nk = √[ Qc (B + 20) / ρ20 × ln(1 + (θf − θi) / (B + θi)) ]  (the published k values are this, rounded)\nTable rule: S = Sph for Sph ≤ 16 mm²;  16 mm² for 16 < Sph ≤ 35 mm²;  Sph / 2 above 35 mm²',
     ['Adiabatic heating: all the fault energy heats the conductor and none leaves it, which holds for disconnection times up to 5 s', 'k is the published value for the conductor material, its insulation and its starting and final temperatures (IEC 60364-5-54 and IEC 60364-4-43 type values; the physical formula reproduces each within 0.6%). Separate conductors start at 30 °C, conductors in a cable or bundle at the cable operating temperature (70 °C PVC, 90 °C XLPE / EPR). PVC in a cable above 300 mm² uses the lower final temperature of 140 °C (k 103 copper, 68 aluminium), applied here when the required area is above 300 mm²', 'Bare conductors use the 500 °C (copper, steel) or 300 °C (aluminium) final temperature, which is only acceptable where that heat cannot damage anything nearby, such as visible runs and restricted areas', 'The mechanical minimums are those usually stated for separate protective conductors; they are applied only to copper and aluminium. The table rule assumes the phase conductor is the same material, and the standard accepts it in place of the calculation; it is shown here for comparison', 'Sizes are the IEC 60228 preferred cross-sections from 1.5 to 630 mm². Corrosion, joints, the earth-fault loop impedance needed to trip the device, and the electrode or soil heating of a buried conductor are not assessed'],
-    'Take the disconnection time from the protective device curve at the earth fault current, not its trip setting. Size from the larger of the fault size and the mechanical minimum, then check that the loop impedance lets the device trip in that time.', ['cable-sc-withstand', 'earth-rod-resistance', 'fault-loop-impedance', 'fault-current'],
+    'Take the disconnection time from the protective device curve at the earth fault current, not its trip setting. The reduced k for PVC conductors above 300 mm² follows the phase-conductor table: confirm that your protective-conductor rule applies it. Size from the larger of the fault size and the mechanical minimum, then check that the loop impedance lets the device trip in that time.', ['cable-sc-withstand', 'earth-rod-resistance', 'fault-loop-impedance', 'fault-current'],
     (i) => {
       const { Ief, t, mat, mech } = i, w = [];
       const K = [0, 143, 115, 176, 143, 95, 76, 116, 94, 228, 125, 82], cu = [1, 2, 3, 4, 9].includes(mat), al = [5, 6, 7, 8, 10].includes(mat);
@@ -1298,6 +1322,7 @@ const CALCS = [
       let St = NaN, Sts = NaN;
       if (Sph > 0) { St = Sph <= 16 ? Sph : Sph <= 35 ? 16 : Sph / 2; Sts = STD_AREAS.find((a) => a >= St - 1e-9) || NaN; }
       if (!Sstd) w.push('The required area is above 630 mm². Use parallel conductors, a faster protective device or a lower fault current.');
+      if (t < 0.1) w.push(SHORT_T_WARN);
       if (bare) w.push('Bare conductor: the ' + (mat === 10 ? '300' : '500') + ' °C final temperature is only acceptable where that heat cannot damage adjacent material, such as visible runs and restricted areas. Use an insulated conductor elsewhere.');
       if ((mat === 1 || mat === 5) && Sf > 300) w.push('A separate PVC conductor above 300 mm² is allowed only a 140 °C final temperature, so its k is lower than shown. Use XLPE, or check the lower k in the standard.');
       if (mat === 11 && mech !== 1) w.push('No mechanical minimum size is applied to steel. Check the minimum thickness and size for the type of strip or rod in your standard.');
@@ -1677,7 +1702,7 @@ CALCS.push(
   C('fault-types', 'Fault Current by Fault Type', '17 Short Circuit', 'Three-phase, line-to-line and line-to-earth fault currents from positive-sequence impedance and the zero-sequence ratio.', ['fault', 'short circuit', 'line to earth', 'earth fault', 'line to line', 'sequence', 'slg', 'ground fault'],
     [I('V', 'System voltage (L-L)', 'voltage', 'V', 415, { min: 0, exMin: true }), I('Z1', 'Positive-sequence impedance to the fault', 'resistance', 'mΩ', 20, { min: 0, exMin: true }), N('r0', 'Zero-sequence ÷ positive-sequence impedance', 1, { min: 0.1, max: 20, hint: 'About 1 for a solidly earthed transformer secondary, often 2 to 5 at the end of a cable run' })],
     [{ key: 'I3', label: 'Three-phase fault', dim: 'current', unit: 'kA', prec: 2 }, { key: 'Ill', label: 'Line-to-line fault', dim: 'current', unit: 'kA', prec: 2 }, { key: 'Ie', label: 'Line-to-earth fault', dim: 'current', unit: 'kA', prec: 2 }],
-    'I3φ = V / (√3 Z1)     ILL = (√3 / 2) × I3φ     ILE = √3 V / (2 Z1 + Z0)', ['Z2 = Z1', 'Impedances combined as magnitudes (no angle), slightly conservative', 'Bolted fault, no arc resistance'], 'The largest value sets the breaking capacity; the smallest earth-fault value must still trip the protective device in time.', ['cable-sc-withstand', 'fault-mva'],
+    'I3φ = V / (√3 Z1)     ILL = (√3 / 2) × I3φ     ILE = √3 V / (2 Z1 + Z0)', ['Z2 = Z1', 'Impedances combined as magnitudes (no angle): this lowers the earth-fault current, which is conservative for the tripping check but not for a breaking-capacity check', 'Bolted fault, no arc resistance'], 'The largest value sets the breaking capacity; the smallest earth-fault value must still trip the protective device in time.', ['cable-sc-withstand', 'fault-mva'],
     (i) => { const I3 = i.V / (SQ3 * i.Z1), Ill = SQ3 / 2 * I3, Ie = SQ3 * i.V / (2 * i.Z1 + i.r0 * i.Z1); return { out: { I3, Ill, Ie }, steps: [`I3φ = ${fmt(i.V, 0)} / (√3 × ${fmt(i.Z1 * 1000, 2)} mΩ) = ${fmt(I3 / 1000, 3)} kA`, `ILL = 0.866 × I3φ = ${fmt(Ill / 1000, 3)} kA`, `ILE = √3 × ${fmt(i.V, 0)} / ((2 + ${fmt(i.r0, 2)}) × ${fmt(i.Z1 * 1000, 2)} mΩ) = ${fmt(Ie / 1000, 3)} kA`], sentence: `At ${q(i.V, 'V', 0)} and Z1 = ${fmt(i.Z1 * 1000, 1)} mΩ the three-phase fault is ${fmt(I3 / 1000, 2)} kA and the line-to-earth fault is ${fmt(Ie / 1000, 2)} kA.` }; },
     [{ name: '415 V, 20 mΩ, Z0 = Z1', in: { V: [415, 'V'], Z1: [20, 'mΩ'], r0: 1 }, out: { I3: 11.980018, Ill: 10.375, Ie: 11.980018 }, tol: 1e-6 }, { name: 'Z0 = 3 × Z1 lowers the earth fault', in: { V: [415, 'V'], Z1: [20, 'mΩ'], r0: 3 }, out: { Ie: 7.188011 }, tol: 1e-6 }]),
   C('short-circuit-impedance', 'Short-Circuit Calculator (Source, Transformer and Cable Impedance)', '17 Short Circuit', 'Find the three-phase short-circuit current at the end of a cable run from the source fault level, an optional supply transformer and the cable impedance. Enter the system voltage and voltage factor, the fault level of the upstream network and its X/R ratio, the transformer rating, impedance and copper loss, and the cable resistance, reactance, length and number in parallel. It gives the initial symmetrical short-circuit current at the fault and at the busbar before the cable, the peak current, the line-to-line fault current, the fault level in MVA and the resistance, reactance and X/R ratio of the path.',
@@ -2654,7 +2679,7 @@ CALCS.push(
       I('P12', 'Appliance 12: power of one unit (0 leaves the row out)', 'power', 'W', 0, { min: 0 }), N('n12', 'Appliance 12: number of units', 1, { min: 1, max: 1000 }), N('h12', 'Appliance 12: hours of use per day', 4, { min: 0, max: 24 }), N('d12', 'Appliance 12: share of its rating drawn while on (%)', 100, { min: 0, max: 100 }),
       { key: 'tm', label: 'Tariff type', type: 'enum', options: [0, 1], def: 0, labels: { 0: 'Slab energy tariff (units in blocks)', 1: 'Time-of-use energy with a demand charge' }, hint: 'Slab: the slab limits and rates below are used. Time-of-use: the peak, shoulder and off-peak rates, the demand figures and the share of energy at peak are used instead, and the slab limits and rates are ignored.' },
       { key: 'meth', label: 'Slab billing method', type: 'enum', options: [0, 1], def: 0, labels: { 0: 'Telescopic: each block at its own rate', 1: 'Non-telescopic: one rate on all units' } },
-      N('b1', 'Slab 1 upper limit (units)', 100, { min: 0 }), N('b2', 'Slab 2 upper limit (units)', 300, { min: 0 }), N('b3', 'Slab 3 upper limit (units)', 500, { min: 0 }),
+      N('b1', 'Slab 1 upper limit (units)', 100, { min: 0, exMin: true }), N('b2', 'Slab 2 upper limit (units)', 300, { min: 0, exMin: true }), N('b3', 'Slab 3 upper limit (units)', 500, { min: 0, exMin: true }),
       N('r1', 'Slab 1 rate per kWh', 2.5, { min: 0 }), N('r2', 'Slab 2 rate per kWh', 5, { min: 0 }), N('r3', 'Slab 3 rate per kWh', 6.5, { min: 0 }), N('r4', 'Slab 4 rate per kWh', 7.5, { min: 0 }),
       N('fm', 'Fixed monthly charge', 125, { min: 0 }), N('du', 'Electricity duty (% of energy and fixed charge)', 5, { min: 0, max: 100 }), N('tx', 'Tax (% of energy and fixed charge)', 0, { min: 0, max: 100 }), N('ot', 'Other charges (fixed amount, added at the end)', 0, { min: 0 }),
       N('pk', 'Time-of-use: share of the list energy used at peak (%)', 25, { min: 0, max: 100 }), N('sh', 'Time-of-use: share used in the shoulder period (%), the rest is off-peak', 40, { min: 0, max: 100 }),
@@ -2755,6 +2780,7 @@ CALCS.push(
       { name: 'a replacement that uses more energy shows a negative saving and no payback', in: { days: 30, k: 1, Pn: [2000, 'W'] }, out: { dE: -120, pbm: 0 }, tol: 1e-9 },
       { name: 'zero-hour replacement: the 1,500 W unit for 8 h replaced by a unit that runs 0 h saves all 360 kWh', in: { days: 30, k: 1, Pn: [1000, 'W'], hn: 0 }, out: { dE: 360 }, tol: 1e-9 },
       { name: 'slab limits out of order are rejected', in: { days: 30, b1: 300, b2: 100 }, error: 'b2' },
+      { name: 'a slab 1 limit of zero is rejected (found by the ETAF boundary tests, v1.99.155)', in: { days: 30, b1: 0 }, error: 'b1' },
       { name: 'a replacement with no power is rejected when a row is replaced', in: { days: 30, k: 1, Pn: [0, 'W'] }, error: 'Pn' },
       { name: 'replacing a row that has no power is rejected', in: { days: 30, k: 6 }, error: 'k' },
       { name: 'all rows empty is rejected', in: { days: 30, P1: [0, 'W'], P2: [0, 'W'], P3: [0, 'W'], P4: [0, 'W'], P5: [0, 'W'], k: 0 }, error: 'P1' },
@@ -3016,7 +3042,7 @@ CALCS.push(
     [I('U0', 'Nominal voltage to earth', 'voltage', 'V', 230, { min: 0, exMin: true }), I('Ze', 'External loop impedance Ze', 'resistance', 'Ω', 0.35, { min: 0, exMin: true }), I('Zi', 'Circuit R1 + R2', 'resistance', 'Ω', 0.55, { min: 0, exMin: true }),
       I('Ia', 'Protective device operating current', 'current', 'A', 160, { min: 0, exMin: true, hint: 'Current that trips the device within the required time, from its time-current curve' })],
     [{ key: 'Zs', label: 'Loop impedance Zs', dim: 'resistance', unit: 'Ω', prec: 3 }, { key: 'If', label: 'Earth fault current', dim: 'current', unit: 'A', prec: 1 }, { key: 'Zmax', label: 'Maximum Zs for this device', dim: 'resistance', unit: 'Ω', prec: 3 }, { key: 'ratio', label: 'Margin (If / Ia)', dim: 'number', unit: '', prec: 2 }],
-    'Zs = Ze + (R1 + R2)     If = U0 / Zs     Zs(max) = U0 / Ia', ['Impedances add arithmetically (conservative)', 'Conductor resistances are at operating temperature', 'Fault is bolted, with no arc impedance'], 'Required disconnection times and the permitted Zs values come from your wiring rules. This only compares the fault current with the device operating current you enter.', ['fault-current', 'breaker-size'],
+    'Zs = Ze + (R1 + R2)     If = U0 / Zs     Zs(max) = U0 / Ia', ['Impedances add arithmetically: this lowers the fault current, which is conservative for the disconnection (tripping) check but not for a breaking-capacity check', 'Conductor resistances are at operating temperature', 'Fault is bolted, with no arc impedance'], 'Required disconnection times and the permitted Zs values come from your wiring rules. This only compares the fault current with the device operating current you enter.', ['fault-current', 'breaker-size'],
     (i) => { const Zs = i.Ze + i.Zi, If = i.U0 / Zs, Zmax = i.U0 / i.Ia, ratio = If / i.Ia, w = [];
       if (ratio < 1) w.push('Fault current is below the device operating current. The device may not disconnect in time. Reduce the loop impedance or use a more sensitive device.'); else if (ratio < 1.2) w.push('Margin is thin. Real impedance at operating temperature is usually higher than a cold measurement.');
       return { out: { Zs, If, Zmax, ratio }, steps: [`Zs = Ze + (R1 + R2) = ${fmt(i.Ze, 3)} + ${fmt(i.Zi, 3)} = ${fmt(Zs, 3)} Ω`, `If = U0 / Zs = ${fmt(i.U0, 0)} / ${fmt(Zs, 3)} = ${fmt(If, 1)} A`, `Zs(max) = U0 / Ia = ${fmt(i.U0, 0)} / ${fmt(i.Ia, 1)} = ${fmt(Zmax, 3)} Ω`], warnings: w,
@@ -3412,44 +3438,6 @@ CALCS.push(
       { name: 'subtracting a phasor from itself is zero', in: { m1: 7, t1: 33, s2: -1, m2: 7, t2: 33, s3: 1, m3: 0, t3: 0 }, out: { mag: 0 }, tol: 1e-9, warn: 'cancel' },
       { name: 'a single phasor in the third quadrant keeps its sign', in: { m1: 3, t1: 200, s2: 1, m2: 0, t2: 0, s3: 1, m3: 0, t3: 0 }, out: { mag: 3, ang: -160 }, tol: 1e-9, warn: 'Only one phasor' },
       { name: 'negative magnitude rejected', in: { m1: -1, t1: 0, s2: 1, m2: 1, t2: 0, s3: 1, m3: 0, t3: 0 }, error: 'm1' }]),
-  C('mean-median-mode', 'Mean, Median and Mode', '37 Engineering Mathematics', 'Enter up to 12 readings and get the mean (average), median, mode, range, smallest and largest value and the sum. Blank boxes are ignored, so you can use as few as one reading.',
-    ['mean median mode', 'mean median and mode calculator', 'average calculator', 'mean calculator', 'median calculator', 'mode calculator', 'average of readings', 'arithmetic mean', 'data range', 'range of data', 'test readings', 'measurement readings'],
-    [I('x1', 'Reading 1', 'number', '', 230.1, { hint: 'Enter the readings in any order, in one consistent unit. At least one reading is needed; blank boxes are ignored.' }),
-      I('x2', 'Reading 2', 'number', '', 229.8, { optional: true }), I('x3', 'Reading 3', 'number', '', 230.4, { optional: true }), I('x4', 'Reading 4', 'number', '', 229.8, { optional: true }),
-      I('x5', 'Reading 5', 'number', '', 231, { optional: true }), I('x6', 'Reading 6', 'number', '', 230.2, { optional: true }), I('x7', 'Reading 7', 'number', '', '', { optional: true }),
-      I('x8', 'Reading 8', 'number', '', '', { optional: true }), I('x9', 'Reading 9', 'number', '', '', { optional: true }), I('x10', 'Reading 10', 'number', '', '', { optional: true }),
-      I('x11', 'Reading 11', 'number', '', '', { optional: true }), I('x12', 'Reading 12', 'number', '', '', { optional: true })],
-    [{ key: 'mean', label: 'Mean (average)', dim: 'number', unit: '', prec: 6 }, { key: 'median', label: 'Median', dim: 'number', unit: '', prec: 6 }, { key: 'mode', label: 'Mode (smallest, if several)', dim: 'number', unit: '', prec: 6 },
-      { key: 'n', label: 'Number of readings', dim: 'number', unit: '', prec: 0 }, { key: 'sum', label: 'Sum', dim: 'number', unit: '', prec: 6 }, { key: 'min', label: 'Smallest reading', dim: 'number', unit: '', prec: 6 },
-      { key: 'max', label: 'Largest reading', dim: 'number', unit: '', prec: 6 }, { key: 'range', label: 'Range (largest − smallest)', dim: 'number', unit: '', prec: 6 }],
-    'Mean = (x₁ + x₂ + … + xₙ) / n     Median = middle value of the sorted readings (average of the two middle values when n is even)     Mode = the value that occurs most often     Range = largest − smallest',
-    ['Every reading counts equally; the calculator does not weight or discard any value', 'The readings share one unit, and the results have the same unit', 'A mode exists only when some value occurs more than once. When several values tie, the smallest is shown and all of them are listed in the warning', 'Values that differ in the last digit are different values, so 230.1 and 230.10 are the same but 230.1 and 230.11 are not'],
-    'The mean uses every reading, so one bad reading moves it; the median does not. When the two differ a lot, look for an outlier or a drifting reading. For the spread of the readings use the standard deviation calculator, and for how far the mean is from a known true value use the percentage error calculator.',
-    ['measurement-uncertainty', 'calibration-error', 'rms-peak', 'complex-number'],
-    (i) => {
-      const xs = []; for (let k = 1; k <= 12; k++) if (i['x' + k] != null) xs.push(i['x' + k]);
-      const n = xs.length, s = xs.slice().sort((a, b) => a - b), sum = xs.reduce((a, b) => a + b, 0), mean = sum / n, w = [];
-      const median = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2, mn = s[0], mx = s[n - 1];
-      const cnt = new Map(); s.forEach((x) => cnt.set(x, (cnt.get(x) || 0) + 1));
-      let top = 1; cnt.forEach((c) => { if (c > top) top = c; });
-      const modes = top > 1 ? Array.from(cnt.keys()).filter((x) => cnt.get(x) === top) : [], mode = modes.length ? modes[0] : NaN;
-      if (!modes.length) w.push('No value occurs more than once, so there is no mode. It is shown as a dash.');
-      else if (modes.length > 1) w.push('There are ' + modes.length + ' modes (' + modes.map((x) => fmt(x, 6)).join(', ') + '), each occurring ' + top + ' times. The smallest is shown.');
-      if (n === 1) w.push('Only one reading was entered, so the mean, median and range say nothing about spread.');
-      return { out: { mean, median, mode, n, sum, min: mn, max: mx, range: mx - mn }, warnings: w,
-        steps: [`Sorted readings: ${s.map((x) => fmt(x, 6)).join(', ')}  (n = ${n})`, `Sum = ${fmt(sum, 6)}     Mean = sum / n = ${fmt(sum, 6)} / ${n} = ${fmt(mean, 6)}`,
-          n % 2 ? `Median = middle value (position ${(n + 1) / 2}) = ${fmt(median, 6)}` : `Median = average of the middle two values (positions ${n / 2} and ${n / 2 + 1}) = (${fmt(s[n / 2 - 1], 6)} + ${fmt(s[n / 2], 6)}) / 2 = ${fmt(median, 6)}`,
-          modes.length ? `Mode = ${modes.map((x) => fmt(x, 6)).join(' and ')} (occurs ${top} times)` : 'Mode: no value is repeated', `Range = largest − smallest = ${fmt(mx, 6)} − ${fmt(mn, 6)} = ${fmt(mx - mn, 6)}`],
-        sentence: `The ${n} reading${n === 1 ? ' has' : 's have'} a mean of ${fmt(mean, 6)} and a median of ${fmt(median, 6)}, and span a range of ${fmt(mx - mn, 6)}.` };
-    },
-    [{ name: 'default readings: mean 230.2167, median 230.15, mode 229.8', in: { x1: 230.1, x2: 229.8, x3: 230.4, x4: 229.8, x5: 231, x6: 230.2 }, out: { mean: 230.216666667, median: 230.15, mode: 229.8, n: 6, range: 1.2 }, tol: 1e-6 },
-      { name: '2, 4, 4, 6, 9: odd count, median is the middle value', in: { x1: 2, x2: 4, x3: 4, x4: 6, x5: 9, x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 5, median: 4, mode: 4, n: 5, sum: 25, min: 2, max: 9, range: 7 }, tol: 1e-9 },
-      { name: 'even count averages the two middle values', in: { x1: 1, x2: 2, x3: 3, x4: 10, x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 4, median: 2.5 }, tol: 1e-9 },
-      { name: 'no repeated value: no mode', in: { x1: 1, x2: 2, x3: 3, x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 2, median: 2 }, tol: 1e-9, warn: 'no mode' },
-      { name: 'two modes: smallest shown and both listed', in: { x1: 1, x2: 1, x3: 5, x4: 5, x5: 9, x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mode: 1 }, tol: 1e-9, warn: '2 modes' },
-      { name: 'one reading: spread is meaningless', in: { x1: 7, x2: '', x3: '', x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 7, median: 7, range: 0, n: 1 }, tol: 1e-9, warn: 'Only one reading' },
-      { name: 'negative readings', in: { x1: -3, x2: -1, x3: 4, x4: '', x5: '', x6: '', x7: '', x8: '', x9: '', x10: '', x11: '', x12: '' }, out: { mean: 0, median: -1, min: -3, max: 4, range: 7 }, tol: 1e-9 },
-      { name: 'first reading cannot be blank', in: { x1: '', x2: 5 }, error: 'x1' }]),
   C('quadratic-solver', 'Quadratic Equation Solver', '37 Engineering Mathematics', 'Solve ax² + bx + c = 0. Gives both roots (real or complex), the discriminant and the vertex of the parabola, with the working. Uses a form of the formula that stays accurate when b is much larger than a and c.',
     ['quadratic equation', 'quadratic equation solver', 'quadratic formula', 'quadratic formula calculator', 'quadratic solver', 'solve quadratic', 'roots of quadratic', 'discriminant', 'discriminant calculator', 'complex roots', 'second order equation', 'parabola vertex'],
     [I('a', 'Coefficient a (of x²)', 'number', '', 1, { hint: 'Cannot be zero; if it is, the equation is linear and has one root, −c / b.' }), I('b', 'Coefficient b (of x)', 'number', '', -5), I('c', 'Constant c', 'number', '', 6)],
@@ -3557,7 +3545,7 @@ CALCS.push(
     'A% of B = A × B / 100     A as a percentage of B = A / B × 100     Change from A to B = (B − A) / |A| × 100     B increased by A% = B × (1 + A / 100)     B decreased by A% = B × (1 − A / 100)',
     ['All five results are shown at once; read the one that answers your question', 'Percentage change is relative to the starting value A, so going from 80 to 100 is +25% but going from 100 to 80 is −20%', 'A percentage change from zero is not defined, and A as a percentage of zero is not defined; each is shown as a dash', 'Values are plain numbers, so use the same unit for A and B'],
     'For the error of a reading against a true value use the percentage error calculator, which divides by the reference value and tells you whether the reading is high or low. Percentage points are a different thing: a rise from 10% to 12% is 2 percentage points but a 20% increase. For a share between parts, see the ratio calculator.',
-    ['measurement-uncertainty', 'ratio-calculator', 'mean-median-mode', 'rounding-sig-figs'],
+    ['measurement-uncertainty', 'ratio-calculator', 'calibration-error', 'rounding-sig-figs'],
     (i) => {
       const A = i.A, B = i.B, w = [], pof = A * B / 100, whatpct = B === 0 ? NaN : A / B * 100, chg = A === 0 ? NaN : (B - A) / Math.abs(A) * 100, inc = B * (1 + A / 100), dec = B * (1 - A / 100);
       if (B === 0) w.push('B is zero, so A as a percentage of B is not defined and is shown as a dash.');
@@ -3614,7 +3602,7 @@ CALCS.push(
     'Round to d places: look at the next digit; 5 or more rounds away from zero     Significant figures: the first non-zero digit is the first significant figure     Rounded up = ceiling, rounded down = floor, truncated = drop the digits     Rounding error = |rounded − original|',
     ['Halves round away from zero (2.5 gives 3 and −2.5 gives −3), the usual school and engineering rule, not the round-half-to-even rule some software uses', 'The number is rounded as written, so 1.005 to two places is 1.01 even though the nearest binary number is slightly below 1.005', 'Decimal places and significant figures are rounded separately from the original number, not one after the other', 'Rounded up and rounded down follow the number line, so −2.3 rounded up to a whole number is −2 and rounded down is −3', 'Rounding to significant figures can give a value with trailing zeros that are not shown, so 1,234.5678 to three figures is 1,230'],
     'Round only the final answer, not the steps in between, or the rounding errors add up. Quote a result to no more significant figures than the least precise input supports. For the effect of a reading error see the percentage error calculator, and for the spread of repeated readings see the standard deviation calculator.',
-    ['percentage-calculator', 'measurement-uncertainty', 'mean-median-mode', 'ratio-calculator'],
+    ['percentage-calculator', 'measurement-uncertainty', 'calibration-error', 'ratio-calculator'],
     (i) => {
       const x = i.x, d = i.d, s = i.s, ex = (v) => (String(v).indexOf('e') >= 0);
       const sh = (v, k, f) => (ex(v) || ex(Math.abs(v)) ? f(v * Math.pow(10, k)) / Math.pow(10, k) : Number(f(Number(String(v) + 'e' + k)) + 'e' + (-k)));
@@ -5492,6 +5480,7 @@ CALCS.push(
       const Areq = i.I / i.J * 1e-6, Ab = i.w * i.th, nL = Math.ceil(Areq / Ab - 1e-9), Asc = i.Isc * Math.sqrt(i.tsc) / i.k * 1e-6, nS = Math.ceil(Asc / Ab - 1e-9), n = Math.max(nL, nS);
       const Ain = n * Ab, Jact = i.I / (Ain * 1e6), Iw = Ain * 1e6 * i.k / Math.sqrt(i.tsc), scm = Ain / Asc, mpm = Ain * dm, Rm = rho * (1 + al * (i.T - 20)) / (Ain * 1e6), Pm = i.I * i.I * Rm;
       if (nS > nL) w.push('The fault, not the load, decides the size: the load needs ' + nL + ' bar' + (nL === 1 ? '' : 's') + ' but the fault needs ' + nS + ' (' + fmt(Asc * 1e6, 1) + ' mm² at ' + fmt(i.Isc / 1000, 1) + ' kA for ' + fmt(i.tsc, 2) + ' s). Use more or thicker bars, a faster protective device or a lower fault level.');
+      if (i.tsc < 0.1) w.push(SHORT_T_WARN);
       if (n > 1) w.push(n + ' bars in parallel carry less than ' + n + ' times one bar, because the current crowds to the outside and the bars heat each other. This calculator does not derate for that: check the rating of the arrangement with the busbar maker or the standard, and space the bars.');
       if (Jact > 3) w.push('The actual current density is ' + fmt(Jact, 2) + ' A/mm², high for a busbar in an enclosure. Check the temperature rise with the maker\'s ratings.');
       if (n > 20) w.push(n + ' bars are needed, which is not a practical busbar. Use a larger bar section, a higher current density the maker allows, or split the load over more busbars.');
@@ -6221,7 +6210,7 @@ CALCS.push(
     'm = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²     c = ȳ − m x̄     r = Σ(x − x̄)(y − ȳ) / √(Σ(x − x̄)² Σ(y − ȳ)²)     r² = r × r     standard error = √(Σ(y − m x − c)² / (n − 2))',
     ['The relation is assumed to be a straight line, and the line is the one that makes the sum of the squared vertical distances from the points as small as possible; x is treated as exact and y as the measured quantity', 'At least two points are needed and the x values must not all be the same, because then the slope is not defined', 'With exactly two points the line passes through both, so r² is 1 and the standard error is not defined; a warning is shown', 'r² near 1 means the points lie close to the line; it does not prove that the relation is a straight line, so look at the points as well', 'If the y values are all equal the line is level and r is not defined, and a warning is shown', 'A chosen x outside the entered points is extrapolation and is less reliable'],
     'Use this to fit a calibration line to instrument readings, to find the slope and offset of a sensor, to find a resistance from voltage and current pairs (the slope of V against I), or to see whether test readings follow a trend. Check that the points look straight before relying on r². For just two points use the linear interpolation calculator.',
-    ['linear-interpolation', 'measurement-uncertainty', 'mean-median-mode', 'calibration-error'],
+    ['linear-interpolation', 'measurement-uncertainty', 'ratio-calculator', 'calibration-error'],
     (i) => {
       const xs = [], ys = [], w = [];
       for (let k = 1; k <= 10; k++) if (i['x' + k] != null && i['y' + k] != null) { xs.push(i['x' + k]); ys.push(i['y' + k]); }
@@ -6488,7 +6477,7 @@ CALCS.push(
     'independent: P(A and B) = P(A) P(B)     mutually exclusive: P(A and B) = 0     P(A or B) = P(A) + P(B) − P(A and B)     P(neither) = 1 − P(A or B)     P(A given B) = P(A and B) / P(B)     n trials: P(every time) = P(A)ⁿ, P(at least once) = 1 − (1 − P(A))ⁿ',
     ['Probabilities are numbers from 0 to 1 (multiply by 100 for a percentage); the events are well defined and their probabilities are known or estimated', 'Independent events do not affect each other, so the chance of both is the product. Two components that fail for unrelated reasons are independent; two that share a power supply are not', 'Mutually exclusive events cannot both happen, so the chance of either is the sum and the chance of both is zero; this needs P(A) + P(B) not above 1', 'For overlapping events you enter P(A and B) yourself. It must lie between the larger of 0 and P(A) + P(B) − 1 and the smaller of P(A) and P(B)', 'A conditional probability has no value when the event it is conditioned on has probability zero, and is shown as a dash with a note', 'The repeated-trials figures assume each trial is independent and has the same probability of A. They do not model wear-out, repair or common-cause failures'],
     'Use this to estimate the chance that two protective devices both fail, that at least one of several redundant units works, or that a fault event occurs at least once over a number of attempts. For the spread of a set of readings use the standard deviation calculator, and for the average of readings use the mean, median and mode calculator.',
-    ['mean-median-mode', 'calibration-error', 'percentage-calculator', 'ratio-calculator'],
+    ['binomial-distribution', 'calibration-error', 'percentage-calculator', 'ratio-calculator'],
     (i) => {
       const { pa, pb, rel, n } = i, w = [];
       const pand = rel === 1 ? pa * pb : rel === 2 ? 0 : i.pab;
@@ -6534,7 +6523,7 @@ CALCS.push(
     'n! = n × (n − 1) × … × 1     nPr = n! / (n − r)!     nCr = n! / (r! (n − r)!)     with repetition: permutations = nʳ, combinations = (n + r − 1)! / (r! (n − 1)!)',
     ['n and r are whole numbers; n is from 1 to 100 so that every result fits in a number (100! is about 9.3e157)', 'Permutations count different orders as different (ABC and CBA are two); combinations count them as one', 'Without repetition each item can be used once, so r above n gives 0 permutations and 0 combinations', 'With repetition an item may be chosen again; r may then be larger than n', 'Results are counted exactly with whole-number arithmetic and shown to 10 significant figures; the steps show every digit up to 40 digits', '0! is 1, and choosing 0 items can be done in exactly one way'],
     'Use this to count how many test sequences, switching orders or ways of selecting spare units there are, or how many keypad or breaker-label codes exist. For the chance of an outcome use the probability calculator, and for the chance of exactly k failures in n units use the binomial distribution calculator.',
-    ['binomial-distribution', 'probability-calculator', 'mean-median-mode', 'ratio-calculator'],
+    ['binomial-distribution', 'probability-calculator', 'percentage-calculator', 'ratio-calculator'],
     (i) => {
       const n = BigInt(i.n), r = BigInt(i.r), w = [];
       const fact = (m) => { let f = 1n; for (let j = 2n; j <= m; j++) f *= j; return f; };
@@ -6568,7 +6557,7 @@ CALCS.push(
     'P(X = k) = nCk pᵏ (1 − p)ⁿ⁻ᵏ     P(X ≤ k) = sum of P(X = j) for j = 0 to k     mean = n p     variance = n p (1 − p)',
     ['Each of the n trials is independent, has only two outcomes, and has the same probability p of success', 'Units that share a power supply, a cable or a cause of failure are not independent, so the result is optimistic for them', 'The tail figures are added up term by term, not found as 1 minus the other side, so a very small tail keeps its precision', 'Terms are calculated from sums of logarithms, accurate to about 12 significant figures for n up to 1000', 'k must be a whole number from 0 to n', 'The model has no wear-out, repair or ageing: p is the same for every trial'],
     'For a k-out-of-n system, count a unit that works as a success: the chance that at least k of n units work is the P(X ≥ k) result. For the number of ways to pick k items use the permutations and combinations calculator, and for two events use the probability calculator.',
-    ['permutations-combinations', 'probability-calculator', 'mean-median-mode', 'percentage-calculator'],
+    ['permutations-combinations', 'probability-calculator', 'ratio-calculator', 'percentage-calculator'],
     (i) => {
       const { n, p, k } = i, w = [];
       const lf = [0]; for (let j = 1; j <= n; j++) lf.push(lf[j - 1] + Math.log(j));
@@ -7881,7 +7870,7 @@ CALCS.push(
       const P = [];
       for (let b = 0; b < py; b++) for (let a = 0; a < px; a++) { const x = (a + 0.5) * W / px, y = (b + 0.5) * Ln / py; P.push({ E: En(x, y), x, y }); }
       let s = 0, mn = P[0].E, mx = P[0].E; for (const q of P) { s += q.E; if (q.E < mn) mn = q.E; if (q.E > mx) mx = q.E; }
-      const avg = s / P.length, dark = P.find((q) => q.E <= mn * (1 + 1e-9));
+      const avg = s / P.length, dark = P.find((q) => q.E <= mn * (1 + 1e-9)) || P[0];
       const uo = mn / avg, u1 = mn / mx, minreq = i.Ur * avg, short = Math.max(0, minreq - mn), okem = avg >= i.Er ? 1 : 0, okuo = uo >= i.Ur ? 1 : 0;
       const Ep = En(i.xp, i.yp), Ea0 = i.MF * i.I0 / (h * h), phi = nx * ny * i.I0 * 2 * Math.PI / (m + 1), share = (avg / i.MF) * W * Ln / phi;
       const g50 = m > 0 ? Math.acos(Math.pow(0.5, 1 / m)) * 180 / Math.PI : null;
@@ -9387,7 +9376,7 @@ function runFeeder(raw) {
   steps.push({ id: 'breaker-size', title: 'Breaker rating', ok: s3.ok, headline: isNaN(In) ? '—' : In + ' A', sentence: s3.sentence, status: 'info', check: 'The cable must carry at least this current. Confirm against the cable ampacity for your installation.' });
   const mat = Math.min(4, Math.max(1, Math.round(c.mat))), s3b = run('cable-derating', Object.assign({ basis: c.basis, Ib: mixed ? Ic * cf : Ic, In, Itab: c.Itab, ins: mat % 2 === 0 ? 2 : 1, Ta: c.Ta, Tref: B.tref, kg: c.kg, ko: 1 }, eqCur ? { basis: 3, tmu: B.tc[mat % 2 === 0 ? 2 : 1], cf: 1, Tref: B.tref } : {}));
   const Iz = s3b.ok ? s3b.outputs[1].value : NaN, dOk = s3b.ok && In <= Iz;
-  steps.push({ id: 'cable-derating', title: 'Cable current capacity', ok: s3b.ok, headline: s3b.ok ? fmt(Iz, 1) + ' A derated' : 'Check inputs', sentence: s3b.ok ? s3b.sentence : (s3b.errors || []).map((e) => e.msg).join('; '), status: dOk ? 'pass' : 'fail', value: Iz, check: (dOk ? (mixed ? 'Ieq ≤ In ≤ Iz is satisfied (' + fmt(Ic * cf, 1) + ' ≤ ' : 'Ib ≤ In ≤ Iz is satisfied (' + fmt(Ic, 1) + ' ≤ ')  + fmt(In, 0) + ' ≤ ' + fmt(Iz, 1) + ' A). ' : 'Breaker rating exceeds the calculated derated capacity. Use a larger cable or review the correction factors. ') + 'The temperature multiplier is approximate; verify cable ampacity and correction factors against the applicable standard edition and manufacturer data before approving the cable.' });
+  steps.push({ id: 'cable-derating', title: 'Cable current capacity', ok: s3b.ok, headline: s3b.ok ? fmt(Iz, 1) + ' A derated' : 'Check inputs', sentence: s3b.ok ? s3b.sentence : (s3b.errors || []).map((e) => e.msg).join('; '), status: dOk ? 'pass' : 'fail', value: Iz, check: (dOk ? (mixed ? 'Ieq ≤ In ≤ Iz is satisfied (' + fmt(Ic * cf, 1) + ' ≤ ' : 'Ib ≤ In ≤ Iz is satisfied (' + fmt(Ic, 1) + ' ≤ ')  + fmt(In, 0) + ' ≤ ' + fmt(Iz, 1) + ' A). The 1.45 Iz conventional-operation condition is not tested here. ' : 'Breaker rating exceeds the calculated derated capacity. Use a larger cable or review the correction factors. ') + 'The temperature multiplier is approximate; verify cable ampacity and correction factors against the applicable standard edition and manufacturer data before approving the cable.' });
   const s4 = run('fault-current', { S: c.S, V: c.V, Z: c.Z });
   const Isc = s4.outputs[0].value;
   steps.push({ id: 'fault-current', title: 'Fault level', ok: s4.ok, headline: fmt(Isc / 1000, 2) + ' kA', sentence: s4.sentence, status: 'info', check: 'Prospective fault current at the transformer terminals (infinite source behind the transformer, so conservative). A breaker at the source end must have a breaking capacity at or above this value.' });

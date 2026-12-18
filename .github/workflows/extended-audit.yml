@@ -1,0 +1,27 @@
+name: Elecmetric | Extended audit (report only)
+
+# Scheduled audits. A failure here turns this run red for investigation; it never blocks a deployment.
+on:
+  schedule:
+    - cron: '30 20 * * *'   # 02:00 India time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Extended audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run scheduled audits
+        run: node tests/ci_suite.js scheduled

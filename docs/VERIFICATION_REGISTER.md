@@ -1,6 +1,8 @@
 # Verification register (v1.99.110)
 
-Automated tests, a public standards-scope screen and independent engineering approval are different activities. The register records these states separately for every calculator.
+> **Policy update — 14 December 2026:** External independent review is optional for every category and standards-based method. It is not required for publication, calculator classification or release. A named qualified reviewer other than the calculation author is required only to award the separate **Verified** label; this may be a qualified internal or external peer. Engineering reference and Indicative pages do not require external independent review. The historical counts and version snapshots below are retained as historical records.
+
+Automated tests, a public standards-scope screen, named technical peer review and external independent review are different activities. External independent review is optional; a named qualified reviewer other than the author is required only for the Verified classification.
 
 ## Current position (v1.99.110)
 
@@ -21,8 +23,8 @@ The sections below keep the figures from the release they describe (157 calculat
 
 | Class | Meaning | Rule in `tools/verification_register.js` |
 |---|---|---|
-| **Verified** | Independently reviewed and supported by documented test evidence. | All register fields are filled, a qualified reviewer is recorded, the exact reference and next review date exist, and the review is not overdue. |
-| **Engineering reference** | Formula and method documented and independently tested, but not independently approved. | Formula, assumptions and independent test vectors exist; no complete reviewer approval is recorded. |
+| **Verified** | A named qualified reviewer other than the author has reviewed the calculator and the documented evidence is complete. | All register fields are filled, a qualified reviewer is recorded, the exact reference and next review date exist, and the review is not overdue. |
+| **Engineering reference** | Formula and method documented and checked against separately generated test cases; a named individual approval for Verified status is not recorded. | Formula, assumptions and independent test vectors exist; no complete reviewer approval is recorded. |
 | **Indicative** | Estimation or simplified model only; further engineering checks required. | Simplified model/rule of thumb or documentation/reference vectors are incomplete. |
 
 ## Stage 3: standard applicability
@@ -69,14 +71,17 @@ A separate individual professional sign-off remains available in `tools/review_r
 - It did not record clause/table numbers as though those had been verified.
 - It did not confirm which national adoption or amendment applies to any particular project.
 - It did not validate manufacturer-specific ampacity, cable resistance, CCR limits, lamp data, transformer impedance, battery curves or protective-device settings.
-- It did not provide an independent technical reviewer approval. The team-level designation is an administrative record only.
+- It did not provide a named individual technical approval. The team-level designation is an administrative record only. External independent review remains optional.
 
 See `docs/STANDARD_APPLICABILITY_REVIEW_v1.73.0.md` for the calculator-by-calculator mapping and limitations.
 
 
 ## Individual review record (v1.73.5)
-No individual technical review is recorded for any calculator (v1.73.6). Only the user-directed Elecmetric project (author) designation (`tools/team_review_approval.json`) is on record, and it is not an individual or independent sign-off. Add an `approved` record in `tools/review_records.json` only when a named, qualified reviewer has reviewed the calculator and the signed worksheets are on file.
+No individual technical approval is recorded for any calculator (v1.73.6). Only the user-directed Elecmetric project (author) designation (`tools/team_review_approval.json`) is on record, and it is not an individual technical approval. Add an `approved` record in `tools/review_records.json` only when a named, qualified reviewer has reviewed the calculator and the signed worksheets are on file.
 
-- It is an individual review of the formula, assumptions and worked examples. It is **not** a clause-by-clause review against licensed standard text; the 50 standards-based calculators remain `scope_screened`.
+- It is a named technical peer review of the formula, assumptions and worked examples. It is **not** a clause-by-clause review against licensed standard text; the 50 standards-based calculators remain `scope_screened`.
 - No calculator is **Verified** yet. Verified also needs an exact formula reference (`reference.formula_source`, `reference.exact`) and, where a standard applies, a `clause_reviewed` standard record.
 - The team-level designation in `tools/team_review_approval.json` is unchanged and keeps its own date row (2026-11-12).
+
+## ETAF statuses (v1.99.155)
+Six evidence-based public statuses are computed per calculator (`docs/ETAF.md`, `/assurance/`). They are separate from the three classes above and never award Verified.

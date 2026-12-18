@@ -47,8 +47,8 @@ pages.forEach((f) => {
   if (m.length !== 1 || m[0].indexOf('"' + nv + 'share.js"') < 0) bad.push(rel(f));
 });
 ok(!bad.length, 'every page loads share.js once, from the same place as nav.js: ' + bad.slice(0, 3));
-ok(/nav\.js share\.js nav-data\.js/.test(fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8')), 'the deploy workflow copies share.js into the site');
-ok(/nav\.js share\.js nav-data\.js/.test(fs.readFileSync(path.join(root, 'DEPLOY.md'), 'utf8')), 'DEPLOY.md lists share.js');
+ok(/nav\.js (i18n\.js i18n\/? )?share\.js nav-data\.js/.test(fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8')), 'the deploy workflow copies share.js into the site');
+ok(/nav\.js (i18n\.js i18n\/? )?share\.js nav-data\.js/.test(fs.readFileSync(path.join(root, 'DEPLOY.md'), 'utf8')), 'DEPLOY.md lists share.js');
 
 console.log('share: ' + (total - fails) + '/' + total + ' checks pass');
 process.exit(fails ? 1 : 0);

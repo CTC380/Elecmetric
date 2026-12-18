@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Conditional Probability and Bayes' Theorem Calculator with Probability Tree | Elecmetric</title>
+<meta name="description" content="Free conditional probability and Bayes' theorem calculator. Find P(A|B), posterior probability, total probability, likelihood ratio and natural frequencies, solve several hypotheses, and build probability trees with step-by-step working.">
+<meta property="og:title" content="Conditional Probability and Bayes' Theorem Calculator with Probability Tree">
+<meta property="og:description" content="Free conditional probability and Bayes' theorem calculator. Find P(A|B), posterior probability, total probability, likelihood ratio and natural frequencies, solve several hypotheses, and build probability trees with step-by-step working.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Conditional Probability and Bayes' Theorem Calculator with Probability Tree">
+<meta name="twitter:description" content="Free conditional probability and Bayes' theorem calculator. Find P(A|B), posterior probability, total probability, likelihood ratio and natural frequencies, solve several hypotheses, and build probability trees with step-by-step working.">
+<style>
+:root{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{margin:4px 0 4px;font-size:clamp(22px,4vw,32px);line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px/1 inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:16px/1.3 inherit}
+textarea{min-height:92px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+input.bad,textarea.bad{border-color:var(--err)}
+.hint{font-size:12px;color:var(--muted);margin:3px 0 0}
+.err{font-size:12px;color:var(--err);margin:3px 0 0;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;padding:9px 13px;font:600 14px/1 inherit;cursor:pointer}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--field)}
+.card .l{font-size:12px;color:var(--muted);font-weight:600}
+.card .v{font-size:26px;font-weight:800;color:var(--num);line-height:1.15;word-break:break-word}
+.card .s{font-size:12px;color:var(--muted)}
+.card.key{background:var(--gold-fill);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n{font-variant-numeric:tabular-nums;color:var(--num);font-weight:700}
+tr.in td:first-child::after{content:" (input)";font-size:11px;color:var(--muted);font-weight:400}
+.sc{overflow-x:auto}
+.sec{margin-top:16px}
+.sec h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin:4px 0;font-variant-numeric:tabular-nums}
+.chk{list-style:none;margin:0;padding:0;font-size:14px}
+.chk li{margin:3px 0}
+.chk .ok::before{content:"\2713  ";color:var(--ok);font-weight:800}
+.chk .no::before{content:"\2717  ";color:var(--err);font-weight:800}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:14px}
+.msg.e{border-color:var(--err);color:var(--err)}
+.msg.w{border-color:var(--gold);background:var(--gold-fill);color:var(--ink)}
+.viz{max-width:460px}
+.viz svg{width:100%;height:auto;display:block}
+.v-frame{fill:none;stroke:var(--line);stroke-width:1.5}
+.v-a{fill:var(--cyan);fill-opacity:.28;stroke:var(--cyan);stroke-width:2}
+.v-b{fill:var(--orange);fill-opacity:.28;stroke:var(--orange);stroke-width:2}
+.v-x{fill:var(--navy-2);fill-opacity:.45}
+.v-t{fill:var(--ink);font:700 12px system-ui,sans-serif;text-anchor:middle}
+.v-s{fill:var(--muted);font:11px system-ui,sans-serif;text-anchor:middle}
+.bar{fill:var(--cyan)}.bar.hi{fill:var(--orange)}
+.ax{stroke:var(--line);stroke-width:1}
+.ref{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ref summary{cursor:pointer;font-weight:700}
+.ref table{margin-top:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.hidden{display:none!important}
+@media print{.tabs,#inputs,.btns,.ref,.top .grid{display:block}.panel{border:0;padding:0}body{background:#fff;color:#000}:root{--surface:#fff;--field:#fff;--ink:#000;--num:#043B79;--muted:#333;--line:#bbb}}
+</style><style>
+.tr-e{fill:none;stroke:var(--line);stroke-width:1.6}.tr-e.hi{stroke:var(--orange);stroke-width:2.4}
+.tr-d{fill:var(--navy-2)}.tr-t{fill:var(--ink);font:11px system-ui,sans-serif;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.tr-j{fill:var(--num);font:700 11px system-ui,sans-serif}
+.grid>*{min-width:0}.treebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:6px}
+textarea.tall{min-height:190px}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:var(--gold-fill);color:var(--gold);border:1px solid var(--gold)}
+</style>
+<style id="pr-theme">:root[data-theme="light"]{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}</style><style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/conditional-probability-bayes-calculator/" data-pin-n="Conditional Probability and Bayes' Theorem Calculator (Probability Suite, Mode 02)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+
+<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#probability">Probability</a></li><li><span aria-current="page">Conditional Probability &amp; Bayes' Theorem</span></li></ol></nav><h1>Conditional Probability &amp; Bayes' Theorem</h1><p class="lede">Conditional probability, Bayes' theorem with the law of total probability, several hypotheses, and probability trees.</p><nav class="fmodes" aria-label="Probability modes"><span class="ns-l">Probability &amp; Distribution Analysis</span><a class="chip" href="../event-probability-calculator/">Mode 01 · Event Probability</a><a class="chip on" href="../conditional-probability-bayes-calculator/" aria-current="page">Mode 02 · Conditional Probability &amp; Bayes</a><a class="chip" href="../binomial-repeated-events-calculator/">Mode 03 · Binomial &amp; Repeated Events</a><a class="chip" href="../discrete-distributions-calculator/">Mode 04 · Discrete Distributions</a><a class="chip" href="../continuous-distributions-calculator/">Mode 05 · Continuous Distributions</a><a class="chip" href="../combinations-permutations-probability-calculator/">Mode 06 · Combinations &amp; Permutations</a><a class="chip" href="../reliability-risk-probability-calculator/">Mode 07 · Reliability &amp; Risk</a></nav>
+<div class="tabs" role="tablist" aria-label="Calculation type">
+<button role="tab" id="tab-cond" aria-selected="true" data-tab="cond">Conditional probability</button>
+<button role="tab" id="tab-bayes" aria-selected="false" data-tab="bayes">Bayes' theorem</button>
+<button role="tab" id="tab-hyp" aria-selected="false" data-tab="hyp">Several hypotheses</button>
+<button role="tab" id="tab-tree" aria-selected="false" data-tab="tree">Probability tree</button>
+</div>
+
+<div class="grid">
+<section class="panel" id="inputs" aria-label="Inputs">
+<div>
+<label for="fmt" style="margin-top:0">Enter probabilities as</label>
+<select id="fmt"><option value="dec">Decimal (0 to 1)</option><option value="pct">Percent (0 to 100)</option></select>
+<p class="hint">Fractions such as <code>1/3</code> and a trailing <code>%</code> (for example <code>25%</code>) are accepted in any field.</p>
+</div>
+
+<div data-form="cond">
+<h2>Conditional probability</h2>
+<label for="c-sub">What do you know?</label>
+<select id="c-sub">
+<option value="a">P(A∩B) and P(B): find P(A | B)</option>
+<option value="b">P(A∩B) and P(A): find P(B | A)</option>
+<option value="c">P(A) and P(B | A): find P(A∩B)</option>
+<option value="d">P(A), P(B) and P(A∩B): full table and independence test</option>
+</select>
+<div id="cb-A"><label for="c-A">P(A)</label><input id="c-A" inputmode="decimal" autocomplete="off"><div class="err" id="c-A-e"></div></div>
+<div id="cb-B"><label for="c-B">P(B)</label><input id="c-B" inputmode="decimal" value="0.30" autocomplete="off"><div class="err" id="c-B-e"></div></div>
+<div id="cb-I"><label for="c-I">P(A∩B) both occur</label><input id="c-I" inputmode="decimal" value="0.12" autocomplete="off"><div class="err" id="c-I-e"></div></div>
+<div id="cb-Q"><label for="c-Q">P(B | A)</label><input id="c-Q" inputmode="decimal" autocomplete="off"><div class="err" id="c-Q-e"></div></div>
+<p class="hint">P(A | B) = P(A∩B) ÷ P(B) is defined only when P(B) &gt; 0.</p>
+<div class="btns"><button class="btn" data-ex="cond">Load example</button></div>
+</div>
+
+<div data-form="bayes" class="hidden">
+<h2>Update a probability with evidence</h2>
+<label for="y-prior">Prior P(H): hypothesis is true before the evidence</label><input id="y-prior" inputmode="decimal" value="0.01" autocomplete="off"><div class="err" id="y-prior-e"></div>
+<label for="y-sens">P(E | H): evidence occurs when H is true (sensitivity)</label><input id="y-sens" inputmode="decimal" value="0.90" autocomplete="off"><div class="err" id="y-sens-e"></div>
+<label for="y-fpr">P(E | not H): evidence occurs when H is false (false-positive rate)</label><input id="y-fpr" inputmode="decimal" value="0.05" autocomplete="off"><div class="err" id="y-fpr-e"></div>
+<div class="row2">
+<div><label for="y-ev">Evidence observed</label><select id="y-ev"><option value="pos">E occurred (positive)</option><option value="neg">E did not occur (negative)</option></select></div>
+<div><label for="y-n">Repeated results</label><input id="y-n" inputmode="numeric" value="1" autocomplete="off"><div class="err" id="y-n-e"></div></div>
+</div>
+<p class="hint">Example: H = the item is defective, E = the inspection shows a positive indication. Repeated results assume the tests are independent given the true state.</p>
+<div class="btns"><button class="btn" data-ex="bayes">Load example</button><button class="btn" id="y-tree">Open as probability tree</button></div>
+</div>
+
+<div data-form="hyp" class="hidden">
+<h2>Several hypotheses</h2>
+<label for="h-list">One hypothesis per line: name, prior, likelihood of the evidence</label>
+<textarea id="h-list" class="tall" spellcheck="false">Machine A, 0.5, 0.01
+Machine B, 0.3, 0.02
+Machine C, 0.2, 0.04</textarea><div class="err" id="h-list-e"></div>
+<p class="hint">Prior = P(Hᵢ), likelihood = P(E | Hᵢ). Priors must add to exactly 1. Example: which machine made a defective part?</p>
+<div class="btns"><button class="btn" data-ex="hyp">Load example</button></div>
+</div>
+
+<div data-form="tree" class="hidden">
+<h2>Probability tree</h2>
+<label for="tr-text">Tree, one branch per line (indent for the next stage)</label>
+<textarea id="tr-text" class="tall" spellcheck="false">Defective 0.01
+  Positive 0.90
+  Negative 0.10
+Not defective 0.99
+  Positive 0.05
+  Negative 0.95</textarea><div class="err" id="tr-text-e"></div>
+<label for="tr-given">Given (evidence) label, optional</label>
+<input id="tr-given" value="Positive" autocomplete="off"><div class="err" id="tr-given-e"></div>
+<p class="hint">Write each branch as <code>label probability</code>. Indent two spaces for each further stage, up to 4 stages. Branches from the same node must add to 1. Labels are matched by name, so “Positive” on two branches is the same event.</p>
+<div class="btns"><button class="btn" data-ex="tree">Load example</button><button class="btn" data-ex="tree3">3-stage example</button></div>
+</div>
+</section>
+
+<section class="panel" id="results" aria-live="polite" aria-label="Results"></section>
+</div>
+
+<details class="ref"><summary>Formulas and assumptions</summary>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Conditional probability</td><td><code>P(A | B) = P(A∩B) ÷ P(B)</code>, P(B) &gt; 0</td></tr>
+<tr><td>Joint from conditional</td><td><code>P(A∩B) = P(A) P(B | A)</code></td></tr>
+<tr><td>Independence</td><td><code>P(A | B) = P(A)</code>, equivalently <code>P(A∩B) = P(A) P(B)</code></td></tr>
+<tr><td>Law of total probability</td><td><code>P(E) = Σ P(E | Hᵢ) P(Hᵢ)</code>, for hypotheses that cover every case and do not overlap</td></tr>
+<tr><td>Bayes' theorem</td><td><code>P(H | E) = P(E | H) P(H) ÷ P(E)</code></td></tr>
+<tr><td>Odds form</td><td>posterior odds = prior odds × likelihood ratio, where the ratio is <code>P(E | H) ÷ P(E | not H)</code></td></tr>
+<tr><td>Probability tree</td><td>an end point's probability is the product of the probabilities along its path</td></tr>
+</table>
+<p class="note">A positive indication does not mean the item is probably defective when defects are rare: that is what the posterior shows. Results are exact when inputs are finite decimals or fractions. Repeated results assume conditional independence, which real tests often violate. This is a general probability tool, not a certified inspection, reliability or compliance result.</p>
+</details>
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 02 of the Elecmetric Probability &amp; Distribution Analysis suite. The other six modes are linked in the mode strip at the top of this page.<a class="chip" href="../event-probability-calculator/">Event Probability Calculator (Probability Suite, Mode 01)</a><a class="chip" href="../reliability-risk-probability-calculator/">Reliability and Risk Probability Calculator (Probability Suite, Mode 07)</a><a class="chip" href="../probability-calculator/">Probability</a><a class="chip" href="../combinatorial-probability-calculator/">Combinatorial Probability Calculator (Mode 08)</a><a class="chip" href="../binomial-distribution/">Binomial Distribution</a><a class="chip" href="../random-number-generator/">Random Number Generator</a><a class="chip" href="../reliability-indices/">Reliability Indices</a><a class="chip" href="../z-score-to-probability/">Z-Score to Probability Calculator (Mode 02)</a></p></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script id="engine">
+(function (root) {
+'use strict';
+var big = BigInt;
+function babs(x) { return x < 0n ? -x : x; }
+function gcd(a, b) { a = babs(a); b = babs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function R(n, d) { n = big(n); d = d === undefined ? 1n : big(d); if (d === 0n) throw new Error('Division by zero'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+var ZERO = R(0), ONE = R(1), TWO = R(2);
+function add(a, b) { return R(a.n * b.d + b.n * a.d, a.d * b.d); }
+function sub(a, b) { return R(a.n * b.d - b.n * a.d, a.d * b.d); }
+function mul(a, b) { return R(a.n * b.n, a.d * b.d); }
+function div(a, b) { return R(a.n * b.d, a.d * b.n); }
+function cmp(a, b) { var x = a.n * b.d, y = b.n * a.d; return x < y ? -1 : x > y ? 1 : 0; }
+function eq(a, b) { return cmp(a, b) === 0; }
+function isZero(a) { return a.n === 0n; }
+function bl(x) { return x === 0n ? 0 : x.toString(2).length; }
+function num(a) {
+  if (a.n === 0n) return 0;
+  var neg = a.n < 0n, n = neg ? -a.n : a.n, s = bl(a.d) - bl(n) + 64, q;
+  q = s >= 0 ? (n << big(s)) / a.d : n / (a.d << big(-s));
+  var v = Number(q) * Math.pow(2, -s);
+  return neg ? -v : v;
+}
+function fmt(x, sig) {
+  sig = sig || 6;
+  if (x === 0) return '0';
+  if (!isFinite(x)) return String(x);
+  return String(Number(x.toPrecision(sig)));
+}
+function pct(r) { return fmt(num(mul(r, R(100)))) + '%'; }
+function frac(r) {
+  if (r.d === 1n) return r.n.toString();
+  if (r.d.toString().length > 12 || babs(r.n).toString().length > 12) return null;
+  return r.n.toString() + '/' + r.d.toString();
+}
+function decStr(r) {
+  var x = num(r), s = String(Number(x.toPrecision(12)));
+  if (/e/i.test(s)) s = x.toFixed(20).replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function parseDec(t) {
+  var m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(t);
+  if (!m || (m[2] === '' && (m[3] === undefined || m[3] === ''))) return null;
+  var f = m[3] || '', n = big((m[2] + f) || '0'), e = (m[4] ? parseInt(m[4], 10) : 0) - f.length;
+  if (Math.abs(e) > 400) return null;
+  var r = e >= 0 ? R(n * big(10) ** big(e)) : R(n, big(10) ** big(-e));
+  return m[1] === '-' ? R(-r.n, r.d) : r;
+}
+// Parse one probability. mode: 'dec' | 'pct'. Returns {empty}|{err}|{r}
+function parseProb(txt, mode) {
+  var t = String(txt == null ? '' : txt).trim().replace(/\s+/g, '');
+  if (t === '') return { empty: true };
+  var isPct = mode === 'pct', r;
+  if (/%$/.test(t)) { isPct = true; t = t.slice(0, -1); }
+  var parts = t.split('/');
+  if (parts.length > 2) return { err: 'is not a number' };
+  if (parts.length === 2) {
+    var a = parseDec(parts[0]), b = parseDec(parts[1]);
+    if (!a || !b) return { err: 'is not a number' };
+    if (isZero(b)) return { err: 'has a zero denominator' };
+    r = div(a, b);
+    if (isPct && /%/.test(txt)) r = div(r, R(100));
+  } else {
+    r = parseDec(t);
+    if (!r) return { err: 'is not a number' };
+    if (isPct) r = div(r, R(100));
+  }
+  if (cmp(r, ZERO) < 0 || cmp(r, ONE) > 0) return { err: 'must be between 0 and 1 (0% to 100%)' };
+  return { r: r };
+}
+function bad(m) { return { ok: false, error: m }; }
+function d(r) { return fmt(num(r)); }
+
+// ---- Conditional probability
+function cond(mode, v) {
+  var steps = [], checks = [], rows = [], cards = [], q, I = v.I, A = v.A, B = v.B;
+  function chk(c, t) { checks.push({ ok: c, t: t }); }
+  var inR = function (x) { return cmp(x, ZERO) >= 0 && cmp(x, ONE) <= 0; };
+  if (mode === 'a' || mode === 'b') {
+    var den = mode === 'a' ? B : A, dn = mode === 'a' ? 'P(B)' : 'P(A)', tn = mode === 'a' ? 'P(A | B)' : 'P(B | A)', cn = mode === 'a' ? 'P(A′ | B)' : 'P(B′ | A)';
+    if (isZero(den)) return bad(tn + ' is undefined because ' + dn + ' = 0');
+    if (cmp(I, den) > 0) return bad('P(A∩B) cannot exceed ' + dn + ' (' + d(I) + ' is more than ' + d(den) + ')');
+    q = div(I, den);
+    steps.push(tn + ' = P(A∩B) ÷ ' + dn + ' = ' + d(I) + ' ÷ ' + d(den) + ' = ' + d(q));
+    steps.push(cn + ' = 1 − ' + tn + ' = ' + d(sub(ONE, q)));
+    rows = [['P(A∩B)', I], [dn, den], [tn, q], [cn, sub(ONE, q)]];
+    cards = [[tn, q, 1], [cn, sub(ONE, q)]];
+    chk(inR(q), tn + ' lies between 0 and 1');
+    chk(eq(mul(q, den), I), tn + ' × ' + dn + ' gives back P(A∩B)');
+    chk(eq(add(q, sub(ONE, q)), ONE), tn + ' + ' + cn + ' = 1');
+  } else if (mode === 'c') {
+    var Q = v.Q, J = mul(A, Q);
+    steps.push('P(A∩B) = P(A) × P(B | A) = ' + d(A) + ' × ' + d(Q) + ' = ' + d(J));
+    steps.push('P(A and not B) = P(A) × (1 − P(B | A)) = ' + d(A) + ' × ' + d(sub(ONE, Q)) + ' = ' + d(mul(A, sub(ONE, Q))));
+    if (isZero(A)) steps.push('Note: with P(A) = 0, P(B | A) is not defined by the data; the product is 0 whatever value is entered.');
+    rows = [['P(A)', A], ['P(B | A)', Q], ['P(A∩B)', J], ['P(A and not B)', mul(A, sub(ONE, Q))]];
+    cards = [['P(A∩B)', J, 1], ['P(A and not B)', mul(A, sub(ONE, Q))]];
+    chk(inR(J), 'P(A∩B) lies between 0 and 1');
+    chk(cmp(J, A) <= 0, 'P(A∩B) does not exceed P(A)');
+    chk(eq(add(J, mul(A, sub(ONE, Q))), A), 'P(A∩B) + P(A and not B) = P(A)');
+  } else {
+    var lo = sub(add(A, B), ONE); if (cmp(lo, ZERO) < 0) lo = ZERO;
+    var hi = cmp(A, B) < 0 ? A : B;
+    if (cmp(I, lo) < 0 || cmp(I, hi) > 0) return bad('These values are impossible together: with P(A) = ' + d(A) + ' and P(B) = ' + d(B) + ', P(A∩B) must lie between ' + d(lo) + ' and ' + d(hi));
+    var AgB = isZero(B) ? null : div(I, B), BgA = isZero(A) ? null : div(I, A);
+    var nB = sub(ONE, B), nA = sub(ONE, A);
+    var AgnB = isZero(nB) ? null : div(sub(A, I), nB), BgnA = isZero(nA) ? null : div(sub(B, I), nA);
+    var AB = mul(A, B), indep = eq(I, AB), lift = isZero(AB) ? null : div(I, AB);
+    steps.push('P(A | B) = P(A∩B) ÷ P(B) = ' + (AgB ? d(I) + ' ÷ ' + d(B) + ' = ' + d(AgB) : 'undefined (P(B) = 0)'));
+    steps.push('P(B | A) = P(A∩B) ÷ P(A) = ' + (BgA ? d(I) + ' ÷ ' + d(A) + ' = ' + d(BgA) : 'undefined (P(A) = 0)'));
+    steps.push('P(A | B′) = (P(A) − P(A∩B)) ÷ P(B′) = ' + (AgnB ? '(' + d(A) + ' − ' + d(I) + ') ÷ ' + d(nB) + ' = ' + d(AgnB) : 'undefined (P(B′) = 0)'));
+    steps.push('P(B | A′) = (P(B) − P(A∩B)) ÷ P(A′) = ' + (BgnA ? '(' + d(B) + ' − ' + d(I) + ') ÷ ' + d(nA) + ' = ' + d(BgnA) : 'undefined (P(A′) = 0)'));
+    steps.push('Independence test: P(A) × P(B) = ' + d(AB) + (indep ? ' equals P(A∩B), so A and B are independent' : ' differs from P(A∩B) = ' + d(I) + ', so A and B are dependent'));
+    if (lift) steps.push('P(A∩B) ÷ (P(A) P(B)) = ' + d(lift) + (cmp(lift, ONE) > 0 ? ': A and B occur together more often than independence predicts' : cmp(lift, ONE) < 0 ? ': A and B occur together less often than independence predicts' : ''));
+    rows = [['P(A)', A], ['P(B)', B], ['P(A∩B)', I], ['P(A | B)', AgB], ['P(A′ | B)', AgB ? sub(ONE, AgB) : null], ['P(B | A)', BgA], ['P(B′ | A)', BgA ? sub(ONE, BgA) : null], ['P(A | B′)', AgnB], ['P(B | A′)', BgnA]];
+    cards = [['P(A | B)', AgB, 1], ['P(B | A)', BgA], ['Independent?', indep ? 'Yes' : 'No'], ['Lift P(A∩B)/(P(A)P(B))', lift ? fmt(num(lift)) : 'n/a']];
+    chk(!AgB || eq(mul(AgB, B), I), 'P(A | B) × P(B) = P(A∩B)');
+    chk(!BgA || eq(mul(BgA, A), I), 'P(B | A) × P(A) = P(A∩B)');
+    chk(!(AgB && BgA) || eq(AgB, div(mul(BgA, A), B)), 'Reversal: P(A | B) = P(B | A) P(A) ÷ P(B)');
+    chk(!AgnB || !AgB || eq(A, add(mul(AgB, B), mul(AgnB, nB))), 'Total probability: P(A) = P(A | B) P(B) + P(A | B′) P(B′)');
+    chk(!BgA || !BgnA || eq(B, add(mul(BgA, A), mul(BgnA, nA))), 'Total probability: P(B) = P(B | A) P(A) + P(B | A′) P(A′)');
+  }
+  return { ok: true, cards: cards, rows: rows, steps: steps, checks: checks };
+}
+
+// ---- Bayes, one hypothesis against its complement
+function pw(x, k) { var r = ONE, i; for (i = 0; i < k; i++) r = mul(r, x); return r; }
+function bayes2(prior, sens, fpr, n, ev) {
+  if (!(n >= 1 && n <= 20)) return bad('The number of repeated results must be from 1 to 20');
+  var pos = ev === 'pos', L1 = pos ? sens : sub(ONE, sens), L0 = pos ? fpr : sub(ONE, fpr);
+  var l1 = pw(L1, n), l0 = pw(L0, n), pN = sub(ONE, prior), t1 = mul(prior, l1), t0 = mul(pN, l0), pE = add(t1, t0), steps = [], checks = [];
+  if (isZero(pE)) return bad('This evidence has probability 0 under both hypotheses, so the posterior is undefined');
+  var post = div(t1, pE), postN = div(t0, pE);
+  var LR = isZero(L0) ? null : div(L1, L0), prOdds = isZero(pN) ? null : div(prior, pN), poOdds = isZero(t0) ? null : div(t1, t0);
+  var en = pos ? 'positive evidence' : 'negative evidence', rep = n > 1 ? n + ' independent ' + en + ' results in a row' : en;
+  var s1 = n > 1 ? '(' + d(L1) + ')^' + n : d(L1), s0 = n > 1 ? '(' + d(L0) + ')^' + n : d(L0);
+  steps.push('Prior P(H) = ' + d(prior) + ', P(not H) = ' + d(pN) + '. Likelihoods for ' + en + ': P(E | H) = ' + d(L1) + ', P(E | not H) = ' + d(L0));
+  steps.push('Law of total probability: P(E) = P(E | H) P(H) + P(E | not H) P(not H) = ' + s1 + ' × ' + d(prior) + ' + ' + s0 + ' × ' + d(pN) + ' = ' + d(t1) + ' + ' + d(t0) + ' = ' + d(pE));
+  steps.push("Bayes' theorem: P(H | E) = P(E | H) P(H) ÷ P(E) = " + d(t1) + ' ÷ ' + d(pE) + ' = ' + d(post));
+  steps.push('P(not H | E) = ' + d(t0) + ' ÷ ' + d(pE) + ' = ' + d(postN));
+  steps.push('Likelihood ratio = P(E | H) ÷ P(E | not H) = ' + (LR ? d(L1) + ' ÷ ' + d(L0) + ' = ' + d(LR) : 'infinite (P(E | not H) = 0)') + '; prior odds = ' + (prOdds ? d(prOdds) : 'infinite') + '; posterior odds = ' + (poOdds ? d(poOdds) : 'infinite'));
+  var N = 10000, cnt = function (r) { return num(mul(r, R(N))); };
+  var nE = sub(ONE, l1), nE0 = sub(ONE, l0);
+  var freq = [['Has H and shows the evidence', cnt(t1)], ['Does not have H but shows the evidence', cnt(t0)], ['Has H, evidence does not occur', cnt(mul(prior, nE))], ['Does not have H, evidence does not occur', cnt(mul(pN, nE0))]];
+  steps.push('Natural frequencies, out of ' + N + ': ' + fmt(cnt(t1), 5) + ' with H and the evidence, ' + fmt(cnt(t0), 5) + ' without H but with the evidence, so ' + fmt(cnt(t1), 5) + ' ÷ ' + fmt(cnt(add(t1, t0)), 5) + ' = ' + d(post) + ' of those showing the evidence have H');
+  var other = null;
+  if (n === 1) {
+    var o1 = sub(ONE, L1), o0 = sub(ONE, L0), u1 = mul(prior, o1), u0 = mul(pN, o0), uE = add(u1, u0);
+    if (!isZero(uE)) other = { label: pos ? 'P(H | negative evidence)' : 'P(H | positive evidence)', v: div(u1, uE) };
+  }
+  checks.push({ ok: eq(add(post, postN), ONE), t: 'P(H | E) + P(not H | E) = 1' });
+  checks.push({ ok: cmp(post, ZERO) >= 0 && cmp(post, ONE) <= 0, t: 'Posterior lies between 0 and 1' });
+  checks.push({ ok: eq(add(t1, t0), pE), t: 'P(E) equals the sum of the two joint probabilities' });
+  if (LR && prOdds && poOdds) checks.push({ ok: eq(poOdds, mul(prOdds, pw(LR, n))), t: 'Posterior odds = prior odds × (likelihood ratio)' + (n > 1 ? '^' + n : '') });
+  return { ok: true, post: post, postN: postN, pE: pE, prior: prior, LR: LR, prOdds: prOdds, poOdds: poOdds, freq: freq, other: other, steps: steps, checks: checks, rep: rep, n: n, pos: pos, t1: t1, t0: t0 };
+}
+
+// ---- Bayes with several hypotheses
+function bayesMulti(rows) {
+  var n = rows.length, i, sum = ZERO, pE = ZERO, steps = [], checks = [];
+  if (n < 2) return bad('Enter at least two hypotheses');
+  if (n > 20) return bad('Enter at most 20 hypotheses');
+  rows.forEach(function (r) { sum = add(sum, r.prior); });
+  if (!eq(sum, ONE)) return bad('The prior probabilities must add to exactly 1 (they add to ' + d(sum) + '). Use fractions such as 1/3 if needed.');
+  var joint = rows.map(function (r) { var j = mul(r.prior, r.like); pE = add(pE, j); return j; });
+  if (isZero(pE)) return bad('The evidence has probability 0 under every hypothesis, so the posteriors are undefined');
+  var post = joint.map(function (j) { return div(j, pE); }), best = 0;
+  post.forEach(function (p, k) { if (cmp(p, post[best]) > 0) best = k; });
+  steps.push('Law of total probability: P(E) = Σ P(E | Hᵢ) P(Hᵢ) = ' + (n <= 6 ? rows.map(function (r) { return d(r.like) + ' × ' + d(r.prior); }).join(' + ') + ' = ' : '') + d(pE));
+  rows.forEach(function (r, k) { steps.push("Bayes' theorem: P(" + r.name + ' | E) = ' + d(r.like) + ' × ' + d(r.prior) + ' ÷ ' + d(pE) + ' = ' + d(post[k])); });
+  var ps = post.reduce(function (a, b) { return add(a, b); }, ZERO);
+  checks.push({ ok: eq(ps, ONE), t: 'Posterior probabilities add to 1' });
+  checks.push({ ok: eq(sum, ONE), t: 'Prior probabilities add to 1' });
+  checks.push({ ok: eq(joint.reduce(function (a, b) { return add(a, b); }, ZERO), pE), t: 'P(E) equals the sum of the joint probabilities' });
+  return { ok: true, pE: pE, joint: joint, post: post, best: best, steps: steps, checks: checks };
+}
+
+// ---- Probability tree (indented text, any depth up to 4)
+function parseTree(text, mode) {
+  var lines = String(text).split(/\r?\n/), stack = [], roots = [], i, leaves = 0;
+  for (i = 0; i < lines.length; i++) {
+    var raw = lines[i].replace(/\t/g, '    ');
+    if (!raw.trim() || /^\s*#/.test(raw)) continue;
+    var ind = /^ */.exec(raw)[0].length, body = raw.trim();
+    var m = /^(.*?)[\s,:]+([^\s,:]+)$/.exec(body);
+    if (!m || !m[1].trim()) return { err: 'Line ' + (i + 1) + ': write a label and then a probability, for example  Positive 0.9' };
+    var pr = parseProb(m[2], mode);
+    if (pr.err) return { err: 'Line ' + (i + 1) + ': probability “' + m[2] + '” ' + pr.err };
+    while (stack.length && stack[stack.length - 1].ind >= ind) stack.pop();
+    if (stack.length >= 4) return { err: 'Line ' + (i + 1) + ': the tree can have at most 4 stages' };
+    var node = { label: m[1].trim(), p: pr.r, children: [], depth: stack.length, line: i + 1 };
+    if (stack.length) stack[stack.length - 1].node.children.push(node); else roots.push(node);
+    stack.push({ ind: ind, node: node });
+  }
+  if (!roots.length) return { empty: true };
+  var err = null;
+  function sumCheck(list, parent) {
+    var s = list.reduce(function (a, n) { return add(a, n.p); }, ZERO);
+    if (!eq(s, ONE) && !err) err = 'The branches under ' + (parent ? '“' + parent + '”' : 'the start') + ' add to ' + d(s) + ', but they must add to exactly 1';
+    list.forEach(function (n) { if (n.children.length) sumCheck(n.children, n.label); });
+  }
+  sumCheck(roots, null);
+  if (err) return { err: err };
+  (function cnt(list) { list.forEach(function (n) { if (n.children.length) cnt(n.children); else leaves++; }); })(roots);
+  if (leaves > 64) return { err: 'The tree has ' + leaves + ' end points; the limit is 64' };
+  return { roots: roots };
+}
+function tree(roots, given) {
+  var leaves = [], steps = [], checks = [], order = [], seen = {}, key = function (s) { return s.trim().toLowerCase(); };
+  (function walk(list, path, ps, joint) {
+    list.forEach(function (n) {
+      var p2 = path.concat([n.label]), q2 = ps.concat([n.p]), j2 = mul(joint, n.p);
+      if (!seen[key(n.label)]) { seen[key(n.label)] = 1; order.push(n.label); }
+      if (n.children.length) walk(n.children, p2, q2, j2); else leaves.push({ path: p2, ps: q2, joint: j2 });
+    });
+  })(roots, [], [], ONE);
+  var total = leaves.reduce(function (a, l) { return add(a, l.joint); }, ZERO);
+  leaves.forEach(function (l) { steps.push(l.path.join(' → ') + ':  ' + l.ps.map(d).join(' × ') + ' = ' + d(l.joint)); });
+  checks.push({ ok: eq(total, ONE), t: 'The joint probabilities of all end points add to 1' });
+  checks.push({ ok: true, t: 'Branches from every node add to 1' });
+  var has = function (l, k) { return l.path.some(function (x) { return key(x) === k; }); };
+  var labels = order.map(function (lab) { var k = key(lab), p = ZERO; leaves.forEach(function (l) { if (has(l, k)) p = add(p, l.joint); }); return { label: lab, k: k, p: p }; });
+  var out = { ok: true, leaves: leaves, labels: labels, total: total, steps: steps, checks: checks, given: null };
+  if (given && given.trim()) {
+    var gk = key(given), g = labels.filter(function (x) { return x.k === gk; })[0];
+    if (!g) return bad('The label “' + given.trim() + '” is not in the tree. Labels are: ' + order.join(', '));
+    if (isZero(g.p)) return bad('“' + g.label + '” has probability 0, so conditional probabilities given it are undefined');
+    out.given = g;
+    steps.push('Law of total probability: P(' + g.label + ') = sum of the joint probabilities of the end points that include it = ' + d(g.p));
+    var sumPost = ZERO;
+    labels.forEach(function (x) {
+      var pi = ZERO; leaves.forEach(function (l) { if (has(l, x.k) && has(l, gk)) pi = add(pi, l.joint); });
+      x.pi = pi; x.post = div(pi, g.p);
+      if (x.k !== gk) steps.push("Bayes' theorem: P(" + x.label + ' | ' + g.label + ') = P(' + x.label + ' ∩ ' + g.label + ') ÷ P(' + g.label + ') = ' + d(pi) + ' ÷ ' + d(g.p) + ' = ' + d(x.post));
+    });
+    var roots1 = labels.filter(function (x) { return roots.some(function (r) { return key(r.label) === x.k; }); });
+    var s1 = roots1.reduce(function (a, x) { return add(a, x.post); }, ZERO);
+    checks.push({ ok: eq(s1, ONE), t: 'First-stage posteriors given “' + g.label + '” add to 1' });
+    checks.push({ ok: labels.every(function (x) { return cmp(x.post, ZERO) >= 0 && cmp(x.post, ONE) <= 0; }), t: 'Every conditional probability lies between 0 and 1' });
+  }
+  return out;
+}
+
+root.ProbCond = { R: R, ZERO: ZERO, ONE: ONE, add: add, sub: sub, mul: mul, div: div, cmp: cmp, eq: eq, num: num, fmt: fmt, pct: pct, frac: frac, decStr: decStr, parseProb: parseProb, cond: cond, bayes2: bayes2, bayesMulti: bayesMulti, parseTree: parseTree, tree: tree };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="ui">
+(function () {
+'use strict';
+var P = window.ProbCond, $ = function (id) { return document.getElementById(id); };
+var st = { tab: 'cond', fmt: 'dec' }, last = null;
+var EX = {
+  cond: { 'c-A': '0.5', 'c-B': '0.30', 'c-I': '0.12', 'c-Q': '0.24' },
+  bayes: { 'y-prior': '0.01', 'y-sens': '0.90', 'y-fpr': '0.05', 'y-n': '1', 'y-ev': 'pos' },
+  hyp: { 'h-list': 'Machine A, 0.5, 0.01\nMachine B, 0.3, 0.02\nMachine C, 0.2, 0.04' },
+  tree: { 'tr-text': 'Defective 0.01\n  Positive 0.90\n  Negative 0.10\nNot defective 0.99\n  Positive 0.05\n  Negative 0.95', 'tr-given': 'Positive' },
+  tree3: { 'tr-text': 'Supplier X 0.6\n  Passes inspection 0.95\n    Fails in service 0.02\n    Works 0.98\n  Fails inspection 0.05\n    Fails in service 0.30\n    Works 0.70\nSupplier Y 0.4\n  Passes inspection 0.90\n    Fails in service 0.05\n    Works 0.95\n  Fails inspection 0.10\n    Fails in service 0.40\n    Works 0.60', 'tr-given': 'Fails in service' }
+};
+var PROBF = ['c-A', 'c-B', 'c-I', 'c-Q', 'y-prior', 'y-sens', 'y-fpr'];
+var VIS = { a: ['I', 'B'], b: ['I', 'A'], c: ['A', 'Q'], d: ['A', 'B', 'I'] };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function setErr(id, m) { var e = $(id + '-e'), f = $(id); if (e) e.textContent = m || ''; if (f) f.classList.toggle('bad', !!m); }
+function rd(id, label) { var r = P.parseProb($(id).value, st.fmt); if (r.err) { setErr(id, label + ' ' + r.err); return { err: true }; } setErr(id, ''); return r; }
+function placeholders() { var p = st.fmt === 'pct' ? 'e.g. 30 or 1/3' : 'e.g. 0.3 or 1/3'; ['c-A', 'c-B', 'c-I', 'c-Q', 'y-prior', 'y-sens', 'y-fpr'].forEach(function (id) { $(id).placeholder = p; }); }
+function msg(t, c) { return '<div class="msg ' + (c || '') + '">' + esc(t) + '</div>'; }
+function card(l, v, s, key) { return '<div class="card' + (key ? ' key' : '') + '"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div>'; }
+function pcard(l, r, key) { return r == null ? card(l, 'undefined', '', key) : card(l, P.fmt(P.num(r)), P.pct(r) + (P.frac(r) && r.d !== 1n ? ' · ' + P.frac(r) : ''), key); }
+function anyCard(c) { return typeof c[1] === 'string' ? card(c[0], c[1], '', c[2]) : pcard(c[0], c[1], c[2]); }
+function table(rows) {
+  var h = '<div class="sc"><table><thead><tr><th>Quantity</th><th>Probability</th><th>Percent</th><th>Exact</th></tr></thead><tbody>';
+  rows.forEach(function (r) { var v = r[1]; h += '<tr><td>' + esc(r[0]) + '</td>' + (v == null ? '<td class="n" colspan="3">undefined</td>' : '<td class="n">' + P.fmt(P.num(v)) + '</td><td>' + P.pct(v) + '</td><td>' + (P.frac(v) || '—') + '</td>') + '</tr>'; });
+  return h + '</tbody></table></div>';
+}
+function stepsHtml(a) { return '<div class="sec"><h3>Step-by-step solution</h3><ol class="steps">' + a.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>'; }
+function checksHtml(a) { return '<div class="sec"><h3>Verification</h3><ul class="chk">' + a.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'no') + '">' + esc(c.t) + '</li>'; }).join('') + '</ul></div>'; }
+function actions() { return '<div class="btns"><button class="btn pri" id="a-copy">Copy results</button><button class="btn" id="a-csv">Download CSV</button><button class="btn" id="a-print">Print / save PDF</button></div>'; }
+function show(html, exp) { $('results').innerHTML = html; last = exp || null; bindActions(); }
+function setTab(t) {
+  st.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-form]'), function (f) { f.classList.toggle('hidden', f.dataset.form !== t); });
+  update();
+}
+function condVis() { var v = VIS[$('c-sub').value]; ['A', 'B', 'I', 'Q'].forEach(function (k) { $('cb-' + k).classList.toggle('hidden', v.indexOf(k) < 0); }); return v; }
+
+// ---------- tabs
+function doCond() {
+  var sub = $('c-sub').value, vis = condVis(), v = {}, bad = false, empty = false, names = { A: 'P(A)', B: 'P(B)', I: 'P(A∩B)', Q: 'P(B | A)' };
+  ['A', 'B', 'I', 'Q'].forEach(function (k) { setErr('c-' + k, ''); });
+  vis.forEach(function (k) { var r = rd('c-' + k, names[k]); if (r.err) bad = true; else if (r.empty) empty = true; else v[k] = r.r; });
+  if (bad) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (empty) return show(msg('Enter ' + vis.map(function (k) { return names[k]; }).join(' and ') + ' to see the results.'));
+  var r = P.cond(sub, v);
+  if (!r.ok) return show(msg(r.error, 'e'));
+  show('<h2>Results</h2><div class="cards">' + r.cards.map(anyCard).join('') + '</div>' + table(r.rows) + stepsHtml(r.steps) + checksHtml(r.checks) + actions(),
+    { title: 'Conditional probability', inputs: vis.map(function (k) { return [names[k], $('c-' + k).value]; }), rows: r.rows });
+}
+function doBayes() {
+  var a = rd('y-prior', 'Prior P(H)'), b = rd('y-sens', 'P(E | H)'), c = rd('y-fpr', 'P(E | not H)'), nt = $('y-n').value.trim(), n = 1;
+  setErr('y-n', '');
+  if (!/^\d+$/.test(nt) || +nt < 1 || +nt > 20) { setErr('y-n', 'Enter a whole number from 1 to 20'); return show(msg('Fix the highlighted inputs.', 'e')); }
+  n = +nt;
+  if (a.err || b.err || c.err) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (a.empty || b.empty || c.empty) return show(msg('Enter the prior and both likelihoods to see the posterior.'));
+  var r = P.bayes2(a.r, b.r, c.r, n, $('y-ev').value);
+  if (!r.ok) return show(msg(r.error, 'e'));
+  var ratio = r.LR ? P.fmt(P.num(r.LR)) : 'infinite', odds = r.poOdds ? P.fmt(P.num(r.poOdds)) : 'infinite';
+  var rows = [['Prior P(H)', r.prior], ['P(E) total probability', r.pE], ['Posterior P(H | E)', r.post], ['P(not H | E)', r.postN]];
+  if (r.other) rows.push([r.other.label, r.other.v]);
+  var fr = '<div class="sec"><h3>Natural frequencies, out of 10,000</h3><div class="sc"><table><tbody>' + r.freq.map(function (f) { return '<tr><td>' + esc(f[0]) + '</td><td class="n">' + P.fmt(f[1], 5) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+  var warn = r.prior.n !== 0n && P.cmp(r.post, P.R(1, 2)) < 0 && r.pos && P.cmp(b.r, P.R(4, 5)) >= 0 ? msg('The evidence is fairly reliable, but the posterior is still below 50% because the prior is low. Rare conditions produce many false alarms.', 'w') + '<br>' : '';
+  show('<h2>Results</h2>' + warn + '<div class="cards">' + pcard('Posterior P(H | E)', r.post, 1) + pcard('P(E) total probability', r.pE) + card('Likelihood ratio', ratio, 'P(E|H) ÷ P(E|not H)') + card('Posterior odds', odds, 'prior odds × LR' + (n > 1 ? '^' + n : '')) + '</div>' +
+    '<p style="margin:0 0 10px;font-size:14px">Observed: <span class="pill">' + esc(r.rep) + '</span></p>' + table(rows) + fr + stepsHtml(r.steps) + checksHtml(r.checks) + actions(),
+    { title: "Bayes' theorem", inputs: [['Prior P(H)', $('y-prior').value], ['P(E | H)', $('y-sens').value], ['P(E | not H)', $('y-fpr').value], ['Evidence', r.rep]], rows: rows });
+}
+function doHyp() {
+  var lines = $('h-list').value.split(/\r?\n/).filter(function (l) { return l.trim(); }), rows = [], i;
+  setErr('h-list', '');
+  for (i = 0; i < lines.length; i++) {
+    var m = /^(.*?)[\s,:;]+([^\s,:;]+)[\s,:;]+([^\s,:;]+)$/.exec(lines[i].trim());
+    if (!m || !m[1].trim()) { setErr('h-list', 'Line ' + (i + 1) + ': write  name, prior, likelihood'); return show(msg('Fix the highlighted input.', 'e')); }
+    var a = P.parseProb(m[2], st.fmt), b = P.parseProb(m[3], st.fmt);
+    if (a.err || b.err) { setErr('h-list', 'Line ' + (i + 1) + ': ' + (a.err ? 'prior ' + a.err : 'likelihood ' + b.err)); return show(msg('Fix the highlighted input.', 'e')); }
+    rows.push({ name: m[1].trim(), prior: a.r, like: b.r });
+  }
+  if (!rows.length) return show(msg('Enter at least two hypotheses.'));
+  var r = P.bayesMulti(rows);
+  if (!r.ok) { setErr('h-list', r.error); return show(msg(r.error, 'e')); }
+  var head = '<div class="cards">' + pcard('P(E) total probability', r.pE, 1) + pcard('Most likely: ' + rows[r.best].name, r.post[r.best]) + '</div>';
+  var h = '<div class="sc"><table><thead><tr><th>Hypothesis</th><th>Prior</th><th>Likelihood</th><th>Joint P(E ∩ H)</th><th>Posterior</th></tr></thead><tbody>';
+  var exp = [];
+  rows.forEach(function (x, k) {
+    h += '<tr><td>' + esc(x.name) + '</td><td>' + P.fmt(P.num(x.prior)) + '</td><td>' + P.fmt(P.num(x.like)) + '</td><td>' + P.fmt(P.num(r.joint[k])) + '</td><td class="n">' + P.fmt(P.num(r.post[k])) + ' <span style="font-weight:400;color:var(--muted)">(' + P.pct(r.post[k]) + ')</span></td></tr>';
+    exp.push(['P(' + x.name + ' | E)', r.post[k]]);
+  });
+  h += '</tbody></table></div>';
+  var totalBlock = '<div class="sec"><h3>Total probability (separate from the posterior step)</h3><p style="margin:0;font-size:14px">P(E) = Σ P(E | Hᵢ) P(Hᵢ) = ' + P.fmt(P.num(r.pE)) + ' (' + P.pct(r.pE) + ')</p></div>';
+  show('<h2>Results</h2>' + head + h + totalBlock + stepsHtml(r.steps) + checksHtml(r.checks) + actions(),
+    { title: "Bayes' theorem, several hypotheses", inputs: [['Hypotheses (name, prior, likelihood)', lines.join(' | ')]], rows: [['P(E) total probability', r.pE]].concat(exp) });
+}
+
+// ---- tree drawing
+function drawTree(roots, leavesInfo, given) {
+  var colW = 175, rowH = 40, key = function (s) { return s.trim().toLowerCase(); }, gk = given ? key(given.label) : null;
+  var li = 0, maxD = 0, nodes = [], edges = [], texts = [];
+  function leafHasG(path) { return gk && path.some(function (x) { return key(x) === gk; }); }
+  var idx = 0;
+  function lay(n, depth, path, joint) {
+    maxD = Math.max(maxD, depth);
+    var p2 = path.concat([n.label]), y, hasG = false, kids = [];
+    if (n.children.length) {
+      var ys = n.children.map(function (c) { var r = lay(c, depth + 1, p2); hasG = hasG || r.hasG; kids.push(r); return r.y; });
+      y = (ys[0] + ys[ys.length - 1]) / 2;
+    } else { y = 20 + li * rowH; li++; hasG = leafHasG(p2); var L = leavesInfo[idx++]; n._joint = L.joint; }
+    n._y = y; n._x = depth + 1; n._hasG = hasG; n._kids = kids;
+    return { y: y, hasG: hasG };
+  }
+  roots.forEach(function (r) { lay(r, 0, []); });
+  var ry = (roots[0]._y + roots[roots.length - 1]._y) / 2, H = 20 + Math.max(li, 1) * rowH, W = 24 + (maxD + 1) * colW + 150;
+  var x0 = 16, X = function (c) { return x0 + c * colW; };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="min-width:' + Math.min(W, 560) + 'px" role="img" aria-label="Probability tree">';
+  function edge(px, py, n, hiParent) {
+    var x1 = X(px), y1 = py, x2 = X(n._x), y2 = n._y, mx = x1 + (x2 - x1) * 0.62, my = y1 + (y2 - y1) * 0.62;
+    var lab = n.label.length > 17 ? n.label.slice(0, 16) + '…' : n.label;
+    s += '<path class="tr-e' + (n._hasG ? ' hi' : '') + '" d="M' + x1 + ',' + y1 + ' C' + (x1 + 40) + ',' + y1 + ' ' + (x2 - 40) + ',' + y2 + ' ' + x2 + ',' + y2 + '"/>';
+    texts.push('<text class="tr-t" x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle">' + esc(lab) + ' · ' + P.fmt(P.num(n.p), 4) + '</text>');
+    nodes.push('<circle class="tr-d" cx="' + x2 + '" cy="' + y2 + '" r="4"/>');
+    if (n.children.length) n.children.forEach(function (c) { edge(n._x, n._y, c); });
+    else texts.push('<text class="tr-j" x="' + (x2 + 10) + '" y="' + (y2 + 4) + '">= ' + P.fmt(P.num(n._joint), 4) + '</text>');
+  }
+  roots.forEach(function (r) { edge(0, ry, r); });
+  nodes.push('<circle class="tr-d" cx="' + X(0) + '" cy="' + ry + '" r="5"/>');
+  return '<div class="sec"><h3>Probability tree' + (given ? ' (orange branches lead to “' + esc(given.label) + '”)' : '') + '</h3><div class="treebox">' + s + nodes.join('') + texts.join('') + '</svg></div></div>';
+}
+function doTree() {
+  setErr('tr-text', ''); setErr('tr-given', '');
+  var pt = P.parseTree($('tr-text').value, st.fmt);
+  if (pt.empty) return show(msg('Enter a tree to see the results.'));
+  if (pt.err) { setErr('tr-text', pt.err); return show(msg(pt.err, 'e')); }
+  var r = P.tree(pt.roots, $('tr-given').value);
+  if (!r.ok) { setErr('tr-given', r.error); return show(msg(r.error, 'e')); }
+  var g = r.given, cards = '';
+  if (g) {
+    var top = pt.roots.map(function (n) { return r.labels.filter(function (x) { return x.k === n.label.trim().toLowerCase(); })[0]; });
+    cards = '<div class="cards">' + pcard('P(' + g.label + ')', g.p, 1) + top.filter(function (x) { return x.k !== g.k; }).slice(0, 3).map(function (x) { return pcard('P(' + x.label + ' | ' + g.label + ')', x.post); }).join('') + '</div>';
+  } else cards = '<div class="cards">' + card('End points', String(r.leaves.length), 'joint probabilities add to 1', 1) + '</div>';
+  var lh = '<div class="sc"><table><thead><tr><th>Path</th><th>Joint probability</th><th>Percent</th><th>Exact</th></tr></thead><tbody>';
+  var exp = [];
+  r.leaves.forEach(function (l) { lh += '<tr><td>' + esc(l.path.join(' → ')) + '</td><td class="n">' + P.fmt(P.num(l.joint)) + '</td><td>' + P.pct(l.joint) + '</td><td>' + (P.frac(l.joint) || '—') + '</td></tr>'; exp.push([l.path.join(' → '), l.joint]); });
+  lh += '</tbody></table></div>';
+  var rows = r.labels.map(function (x) { return [x.label, x.p].concat(g ? [x.pi, x.post] : []); });
+  var th = '<div class="sc"><table><thead><tr><th>Event</th><th>P(event) total</th>' + (g ? '<th>P(event ∩ ' + esc(g.label) + ')</th><th>P(event | ' + esc(g.label) + ')</th>' : '') + '</tr></thead><tbody>';
+  rows.forEach(function (x) { th += '<tr><td>' + esc(x[0]) + '</td><td>' + P.fmt(P.num(x[1])) + '</td>' + (g ? '<td>' + P.fmt(P.num(x[2])) + '</td><td class="n">' + (x[0].trim().toLowerCase() === g.k ? '1' : P.fmt(P.num(x[3]))) + '</td>' : '') + '</tr>'; });
+  th += '</tbody></table></div>';
+  show('<h2>Results</h2>' + cards + drawTree(pt.roots, r.leaves, g) + '<div class="sec"><h3>End points (product along each path)</h3>' + lh + '</div><div class="sec"><h3>' + (g ? 'Total probability and reverse (Bayes) probabilities' : 'Total probability of each event') + '</h3>' + th + '</div>' + stepsHtml(r.steps) + checksHtml(r.checks) + actions(),
+    { title: 'Probability tree', inputs: [['Tree', $('tr-text').value.replace(/\n/g, ' | ')], ['Given', $('tr-given').value]], rows: exp.concat(g ? r.labels.map(function (x) { return ['P(' + x.label + ' | ' + g.label + ')', x.post]; }) : []) });
+}
+function update() { ({ cond: doCond, bayes: doBayes, hyp: doHyp, tree: doTree })[st.tab](); }
+
+// ---------- actions
+function expText() {
+  if (!last) return '';
+  var t = ['Elecmetric — ' + last.title, ''];
+  last.inputs.forEach(function (i) { t.push(i[0] + ' = ' + i[1]); });
+  t.push('');
+  last.rows.forEach(function (r) { t.push(r[0] + ': ' + (r[1] ? P.fmt(P.num(r[1])) + ' (' + P.pct(r[1]) + (P.frac(r[1]) ? ', ' + P.frac(r[1]) : '') + ')' : 'undefined')); });
+  return t.join('\n');
+}
+function csv() {
+  var q = function (x) { x = String(x == null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  var rows = [['Elecmetric calculation report'], ['Calculator', last.title], ['Date', new Date().toISOString().slice(0, 10)], ['Note', 'Exact fractions are shown when inputs are finite decimals or fractions.'], [], ['Input', 'Value']];
+  last.inputs.forEach(function (i) { rows.push(i); });
+  rows.push([], ['Quantity', 'Probability', 'Percent', 'Exact fraction']);
+  last.rows.forEach(function (r) { rows.push(r[1] ? [r[0], P.fmt(P.num(r[1])), P.pct(r[1]), P.frac(r[1]) || ''] : [r[0], 'undefined', '', '']); });
+  return rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+}
+function bindActions() {
+  var c = $('a-copy'), s = $('a-csv'), p = $('a-print');
+  if (c) c.onclick = function () { var t = expText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { c.textContent = 'Copied'; }, function () { c.textContent = 'Copy not available'; }); setTimeout(function () { c.textContent = 'Copy results'; }, 1600); };
+  if (s) s.onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv()], { type: 'text/csv' })); a.download = 'elecmetric-conditional-bayes.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+  if (p) p.onclick = function () { window.print(); };
+}
+
+// ---------- format switch
+function convertFields(oldF, newF) {
+  var conv = function (txt) {
+    var t = txt.trim(); if (!t || /[\/%]/.test(t)) return txt;
+    var r = P.parseProb(t, oldF); if (!r.r) return txt;
+    return P.decStr(newF === 'pct' ? P.mul(r.r, P.R(100)) : r.r);
+  };
+  PROBF.forEach(function (id) { $(id).value = conv($(id).value); });
+  function lastTokens(text, k) {
+    return text.split(/\r?\n/).map(function (line) {
+      var re = new RegExp('^(.*?)((?:[\\s,:;]+[^\\s,:;]+){' + k + '})\\s*$'), m = re.exec(line);
+      if (!m || !m[1].trim()) return line;
+      var toks = m[2].match(/[\s,:;]+|[^\s,:;]+/g).map(function (x) { return /^[\s,:;]+$/.test(x) ? x : conv(x); });
+      return m[1] + toks.join('');
+    }).join('\n');
+  }
+  $('h-list').value = lastTokens($('h-list').value, 2);
+  $('tr-text').value = lastTokens($('tr-text').value, 1);
+}
+
+// ---------- wire up
+Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+Array.prototype.forEach.call(document.querySelectorAll('#inputs input, #inputs textarea, #inputs select'), function (el) { el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', update); });
+$('fmt').addEventListener('change', function () { var o = st.fmt; st.fmt = $('fmt').value; convertFields(o, st.fmt); placeholders(); update(); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (b) {
+  b.addEventListener('click', function () {
+    var ex = EX[b.dataset.ex];
+    if (st.fmt === 'pct') { st.fmt = 'dec'; $('fmt').value = 'dec'; placeholders(); }
+    Object.keys(ex).forEach(function (id) { $(id).value = ex[id]; });
+    update();
+  });
+});
+$('y-tree').addEventListener('click', function () {
+  var a = rd('y-prior', 'Prior P(H)'), b = rd('y-sens', 'P(E | H)'), c = rd('y-fpr', 'P(E | not H)');
+  if (a.err || b.err || c.err || a.empty || b.empty || c.empty) return;
+  var f = function (r) { return P.decStr(st.fmt === 'pct' ? P.mul(r, P.R(100)) : r); }, one = P.ONE, sb = P.sub;
+  $('tr-text').value = 'H ' + f(a.r) + '\n  E ' + f(b.r) + '\n  not E ' + f(sb(one, b.r)) + '\nnot H ' + f(sb(one, a.r)) + '\n  E ' + f(c.r) + '\n  not E ' + f(sb(one, c.r));
+  $('tr-given').value = $('y-ev').value === 'pos' ? 'E' : 'not E';
+  setTab('tree');
+});
+condVis(); placeholders(); setTab('cond');
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

@@ -44,10 +44,12 @@ const PAGE = {
 function standardise(rel, s) {
   const m = s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
   const rules = Object.assign({}, GLOBAL, m ? nameRules(m[1]) : {}, PAGE[rel] || {});
-  return s.replace(/(<h2(?:\s[^>]*)?>)([^<]*)(<\/h2>)/g, (all, a, text, c) => {
+  const worded = s.replace(/(<h2(?:\s[^>]*)?>)([^<]*)(<\/h2>)/g, (all, a, text, c) => {
     const key = text.trim();
     return Object.prototype.hasOwnProperty.call(rules, key) ? a + rules[key] + c : all;
   });
+  /* Structure (heading_hygiene.js): form-label H3s, blank headings, duplicate Related H2, H2 that repeats the H1. */
+  return require('./heading_hygiene.js').fix(rel, worded);
 }
 function walk(d, out) {
   for (const f of fs.readdirSync(d)) {

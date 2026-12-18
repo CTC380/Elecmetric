@@ -43,6 +43,9 @@ const locs = ['https://elecmetric.com/', 'https://elecmetric.com/pages/a.html', 
 { const t = make(Object.assign({}, base, { 'pages/a.html': '<script>var m=/x/.exec(u);location.href = m[1] + "index.html" + m[2];a.href = URL.createObjectURL(new Blob([d]));var s=\'<a href="nowhere.html">\';</script><a href="../index.html">ok</a>' }), locs), r = run(t); ok(r.code === 0, 'JavaScript href assignments and strings inside <script> are not links'); }
 { const t = make(Object.assign({}, base, { 'pages/a.html': '<script src="../missing.js">var x=1;</script>' }), locs), r = run(t); ok(r.code === 1 && /missing\.js/.test(r.out), 'script src= is still checked'); }
 { const t = make(Object.assign({}, base, { 'pages/a.html': '<script>var a=1;</script><a href="../missing.html">m</a><style>.x{background:url(../bg.png)}</style>' }), locs), r = run(t); ok(r.code === 1 && /missing\.html/.test(r.out) && /bg\.png/.test(r.out), 'links and CSS url() after a script are still checked'); }
+/* escaped code shown as text is not a link */
+{ const t = make(Object.assign({}, base, { 'pages/a.html': '<td>&lt;img src=&quot;data:x&quot;&gt;</td><td>url(&quot;data:x&quot;)</td><td>&lt;a href=&quot;x.html&quot;&gt;</td>' }), locs), r = run(t); ok(r.code === 0, 'escaped code samples are not scanned as links'); }
+{ const t = make(Object.assign({}, base, { 'pages/a.html': '<a href=\"../missing.html\">m</a><td>&lt;img src=&quot;data:x&quot;&gt;</td>' }), locs), r = run(t); ok(r.code === 1 && /missing\.html/.test(r.out), 'a real broken link next to escaped code still fails'); }
 /* usage errors */
 { const t = make(base, locs); fs.rmSync(t.site, { recursive: true }); ok(run(t).code === 2, 'missing site folder exits 2'); }
 console.log('check_site tests:', (total - fails) + '/' + total);

@@ -21,7 +21,7 @@ const standalone = pages.filter((p) => GENERAL.indexOf(p.id) < 0);
 
 /* Shape and cross-reference checks that need no built output. cats = tools/category_hubs.js, master = tools/master_register.json, enginePages = set of engine page slugs. */
 function validate(cats, master, enginePages) {
-  const errs = [], seen = new Set(), hubs = new Set(cats.map((k) => k.slug));
+  const errs = [], seen = new Set(), hubs = new Set(cats.map((k) => k.slug).concat('computer-science-it')); /* a Level 1 category page, not a division hub */
   const cat = {}; master.categories.forEach((c) => { cat[c.id] = c; });
   const sub = {}; master.subcategories.forEach((s) => { sub[s.id] = s; });
   const fam = new Set(master.toolTypes.map((t) => t.id));

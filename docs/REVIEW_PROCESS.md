@@ -1,27 +1,26 @@
-# Independent review process (v1.0)
+# Technical review process (v2.0)
 
-Builds on `docs/VERIFICATION_REGISTER.md`, `tools/review_records.json` and `tools/validate_review_records.js`. It adds a queue and a working order. It approves nothing: **no tool is Verified, and none becomes so until a named, qualified person signs a worksheet.**
+This document describes the current evidence workflow used with the Technical Assurance Centre. External independent review is optional and is not a required step for any calculator or release.
 
-## Queue
-`docs/Elecmetric_Review_Queue_v1.0.csv` lists all 304 tools, generated from the architecture (`node tools/build_master_architecture.js`).
-- **P1, safety or protection critical:** cable, transformers, power systems and fault levels, protection, earthing, generators, AGL, electrical safety. Review these first.
-- **P2, other engineering.**
-- **P3, general mathematics:** review by sampling per mode, not tool by tool, once the vectors are independently reproduced.
-Reviewer columns are blank on purpose. Fill them only from a real review.
+## Core review stages
 
-## Stages (a tool moves one stage at a time)
-1. **Not reviewed** (today, all 304).
-2. **Method review:** formula, assumptions, input ranges and limits read against a cited reference.
-3. **Numerical review:** reviewer reproduces at least three worked cases without using Elecmetric's code, including an edge case.
-4. **Standards review:** exact clause or table checked in the edition the user will work to (licensed text). Skip with a written reason if no standard applies.
-5. **Approved:** reviewer name, qualification, date, worksheet reference and next review date are recorded in `tools/review_records.json` and pass `node tools/validate_review_records.js`.
+1. **Formula and method documentation:** record the calculation formula, assumptions, units, input limits, outputs and technical references.
+2. **Automated and reference testing:** run built-in tests, independent reference vectors, boundary tests and regression checks.
+3. **Second-person formula check, where required:** a suitably qualified person other than the author checks the derivation and records the result. Category C requires this check.
+4. **Technical peer review, where required:** a qualified person other than the author reviews the implementation and records affiliation and relationship to Elecmetric. Categories B and C require this evidence.
+5. **Standards/source verification:** identify applicable standards and editions. Where a compliance or Verified claim is made, use the applicable controlled edition and record the exact clauses, tables or a justified Not Applicable determination.
+6. **Optional external independent review:** an independent external specialist may be engaged where additional assurance is useful. This is voluntary and never blocks classification or release.
 
-## Rules
-- The reviewer cannot be the author, and an automated test pass is not a review.
-- A change to a formula, input range or default returns the tool to stage 2.
-- Reviews expire; the next review date is mandatory (suggest 24 months, 12 for P1).
-- The public page may show reviewer and date only for stage 5.
-- Health, finance and legal calculators must not be published before a subject specialist is on file.
+## Recording rules
 
-## What you need to supply
-Names and qualifications of reviewers (an AGL specialist for Level 2 "Airport and Aviation Engineering", a power engineer for P1 electrical tools, a statistician and a mathematician). Without them the queue stays at stage 1.
+- Reviewers must not review their own authored calculations.
+- Reviewer name, qualification, affiliation, relationship, date, fingerprint and supporting worksheet or report must be recorded for the corresponding status.
+- A team-level designation is not an individual technical review.
+- A material change to a formula, input range, assumption or default may make an earlier review stale.
+- External independent review must only be claimed when a valid signed record, verified credential, independence declaration and supporting report are on file.
+
+## Scope and limitations
+
+A test pass does not establish that a formula is correct. A standard being listed does not establish compliance. A review does not establish suitability for every project, equipment configuration or site condition. Users remain responsible for applying project specifications, manufacturer data and competent engineering judgement.
+
+The machine-readable rules and public calculator records are maintained in `tools/etaf/` and `docs/ecvr/`. Use `node tools/etaf_build.js --check` to validate the committed records and release gate.

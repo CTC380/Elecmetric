@@ -28,8 +28,16 @@ const SLUG_OVERRIDES = {
   'load-energy-cost': 'industrial-energy-cost'
 };
 
+/* Search-result descriptions that name what the page does and what it needs (audit of 8 Dec 2026). */
+const DESC_OVERRIDES = {
+  'cable-sc-withstand': 'Cable short circuit calculation: minimum conductor size from fault current, clearing time and cable material, using S = I\u221at / k (adiabatic, IEC 60364).',
+  'voltage-drop': 'Voltage drop from the cable resistance and reactance per km, current, length and power factor. Use it when you already have the cable impedance values.',
+  'energy-converter': 'Interactive energy converter: enter kWh, MJ, kcal, BTU or joules and see every unit at once. Factor tables and unit notes are on the energy conversion page.'
+};
+
 /* Short page names where the registry title is too long for a 60-character title tag. */
 const NAME_OVERRIDES = {
+  'voltage-drop': 'Voltage Drop from Cable R and X',
   'dc-dc-converter': 'DC-DC Converter Design',
   'switching-loss-comparison': 'MOSFET Switching Loss Comparison',
   'controlled-rectifier': 'Controlled Rectifier (Thyristor)',
@@ -175,7 +183,7 @@ function autoPages(E, hand, skipCalcIds, taken, cats) {
     const app = rel.filter((id) => !pages.includes(slugOf[id])).slice(0, 3);
     return {
       slug: SLUG_OVERRIDES[def.id] || def.id, calc: def.id, name, group: def.division.replace(/^\d+ /, ''), auto: true,
-      desc: describe(def), head, vary,
+      desc: DESC_OVERRIDES[def.id] || describe(def), head, vary,
       intro: 'This page calculates ' + outTxt + ' from ' + inTxt + '. Change any value or its unit and the result updates. The steps below show the working for the default values, so you can check each line against your own method.',
       caveat: def.notes,
       faq: [

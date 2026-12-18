@@ -1,0 +1,1461 @@
+{
+ "_readme": "AI-drafted formula sources and derivation summaries (Claude, 10 Dec 2026). UNREVIEWED: written from general engineering knowledge, not checked against a controlled source by any named person. Chapter, section and equation numbers are deliberately absent and must be supplied by whoever performs the Formula Checked review. These entries award no status and never satisfy Layer 1, 3, 4 or 5.",
+ "ac-dc-equivalent": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits), RMS, average and form-factor definitions",
+  "derivation": "For v(t)=Vpeak sin ωt, Vrms=√(mean of v²)=Vpeak/√2 and the rectified average is (2/π)Vpeak; the form and crest factors are the stated ratios. Square and triangle constants follow from the same integrals over one period.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ac-ohms-law": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits), phasor analysis",
+  "derivation": "Sinusoidal steady-state voltage and current are represented as phasors; V=I·Z multiplies magnitudes and adds angles. Complex power S=V·I* separates into P=|S|cosθ and Q=|S|sinθ.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ac-voltage-drop": {
+  "source": "IEC 60364-5-52 (voltage-drop method) and Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Per-conductor drop is I(R cosφ ± X sinφ); three-phase line-to-line uses factor √3 and single-phase out-and-return uses 2. R=ρT·L/A with ρT=ρ20(1+α(T−20)) is the linear resistivity-temperature relation.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "adc-sampling": {
+  "source": "Analog-to-digital converter texts (e.g. Kester, Data Conversion Handbook)",
+  "derivation": "LSB=FSR/2^N; ideal quantisation error is ±½LSB, giving SNR=6.02N+1.76 dB for a full-scale sine. Nyquist requires fs>2·fmax; aliasing folds frequencies about multiples of fs/2.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-brightness-steps": {
+  "source": "FAA AC 150/5345-10 (CCR step currents) and Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Lamp power at a reduced step scales with (I/Ifull)^k (k an empirical lamp exponent). Cable loss is I²RL; total power over the step current gives the CCR output voltage.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-cable-loop-loss": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (resistance, I²R loss)",
+  "derivation": "Series-loop resistance is R=ρT·L/A, drop I·R and loss I²R; ρT from the linear temperature relation.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-cable-size-loss": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (resistance, I²R loss)",
+  "derivation": "Setting Ploss=I²ρT L/A ≤ limit×Plamp and solving for A gives the minimum cross-section.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-ccr-input-energy": {
+  "source": "Power and energy definitions; Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Input power is output over CCR efficiency; apparent power S=P/pf and Q=S·sin(acos pf). Energy is power × hours and cost is energy × tariff.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-ccr-loading": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits); FAA AC 150/5345-10 (CCR rating)",
+  "derivation": "Series circuit load is lamp power through isolating-transformer efficiency plus cable I²RL; output voltage is load over current; CCR rating must cover the load at its permitted loading limit.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-isolating-transformer": {
+  "source": "Transformer theory (ideal-transformer current ratio); Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery)",
+  "derivation": "Secondary current is primary current × (secondary/primary rated current); lamp voltage is lamp power over secondary current; input power is lamp power over transformer efficiency.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-lamp-failure-load": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Each failed lamp is replaced by its open-circuit (shorting) load, so series load changes by f·(Popen−Plamp/ηT); output voltage is load over the constant loop current.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-lamp-life-curve": {
+  "source": "Power-law lamp-life model (manufacturer data)",
+  "derivation": "Life ∝ I^(−m); the exponent m follows from two known life/current points as m=ln(T2/T1)/ln(I1/I2). Replacements per year are lamps × hours / life.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-light-intensity-distance": {
+  "source": "Allard's law; ICAO Annex 14 Att. A / Doc 9157 (visual range)",
+  "derivation": "Illuminance E=I·T/d² with atmospheric transmissivity T=exp(−σd); meteorological optical range defines σ=ln(20)/MOR (5% contrast threshold).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-max-fittings": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Usable CCR load is rating × loading limit; subtracting cable loss and dividing by per-fitting load (with transformer efficiency) and rounding down gives the maximum fittings.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "agl-photometry-data": {
+  "source": "Photometry (inverse-square law); descriptive statistics",
+  "derivation": "I=E·d² from E=I/d². Mean, standard deviation and coefficient of variation are the population definitions.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "alternator-emf": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery) (synchronous machine windings)",
+  "derivation": "EMF per phase is E=4.44 Kw f Φ Tph with winding factor Kw=Kp·Kd; pitch factor cos(α/2) and distribution factor sin(qγ/2)/(q sin(γ/2)) come from summing phasor EMFs of coil sides. Regulation compares no-load EMF with terminal voltage.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "amps-to-kva": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (three-phase power)",
+  "derivation": "Balanced three-phase apparent power S=√3·VL·IL; single-phase and DC use V·I.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "amps-to-kw": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (three-phase power)",
+  "derivation": "Real power P=√3·VL·IL·pf for three-phase line-to-line, V·I·pf single-phase; output is efficiency × input.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "amps-to-watts": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (three-phase power)",
+  "derivation": "P=k·V·I·pf with k=1 single-phase/DC, √3 three-phase line-to-line, 3 three-phase line-to-neutral.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "area-calculator": {
+  "source": "Plane geometry (standard area formulas)",
+  "derivation": "Closed-form areas of the listed shapes; regular polygon area n s²/(4 tan(π/n)) comes from n isosceles triangles.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "battery-bank-size": {
+  "source": "Battery sizing practice (energy balance)",
+  "derivation": "Required Ah = energy / (voltage × usable depth of discharge × efficiency).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "battery-charge-time": {
+  "source": "Charge-balance relation",
+  "derivation": "Time = capacity to be restored / (charge current × charge efficiency).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "battery-mah-wh": {
+  "source": "Definition of energy",
+  "derivation": "Wh = Ah × V; mAh = 1000 × Ah.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "battery-series-parallel": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Series cells add voltage, parallel strings add capacity; energy is V·Ah.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "bess-energy-power": {
+  "source": "Energy-storage system sizing practice",
+  "derivation": "Round-trip efficiency is split equally between charge and discharge (η1=√ηrt); nameplate energy accounts for depth of discharge and state of health; C-rate is power over energy.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "binomial-distribution": {
+  "source": "Probability textbook (e.g. Kreyszig; Ross, A First Course in Probability)",
+  "derivation": "Binomial mass function nCk p^k(1−p)^(n−k) for n independent Bernoulli trials; cumulative probabilities are sums; mean np, variance np(1−p).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "bjt-base-resistor": {
+  "source": "Sedra & Smith, Microelectronic Circuits (BJT switch)",
+  "derivation": "Saturation requires Ib ≥ Ic/hFE; an overdrive factor k gives Ib=k·Ic/hFE and Rb=(Vin−Vbe)/Ib.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "bode-plot": {
+  "source": "Ogata, Modern Control Engineering (frequency response)",
+  "derivation": "Magnitude in dB is the sum of logarithms of each factor; phase is the sum of factor angles minus delay term ωθ; gain and phase margins are measured at the phase and gain crossovers.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "boolean-logic": {
+  "source": "Digital logic text (e.g. Mano, Digital Design)",
+  "derivation": "Truth-table row index is the binary input word; minterms/maxterms are rows with F=1/0; prime implicants and minimal SOP/POS come from Quine-McCluskey reduction.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "breaker-size": {
+  "source": "IEC 60364-4-43 (overload protection) and IEC 60947-2",
+  "derivation": "Design current Ib ≤ In ≤ Iz; In chosen as the smallest preferred rating at or above load × margin, limited by cable capacity Iz when entered.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "busbar-sizing": {
+  "source": "IEC 60865-1 / adiabatic withstand (IEC 60364-4-43 s.434.5.2 form)",
+  "derivation": "Load area is I/J; thermal withstand area is Isc√t/k from the adiabatic energy balance I²t=k²S²; bars needed is the larger of the load and fault counts.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "cable-derating": {
+  "source": "IEC 60364-5-52 (ampacity and correction factors)",
+  "derivation": "Installed capacity Iz=Itab·kt·kg·ko; the temperature factor kt=√((θmax−Ta)/(θmax−Tref)) comes from I²R heating proportional to the allowed temperature rise.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "cable-power-loss": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Loss is I²R per conductor; three-phase has three, single-phase out-and-return two.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "cable-resistance": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "R=ρT·L/A with ρT=ρ20(1+α(T−20)).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "cable-sc-withstand": {
+  "source": "IEC 60364-4-43 s.434.5.2 (adiabatic equation)",
+  "derivation": "For short clearing times heat is not lost, so I²t=k²S² and S=I√t/k.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "cable-size-vd": {
+  "source": "IEC 60364-5-52 (voltage-drop method)",
+  "derivation": "Rearranging Vmax = k·I·L(ρθ cosφ/A + X sinφ) for A gives the stated expression.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "calibration-error": {
+  "source": "Instrument calibration practice (ISA-51.1, ISO/IEC 17025 terms)",
+  "derivation": "Reference at a test point is lo+p%·span; error is reading minus reference, expressed as % of span; out of tolerance when |error| exceeds tolerance.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "candela-lumens-beam": {
+  "source": "Photometry (solid angle of a cone)",
+  "derivation": "Ω=2π(1−cos(θ/2)); Φ=I·Ω for uniform intensity inside the cone.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "candela-lux-distance": {
+  "source": "Photometry (inverse-square and cosine laws)",
+  "derivation": "E=I cosθ/d²; the other two forms are algebraic rearrangements.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "capacitance-series-parallel": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Parallel capacitors add; series capacitors add reciprocals (charge equal, voltages add).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "circle-calculator": {
+  "source": "Plane geometry",
+  "derivation": "d=2r, C=2πr, A=πr²; inverses by rearrangement.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "complex-number": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics) (complex analysis)",
+  "derivation": "Polar/rectangular conversion with atan2; product and quotient by distribution and conjugate multiplication.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "conductor-temp-resistance": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (resistivity-temperature relation)",
+  "derivation": "Linear approximation RT=R20(1+α(T−20)) valid near room temperature.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "conduit-fill": {
+  "source": "Wiring-rules conduit fill tables (NEC Chapter 9 Table 1 form)",
+  "derivation": "Fill % = n·(d/D)²×100 compares total cable cross-section to conduit area; allowed 53/31/40% for 1/2/3+ conductors.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "contact-resistance": {
+  "source": "Holm, Electric Contacts (constriction resistance)",
+  "derivation": "Contact area A=F/H from hardness; constriction resistance (ρ1+ρ2)/(4na); Wiedemann-Franz relation links voltage to maximum contact temperature.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "controlled-rectifier": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics)",
+  "derivation": "Average output is the mean of the conducting portion of the sine from firing angle α, giving the cosα expressions per topology.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "copper-vs-aluminium": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Equal resistance for equal length requires A(Al)=A(Cu)·ρAl/ρCu.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "coupled-inductance": {
+  "source": "Circuit theory (mutual inductance)",
+  "derivation": "M=k√(L1L2); aiding series adds 2M, opposing subtracts; parallel combinations follow from the coupled-coil equations.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ct-burden": {
+  "source": "IEC 61869-2 (current transformers) and Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Burden VA is Is²×total resistance; accuracy limit factor scales as (Sn+Is²Rct)/(S+Is²Rct).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "current-loop-4-20": {
+  "source": "ISA-50.1 / process instrumentation",
+  "derivation": "Linear scaling over 16 mA live span from 4 mA zero.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "dc-dc-converter": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics) (volt-second and charge balance)",
+  "derivation": "Inductor volt-second balance gives the duty ratio per topology; conduction losses modify the balance as stated.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "dc-machine-emf-torque": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery) (DC machines)",
+  "derivation": "Ea=ΦZNP/(60A) from flux cutting; electromagnetic torque Te=EaIa/ω; armature voltage equation closes motor and generator cases.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "dc-voltage-drop": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Out-and-return Vd=2ILρT/A, three-phase √3; AWG diameter follows the geometric AWG definition d=0.127mm·92^((36−n)/39).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "decibel": {
+  "source": "Definition of decibel",
+  "derivation": "dB=20log10 of a voltage or current ratio and 10log10 of a power ratio.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "delta-wye": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (star-delta transformation)",
+  "derivation": "Equating resistance between each terminal pair in both networks gives Ra=RabRca/Σ etc.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "derivative-integral": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics) (calculus)",
+  "derivation": "Standard derivative and antiderivative rules applied term by term.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "diode-circuit": {
+  "source": "Sedra & Smith, Microelectronic Circuits (diode models)",
+  "derivation": "Constant-drop model I=(Vs−Vf)/R when conducting; Shockley model I=Is(e^(Vd/nVt)−1) with KVL Vs=Vd+IR.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "distance-calculator": {
+  "source": "Euclidean geometry",
+  "derivation": "Distance is the Pythagorean norm of coordinate differences; midpoint is the coordinate mean.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "earth-grid-resistance": {
+  "source": "IEEE Std 80 (Laurent-Niemann form)",
+  "derivation": "Rg=ρ/(4r)+ρ/LT with equivalent radius r=√(A/π).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "earth-rod-resistance": {
+  "source": "IEEE Std 142 / Dwight rod formula",
+  "derivation": "R=ρ/(2πL)·(ln(8L/d)−1) for a vertical rod in uniform soil.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "earth-rods-parallel": {
+  "source": "Earthing practice (utilisation factor)",
+  "derivation": "Parallel rods share current; Rn=R1/(n·u) where u<1 accounts for mutual interference.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "earthing-conductor-size": {
+  "source": "IEC 60364-5-54 s.543.1 (adiabatic equation)",
+  "derivation": "S=√(I²t)/k; k derives from the adiabatic heating integral between initial and final temperatures.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "electric-field": {
+  "source": "Physics (Coulomb's law)",
+  "derivation": "Point-charge field E=kq/r² with vector superposition.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "electric-potential": {
+  "source": "Physics (Coulomb potential)",
+  "derivation": "V=kq/r summed algebraically; energy W=q0V; group energy sums pairwise terms.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "electricity-bill-meter": {
+  "source": "Tariff arithmetic",
+  "derivation": "Units from meter difference × multiplier; telescopic energy is the sum over blocks; fixed, duty and tax as entered.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "electricity-bill-slabs": {
+  "source": "Tariff arithmetic",
+  "derivation": "Energy charge is the sum over slabs; bill adds fixed charge and tax.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "electricity-cost-planner": {
+  "source": "Tariff arithmetic",
+  "derivation": "Chains appliance energy E=ΣnP·share·hours·days through slab billing and savings comparison.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "energy-audit": {
+  "source": "Energy-audit load-survey method",
+  "derivation": "Surveyed energy = Σ n·P·load factor·hours; unaccounted is metered minus surveyed.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "energy-converter": {
+  "source": "SI definition",
+  "derivation": "1 kWh=3.6 MJ; BTU and kcal factors from their definitions.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "energy-cost": {
+  "source": "Energy definition",
+  "derivation": "E=P·t; cost = E × tariff.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "energy-savings": {
+  "source": "Energy-efficiency engineering practice",
+  "derivation": "Savings are differences in input energy for motors, lighting, distribution; payback and NPV are standard discounted cash-flow formulas.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "energy-voltage-charge": {
+  "source": "Definition of the volt and electronvolt",
+  "derivation": "E=QV; 1 eV=1.602176634×10⁻¹⁹ J (SI exact).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "equipment-loss": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery); Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Transformer loss Pfe+x²Pcu; motor fixed/variable loss split; cable I²R.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ev-charge-time": {
+  "source": "Energy balance",
+  "derivation": "Battery energy change over charger efficiency divided by charger power.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ev-charger-load": {
+  "source": "Load-estimation practice (diversity, IEC 60364-7-722 context)",
+  "derivation": "Demand = chargers in use × rated power × average power % / efficiency; diversity applies the in-use share.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ev-energy-consumption": {
+  "source": "Vehicle road-load equation (Gillespie, Fundamentals of Vehicle Dynamics)",
+  "derivation": "Rolling, aerodynamic and grade forces sum to tractive power Pw=F·v; battery power divides by drivetrain efficiency (or multiplies by regeneration efficiency when negative).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ev-range": {
+  "source": "Energy balance",
+  "derivation": "Pack energy from cell data, derated for health, temperature and reserve, divided by consumption.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "fan-pump-affinity": {
+  "source": "Fluid machinery affinity laws",
+  "derivation": "Flow ∝ N, head ∝ N², power ∝ N³ from dimensional similarity.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "fault-current": {
+  "source": "IEC 60909-0 (transformer-limited fault level)",
+  "derivation": "Isc=S/(√3·V·z) with z=Z%/100.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "fault-loop-impedance": {
+  "source": "IEC 60364-4-41",
+  "derivation": "Zs=Ze+(R1+R2); fault current U0/Zs; maximum Zs for disconnection U0/Ia.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "fault-mva": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "S=√3·V·I.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "fault-types": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (symmetrical components)",
+  "derivation": "Three-phase I=V/(√3Z1); line-to-line (√3/2)I3φ; line-to-earth √3V/(2Z1+Z0) from sequence networks.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "first-order-ode": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics) (linear ODEs)",
+  "derivation": "Particular plus homogeneous solution with C=y0−yp(0); τ=a/b.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "fourier-series": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics) (Fourier series)",
+  "derivation": "Coefficients from the Euler-Fourier integrals of each waveform; RMS by Parseval; THD=√(Σcn²,n>1)/c1.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "frequency-period": {
+  "source": "Definition",
+  "derivation": "T=1/f, ω=2πf.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "generator-fuel": {
+  "source": "Engine performance definitions",
+  "derivation": "Mass flow = power × specific fuel consumption; volume flow divides by density; runtime = tank / flow.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "generator-kva": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "S=P/pf with margin; I=S/(√3V).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "harmonic-thd": {
+  "source": "IEEE 519 (THD definition)",
+  "derivation": "THD=√ΣIh²/I1; Irms=√(ΣIh²).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "heatsink-thermal": {
+  "source": "Thermal-resistance network (analogy to Ohm's law)",
+  "derivation": "θja=(Tj−Ta)/P; heatsink-to-ambient budget subtracts junction-case and case-sink resistances.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "hp-kw-converter": {
+  "source": "Definition of horsepower and metric horsepower",
+  "derivation": "1 HP=745.6999 W; 1 PS=735.49875 W.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "hybrid-system-sizing": {
+  "source": "Off-grid/hybrid sizing practice (energy balance)",
+  "derivation": "Daily load is split between generator and renewable share; PV, battery and inverter sizes follow from energy ÷ (sun hours × performance ratio), autonomy × load ÷ (DoD × efficiency) and peak load.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "impedance-rlc": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Series reactance X=XL−XC; |Z|=√(R²+X²); φ=atan(X/R).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "induced-emf": {
+  "source": "Faraday's law of induction",
+  "derivation": "Moving conductor e=Blv sinθ; changing flux e=−N dΦ/dt; rotating coil e=NBAω sinωt; I=e/R.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "inductance-series-parallel": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Series inductors add; parallel add reciprocals (no mutual coupling).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "insulation-pi-dar": {
+  "source": "IEEE Std 43 (insulation resistance testing)",
+  "derivation": "DAR=R60/R30 and PI=R10min/R1min are defined ratios of timed readings.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ir-temp-correction": {
+  "source": "IEEE Std 43 rule of thumb",
+  "derivation": "Insulation resistance halves for each 10 °C rise: R40=Rm·0.5^((40−T)/10).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "kirchhoff-solver": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (KCL, KVL)",
+  "derivation": "Two KVL loop equations plus a KCL node equation form a 3×3 linear system solved for branch currents.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "kva-to-amps": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "I=S/(√3V) three-phase line-to-line; S/V single-phase.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "kva-to-kw": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "P=S·pf; Q=√(S²−P²) from the power triangle.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "kw-to-kva": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "S=P/pf; Q=√(S²−P²).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "kwh-to-kw": {
+  "source": "Definition of average power",
+  "derivation": "P=E/t.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ladder-logic-simulator": {
+  "source": "IEC 61131-3 ladder diagram semantics",
+  "derivation": "Seal-in rung M=(START OR M) AND NOT STOP; timers per TON/TOF behaviour.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "laplace-transform": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics) (Laplace transforms)",
+  "derivation": "F(s)=∫f(t)e^(−st)dt; standard pairs, delay theorem and initial/final value theorems.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "lc-energy": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Ec=½CV²; El=½LI².",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "led-resistor": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Ohm's law across the resistor: R=(Vs−Vf)/If; P=If²R.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "led-retrofit-payback": {
+  "source": "Energy-savings arithmetic",
+  "derivation": "Saved energy=n·ΔW·hours; simple payback=investment/yearly saving.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "lighting-uniformity": {
+  "source": "EN 12464-1 / IES uniformity definitions",
+  "derivation": "Eavg is the mean of points; uniformity = Emin/Eavg and Emin/Emax.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "line-phase": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (three-phase connections)",
+  "derivation": "Star: Vph=VL/√3, Iph=IL; delta: Vph=VL, Iph=IL/√3; S=√3VLIL.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "linear-interpolation": {
+  "source": "Numerical analysis",
+  "derivation": "y=y1+(x−x1)(y2−y1)/(x2−x1) from similar triangles.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "linear-regression": {
+  "source": "Statistics (ordinary least squares)",
+  "derivation": "Slope and intercept minimise Σ(y−mx−c)²; r is the Pearson correlation.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "load-energy-cost": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "P=n√3VI·load%·pf; energy=P·hours; cost=energy·tariff.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "load-factor": {
+  "source": "Demand-analysis definitions",
+  "derivation": "Load factor=average/peak demand; demand factor=maximum demand/connected load; diversity factor=Σindividual maxima/system maximum.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "load-flow-3bus": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (power-flow equations)",
+  "derivation": "Bus power injections Pk,Qk from the polar nodal equations, solved by Newton-Raphson or Gauss-Seidel iteration.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "load-schedule": {
+  "source": "Electrical load-estimation practice",
+  "derivation": "Connected load × demand factor gives demand; Q=P·tan(acos pf).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "logarithm": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics)",
+  "derivation": "Change of base logb x=ln x/ln b and product/quotient/power rules.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "lumen-method": {
+  "source": "CIBSE/IES lumen method",
+  "derivation": "N=E·A/(Φ·UF·MF) from required lumens at the working plane.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "lumens-lux-area": {
+  "source": "Photometry definition",
+  "derivation": "E=Φ·u/A with utilisation u; 1 fc=10.7639 lx.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "lumens-watts": {
+  "source": "Luminous efficacy definition",
+  "derivation": "η=Φ/P.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "lux-to-watts": {
+  "source": "Lumen method",
+  "derivation": "Φ=EA/(UF·MF); P=Φ/η.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "magnetic-circuit": {
+  "source": "Magnetic-circuit analogy (Hopkinson's law)",
+  "derivation": "Reluctance R=l/(μ0μrA); mmf NI=ΦΣR with fringing factor on gap area.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "magnetic-flux-density": {
+  "source": "Electromagnetism",
+  "derivation": "B=Φ/A; B=μ0μrH.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "matrix-calculator": {
+  "source": "Linear algebra",
+  "derivation": "2×2 and 3×3 determinant and adjugate/cofactor inverse.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "max-cable-length": {
+  "source": "IEC 60364-5-52 voltage-drop method",
+  "derivation": "Solving the voltage-drop equation for L given allowed %Vd.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "maximum-demand": {
+  "source": "Demand-analysis definitions",
+  "derivation": "MD=connected×demand factor/diversity factor; S=MD/pf.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "measurement-uncertainty": {
+  "source": "JCGM 100:2008 (GUM)",
+  "derivation": "Type A/B standard uncertainties, root-sum-square combination with sensitivity coefficients, expanded uncertainty U=k·uc.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "mesh-nodal-solver": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (mesh and nodal analysis)",
+  "derivation": "KVL for mesh currents or KCL for node voltages gives a linear system solved by elimination.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "millicandela-lumens-beam": {
+  "source": "Photometry (solid angle of a cone)",
+  "derivation": "Φ=I·Ω with Ω=2π(1−cos(θ/2)); mcd conversion ×1000.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-current": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery); Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "I=P/(η√3 V pf) from output power, efficiency and three-phase power.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-efficiency-loss": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery) (loss segregation)",
+  "derivation": "η=Pout/Pin with fixed and load-dependent losses; load from input power or slip.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-nameplate": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery) (induction motor)",
+  "derivation": "Ns=120f/p; slip s=(Ns−N)/Ns; power and current relations.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-power-output": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Pin=√3VI pf; Pout=η·Pin.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-selection-load": {
+  "source": "Motor selection practice",
+  "derivation": "Required shaft power over transmission efficiency, checked against rated power and duty.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-slip": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery)",
+  "derivation": "Ns=120f/p; slip=(Ns−N)/Ns.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-start-dip": {
+  "source": "Motor-starting voltage-dip approximation",
+  "derivation": "Dip = Sst/(Ssc+Sst) from a source-impedance divider; torque scales with voltage squared.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-starting": {
+  "source": "Motor-starting methods (Wildi / manufacturer practice)",
+  "derivation": "DOL Ist=k·In; star-delta divides current and torque by 3; autotransformer by tap².",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "motor-torque": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery)",
+  "derivation": "T=P/ω with ω=2πN/60.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "multi-appliance-cost": {
+  "source": "Energy-cost arithmetic",
+  "derivation": "Per-row E=nP·share·hours; totals × tariff.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "neutral-current-unbalance": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (phasor sum)",
+  "derivation": "With balanced 120° phasors, |Ia+Ib+Ic|=√(Ia²+Ib²+Ic²−IaIb−IbIc−IcIa).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ngr-sizing": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (resistance grounding)",
+  "derivation": "R=(V/√3)/If; dissipated power If²R and energy P·t.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ohms-law": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "V=IR; P=VI.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "op-amp-gain": {
+  "source": "Sedra & Smith (ideal op-amp)",
+  "derivation": "Virtual short and zero input current give A=−Rf/Rin (inverting) and 1+Rf/Rin (non-inverting).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "parallel-cable-sets": {
+  "source": "IEC 60364-5-52 (parallel conductors)",
+  "derivation": "Number of sets n=⌈Ib/(Iz·k)⌉ with grouping factor k.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "per-unit-base": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (per-unit system)",
+  "derivation": "Ibase=Sbase/(√3Vbase); Zbase=Vbase²/Sbase.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "per-unit-convert": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Znew=Zold(Snew/Sold)(Vold/Vnew)².",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "percentage-calculator": {
+  "source": "Elementary arithmetic",
+  "derivation": "Standard percentage definitions.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "permutations-combinations": {
+  "source": "Combinatorics",
+  "derivation": "nPr=n!/(n−r)!; nCr=nPr/r!.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pf-capacitor-uf": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Per-phase delta capacitor C=Q/(3·2πf·V²) (line voltage across each leg).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pf-correction-kvar": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (power factor correction)",
+  "derivation": "Qc=P(tanφ1−tanφ2).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "phasor-sum": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Vector addition in rectangular components then conversion to polar with atan2.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pid-tuning": {
+  "source": "Control engineering text (e.g. Ogata, Modern Control Engineering) (Ziegler-Nichols and related rules)",
+  "derivation": "Controller gains taken from the published tuning tables for reaction-curve or ultimate-gain data.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "plant-load-flow": {
+  "source": "Plant load estimation practice",
+  "derivation": "Demand per load, coincident factor kc and Q=P tanφ roll up to utility demand.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "point-by-point-lighting": {
+  "source": "IES point-by-point method",
+  "derivation": "E=I(θ)cosθ/d² per luminaire, summed over luminaires at each grid point.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-converter": {
+  "source": "SI definitions",
+  "derivation": "Power unit conversions from exact factors.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-electronics-converter": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics)",
+  "derivation": "Ideal averaged output voltages for rectifier, inverter and DC-DC topologies.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-energy-time": {
+  "source": "Definition",
+  "derivation": "E=P·t.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-factor": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "pf=P/S; φ=arccos(pf).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-measurement": {
+  "source": "Instrument transformer practice",
+  "derivation": "Primary values = meter reading × VT/CT ratios; power from wattmeter or energy-meter constants.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-supply-ripple": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics) (capacitor-filter rectifier)",
+  "derivation": "Ripple ΔV≈Iload/(f_r C) from the capacitor discharge between charging peaks; peak from transformer secondary less diode drops.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-vi-solver": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "P=k·V·I·pf solved for the unknown.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "power-vir": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "P=VI; R=V/I.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "powers-roots": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics)",
+  "derivation": "Integer, negative and fractional exponent definitions.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "probability-calculator": {
+  "source": "Probability textbook",
+  "derivation": "Independent: P(A∩B)=P(A)P(B); exclusive: P(A∪B)=P(A)+P(B); repeated trials by binomial law.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "protection-coordination-check": {
+  "source": "IEC 60255-151 inverse-time relay characteristic",
+  "derivation": "Pick-up window against load and minimum fault; grading margin between upstream and downstream operating times.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "protective-device-selection": {
+  "source": "IEC 60364-4-43 and IEC 60947-2",
+  "derivation": "In chosen ≥ Ib, ≤ Iz, with breaking capacity ≥ prospective fault current.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pt-ratio": {
+  "source": "Instrument-transformer definition",
+  "derivation": "K=Vpn/Vsn; secondary = primary/K.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pue": {
+  "source": "The Green Grid PUE definition",
+  "derivation": "PUE=total facility power/IT power; DCiE=1/PUE.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pump-motor-power": {
+  "source": "Fluid mechanics (hydraulic power)",
+  "derivation": "Ph=ρgQH; shaft power over pump efficiency; input over motor efficiency.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pv-array-size": {
+  "source": "PV system sizing practice",
+  "derivation": "Parray=E/(PSH×PR); modules rounded up.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pv-energy": {
+  "source": "PV yield estimate",
+  "derivation": "E=P×peak sun hours×PR.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pv-performance-ratio": {
+  "source": "IEC 61724-1",
+  "derivation": "Final yield Yf=E/P0; reference yield Yr=H/GSTC; PR=Yf/Yr.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pv-string-size": {
+  "source": "PV design practice",
+  "derivation": "Voc corrected for cold temperature; maximum modules per string=floor(Vmax/Voc,cold).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "pwm-inverter": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics) (sinusoidal PWM)",
+  "derivation": "Modulation indices ma=Vcontrol/Vtri, mf=fc/f1; fundamental amplitude ma·Vdc/2 (linear range).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "quadratic-solver": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics) (algebra)",
+  "derivation": "Completing the square yields x=(−b±√D)/2a.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rack-cooling": {
+  "source": "Thermodynamics (sensible heat)",
+  "derivation": "All electrical power becomes heat; airflow V̇=P/(ρ cp ΔT).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "railway-backup-load": {
+  "source": "Standby battery sizing practice",
+  "derivation": "Backup energy = average load × autonomy, divided by DoD and efficiency; charger sized for load plus recharge.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ratio-calculator": {
+  "source": "Arithmetic",
+  "derivation": "Divide both terms by their greatest common divisor.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rc-filter-cutoff": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "First-order transfer H=1/(1+jωRC); cutoff where |H|=1/√2 at ωc=1/RC.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rc-rl-transient": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (first-order transients)",
+  "derivation": "Solution of first-order ODE: v=V(1−e^(−t/τ)); τ=RC or L/R.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rc-time-constant": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "τ=RC; fc=1/(2πRC).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "reactance": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "XL=2πfL; XC=1/(2πfC).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "relay-coordination": {
+  "source": "IEC 60255-151",
+  "derivation": "t=TMS·k/(M^α−1) with M=I/Is; upstream TMS from downstream time plus grading margin.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "relay-setting": {
+  "source": "Relay application guides",
+  "derivation": "Pick-up = factor × load current; secondary setting scaled by CT ratio.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "reliability-indices": {
+  "source": "IEEE Std 1366",
+  "derivation": "SAIFI=ΣCi/N, SAIDI=ΣCiDi/N, CAIDI=SAIDI/SAIFI, ASAI=1−SAIDI/hours.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "replacement-savings": {
+  "source": "Energy-savings arithmetic",
+  "derivation": "Annual energy difference × tariff; payback = cost/saving.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "resistance-parallel": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Reciprocal sum of conductances.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "resistance-series": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Series resistances add.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "resistivity-conductance": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "R=ρL/A; G=1/R; σ=1/ρ.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "resonance-lc": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Resonance where XL=XC: f0=1/(2π√LC); Q=X0/R.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rlc-transient": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits); Control engineering text (e.g. Ogata, Modern Control Engineering)",
+  "derivation": "Second-order ODE; damping ratio from α/ω0 sets overdamped, critical or underdamped response.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rms-peak": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Sine: Vrms=Vpeak/√2; Vpp=2Vpeak.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rounding-sig-figs": {
+  "source": "Numerical conventions (round half away from zero)",
+  "derivation": "Rounding at the specified place or significant digit.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "routh-hurwitz": {
+  "source": "Control engineering text (e.g. Ogata, Modern Control Engineering) (Routh stability criterion)",
+  "derivation": "Routh array rows from polynomial coefficients; sign changes in first column count right-half-plane roots.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "rtd-pt100": {
+  "source": "IEC 60751 (Callendar-Van Dusen, T≥0 °C)",
+  "derivation": "R=R0(1+AT+BT²); inverse by solving the quadratic.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "scr-triggering": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics) (thyristor gate circuits)",
+  "derivation": "Gate current IG=k·IGT; Rmax=(Vs−VG)/IG.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "second-order-response": {
+  "source": "Control engineering text (e.g. Ogata, Modern Control Engineering)",
+  "derivation": "Standard second-order step response: overshoot exp(−πζ/√(1−ζ²)); settling ≈4/(ζωn).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "semiconductor-loss": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics) (switch loss modelling)",
+  "derivation": "Conduction I²Rds(on) or VceI; switching ½VIt f; gate Qg·Vg·f; diode and Coss losses.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "sensor-range-converter": {
+  "source": "Process instrumentation",
+  "derivation": "Span fraction f=(PV−lo)/(hi−lo); signal = s0+f(s1−s0).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "short-circuit-impedance": {
+  "source": "IEC 60909-0",
+  "derivation": "Source Zq=cV²/Ssc; transformer and cable impedances referred to a common voltage and summed.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "signage-load": {
+  "source": "FAA AC 150/5345-10; Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Series circuit load = sign transformer loads + cable I²RL; CCR sized for load plus spare.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "simultaneous-equations": {
+  "source": "Linear algebra (Cramer's rule)",
+  "derivation": "x=(k1b2−k2b1)/D, y=(a1k2−a2k1)/D with D=a1b2−a2b1.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "slope-calculator": {
+  "source": "Analytic geometry",
+  "derivation": "m=Δy/Δx; grade=100m; angle=atan m.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "solar-inverter-sizing": {
+  "source": "PV design practice",
+  "derivation": "DC/AC ratio=Pdc/Pac; string voltage window against MPPT limits; clipping estimate.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "star-delta-starting": {
+  "source": "Motor starting practice",
+  "derivation": "Star connection applies V/√3 per winding: current and torque are one third of DOL.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "superposition-theorem": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (superposition)",
+  "derivation": "Linear circuit response is the sum of responses to each source acting alone.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "swg-wire": {
+  "source": "Standard Wire Gauge table (BS 3737)",
+  "derivation": "Diameter from the SWG table; A=πd²/4.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "switching-loss-comparison": {
+  "source": "Power electronics textbook (e.g. Mohan, Undeland & Robbins, Power Electronics)",
+  "derivation": "Same loss model as Semiconductor Loss for each device across frequency.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "symmetrical-components": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (Fortescue)",
+  "derivation": "V0=(Va+Vb+Vc)/3; V1=(Va+aVb+a²Vc)/3; V2=(Va+a²Vb+aVc)/3.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "synchronous-motor": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery)",
+  "derivation": "Ns=120f/p; back-EMF phasor equation; torque from load angle; reactive power from phasor diagram.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "thermal-rise": {
+  "source": "Heat-transfer practice (IEC 60890 approach)",
+  "derivation": "Rise from dissipated power over effective surface and heat-transfer coefficient.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "thevenin-norton": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits) (Thevenin and Norton)",
+  "derivation": "Vth is open-circuit voltage, Rth the equivalent looking in; In=Vth/Rth.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "three-phase-current": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "I=P/(η√3 V pf).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "three-phase-network": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Per-phase KVL/KCL for star and delta loads, with neutral impedance as stated.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "three-phase-power": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "S=√3VI; P=S·pf; Q=S sinφ.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "timer-555": {
+  "source": "Timer 555 datasheet (astable mode)",
+  "derivation": "Capacitor charges via R1+R2 and discharges via R2 between 1/3 and 2/3 Vcc, giving ln2 time factors.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "tou-demand-bill": {
+  "source": "Tariff arithmetic",
+  "derivation": "Energy per period × rate + demand charge on billed demand.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-current": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "I=S/(√3V).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-efficiency": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery) (transformer losses)",
+  "derivation": "η=xS pf/(xS pf+Pfe+x²Pcu); maximum at x=√(Pfe/Pcu) by differentiation.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-inrush": {
+  "source": "Transformer application guides (peak inrush multiple)",
+  "derivation": "Peak inrush = multiple × rated peak current with exponential decay.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-loading": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "Load=√3VI; loading=load/rating.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-parallel": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery) (parallel operation)",
+  "derivation": "Load shared in proportion to Sn/Z; circulating current from voltage-ratio difference.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-regulation": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery)",
+  "derivation": "Regulation=x(R cosφ+X sinφ)+[x(X cosφ−R sinφ)]²/200 (per cent, per-unit loading x).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-sizing": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "S=P/pf×(1+growth)/loading.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-test-data": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery) (open- and short-circuit tests)",
+  "derivation": "Core and copper parameters from P0,V0,I0 and Psc,Vsc,Isc.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-turns-ratio": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery)",
+  "derivation": "V1/V2=N1/N2=I2/I1; impedance referred by ratio squared.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "transformer-vector-group": {
+  "source": "IEC 60076-1 (vector groups)",
+  "derivation": "Phase displacement from winding connections; line ratio vs turns ratio.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "triangle-calculator": {
+  "source": "Plane trigonometry",
+  "derivation": "Heron's formula and the law of cosines.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "trig-functions": {
+  "source": "Trigonometry",
+  "derivation": "Right-triangle definitions and reciprocal identities.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "two-wattmeter": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis) (Blondel's theorem)",
+  "derivation": "P=W1+W2, Q=√3(W1−W2); pf from tanφ=Q/P.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "ups-runtime": {
+  "source": "Battery runtime practice",
+  "derivation": "Usable energy over load/efficiency.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "vector-calculator": {
+  "source": "Mathematics reference (e.g. Kreyszig, Advanced Engineering Mathematics) (vector algebra)",
+  "derivation": "Dot, cross product and norm definitions.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "vfd-speed": {
+  "source": "Electric machinery textbook (e.g. Fitzgerald, Kingsley & Umans, Electric Machinery)",
+  "derivation": "Ns=120f/p; constant V/f gives flux constant below base frequency.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "vipr-solver": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Ohm's law and power relations rearranged.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "voltage-divider": {
+  "source": "Circuit theory textbook (e.g. Alexander & Sadiku, Fundamentals of Electric Circuits)",
+  "derivation": "Series current Vin/(R1+R2); Vout=I·R2.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "voltage-drop": {
+  "source": "IEC 60364-5-52 voltage-drop method",
+  "derivation": "Vd=√3·I·L·(R cosφ+X sinφ)/n for three-phase (factor 2 single-phase).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "voltage-unbalance": {
+  "source": "IEC 61000-2-12 / NEMA MG 1 definition",
+  "derivation": "Unbalance=maximum deviation from average/average×100.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "volume-surface-area": {
+  "source": "Solid geometry",
+  "derivation": "Standard volume and surface-area formulas.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "water-heater-kw": {
+  "source": "Thermodynamics (sensible heat)",
+  "derivation": "Q=mcΔT; P=Q/(tη).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "watts-to-amps": {
+  "source": "Power system textbook (e.g. Grainger & Stevenson, Power System Analysis)",
+  "derivation": "I=P/(k·V·pf).",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "watts-to-lux": {
+  "source": "Lumen method",
+  "derivation": "Φ=Pη; E=ΦUF·MF/A.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "wavelength": {
+  "source": "Electromagnetics (wave propagation)",
+  "derivation": "λ=c/(f√εr) with velocity factor; wave impedance and electrical length.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "wind-power": {
+  "source": "Betz/wind-energy theory",
+  "derivation": "Kinetic power ½ρAv³ times power coefficient Cp (≤0.593) and efficiency.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "wire-gauge-conversion": {
+  "source": "AWG definition (ASTM B258)",
+  "derivation": "d=0.127mm·92^((36−n)/39); A=πd²/4.",
+  "ai_drafted": true,
+  "reviewed": false
+ },
+ "zener-regulator": {
+  "source": "Sedra & Smith (Zener shunt regulator)",
+  "derivation": "Series resistor carries load plus Zener current: Rs=(Vin−Vz)/(IL+Iz).",
+  "ai_drafted": true,
+  "reviewed": false
+ }
+}

@@ -1,0 +1,1022 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Transformer Open-Circuit and Short-Circuit Tests | Elecmetric</title><meta name="description" content="Transformer open-circuit and short-circuit tests: how to find no-load loss, load loss, shunt and series equivalent-circuit parameters and percentage impedance, with worked single-phase and three-phase examples."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/transformer-open-circuit-and-short-circuit-tests.html"><meta property="og:title" content="Transformer Open-Circuit and Short-Circuit Tests | Elecmetric"><meta property="og:description" content="Transformer open-circuit and short-circuit tests: how to find no-load loss, load loss, shunt and series equivalent-circuit parameters and percentage impedance, with worked single-phase and three-phase examples."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/transformer-open-circuit-and-short-circuit-tests.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Transformer Open-Circuit and Short-Circuit Tests | Elecmetric"><meta name="twitter:description" content="Transformer open-circuit and short-circuit tests: how to find no-load loss, load loss, shunt and series equivalent-circuit parameters and percentage impedance, with worked single-phase and three-phase examples."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Transformer Open-Circuit and Short-Circuit Tests", "description": "Transformer open-circuit and short-circuit tests: how to find no-load loss, load loss, shunt and series equivalent-circuit parameters and percentage impedance, with worked single-phase and three-phase examples.", "dateModified": "2026-12-15", "inLanguage": "en", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/transformer-open-circuit-and-short-circuit-tests.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Transformer Open-Circuit and Short-Circuit Tests", "item": "https://elecmetric.com/technical-library/technical-articles/transformer-open-circuit-and-short-circuit-tests.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are open-circuit and short-circuit tests used instead of a full-load test?", "acceptedAnswer": {"@type": "Answer", "text": "They are indirect tests that need only a small fraction of the rated power. The open-circuit test isolates the core loss and the shunt branch, and the short-circuit test isolates the copper loss and the series impedance, so the two types of loss are measured separately. The results are then used to calculate efficiency and voltage regulation at any load without loading the transformer."}}, {"@type": "Question", "name": "On which side of the transformer is each test usually carried out?", "acceptedAnswer": {"@type": "Answer", "text": "The open-circuit test is usually made on the low-voltage winding, because the rated voltage there is easier to supply, with the high-voltage winding open. The short-circuit test is usually made on the high-voltage winding, where the rated current is smaller and only a low voltage is required, with the low-voltage winding shorted. Test results must be referred to a common side using the square of the turns ratio before they are combined."}}, {"@type": "Question", "name": "What do the wattmeter readings in each test represent?", "acceptedAnswer": {"@type": "Answer", "text": "In the open-circuit test the wattmeter reading is essentially the core loss at rated voltage, since the no-load current is small and the copper loss is negligible. In the short-circuit test the reading is essentially the copper loss at rated current, since the applied voltage is only a few percent of rated and the core loss is negligible. Rc and Xm come from the open-circuit test, and Req and Xeq come from the short-circuit test."}}, {"@type": "Question", "name": "Why must winding resistance be corrected to a reference temperature?", "acceptedAnswer": {"@type": "Answer", "text": "The short-circuit test is made at the winding temperature at the time of the test, which is usually not the temperature at which performance is guaranteed. Copper resistance is corrected to the reference temperature (75 °C for oil-immersed transformers with standard insulation in IEC 60076-1) using R2 = R1 × (235 + T2) / (235 + T1). Stray load losses move in the opposite direction with temperature, so the I²R and stray components should be corrected separately."}}, {"@type": "Question", "name": "What do the open-circuit and short-circuit tests not tell us?", "acceptedAnswer": {"@type": "Answer", "text": "They do not verify insulation strength, which needs dielectric tests, nor the temperature rise, which needs a heat-run test, nor the short-circuit withstand capability, noise level, or behaviour under overvoltage and saturation. They also give parameters only at the test conditions. During the tests, safe procedures must be followed, including increasing the supply voltage slowly from zero, particularly in the short-circuit test."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}.tl-main .panel h3.h4{padding-top:0;border-top:0;text-transform:none}h3.h4+p{margin:0 0 12px;max-width:none}.tl-main .panel h3.h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}.example h3.h4.ex{color:var(--ink);font-size:17px;margin-top:0}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Transformers</p><h1>Transformer Open-Circuit and Short-Circuit Tests</h1><p class="lede">Principles, procedures and calculations for the OC and SC tests that give transformer no-load loss, load loss, equivalent-circuit parameters and percentage impedance.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-041</span><span class="tl-badge b-id">Transformer Testing</span><span class="tl-badge b-id">Diploma to practising engineer</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 15 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples, figures and quiz answers were checked. The diagrams are conceptual teaching drawings, not construction drawings or authorisation to perform live testing. Acceptance limits and test correction methods come from the applicable standard and purchase specification.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Why are OC and SC tests performed?</a></li><li><a href="#s4">4. Transformer equivalent circuit</a></li><li><a href="#s5">5. Open-Circuit (OC) Test</a></li><li><a href="#s6">6. Short-Circuit (SC) Test</a></li><li><a href="#s7">7. Percentage impedance</a></li><li><a href="#s8">8. Worked Example 1: Complete OC and SC test calculation</a></li><li><a href="#s9">9. Using OC and SC test data to estimate transformer performance</a></li><li><a href="#s10">10. Three-phase OC and SC test calculations</a></li><li><a href="#s11">11. Reduced-current SC test and load-loss correction</a></li><li><a href="#s12">12. Practical engineering checks</a></li><li><a href="#s13">13. Safety precautions</a></li><li><a href="#s14">14. What OC and SC tests do not establish</a></li><li><a href="#s15">15. Transformer Test Data Calculator</a></li><li><a href="#s16">16. Related Elecmetric Calculators and Learning Resources</a></li><li><a href="#s17">17. Knowledge Assessment</a></li><li><a href="#s18">18. Frequently Asked Questions</a></li><li><a href="#s19">19. Conclusion</a></li><li><a href="#refs">References</a></li></ol></details><section class="tl-panel panel" id="s0"><h2 class="nonum" id="key-takeaways">Key takeaways</h2>
+<p>The OC and SC tests let you find a transformer&rsquo;s equivalent-circuit parameters, no-load loss, load loss and percentage impedance without loading it to rated output.</p>
+<div class="qgrid"><div class="qcard"><p><strong>OC test</strong> <span class="sym">R<sub>c</sub></span> Rated voltage, other winding open. Gives no-load loss, R<sub>c</sub> and X<sub>m</sub>.</p></div>
+<div class="qcard"><p><strong>SC test</strong> <span class="sym">Z</span> Low voltage, other winding shorted. Gives load loss, R<sub>eq</sub>, X<sub>eq</sub> and Z<sub>eq</sub>.</p></div>
+<div class="qcard"><p><strong>Referring</strong> <span class="sym">a&sup2;</span> Multiply or divide impedances by the turns ratio squared before combining them.</p></div>
+<div class="qcard"><p><strong>Impedance</strong> <span class="sym">%Z</span> %Z = V<sub>SC</sub> / V<sub>r</sub> &times; 100 only when the test current is rated.</p></div></div>
+<ul><li>In Worked Example 1 (10 kVA, 2,000/200 V) the OC test gives R<sub>c</sub> = 333.33 &Omega; and X<sub>m</sub> = 82.41 &Omega; on the LV side.</li>
+<li>The SC test gives R<sub>eq</sub> = 8 &Omega;, X<sub>eq</sub> = 13.856 &Omega; on the HV side, and 4% impedance.</li>
+<li>The two losses (120 W and 200 W) give an estimated full-load efficiency of 96.154% at 0.8 power factor.</li>
+<li>For three-phase tests, convert to a star-equivalent per-phase model before using the single-phase equations.</li>
+<li>A conventional SC test measures impedance and load loss. It is not a short-circuit withstand test.</li></ul></section><section class="tl-panel panel" id="s1"><h2>1. Introduction</h2><p>A transformer is commonly represented by an equivalent circuit containing winding resistance, leakage reactance, core-loss resistance and magnetising reactance.</p>
+<p>These parameters help engineers estimate transformer performance, including efficiency, voltage regulation and percentage impedance.</p>
+<p>However, measuring every parameter directly from a transformer under normal operating conditions can be inconvenient. Loading a large transformer to its rated capacity requires substantial equipment and electrical power.</p>
+<p>Two conventional tests make it possible to determine the principal equivalent-circuit parameters without applying full rated load:</p>
+<ol>
+<li><strong>Open-Circuit (OC) Test:</strong> Used primarily to determine no-load loss, no-load current and the shunt-branch parameters.</li>
+<li><strong>Short-Circuit (SC) Test:</strong> Used primarily to determine load loss, short-circuit impedance and the equivalent series parameters.</li>
+</ol>
+<p>Together, these tests provide the basic data needed to construct the approximate transformer equivalent circuit.</p>
+<p>The tests are commonly performed in electrical machines laboratories and are also relevant to transformer factory testing and performance evaluation.</p>
+<div class="callout warn"><p><strong>Important terminology:</strong> In technical test reports, the short-circuit test is more precisely associated with the measurement of short-circuit impedance and load loss. It is not the same as a short-circuit withstand test.</p></div>
+</section><section class="tl-panel panel" id="s2"><h2>2. Learning objectives</h2><p>After studying this article, the reader should be able to:</p>
+<ul>
+<li>Explain the purpose of transformer OC and SC tests.</li>
+<li>Identify the winding connection and measurement requirements for each test.</li>
+<li>Calculate no-load power factor and excitation-current components.</li>
+<li>Determine core-loss resistance and magnetising reactance.</li>
+<li>Calculate equivalent resistance, reactance and impedance from SC test readings.</li>
+<li>Refer equivalent-circuit parameters from one winding to another.</li>
+<li>Calculate percentage impedance from test results.</li>
+<li>Interpret three-phase test readings using per-phase equivalents.</li>
+<li>Identify common measurement errors and practical test limitations.</li>
+<li>Distinguish a conventional SC test from a short-circuit withstand test.</li>
+</ul>
+</section><section class="tl-panel panel" id="s3"><h2>3. Why are OC and SC tests performed?</h2><p>A transformer equivalent circuit can be divided into two main parts.</p>
+<p><strong>Shunt branch:</strong></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>c</mi></msub><annotation encoding="application/x-tex">R_{c}</annotation></semantics></math>: Core-loss resistance.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>m</mi></msub><annotation encoding="application/x-tex">X_{m}</annotation></semantics></math>: Magnetising reactance.</li>
+</ul>
+<p><strong>Series branch:</strong></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">R_{eq}</annotation></semantics></math>: Equivalent winding resistance.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">X_{eq}</annotation></semantics></math>: Equivalent leakage reactance.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">Z_{eq}</annotation></semantics></math>: Equivalent impedance.</li>
+</ul>
+<p>The two tests identify these two groups of parameters.</p>
+<div class="tw"><table class="eqt"><caption class="sr">3. Why are OC and SC tests performed?</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter or characteristic</strong></th>
+<th scope="col"><strong>OC test</strong></th>
+<th scope="col"><strong>SC test</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">No-load loss</th>
+<td>Primary result</td>
+<td>Not determined accurately</td>
+</tr>
+<tr>
+<th scope="row">No-load current</th>
+<td>Primary result</td>
+<td>Not determined</td>
+</tr>
+<tr>
+<th scope="row">Core-loss resistance</th>
+<td>Determined approximately</td>
+<td>Not determined</td>
+</tr>
+<tr>
+<th scope="row">Magnetising reactance</th>
+<td>Determined approximately</td>
+<td>Not determined</td>
+</tr>
+<tr>
+<th scope="row">Load loss</th>
+<td>Not determined at rated load</td>
+<td>Primary result</td>
+</tr>
+<tr>
+<th scope="row">Equivalent series resistance</th>
+<td>Not determined</td>
+<td>Determined</td>
+</tr>
+<tr>
+<th scope="row">Leakage reactance</th>
+<td>Not determined</td>
+<td>Determined</td>
+</tr>
+<tr>
+<th scope="row">Short-circuit impedance</th>
+<td>Not determined</td>
+<td>Determined</td>
+</tr>
+<tr>
+<th scope="row">Approximate efficiency calculation</th>
+<td>Provides no-load loss</td>
+<td>Provides load loss</td>
+</tr>
+<tr>
+<th scope="row">Approximate voltage regulation calculation</th>
+<td>Provides limited input</td>
+<td>Provides series parameters</td>
+</tr>
+</tbody>
+</table></div>
+<p>The principal advantage is that the transformer does not have to deliver rated output power during either test.</p>
+</section><section class="tl-panel panel" id="s4"><h2>4. Transformer equivalent circuit</h2><p>A practical transformer has resistance and leakage reactance in both windings. It also requires magnetising current to establish the alternating magnetic flux in its core.</p>
+<p>A simplified equivalent circuit referred to the primary winding is:</p>
+<figure class="fig"><svg viewBox="0 0 520 250" role="img" aria-labelledby="ft1 fd1" xmlns="http://www.w3.org/2000/svg"><title id="ft1">Transformer equivalent circuit referred to the primary</title><desc id="fd1">Series primary resistance R1 and leakage reactance jX1, then a shunt branch of core-loss resistance Rc in parallel with magnetising reactance jXm, then series referred secondary resistance R2 prime and reactance jX2 prime.</desc><path class="wire" d="M30 70 H60 M104 70 H120 M180 70 H300 M344 70 H360 M420 70 H480"/><rect class="part bg" x="60" y="59" width="44" height="22" rx="3"/><text class="lbl" x="82" y="50" text-anchor="middle">R<tspan dy="3" font-size="10">1</tspan></text><path class="wire" d="M120 70 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0"/><text class="lbl" x="150" y="50" text-anchor="middle">jX<tspan dy="3" font-size="10">1</tspan></text><rect class="part bg" x="300" y="59" width="44" height="22" rx="3"/><text class="lbl" x="322" y="50" text-anchor="middle">R<tspan dy="3" font-size="10">2′</tspan></text><path class="wire" d="M360 70 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0"/><text class="lbl" x="390" y="50" text-anchor="middle">jX<tspan dy="3" font-size="10">2′</tspan></text><path class="wire" d="M225 70 V100 M225 150 V200 M275 70 V100 M275 160 V200"/><rect class="part bg" x="213" y="100" width="24" height="50" rx="3"/><text class="lbl" x="225" y="128" text-anchor="middle">R<tspan dy="3" font-size="10">c</tspan></text><path class="wire" d="M275 100 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20"/><text class="lbl" x="300" y="134" text-anchor="start">jX<tspan dy="3" font-size="10">m</tspan></text><path class="wire" d="M30 200 H480"/><circle cx="225" cy="70" r="3.5" class="fill-ink"/><circle cx="275" cy="70" r="3.5" class="fill-ink"/><circle cx="30" cy="70" r="4" class="bg part" style="stroke-width:2"/><circle cx="30" cy="200" r="4" class="bg part" style="stroke-width:2"/><circle cx="480" cy="70" r="4" class="bg part" style="stroke-width:2"/><circle cx="480" cy="200" r="4" class="bg part" style="stroke-width:2"/><text class="lbl" x="16" y="140" text-anchor="middle">V<tspan dy="3" font-size="10">1</tspan></text><text class="lbl" x="500" y="140" text-anchor="middle">V<tspan dy="3" font-size="10">2′</tspan></text><text class="lbl s" x="105" y="228" text-anchor="middle">Series elements (SC test)</text><text class="lbl s" x="330" y="228" text-anchor="middle">Shunt branch (OC test)</text></svg><figcaption>Equivalent circuit referred to the primary. The approximate circuit moves the shunt branch to the input terminals, so R<sub>1</sub> + R<sub>2</sub>′ and X<sub>1</sub> + X<sub>2</sub>′ combine into R<sub>eq1</sub> and X<sub>eq1</sub>.</figcaption></figure>
+<p>The secondary resistance and reactance can be transferred to the primary side using the turns ratio.</p>
+<p>For a two-winding transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac><mo>≈</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{N_{1}}{N_{2}} \approx \frac{V_{1}}{V_{2}}</annotation></semantics></math></p>
+<p>The secondary resistance referred to the primary is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub><mi>′</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_{2}\prime = a^{2}R_{2}</annotation></semantics></math></p>
+<p>The secondary leakage reactance referred to the primary is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>2</mn></msub><mi>′</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><msub><mi>X</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">X_{2}\prime = a^{2}X_{2}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_{eq1} = R_{1} + a^{2}R_{2}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><msub><mi>X</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">X_{eq1} = X_{1} + a^{2}X_{2}</annotation></semantics></math></p>
+<p>The approximate equivalent impedance is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi><mn>1</mn></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>R</mi><mrow><mi>e</mi><mi>q</mi><mn>1</mn></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>X</mi><mrow><mi>e</mi><mi>q</mi><mn>1</mn></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z_{eq1} = \sqrt{R_{eq1}^{2} + X_{eq1}^{2}}</annotation></semantics></math></p>
+<p>The OC and SC tests allow these equivalent parameters to be estimated experimentally.</p>
+<h3 id="what-each-test-establishes">4.1 What each test establishes</h3>
+<p>The OC test establishes the shunt branch of the approximate equivalent circuit.</p>
+<p>The SC test establishes the series branch of the approximate equivalent circuit.</p>
+<p>The results are referred to the winding on which the relevant measurements are made. They must be converted before combining values referred to different windings.</p>
+</section><section class="tl-panel panel" id="s5"><h2>5. Open-Circuit (OC) Test</h2><h3 id="purpose-of-the-open-circuit-test">5.1 Purpose of the open-circuit test</h3>
+<p>The open-circuit test is performed to determine:</p>
+<ul>
+<li>No-load input power.</li>
+<li>No-load current.</li>
+<li>Approximate core loss.</li>
+<li>No-load power factor.</li>
+<li>Core-loss resistance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>c</mi></msub><annotation encoding="application/x-tex">R_{c}</annotation></semantics></math>.</li>
+<li>Magnetising reactance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>m</mi></msub><annotation encoding="application/x-tex">X_{m}</annotation></semantics></math>.</li>
+</ul>
+<p>In a conventional laboratory arrangement, the low-voltage winding is supplied at its rated voltage and frequency, while the high-voltage winding is left open-circuited.</p>
+<p>The test may be conducted from another suitable winding where the transformer design, rated values and test procedure permit it.</p>
+<h3 id="principle-of-operation">5.2 Principle of operation</h3>
+<p>When rated voltage at rated frequency is applied to a transformer winding with the other winding open:</p>
+<ul>
+<li>The core establishes approximately rated magnetic flux.</li>
+<li>A small no-load current flows through the energised winding.</li>
+<li>The core experiences hysteresis and eddy-current losses.</li>
+<li>The open-circuit winding carries no load current.</li>
+</ul>
+<p>The measured input power is therefore dominated by <a href="transformer-losses-core-loss-copper-loss-and-stray-loss.html">core loss</a>.</p>
+<p>The winding copper loss caused by the small no-load current is generally much smaller than the core loss and is commonly neglected in the introductory equivalent-circuit calculation.</p>
+<p>Thus:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>≈</mo><msub><mi>P</mi><mrow><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P_{0} \approx P_{core}</annotation></semantics></math></p>
+<p>Here, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>0</mn></msub><annotation encoding="application/x-tex">P_{0}</annotation></semantics></math> is the measured no-load input power.</p>
+<p>It is an approximation, not a claim that every watt measured during the OC test is exclusively core loss.</p>
+<h3 id="typical-oc-test-arrangement">5.3 Typical OC test arrangement</h3>
+<figure class="fig"><svg viewBox="0 0 520 270" role="img" aria-labelledby="ftoc fdoc" xmlns="http://www.w3.org/2000/svg"><title id="ftoc">Open-circuit test arrangement</title><desc id="fdoc">A variable AC supply feeds an ammeter and the current coil of a wattmeter in series with the low-voltage winding. A voltmeter and the wattmeter pressure coil are connected across the winding. The high-voltage winding terminals are left open.</desc><circle cx="60" cy="140" r="24" class="part bg"/><path class="wire" style="stroke-width:2" d="M48 140 q6 -10 12 0 t12 0"/><text class="lbl s" x="62" y="226" text-anchor="middle">Variable AC supply</text><path class="wire" d="M60 116 V80 H114 M146 80 H190 M240 80 H320 M60 164 V200 H320"/><circle cx="130" cy="80" r="16" class="part bg"/><text class="lbl" x="130" y="85" text-anchor="middle">A</text><rect class="part bg" x="190" y="62" width="50" height="36" rx="4"/><text class="lbl" x="215" y="85" text-anchor="middle">W</text><path class="wire" d="M275 80 V124 M275 156 V200"/><circle cx="275" cy="140" r="16" class="part bg"/><text class="lbl" x="275" y="145" text-anchor="middle">V</text><circle cx="275" cy="80" r="3.5" class="fill-ink"/><circle cx="275" cy="200" r="3.5" class="fill-ink"/><path class="acc" style="stroke-width:1.5;stroke-dasharray:5 4" d="M215 98 V104 H262 V104 H275"/><path class="wire" d="M320 80 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30"/><path class="wire" d="M352 80 V200 M360 80 V200"/><path class="wire" d="M392 80 a15 15 0 0 0 0 30 a15 15 0 0 0 0 30 a15 15 0 0 0 0 30 a15 15 0 0 0 0 30"/><path class="wire" d="M320 200 V200"/><circle cx="392" cy="80" r="4" class="part bg" style="stroke-width:2"/><circle cx="392" cy="200" r="4" class="part bg" style="stroke-width:2"/><text class="lbl" x="414" y="145" text-anchor="start">HV winding</text><text class="lbl" x="414" y="165" text-anchor="start" style="fill:var(--orange)">OPEN</text><text class="lbl s" x="320" y="232" text-anchor="middle">LV winding (energised)</text></svg><figcaption>Conceptual teaching diagram of a single-phase open-circuit test. The dashed line is the wattmeter pressure circuit. It is not a construction drawing or an authorisation to perform live testing.</figcaption></figure>
+<p>The voltage applied to the selected winding is adjusted to its applicable rated value for the selected tap and rated frequency.</p>
+<p>The open winding can develop its rated induced voltage. It must therefore be treated as an energised, potentially hazardous circuit even though it is not connected to a load.</p>
+<h3 id="test-procedure">5.4 Test procedure</h3>
+<ol>
+<li>Confirm the transformer nameplate ratings, winding connections, tap position and rated frequency.</li>
+<li>Isolate the transformer and inspect the test connections.</li>
+<li>Select a suitable winding for the test, commonly the LV winding in laboratory work.</li>
+<li>Leave the other winding or windings open-circuited as required by the applicable test arrangement.</li>
+<li>Connect the ammeter and wattmeter current circuit in series with the energised winding.</li>
+<li>Connect the voltmeter and wattmeter pressure circuit across the energised winding.</li>
+<li>Set the controlled AC source to minimum output before switching on.</li>
+<li>Increase the applied voltage gradually to the appropriate rated winding voltage.</li>
+<li>Record the actual voltage, no-load current, wattmeter reading and frequency.</li>
+<li>Reduce the applied voltage to zero, isolate the source and verify that the test circuit is de-energised before changing connections.</li>
+</ol>
+<p>For a three-phase transformer, the test arrangement must also provide suitable phase-voltage symmetry and a satisfactory supply waveform.</p>
+<h3 id="measurements-obtained">5.5 Measurements obtained</h3>
+<p>The principal readings are:</p>
+<div class="tw"><table class="eqt"><caption class="sr">5.5 Measurements obtained</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Instrument</strong></th>
+<th scope="col"><strong>Measurement</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Voltmeter</th>
+<td>Applied voltage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>0</mn></msub><annotation encoding="application/x-tex">V_{0}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Ammeter</th>
+<td>No-load current <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>0</mn></msub><annotation encoding="application/x-tex">I_{0}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Wattmeter or power analyser</th>
+<td>No-load input power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>0</mn></msub><annotation encoding="application/x-tex">P_{0}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Frequency meter or source measurement</th>
+<td>Test frequency (f)</td>
+</tr>
+</tbody>
+</table></div>
+<p>All values must be recorded with their units and test conditions.</p>
+<h3 id="oc-test-calculations">5.6 OC test calculations</h3>
+<p>For a single-phase transformer:</p>
+<p><strong>Step 1: Calculate no-load power factor</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>P</mi><mn>0</mn></msub><mrow><msub><mi>V</mi><mn>0</mn></msub><msub><mi>I</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\cos\phi_{0} = \frac{P_{0}}{V_{0}I_{0}}</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate the core-loss current</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>w</mi></msub><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mo>cos</mo><msub><mi>ϕ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">I_{w} = I_{0}\cos\phi_{0}</annotation></semantics></math></p>
+<p>An equivalent direct expression is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>w</mi></msub><mo>=</mo><mfrac><msub><mi>P</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">I_{w} = \frac{P_{0}}{V_{0}}</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate the magnetising current</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>m</mi></msub><mo>=</mo><msqrt><mrow><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>I</mi><mi>w</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">I_{m} = \sqrt{I_{0}^{2} - I_{w}^{2}}</annotation></semantics></math></p>
+<p><strong>Step 4: Calculate core-loss resistance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mn>0</mn></msub><msub><mi>I</mi><mi>w</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">R_{c} = \frac{V_{0}}{I_{w}}</annotation></semantics></math></p>
+<p>Or:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><msubsup><mi>V</mi><mn>0</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">R_{c} = \frac{V_{0}^{2}}{P_{0}}</annotation></semantics></math></p>
+<p>The second expression uses measured no-load power as the approximate core-loss power.</p>
+<p><strong>Step 5: Calculate magnetising reactance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>m</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mn>0</mn></msub><msub><mi>I</mi><mi>m</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">X_{m} = \frac{V_{0}}{I_{m}}</annotation></semantics></math></p>
+<p>The resulting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>c</mi></msub><annotation encoding="application/x-tex">R_{c}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>m</mi></msub><annotation encoding="application/x-tex">X_{m}</annotation></semantics></math> are referred to the winding on which the OC test was performed.</p>
+<figure class="fig"><svg viewBox="0 0 520 220" role="img" aria-labelledby="nft1 nfd1" xmlns="http://www.w3.org/2000/svg"><title id="nft1">No-load current phasor diagram</title><desc id="nfd1">No-load current I0 is the sum of the in-phase core-loss component Iw and the magnetising component Im lagging by 90 degrees.</desc><defs><marker id="nk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="na1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="wire" x1="80" y1="60" x2="440" y2="60" style="stroke-width:1.8" marker-end="url(#nk1)"/><line class="acc" x1="80" y1="60" x2="111" y2="60" style="stroke-width:5"/><line class="wire" x1="113" y1="60" x2="113" y2="190" style="stroke-dasharray:6 4;stroke-width:2" marker-end="url(#nk1)"/><line class="acc" x1="80" y1="60" x2="111" y2="188" marker-end="url(#na1)"/><path class="wire" d="M120 60 A40 40 0 0 1 89.7 98.8" style="stroke-width:1.5"/><text x="122" y="92" class="lbl s" text-anchor="start" >&#966;<tspan dy="3" font-size="10">0</tspan></text><text x="440" y="45" class="lbl s" text-anchor="end" >V<tspan dy="3" font-size="10">0</tspan> = 200 V (reference)</text><text x="86" y="46" class="lbl s" text-anchor="start" >I<tspan dy="3" font-size="10">w</tspan> = 0.60 A</text><text x="124" y="135" class="lbl s" text-anchor="start" >I<tspan dy="3" font-size="10">m</tspan> = 2.427 A (lags V by 90&#176;)</text><text x="70" y="150" class="lbl" text-anchor="end" >I<tspan dy="3" font-size="10">0</tspan> = 2.5 A</text><text x="300" y="175" class="lbl" text-anchor="middle" >cos &#966;<tspan dy="3" font-size="10">0</tspan> = I<tspan dy="3" font-size="10">w</tspan> / I<tspan dy="3" font-size="10">0</tspan> = 0.24</text><text x="300" y="198" class="lbl s" text-anchor="middle" >I<tspan dy="3" font-size="10">w</tspan> carries the core loss; I<tspan dy="3" font-size="10">m</tspan> magnetises the core</text></svg><figcaption>Phasor diagram for the OC test in Worked Example 1: the no-load current splits into a core-loss component and a magnetising component.</figcaption></figure><h3 id="engineering-interpretation">5.7 Engineering interpretation</h3>
+<p>A higher no-load current does not automatically mean the transformer has a fault. It must be considered in the context of rated voltage, frequency, core design, waveform and the manufacturer's guaranteed values.</p>
+<p>The magnetising current is not necessarily sinusoidal. The conventional current-component calculations above use the simplified sinusoidal equivalent-circuit model. For detailed factory evaluation, waveform quality and measurement method matter.</p>
+<p>The applied voltage and frequency must be recorded together. Comparing no-load losses measured at different excitation conditions can give misleading results.</p>
+</section><section class="tl-panel panel" id="s6"><h2>6. Short-Circuit (SC) Test</h2><h3 id="purpose-of-the-short-circuit-test">6.1 Purpose of the short-circuit test</h3>
+<p>The short-circuit test is performed to determine:</p>
+<ul>
+<li>Load loss at the test current.</li>
+<li>Equivalent series resistance.</li>
+<li>Equivalent leakage reactance.</li>
+<li>Equivalent impedance.</li>
+<li>Short-circuit impedance as a percentage of the rated impedance base.</li>
+<li>Short-circuit test power factor.</li>
+</ul>
+<p>This test is normally carried out by short-circuiting one winding and applying a reduced voltage to the other winding.</p>
+<p>A common laboratory arrangement short-circuits the LV winding and supplies the HV winding from a controlled, low-voltage source.</p>
+<h3 id="principle-of-operation-1">6.2 Principle of operation</h3>
+<p>When one winding is short-circuited, the transformer presents a relatively low impedance to the supply.</p>
+<p>Only a small fraction of rated voltage is required to produce rated current.</p>
+<p>Because the applied voltage is low, the magnetic flux is also much lower than its normal value. Core loss is consequently small in the simplified SC test calculation.</p>
+<p>The input power is dominated by the transformer's load loss.</p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>≈</mo><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>a</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P_{SC} \approx P_{load}</annotation></semantics></math></p>
+<p>Load loss includes winding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">I^{2}R</annotation></semantics></math> loss and additional stray load-loss components. It should not automatically be treated as purely DC winding copper loss when interpreting factory test results.</p>
+<h3 id="typical-sc-test-arrangement">6.3 Typical SC test arrangement</h3>
+<figure class="fig"><svg viewBox="0 0 520 270" role="img" aria-labelledby="ftsc fdsc" xmlns="http://www.w3.org/2000/svg"><title id="ftsc">Short-circuit test arrangement</title><desc id="fdsc">A variable low-voltage AC supply feeds an ammeter and the current coil of a wattmeter in series with the high-voltage winding. A voltmeter and the wattmeter pressure coil are connected across the winding. The low-voltage winding is joined by a shorting link.</desc><circle cx="60" cy="140" r="24" class="part bg"/><path class="wire" style="stroke-width:2" d="M48 140 q6 -10 12 0 t12 0"/><text class="lbl s" x="62" y="226" text-anchor="middle">Variable AC supply</text><path class="wire" d="M60 116 V80 H114 M146 80 H190 M240 80 H320 M60 164 V200 H320"/><circle cx="130" cy="80" r="16" class="part bg"/><text class="lbl" x="130" y="85" text-anchor="middle">A</text><rect class="part bg" x="190" y="62" width="50" height="36" rx="4"/><text class="lbl" x="215" y="85" text-anchor="middle">W</text><path class="wire" d="M275 80 V124 M275 156 V200"/><circle cx="275" cy="140" r="16" class="part bg"/><text class="lbl" x="275" y="145" text-anchor="middle">V</text><circle cx="275" cy="80" r="3.5" class="fill-ink"/><circle cx="275" cy="200" r="3.5" class="fill-ink"/><path class="acc" style="stroke-width:1.5;stroke-dasharray:5 4" d="M215 98 V104 H262 V104 H275"/><path class="wire" d="M320 80 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30"/><path class="wire" d="M352 80 V200 M360 80 V200"/><path class="wire" d="M392 80 a15 15 0 0 0 0 30 a15 15 0 0 0 0 30 a15 15 0 0 0 0 30 a15 15 0 0 0 0 30"/><path class="wire" d="M320 200 V200"/><path class="acc" style="stroke-width:4" d="M392 80 H444 V200 H392"/><text class="lbl" x="452" y="135" text-anchor="start" style="fill:var(--orange)">Shorting</text><text class="lbl" x="452" y="155" text-anchor="start" style="fill:var(--orange)">link</text><text class="lbl s" x="320" y="232" text-anchor="middle">HV winding (energised)</text><text class="lbl s" x="410" y="250" text-anchor="middle">LV winding (shorted)</text></svg><figcaption>Conceptual teaching diagram of a single-phase short-circuit test. The dashed line is the wattmeter pressure circuit. It is not a construction drawing or an authorisation to perform live testing.</figcaption></figure>
+<p>The shorting link must be suitable for the expected current and securely connected. The applied voltage must be controlled and must never be confused with the rated operating voltage.</p>
+<h3 id="test-procedure-1">6.4 Test procedure</h3>
+<ol>
+<li>Confirm the transformer nameplate data, winding connections, rated currents, selected tap and rated frequency.</li>
+<li>Isolate the transformer and confirm that the windings and test connections are safe to work on.</li>
+<li>Short-circuit the selected winding using an appropriately rated, low-impedance connection.</li>
+<li>Connect the controlled AC source to the other winding.</li>
+<li>Connect the required voltmeter, ammeter and wattmeter or power analyser.</li>
+<li>Set the source voltage to zero before energisation.</li>
+<li>Increase the applied voltage gradually until the required test current is reached.</li>
+<li>Record the applied voltage, test current, input power, frequency, tap position and relevant temperature information.</li>
+<li>Keep the measurement period controlled so that winding heating does not materially affect the result.</li>
+<li>Reduce the source voltage to zero, isolate the circuit and verify safe conditions before removing the shorting link.</li>
+</ol>
+<p>The test current should be the appropriate rated current for the selected tap and winding wherever practicable. The applicable standard may permit a reduced test current subject to its minimum requirement and correction procedure.</p>
+<h3 id="measurements-obtained-1">6.5 Measurements obtained</h3>
+<div class="tw"><table class="eqt"><caption class="sr">6.5 Measurements obtained</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Instrument</strong></th>
+<th scope="col"><strong>Measurement</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Voltmeter</th>
+<td>Applied short-circuit voltage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><annotation encoding="application/x-tex">V_{SC}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Ammeter</th>
+<td>Test current <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><annotation encoding="application/x-tex">I_{SC}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Wattmeter or power analyser</th>
+<td>Short-circuit input power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><annotation encoding="application/x-tex">P_{SC}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Frequency measurement</th>
+<td>Test frequency (f)</td>
+</tr>
+<tr>
+<th scope="row">Temperature measurement</th>
+<td>Relevant winding or test temperature</td>
+</tr>
+</tbody>
+</table></div>
+<p>The readings must identify the winding being energised and the winding being short-circuited.</p>
+<h3 id="sc-test-calculations">6.6 SC test calculations</h3>
+<p>For a single-phase transformer:</p>
+<p><strong>Step 1: Calculate short-circuit power factor</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><msub><mi>ϕ</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><msub><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\cos\phi_{SC} = \frac{P_{SC}}{V_{SC}I_{SC}}</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate equivalent impedance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><msub><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">Z_{eq} = \frac{V_{SC}}{I_{SC}}</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate equivalent resistance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><msubsup><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow><mn>2</mn></msubsup></mfrac></mrow><annotation encoding="application/x-tex">R_{eq} = \frac{P_{SC}}{I_{SC}^{2}}</annotation></semantics></math></p>
+<p><strong>Step 4: Calculate equivalent reactance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">X_{eq} = \sqrt{Z_{eq}^{2} - R_{eq}^{2}}</annotation></semantics></math></p>
+<p>The equivalent series parameters are referred to the winding from which the SC test readings are taken.</p>
+<div class="callout warn"><p><strong>Important:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">R_{eq}</annotation></semantics></math> derived from measured load loss is an effective AC resistance for the test conditions. It is not automatically identical to the sum of the two winding DC resistances referred to one side.</p></div>
+<figure class="fig"><svg viewBox="0 0 520 290" role="img" aria-labelledby="nft2 nfd2" xmlns="http://www.w3.org/2000/svg"><title id="nft2">Equivalent impedance triangle from the SC test</title><desc id="nfd2">Right triangle with resistance 8 ohm, reactance 13.856 ohm and hypotenuse impedance 16 ohm, angle 60 degrees.</desc><defs><marker id="nk2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="na2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><polygon class="part bg" points="60,250 180,250 180,42" stroke-linejoin="round"/><polyline class="wire" points="168,250 168,238 180,238" style="stroke-width:1.5"/><path class="wire" d="M96 250 A36 36 0 0 0 78 218.8" style="stroke-width:1.5"/><text x="102" y="240" class="lbl s" text-anchor="start" >60&#176;</text><text x="120" y="272" class="lbl" text-anchor="middle" >R<tspan dy="3" font-size="10">eq</tspan> = 8 &#937;</text><text x="192" y="150" class="lbl" text-anchor="start" >X<tspan dy="3" font-size="10">eq</tspan> = 13.856 &#937;</text><text x="110" y="138" class="lbl" text-anchor="end" >Z<tspan dy="3" font-size="10">eq</tspan> = 16 &#937;</text><text x="345" y="90" class="lbl s" text-anchor="start" >From the SC test readings:</text><text x="345" y="114" class="lbl s" text-anchor="start" >Z<tspan dy="3" font-size="10">eq</tspan> = V<tspan dy="3" font-size="10">SC</tspan> / I<tspan dy="3" font-size="10">SC</tspan> = 80 / 5</text><text x="345" y="138" class="lbl s" text-anchor="start" >R<tspan dy="3" font-size="10">eq</tspan> = P<tspan dy="3" font-size="10">SC</tspan> / I<tspan dy="3" font-size="10">SC</tspan><tspan dy="-6" font-size="10">2</tspan><tspan dy="6"> = 200 / 25</tspan></text><text x="345" y="162" class="lbl s" text-anchor="start" >X<tspan dy="3" font-size="10">eq</tspan> = &#8730;(Z<tspan dy="-5" font-size="10">2</tspan><tspan dy="5"> &#8722; R</tspan><tspan dy="-5" font-size="10">2</tspan><tspan dy="5">)</tspan></text><text x="345" y="190" class="lbl s" text-anchor="start" >cos &#966;<tspan dy="3" font-size="10">SC</tspan><tspan dy="-3"> = 0.50</tspan></text></svg><figcaption>Equivalent impedance triangle from the SC test in Worked Example 1, referred to the HV winding.</figcaption></figure></section><section class="tl-panel panel" id="s7"><h2>7. Percentage impedance</h2><p>Transformer percentage impedance is an important parameter in power-system design.</p>
+<p>It influences:</p>
+<ul>
+<li>Prospective short-circuit current.</li>
+<li>Voltage drop under load.</li>
+<li>Voltage regulation.</li>
+<li>Parallel operation.</li>
+<li>Transformer selection and system fault studies.</li>
+</ul>
+<p>The percentage impedance is the short-circuit impedance expressed on the transformer's rated impedance base.</p>
+<p>For a single-phase transformer:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>=</mo><mfrac><msubsup><mi>V</mi><mi>r</mi><mn>2</mn></msubsup><msub><mi>S</mi><mi>r</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">Z_{base} = \frac{V_{r}^{2}}{S_{r}}</annotation></semantics></math></p>
+<p>Therefore:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>Z</mi><mo>=</mo><mfrac><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><msub><mi>Z</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\% Z = \frac{Z_{eq}}{Z_{base}} \times 100</annotation></semantics></math></p>
+<p>Alternatively:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>Z</mi><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><msub><mi>V</mi><mi>r</mi></msub></mfrac><mo>×</mo><mfrac><msub><mi>I</mi><mi>r</mi></msub><msub><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\% Z = \frac{V_{SC}}{V_{r}} \times \frac{I_{r}}{I_{SC}} \times 100</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>r</mi></msub><annotation encoding="application/x-tex">V_{r}</annotation></semantics></math> = rated voltage of the winding used for the test.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>r</mi></msub><annotation encoding="application/x-tex">I_{r}</annotation></semantics></math> = rated current of that winding.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><annotation encoding="application/x-tex">V_{SC}</annotation></semantics></math> = measured short-circuit voltage.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><annotation encoding="application/x-tex">I_{SC}</annotation></semantics></math> = measured short-circuit current.</li>
+</ul>
+<p>When test current equals rated current:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>Z</mi><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><msub><mi>V</mi><mi>r</mi></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\% Z = \frac{V_{SC}}{V_{r}} \times 100</annotation></semantics></math></p>
+<p>This simplified expression should not be used without adjustment when the test current differs from rated current.</p>
+<p>For a balanced three-phase transformer, use the appropriate three-phase or per-phase impedance base consistently.</p>
+</section><section class="tl-panel panel" id="s8"><h2>8. Worked Example 1: Complete OC and SC test calculation</h2><p>A single-phase transformer has the following nameplate ratings:</p>
+<div class="tw"><table class="eqt"><caption class="sr">8. Worked Example 1: Complete OC and SC test calculation</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Rated power</th>
+<td>10 kVA</td>
+</tr>
+<tr>
+<th scope="row">HV winding voltage</th>
+<td>2,000 V</td>
+</tr>
+<tr>
+<th scope="row">LV winding voltage</th>
+<td>200 V</td>
+</tr>
+<tr>
+<th scope="row">Rated frequency</th>
+<td>50 Hz</td>
+</tr>
+<tr>
+<th scope="row">Turns/voltage ratio</th>
+<td>10:1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The following test readings are recorded.</p>
+<p><strong>Open-circuit test</strong></p>
+<ul>
+<li>OC test performed on the LV winding.</li>
+<li>Applied voltage = 200 V.</li>
+<li>No-load current = 2.5 A.</li>
+<li>Wattmeter reading = 120 W.</li>
+</ul>
+<p><strong>Short-circuit test</strong></p>
+<ul>
+<li>LV winding short-circuited.</li>
+<li>SC test performed on the HV winding.</li>
+<li>Applied voltage = 80 V.</li>
+<li>Test current = 5 A.</li>
+<li>Wattmeter reading = 200 W.</li>
+</ul>
+<p>For this worked example, assume the measurements are valid, the applied frequency is 50 Hz, the SC test current is the rated HV current, and any required reference-temperature correction has already been applied to the stated load-loss value.</p>
+<div class="example"><h3 id="oc-test-solution">8.1 OC test solution</h3>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{0} = 200\text{ V}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mn>2.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{0} = 2.5\text{ A}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{0} = 120\text{ W}</annotation></semantics></math></p>
+<p><strong>Step 1: No-load power factor</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>120</mn><mrow><mn>200</mn><mo>×</mo><mn>2.5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\cos\phi_{0} = \frac{120}{200 \times 2.5}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mo>cos</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mn>0.24</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{\cos\phi_{0} = 0.24}</annotation></semantics></math></p>
+<p><strong>Step 2: Core-loss current</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>w</mi></msub><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mo>cos</mo><msub><mi>ϕ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">I_{w} = I_{0}\cos\phi_{0}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>w</mi></msub><mo>=</mo><mn>2.5</mn><mo>×</mo><mn>0.24</mn></mrow><annotation encoding="application/x-tex">I_{w} = 2.5 \times 0.24</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mi>w</mi></msub><mo>=</mo><mn>0.60</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{w} = 0.60\text{ A}}</annotation></semantics></math></p>
+<p><strong>Step 3: Magnetising current</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>m</mi></msub><mo>=</mo><msqrt><mrow><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>I</mi><mi>w</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">I_{m} = \sqrt{I_{0}^{2} - I_{w}^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>m</mi></msub><mo>=</mo><msqrt><mrow><msup><mn>2.5</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0.6</mn><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">I_{m} = \sqrt{{2.5}^{2} - {0.6}^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>m</mi></msub><mo>=</mo><msqrt><mn>5.89</mn></msqrt></mrow><annotation encoding="application/x-tex">I_{m} = \sqrt{5.89}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>I</mi><mi>m</mi></msub><mo>=</mo><mn>2.427</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{I_{m} = 2.427\text{ A}}</annotation></semantics></math></p>
+<p><strong>Step 4: Core-loss resistance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><msubsup><mi>V</mi><mn>0</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">R_{c} = \frac{V_{0}^{2}}{P_{0}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><msup><mn>200</mn><mn>2</mn></msup><mn>120</mn></mfrac></mrow><annotation encoding="application/x-tex">R_{c} = \frac{200^{2}}{120}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mn>333.33</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{c} = 333.33\ \Omega}</annotation></semantics></math></p>
+<p><strong>Step 5: Magnetising reactance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>m</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mn>0</mn></msub><msub><mi>I</mi><mi>m</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">X_{m} = \frac{V_{0}}{I_{m}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>m</mi></msub><mo>=</mo><mfrac><mn>200</mn><mn>2.4269</mn></mfrac></mrow><annotation encoding="application/x-tex">X_{m} = \frac{200}{2.4269}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>X</mi><mi>m</mi></msub><mo>=</mo><mn>82.41</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{X_{m} = 82.41\ \Omega}</annotation></semantics></math></p>
+<p><strong>OC test results:</strong></p>
+<div class="tw"><table class="eqt"><caption class="sr">8.1 OC test solution</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Calculated value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">No-load power factor</th>
+<td>0.24</td>
+</tr>
+<tr>
+<th scope="row">Core-loss current</th>
+<td>0.60 A</td>
+</tr>
+<tr>
+<th scope="row">Magnetising current</th>
+<td>2.427 A</td>
+</tr>
+<tr>
+<th scope="row">Core-loss resistance</th>
+<td>333.33 Ω</td>
+</tr>
+<tr>
+<th scope="row">Magnetising reactance</th>
+<td>82.41 Ω</td>
+</tr>
+<tr>
+<th scope="row">Approximate no-load/core loss</th>
+<td>120 W</td>
+</tr>
+</tbody>
+</table></div>
+<p>These shunt-branch parameters are referred to the LV winding.</p>
+<h3 id="sc-test-solution">8.2 SC test solution</h3>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>80</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{SC} = 80\text{ V}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{SC} = 5\text{ A}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{SC} = 200\text{ W}</annotation></semantics></math></p>
+<p><strong>Step 1: Short-circuit power factor</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><msub><mi>ϕ</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mfrac><mn>200</mn><mrow><mn>80</mn><mo>×</mo><mn>5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\cos\phi_{SC} = \frac{200}{80 \times 5}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mo>cos</mo><msub><mi>ϕ</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>0.50</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{\cos\phi_{SC} = 0.50}</annotation></semantics></math></p>
+<p><strong>Step 2: Equivalent impedance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mfrac><mn>80</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">Z_{eq} = \frac{80}{5}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mn>16</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{Z_{eq} = 16\ \Omega}</annotation></semantics></math></p>
+<p><strong>Step 3: Equivalent resistance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mfrac><mn>200</mn><msup><mn>5</mn><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">R_{eq} = \frac{200}{5^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mfrac><mn>200</mn><mn>25</mn></mfrac></mrow><annotation encoding="application/x-tex">R_{eq} = \frac{200}{25}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mn>8</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{eq} = 8\ \Omega}</annotation></semantics></math></p>
+<p><strong>Step 4: Equivalent reactance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><msqrt><mrow><msup><mn>16</mn><mn>2</mn></msup><mo>−</mo><msup><mn>8</mn><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">X_{eq} = \sqrt{16^{2} - 8^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><msqrt><mrow><mn>256</mn><mo>−</mo><mn>64</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">X_{eq} = \sqrt{256 - 64}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><msqrt><mn>192</mn></msqrt></mrow><annotation encoding="application/x-tex">X_{eq} = \sqrt{192}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mn>13.856</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{X_{eq} = 13.856\ \Omega}</annotation></semantics></math></p>
+<p><strong>SC test results:</strong></p>
+<div class="tw"><table class="eqt"><caption class="sr">8.2 SC test solution</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Calculated value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Short-circuit power factor</th>
+<td>0.50</td>
+</tr>
+<tr>
+<th scope="row">Equivalent impedance</th>
+<td>16 Ω</td>
+</tr>
+<tr>
+<th scope="row">Equivalent resistance</th>
+<td>8 Ω</td>
+</tr>
+<tr>
+<th scope="row">Equivalent reactance</th>
+<td>13.856 Ω</td>
+</tr>
+<tr>
+<th scope="row">Load loss at rated test current</th>
+<td>200 W</td>
+</tr>
+</tbody>
+</table></div>
+<p>These series parameters are referred to the HV winding.</p>
+<h3 id="percentage-impedance-1">8.3 Percentage impedance</h3>
+<p>The rated HV current is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{HV} = \frac{10,000}{2,000}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{HV} = 5\text{ A}</annotation></semantics></math></p>
+<p>The SC test current is therefore equal to rated HV current.</p>
+<p>Percentage impedance:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>Z</mi><mo>=</mo><mfrac><mn>80</mn><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\% Z = \frac{80}{2,000} \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>%</mi><mi>Z</mi><mo>=</mo><mn>4</mn><mi>%</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{\% Z = 4\%}</annotation></semantics></math></p>
+<p>The transformer has a calculated short-circuit impedance of 4% on this rated base.</p>
+<h3 id="refer-the-equivalent-parameters-to-the-same-winding">8.4 Refer the equivalent parameters to the same winding</h3>
+<p>The turns ratio is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mn>2000</mn><mn>200</mn></mfrac><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">a = \frac{2000}{200} = 10</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">a^{2} = 100</annotation></semantics></math></p>
+<p><strong>Refer the OC parameters from LV to HV:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>c</mi><mo>,</mo><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>333.33</mn><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">R_{c,HV} = 333.33 \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mrow><mi>c</mi><mo>,</mo><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>33</mn><mo>,</mo><mn>333.3</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{c,HV} = 33,333.3\ \Omega}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>m</mi><mo>,</mo><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>82.41</mn><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">X_{m,HV} = 82.41 \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>X</mi><mrow><mi>m</mi><mo>,</mo><mi>H</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>8</mn><mo>,</mo><mn>240.86</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{X_{m,HV} = 8,240.86\ \Omega}</annotation></semantics></math></p>
+<p><strong>Refer the SC parameters from HV to LV:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>L</mi><mi>V</mi></mrow></msub><mo>=</mo><mfrac><mn>8</mn><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">R_{eq,LV} = \frac{8}{100}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>L</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>0.08</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{eq,LV} = 0.08\ \Omega}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>L</mi><mi>V</mi></mrow></msub><mo>=</mo><mfrac><mn>13.856</mn><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">X_{eq,LV} = \frac{13.856}{100}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>L</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>0.13856</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{X_{eq,LV} = 0.13856\ \Omega}</annotation></semantics></math></p>
+<p>The values can now be placed on one common side of the approximate equivalent circuit.</p>
+<figure class="fig"><svg viewBox="0 0 520 268" role="img" aria-labelledby="nft3 nfd3" xmlns="http://www.w3.org/2000/svg"><title id="nft3">Referring test parameters between windings</title><desc id="nfd3">OC shunt parameters measured on the LV side are multiplied by 100 to refer them to the HV side. SC series parameters measured on the HV side are divided by 100 to refer them to the LV side.</desc><defs><marker id="nk3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="na3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="115" y="20" class="lbl" text-anchor="middle" >LV side (200 V)</text><text x="405" y="20" class="lbl" text-anchor="middle" >HV side (2,000 V)</text><text x="260" y="42" class="lbl s" text-anchor="middle" >OC test, measured on the LV winding</text><rect class="part bg" x="30" y="50" width="170" height="38" rx="6"/><text x="115" y="74" class="lbl" text-anchor="middle" style="font-size:14px">R<tspan dy="3" font-size="10">c</tspan> = 333.33 &#937;</text><rect class="part bg" x="320" y="50" width="170" height="38" rx="6"/><text x="405" y="74" class="lbl" text-anchor="middle" style="font-size:14px">R<tspan dy="3" font-size="10">c,HV</tspan> = 33,333.3 &#937;</text><line class="acc" x1="204" y1="69" x2="316" y2="69" marker-end="url(#na3)"/><text x="260" y="62" class="lbl s" text-anchor="middle" >&#215; a&#178; = 100</text><rect class="part bg" x="30" y="98" width="170" height="38" rx="6"/><text x="115" y="122" class="lbl" text-anchor="middle" style="font-size:14px">X<tspan dy="3" font-size="10">m</tspan> = 82.41 &#937;</text><rect class="part bg" x="320" y="98" width="170" height="38" rx="6"/><text x="405" y="122" class="lbl" text-anchor="middle" style="font-size:14px">X<tspan dy="3" font-size="10">m,HV</tspan> = 8,240.86 &#937;</text><line class="acc" x1="204" y1="117" x2="316" y2="117" marker-end="url(#na3)"/><text x="260" y="110" class="lbl s" text-anchor="middle" >&#215; a&#178; = 100</text><text x="260" y="162" class="lbl s" text-anchor="middle" >SC test, measured on the HV winding</text><rect class="part bg" x="30" y="170" width="170" height="38" rx="6"/><text x="115" y="194" class="lbl" text-anchor="middle" style="font-size:14px">R<tspan dy="3" font-size="10">eq,LV</tspan> = 0.08 &#937;</text><rect class="part bg" x="320" y="170" width="170" height="38" rx="6"/><text x="405" y="194" class="lbl" text-anchor="middle" style="font-size:14px">R<tspan dy="3" font-size="10">eq</tspan> = 8 &#937;</text><line class="acc" x1="316" y1="189" x2="204" y2="189" marker-end="url(#na3)"/><text x="260" y="182" class="lbl s" text-anchor="middle" >&#247; a&#178; = 100</text><rect class="part bg" x="30" y="218" width="170" height="38" rx="6"/><text x="115" y="242" class="lbl" text-anchor="middle" style="font-size:14px">X<tspan dy="3" font-size="10">eq,LV</tspan> = 0.13856 &#937;</text><rect class="part bg" x="320" y="218" width="170" height="38" rx="6"/><text x="405" y="242" class="lbl" text-anchor="middle" style="font-size:14px">X<tspan dy="3" font-size="10">eq</tspan> = 13.856 &#937;</text><line class="acc" x1="316" y1="237" x2="204" y2="237" marker-end="url(#na3)"/><text x="260" y="230" class="lbl s" text-anchor="middle" >&#247; a&#178; = 100</text></svg><figcaption>Turns ratio a = 10, so impedances change by a&#178; = 100 when referred between windings (Worked Example 1, section 8.4).</figcaption></figure><div class="callout"><p><strong>Engineering check:</strong> Never combine an LV-referred resistance with an HV-referred reactance without first converting them to a common reference side.</p></div></div></section><section class="tl-panel panel" id="s9"><h2>9. Using OC and SC test data to estimate transformer performance</h2><p>The two tests provide the principal losses needed for an approximate efficiency calculation.</p>
+<p>For the worked example:</p>
+<ul>
+<li>No-load loss = 120 W.</li>
+<li>Full-load load loss = 200 W.</li>
+<li>Transformer rating = 10 kVA.</li>
+</ul>
+<p>At full load and 0.8 power factor:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>10</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">P_{out} = 10,000 \times 0.8</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>8</mn><mo>,</mo><mn>000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{out} = 8,000\text{ W}</annotation></semantics></math></p>
+<p>Total losses:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>120</mn><mo>+</mo><mn>200</mn><mo>=</mo><mn>320</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{loss} = 120 + 200 = 320\text{ W}</annotation></semantics></math></p>
+<p>Efficiency:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mrow><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub></mrow></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\eta = \frac{P_{out}}{P_{out} + P_{loss}} \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mn>8000</mn><mn>8320</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\eta = \frac{8000}{8320} \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>η</mi><mo>=</mo><mn>96.154</mn><mi>%</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{\eta = 96.154\%}</annotation></semantics></math></p>
+<p>This is an estimated efficiency based on the assumed corrected test-loss values. A complete performance calculation must use the required test corrections and applicable auxiliary-loss treatment.</p>
+<p>The series parameters from the SC test can also support an approximate voltage-regulation calculation. The exact procedure and sign convention should be consistent with the applicable load power factor and regulation definition.</p>
+<p>For more detail on efficiency and voltage regulation, refer to:</p>
+<p><strong>Related article: TA-040 – Transformer Efficiency and Voltage Regulation.</strong></p>
+<figure class="fig"><svg viewBox="0 0 520 202" role="img" aria-labelledby="nft4 nfd4" xmlns="http://www.w3.org/2000/svg"><title id="nft4">Losses from OC and SC tests in the efficiency calculation</title><desc id="nfd4">Output 8000 W, no-load loss 120 W and load loss 200 W give efficiency 96.154 percent.</desc><defs><marker id="nk4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="na4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="40" y="24" class="lbl s" text-anchor="start" >Input at full load, 0.8 power factor: 8,320 W</text><rect class="part bg" x="40" y="34" width="423" height="30"/><text x="251" y="55" class="lbl" text-anchor="middle" >Output 8,000 W</text><rect class="part" x="463" y="34" width="17" height="30" style="fill:var(--orange)"/><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="463" y1="64" x2="40" y2="104"/><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="480" y1="64" x2="480" y2="104"/><text x="480" y="28" class="lbl s" text-anchor="end" >Losses 320 W</text><rect class="part bg" x="40" y="104" width="165" height="34"/><text x="122" y="126" class="lbl" text-anchor="middle" style="font-size:14px">No-load 120 W</text><rect class="part" x="205" y="104" width="275" height="34" style="fill:var(--orange);fill-opacity:.35"/><text x="342" y="126" class="lbl" text-anchor="middle" style="font-size:14px">Load loss 200 W</text><text x="260" y="170" class="lbl b" text-anchor="middle" >&#951; = 8,000 / 8,320 &#215; 100 = 96.154 %</text><text x="260" y="190" class="lbl s" text-anchor="middle" >Lower bar: the 320 W loss magnified to show its two parts.</text></svg><figcaption>The OC test gives the no-load loss and the SC test the load loss used in the efficiency estimate.</figcaption></figure></section><section class="tl-panel panel" id="s10"><h2>10. Three-phase OC and SC test calculations</h2><p>Three-phase transformer test readings must be handled differently from single-phase readings.</p>
+<p>A common error is to insert line-to-line voltage directly into a single-phase formula without making the correct per-phase conversion.</p>
+<p>For a balanced three-phase transformer, a star-equivalent per-phase model can be used.</p>
+<h3 id="conversion-to-a-star-equivalent-per-phase-model">10.1 Conversion to a star-equivalent per-phase model</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{ph} = \frac{V_{LL}}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">I_{ph} = I_{L}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>P</mi><mrow><mn>3</mn><mi>ϕ</mi></mrow></msub><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">P_{ph} = \frac{P_{3\phi}}{3}</annotation></semantics></math></p>
+<p>Apply the single-phase OC or SC equations to these per-phase values.</p>
+<p>For a delta-connected winding, the equivalent circuit and conversion must be selected consistently. Do not assume that the physical delta phase current is equal to line current.</p>
+<figure class="fig"><svg viewBox="0 0 520 235" role="img" aria-labelledby="nft5 nfd5" xmlns="http://www.w3.org/2000/svg"><title id="nft5">Star-equivalent per-phase model</title><desc id="nfd5">A three-phase transformer test with 240 V line voltage and 100 A is converted to a per-phase model with 138.56 V and 6 kW per phase.</desc><defs><marker id="nk5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="na5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="wire" style="stroke-width:4"><line x1="130" y1="120" x2="130" y2="55"/><line x1="130" y1="120" x2="72" y2="168"/><line x1="130" y1="120" x2="188" y2="168"/></g><circle class="fill-ink" cx="130" cy="120" r="5"/><circle class="fill-acc" cx="130" cy="55" r="5"/><circle class="fill-acc" cx="72" cy="168" r="5"/><circle class="fill-acc" cx="188" cy="168" r="5"/><text x="130" y="42" class="lbl" text-anchor="middle" >L1</text><text x="62" y="176" class="lbl" text-anchor="end" >L2</text><text x="198" y="176" class="lbl" text-anchor="start" >L3</text><text x="140" y="92" class="lbl s" text-anchor="start" >138.56 V</text><text x="98" y="128" class="lbl s" text-anchor="end" >138.56 V</text><text x="162" y="128" class="lbl s" text-anchor="start" >138.56 V</text><line class="wire" x1="72" y1="198" x2="188" y2="198" style="stroke-width:1.5" marker-start="url(#nk5)" marker-end="url(#nk5)"/><text x="130" y="218" class="lbl s" text-anchor="middle" >V<tspan dy="3" font-size="10">LL</tspan> = 240 V (measured)</text><rect class="part bg" x="270" y="30" width="230" height="190" rx="10"/><text x="385" y="54" class="lbl" text-anchor="middle" >Star-equivalent, per phase</text><text x="285" y="84" class="lbl s" text-anchor="start" style="font-size:13px">V<tspan dy="3" font-size="10">ph</tspan> = 240 / &#8730;3 = 138.56 V</text><text x="285" y="108" class="lbl s" text-anchor="start" style="font-size:13px">I = 100 A (line = phase)</text><text x="285" y="132" class="lbl s" text-anchor="start" style="font-size:13px">P per phase = 18,000 / 3 = 6 kW</text><text x="285" y="156" class="lbl s" text-anchor="start" style="font-size:13px">Z<tspan dy="3" font-size="10">eq</tspan> = 1.3856 &#937;</text><text x="285" y="180" class="lbl s" text-anchor="start" style="font-size:13px">R<tspan dy="3" font-size="10">eq</tspan> = 0.60 &#937;</text><text x="285" y="204" class="lbl s" text-anchor="start" style="font-size:13px">X<tspan dy="3" font-size="10">eq</tspan> &#8776; 1.249 &#937;</text><line class="acc" x1="236" y1="125" x2="262" y2="125" marker-end="url(#na5)"/></svg><figcaption>Converting the three-phase SC readings of section 10.2 to a star-equivalent per-phase model before applying the single-phase equations.</figcaption></figure><h3 id="three-phase-sc-example">10.2 Three-phase SC example</h3><div class="example">
+<p>A balanced three-phase transformer is tested at rated current. The measured values on the energised winding are:</p>
+<div class="tw"><table class="eqt"><caption class="sr">10.2 Three-phase SC example</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Parameter</strong></th>
+<th scope="col"><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Rated line voltage</th>
+<td>11 kV</td>
+</tr>
+<tr>
+<th scope="row">Rated line current</th>
+<td>100 A</td>
+</tr>
+<tr>
+<th scope="row">Measured SC line voltage</th>
+<td>240 V</td>
+</tr>
+<tr>
+<th scope="row">SC line current</th>
+<td>100 A</td>
+</tr>
+<tr>
+<th scope="row">Total three-phase input power</th>
+<td>18 kW</td>
+</tr>
+</tbody>
+</table></div>
+<p>Using a star-equivalent model:</p>
+<p><strong>Step 1: Phase voltage</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mn>240</mn><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{ph} = \frac{240}{\sqrt{3}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>138.56</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{ph} = 138.56\text{ V}</annotation></semantics></math></p>
+<p><strong>Step 2: Equivalent per-phase impedance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mn>138.56</mn><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">Z_{eq,ph} = \frac{138.56}{100}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>1.3856</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{Z_{eq,ph} = 1.3856\ \Omega}</annotation></semantics></math></p>
+<p><strong>Step 3: Per-phase resistance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>18</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>3</mn><mo>×</mo><msup><mn>100</mn><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">R_{eq,ph} = \frac{18,000}{3 \times 100^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>0.60</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{eq,ph} = 0.60\ \Omega}</annotation></semantics></math></p>
+<p><strong>Step 4: Per-phase reactance</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>p</mi><mi>h</mi></mrow></msub><mo>=</mo><msqrt><mrow><msup><mn>1.3856</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0.60</mn><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">X_{eq,ph} = \sqrt{{1.3856}^{2} - {0.60}^{2}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi><mo>,</mo><mi>p</mi><mi>h</mi></mrow></msub><mo>≈</mo><mn>1.249</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{X_{eq,ph} \approx 1.249\ \Omega}</annotation></semantics></math></p>
+<p><strong>Step 5: Percentage impedance</strong></p>
+<p>Since the current is rated:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mi>Z</mi><mo>=</mo><mfrac><mn>240</mn><mrow><mn>11</mn><mo>,</mo><mn>000</mn></mrow></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\% Z = \frac{240}{11,000} \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>%</mi><mi>Z</mi><mo>≈</mo><mn>2.182</mn><mi>%</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{\% Z \approx 2.182\%}</annotation></semantics></math></p>
+<p>The calculated resistance and reactance are star-equivalent per-phase values referred to the energised winding.</p></div>
+<h3 id="three-phase-measurement-considerations">10.3 Three-phase measurement considerations</h3>
+<p>For practical three-phase testing:</p>
+<ul>
+<li>Identify the winding connection and vector group before selecting the measurement arrangement.</li>
+<li>Use a suitable three-phase power analyser or an appropriate wattmeter method.</li>
+<li>Record line-to-line or phase-to-neutral voltage as applicable.</li>
+<li>Record the line current and total three-phase power.</li>
+<li>Confirm that the phase voltages are sufficiently balanced for the calculation model.</li>
+<li>Apply the correct CT and PT ratios and verify polarity.</li>
+<li>Do not compare a per-phase equivalent with a physical delta-phase parameter unless the conversion is made.</li>
+</ul>
+<p>At low power factor, a two-wattmeter arrangement can produce a negative reading on one wattmeter. The total active power must be determined using the correct algebraic sum and instrument convention.</p>
+</section><section class="tl-panel panel" id="s11"><h2>11. Reduced-current SC test and load-loss correction</h2><p>In some circumstances, the required full rated test current may not be achieved.</p>
+<p>For the simplified calculation, the load loss may be scaled using the square of the current ratio:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>I</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><msub><mi>I</mi><mrow><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_{rated} = P_{test}\left( \frac{I_{rated}}{I_{test}} \right)^{2}</annotation></semantics></math></p>
+<p>This square-law calculation assumes comparable test conditions and is a preliminary current adjustment. It does not replace the reference-temperature correction and other corrections required by the applicable transformer test standard.</p>
+<h3 class="ex h4">Worked example: reduced-current SC test</h3><div class="example">
+<p>A transformer has a rated test current of 5 A. A short-circuit test is conducted at 4 A and the measured load loss is 128 W.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>128</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>5</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_{rated} = 128\left( \frac{5}{4} \right)^{2}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>128</mn><mo>×</mo><mn>1.5625</mn></mrow><annotation encoding="application/x-tex">P_{rated} = 128 \times 1.5625</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>P</mi><mrow><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P_{rated} = 200\text{ W}}</annotation></semantics></math></p>
+<p>The estimated load loss at 5 A is 200 W before any additional required temperature or measurement corrections.</p>
+<p>For the Indian standard reference used in this article, IS 2026 (Part 1):2011 describes a test current intended to equal the relevant rated or tapping current and provides for a lower current subject to a minimum of 50% and the prescribed corrections. The actual test plan must follow the applicable current edition and contract requirements.</p></div>
+<figure class="fig"><svg viewBox="0 0 520 266" role="img" aria-labelledby="nft6 nfd6" xmlns="http://www.w3.org/2000/svg"><title id="nft6">Load loss scaled with the square of current</title><desc id="nfd6">Load loss rises with the square of current: 128 W at 4 A scales to 200 W at 5 A.</desc><defs><marker id="nk6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L10,5 L0,10 z"/></marker><marker id="na6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fill-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="60" y1="220" x2="490" y2="220"/><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="60" y1="220" x2="60" y2="25"/><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="60" y1="220" x2="60" y2="225"/><text x="60" y="240" class="lbl s" text-anchor="middle" >0</text><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="130" y1="220" x2="130" y2="225"/><text x="130" y="240" class="lbl s" text-anchor="middle" >1</text><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="200" y1="220" x2="200" y2="225"/><text x="200" y="240" class="lbl s" text-anchor="middle" >2</text><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="270" y1="220" x2="270" y2="225"/><text x="270" y="240" class="lbl s" text-anchor="middle" >3</text><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="340" y1="220" x2="340" y2="225"/><text x="340" y="240" class="lbl s" text-anchor="middle" >4</text><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="410" y1="220" x2="410" y2="225"/><text x="410" y="240" class="lbl s" text-anchor="middle" >5</text><line class="wire" style="stroke:var(--muted);stroke-width:1.2" x1="480" y1="220" x2="480" y2="225"/><text x="480" y="240" class="lbl s" text-anchor="middle" >6</text><polyline class="acc" style="stroke-width:3" points="60.0,220.0 77.5,219.6 95.0,218.5 112.5,216.7 130.0,214.2 147.5,210.9 165.0,206.8 182.5,202.1 200.0,196.6 217.5,190.4 235.0,183.5 252.5,175.8 270.0,167.4 287.5,158.2 305.0,148.4 322.5,137.8 340.0,126.5 357.5,114.4 375.0,101.6 392.5,88.1 410.0,73.8 427.5,58.9 445.0,43.2"/><line class="wire" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 4" x1="340" y1="220" x2="340" y2="126.5"/><line class="wire" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 4" x1="60" y1="126.5" x2="340" y2="126.5"/><circle class="fill-acc" cx="340" cy="126.5" r="5"/><text x="55" y="130.46153846153845" class="lbl s" text-anchor="end" >128 W</text><line class="wire" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 4" x1="410" y1="220" x2="410" y2="73.8"/><line class="wire" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 4" x1="60" y1="73.8" x2="410" y2="73.8"/><circle class="fill-acc" cx="410" cy="73.8" r="5"/><text x="55" y="77.84615384615384" class="lbl s" text-anchor="end" >200 W</text><text x="332" y="114.46153846153847" class="lbl s" text-anchor="end" >4 A, 128 W</text><text x="402" y="61.84615384615384" class="lbl s" text-anchor="end" >5 A, 200 W</text><text x="300" y="66" class="lbl b" text-anchor="end" style="font-size:15px">&#215; (5/4)&#178; = 1.5625</text><text x="275" y="258" class="lbl s" text-anchor="middle" >Test current (A)</text><text x="70" y="20" class="lbl s" text-anchor="start" >Load loss (W)</text><text x="150" y="150" class="lbl s" text-anchor="middle" >P &#8733; I&#178;</text></svg><figcaption>Square-law scaling of load loss from 4 A to the 5 A rated test current. This is not a reference-temperature correction.</figcaption></figure></section><section class="tl-panel panel" id="s12"><h2>12. Practical engineering checks</h2><p>A test result should not be accepted merely because the equations produce a numerical answer.</p>
+<p>The measurement conditions and data quality must also be checked.</p>
+<h3 id="oc-test-checks">12.1 OC test checks</h3>
+<div class="tw"><table class="eqt"><caption class="sr">12.1 OC test checks</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Check</strong></th>
+<th scope="col"><strong>Engineering reason</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Applied voltage</th>
+<td>Must correspond to the correct winding and tap</td>
+</tr>
+<tr>
+<th scope="row">Frequency</th>
+<td>Influences core flux and no-load loss</td>
+</tr>
+<tr>
+<th scope="row">Voltage waveform</th>
+<td>Distortion can affect measured no-load loss</td>
+</tr>
+<tr>
+<th scope="row">Phase balance</th>
+<td>Important for three-phase testing</td>
+</tr>
+<tr>
+<th scope="row">Open winding condition</th>
+<td>Confirms the intended no-load test arrangement</td>
+</tr>
+<tr>
+<th scope="row">Power measurement</th>
+<td>Verify instrument range, connection and accuracy</td>
+</tr>
+<tr>
+<th scope="row">No-load current</th>
+<td>Compare with appropriate design or historical values</td>
+</tr>
+<tr>
+<th scope="row">Temperature and test sequence</th>
+<td>Record relevant test conditions for comparison</td>
+</tr>
+</tbody>
+</table></div>
+<p>The measured no-load loss should be compared with the manufacturer's guaranteed value under the same applicable test conditions.</p>
+<p>For the Indian standard method referenced here, the OC test includes attention to the applied waveform and the measurement method used to assess the effective test voltage. This is particularly relevant when test-source waveform quality is uncertain.</p>
+<h3 id="sc-test-checks">12.2 SC test checks</h3>
+<div class="tw"><table class="eqt"><caption class="sr">12.2 SC test checks</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Check</strong></th>
+<th scope="col"><strong>Engineering reason</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Shorting connection</th>
+<td>Must be secure and suitable for the test current</td>
+</tr>
+<tr>
+<th scope="row">Applied voltage</th>
+<td>Must be low enough to establish the required current safely</td>
+</tr>
+<tr>
+<th scope="row">Test current</th>
+<td>Must correspond to the selected tap and winding</td>
+</tr>
+<tr>
+<th scope="row">Frequency</th>
+<td>Must match the specified test frequency</td>
+</tr>
+<tr>
+<th scope="row">Test duration</th>
+<td>Limits unintended winding heating</td>
+</tr>
+<tr>
+<th scope="row">Temperature</th>
+<td>Required for meaningful loss comparison and correction</td>
+</tr>
+<tr>
+<th scope="row">Instrument accuracy</th>
+<td>Important because SC power factor can be low</td>
+</tr>
+<tr>
+<th scope="row">Test-side identification</th>
+<td>Prevents incorrect impedance referral</td>
+</tr>
+<tr>
+<th scope="row">Connection resistance</th>
+<td>Can introduce an error into the measured load loss</td>
+</tr>
+</tbody>
+</table></div>
+<p>The load loss and impedance should be compared with the approved guarantee on the same reference basis, tap position and test conditions.</p>
+<h3 id="common-calculation-errors">12.3 Common calculation errors</h3>
+<p><strong>Error 1: Applying rated voltage during the SC test</strong></p>
+<p>When one winding is short-circuited, the applied voltage required to produce rated current is normally only a small fraction of rated voltage. Applying rated voltage can produce a dangerous and destructive current.</p>
+<p><strong>Error 2: Treating the SC wattmeter reading as pure DC copper loss</strong></p>
+<p>The measured load loss includes winding and additional stray load-loss components. Practical test reports require the appropriate correction and interpretation.</p>
+<p><strong>Error 3: Using line voltage directly in a per-phase formula</strong></p>
+<p>Three-phase readings must be converted to a consistent per-phase equivalent.</p>
+<p><strong>Error 4: Ignoring the measurement side</strong></p>
+<p>OC and SC parameters are referred to the winding on which they are measured. Convert them using the square of the turns ratio before combining them.</p>
+<p><strong>Error 5: Calculating percentage impedance using an unsuitable voltage ratio</strong></p>
+<p>The shortcut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>/</mo><msub><mi>V</mi><mi>r</mi></msub><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">V_{SC}/V_{r} \times 100</annotation></semantics></math> assumes rated current. When the test current differs, account for the current ratio.</p>
+<p><strong>Error 6: Ignoring reference temperature</strong></p>
+<p>Load-loss readings from different winding temperatures cannot be compared directly without the applicable correction.</p>
+<p><strong>Error 7: Confusing SC measurement with withstand testing</strong></p>
+<p>A low-voltage SC test measures electrical parameters. It does not prove the transformer's mechanical ability to withstand a severe system fault.</p>
+</section><section class="tl-panel panel" id="s13"><h2>13. Safety precautions</h2><p>Transformer testing involves electrical hazards, induced voltages, high currents and stored energy.</p>
+<p>The work must be performed by competent and authorised personnel using an approved test procedure and appropriate test equipment.</p>
+<p>Key precautions include:</p>
+<ol>
+<li>Isolate the transformer and apply the relevant lockout/tagout procedure before making or changing connections.</li>
+<li>Confirm the identity of each winding, terminal, tap and connection diagram.</li>
+<li>Verify the test source is at minimum output before energisation.</li>
+<li>Use instruments and leads rated for the available voltage, current and expected fault energy.</li>
+<li>Treat an open-circuit winding as potentially energised because the transformer can induce its rated voltage.</li>
+<li>Use an appropriately rated shorting link for the SC test.</li>
+<li>Never apply normal rated operating voltage to a winding arrangement that is intentionally short-circuited.</li>
+<li>Do not open-circuit a current-transformer secondary while its primary is energised.</li>
+<li>Maintain suitable barriers, earthing arrangements, supervision and emergency isolation facilities.</li>
+<li>De-energise, isolate and verify the circuit is safe before removing connections.</li>
+</ol>
+<p>The laboratory diagrams in this article are conceptual teaching diagrams, not construction drawings or an authorisation to perform live testing.</p>
+</section><section class="tl-panel panel" id="s14"><h2>14. What OC and SC tests do not establish</h2><p>These two tests are powerful, but they do not replace the complete transformer test programme.</p>
+<div class="tw"><table class="eqt"><caption class="sr">14. What OC and SC tests do not establish</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Test or assessment</strong></th>
+<th scope="col"><strong>What it addresses</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">OC test</th>
+<td>No-load loss and excitation characteristics</td>
+</tr>
+<tr>
+<th scope="row">SC impedance and load-loss test</th>
+<td>Series impedance and load loss</td>
+</tr>
+<tr>
+<th scope="row">Winding-resistance measurement</th>
+<td>DC winding resistance and associated comparison</td>
+</tr>
+<tr>
+<th scope="row">Voltage-ratio test</th>
+<td>Transformation ratio at the specified taps</td>
+</tr>
+<tr>
+<th scope="row">Polarity and vector-group checks</th>
+<td>Correct winding relationship and phase displacement</td>
+</tr>
+<tr>
+<th scope="row">Dielectric tests</th>
+<td>Insulation withstand characteristics</td>
+</tr>
+<tr>
+<th scope="row">Temperature-rise test</th>
+<td>Thermal performance under specified test conditions</td>
+</tr>
+<tr>
+<th scope="row">Short-circuit withstand test</th>
+<td>Ability to withstand specified short-circuit stresses</td>
+</tr>
+</tbody>
+</table></div>
+<p>A satisfactory OC and SC test result does not, by itself, establish insulation integrity, temperature-rise performance, vector-group correctness or short-circuit mechanical withstand capability.</p>
+<p>The applicable routine, type and special test programme must be established separately.</p>
+</section><section class="tl-panel panel" id="s15"><h2>15. Transformer Test Data Calculator</h2><div class="callout warn"><p><strong>Coming soon.</strong> The Elecmetric Transformer Test Data Calculator is not available yet. This section describes what it is planned to cover.</p></div>
+<p>The <strong>Transformer Test Data Calculator</strong> is planned to allow students and engineers to enter measured OC and SC test results and calculate the approximate transformer equivalent-circuit parameters.</p>
+<h3 id="recommended-calculator-inputs">15.1 Planned calculator inputs</h3>
+<p><strong>Transformer information</strong></p>
+<ul>
+<li>Single-phase or three-phase.</li>
+<li>Rated kVA or MVA.</li>
+<li>Rated HV voltage.</li>
+<li>Rated LV voltage.</li>
+<li>Rated frequency.</li>
+<li>Winding connection or vector group.</li>
+<li>Selected tap position.</li>
+<li>Winding being energised for each test.</li>
+<li>Winding being left open or short-circuited.</li>
+</ul>
+<p><strong>OC test inputs</strong></p>
+<ul>
+<li>Applied voltage.</li>
+<li>No-load current.</li>
+<li>Measured no-load power.</li>
+<li>Frequency.</li>
+<li>Number of phases and selected voltage/current measurement basis.</li>
+<li>Instrument ratios or correction factors, where applicable.</li>
+</ul>
+<p><strong>SC test inputs</strong></p>
+<ul>
+<li>Applied short-circuit voltage.</li>
+<li>Test current.</li>
+<li>Measured input power.</li>
+<li>Rated current of the tested winding.</li>
+<li>Frequency.</li>
+<li>Test temperature and reference temperature, if correction is supported.</li>
+<li>Winding being energised and winding being short-circuited.</li>
+<li>Whether the test current equals rated current.</li>
+</ul>
+<h3 id="expected-calculator-outputs">15.2 Planned calculator outputs</h3>
+<div class="tw"><table class="eqt"><caption class="sr">15.2 Planned calculator outputs</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Calculation</strong></th>
+<th scope="col"><strong>Output</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">OC power factor</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><msub><mi>ϕ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\cos\phi_{0}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Core-loss current</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>w</mi></msub><annotation encoding="application/x-tex">I_{w}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Magnetising current</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>m</mi></msub><annotation encoding="application/x-tex">I_{m}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Core-loss resistance</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>c</mi></msub><annotation encoding="application/x-tex">R_{c}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Magnetising reactance</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>m</mi></msub><annotation encoding="application/x-tex">X_{m}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">SC power factor</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><msub><mi>ϕ</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\cos\phi_{SC}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Equivalent resistance</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">R_{eq}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Equivalent reactance</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">X_{eq}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Equivalent impedance</th>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">Z_{eq}</annotation></semantics></math></td>
+</tr>
+<tr>
+<th scope="row">Percentage impedance</th>
+<td>(%Z)</td>
+</tr>
+<tr>
+<th scope="row">Referred parameters</th>
+<td>HV-side or LV-side equivalent values</td>
+</tr>
+<tr>
+<th scope="row">Corrected load loss</th>
+<td>Where required inputs and an applicable correction method are available</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="calculator-validation-requirements">15.3 Planned input validation</h3>
+<p>The calculator is planned to:</p>
+<ul>
+<li>Reject zero or negative voltage, current and rating values where they are physically invalid.</li>
+<li>Check that measured active power does not exceed the corresponding apparent power within the selected measurement model.</li>
+<li>Check that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">Z_{eq}^{2} - R_{eq}^{2}</annotation></semantics></math> is not negative beyond rounding tolerance.</li>
+<li>Identify whether measurements are single-phase, total three-phase or per-phase.</li>
+<li>Distinguish line-to-line voltage from phase voltage.</li>
+<li>Distinguish line current from winding phase current.</li>
+<li>Identify the winding to which each calculated parameter is referred.</li>
+<li>Warn the user when the SC test current differs from rated current.</li>
+<li>Avoid applying temperature corrections when the necessary material, temperature, winding-resistance and standard-basis information is missing.</li>
+<li>Identify test values and calculated values separately.</li>
+<li>Avoid assigning a universal pass/fail status without the applicable transformer specification, guaranteed values and tolerance requirements.</li>
+</ul>
+<div class="callout"><p><strong>Calculator principle:</strong> A mathematically valid result is not automatically an acceptable transformer test result. Acceptance must be evaluated against the applicable specification and test standard.</p></div>
+</section><section class="tl-panel panel" id="s16"><h2>16. Related Elecmetric Calculators and Learning Resources</h2><p>Apply the concepts in this article with these Elecmetric tools:</p><div class="rgrid"><p><a href="../../calculators/transformer-engineering/" class="rcard"><strong>Transformer Engineering</strong> Transformer calculations built on flux, turns and EMF.</a> <a href="../../calculators/transformer-turns-ratio/" class="rcard"><strong>Transformer Turns Ratio</strong> Turns and voltage ratio for a two-winding transformer.</a> <a href="../../calculators/transformer-sizing/" class="rcard"><strong>Transformer Sizing</strong> Choose a kVA rating for a connected load.</a> <a href="../../calculators/line-phase/" class="rcard"><strong>Line and Phase Quantities</strong> Check star and delta winding voltages and currents.</a> <a href="../../calculators/three-phase-power/" class="rcard"><strong>Three-Phase Power</strong> Relate line voltage, line current and power for balanced three-phase loads.</a> <a href="../../calculators/power-and-energy/" class="rcard"><strong>Power and Energy</strong> The full set of power and energy calculators.</a> <a href="../../calculators/scientific-calculator/" class="rcard"><strong>Scientific Calculator</strong> Evaluate square roots and powers with working shown.</a> </p></div><p>Continue learning in the Technical Library. A suggested sequence is: transformer working principle, equivalent circuit, OC test, SC test, test data interpretation, then efficiency and voltage regulation.</p><p><strong>Read first</strong></p><div class="rgrid"><p><a href="transformer-working-principle-and-equivalent-circuit.html" class="rcard"><strong>Transformer Working Principle and Equivalent Circuit</strong> How a transformer works and how its equivalent circuit is built.</a></p><p><a href="electrical-impedance-reactance-and-admittance.html" class="rcard"><strong>Electrical Impedance, Reactance and Admittance</strong> Impedance, reactance and admittance in AC circuits.</a></p><p><a href="power-factor-calculation-causes-and-correction.html" class="rcard"><strong>Power Factor: Calculation, Causes and Correction</strong> Power factor, its causes and how to correct it.</a></p></div><p><strong>Go deeper</strong></p><div class="rgrid"><p><a href="transformer-efficiency-and-voltage-regulation.html" class="rcard"><strong>Transformer Efficiency and Voltage Regulation</strong> Using the test losses and series parameters to find efficiency and regulation.</a></p><p><a href="b-h-curves-hysteresis-and-core-losses.html" class="rcard"><strong>B-H Curves, Hysteresis and Core Losses</strong> Hysteresis and eddy-current loss in magnetic cores.</a></p></div><p><strong>Related articles</strong></p><div class="rgrid"><p><a href="single-phase-vs-three-phase-electrical-systems.html" class="rcard"><strong>Single-Phase vs Three-Phase Electrical Systems</strong> Single-phase and three-phase systems compared.</a></p><p><a href="active-reactive-and-apparent-power-explained.html" class="rcard"><strong>Active, Reactive and Apparent Power Explained</strong> Active, reactive and apparent power.</a></p><p><a href="magnetic-circuits-flux-mmf-reluctance-and-permeance.html" class="rcard"><strong>Magnetic Circuits: Flux, MMF, Reluctance and Permeance</strong> Flux, MMF and reluctance in magnetic circuits.</a></p><p><a href="self-inductance-and-mutual-inductance-in-coils.html" class="rcard"><strong>Self-Inductance and Mutual Inductance in Coils</strong> Self and mutual inductance in coils.</a></p></div><p><strong>Related Academy lesson:</strong> Transformer Open-Circuit and Short-Circuit Tests. <strong>Subject question set:</strong> Transformer Testing.</p><p><strong>Coming soon:</strong> the Transformer Test Data Calculator, covering OC and SC test parameters, percentage impedance and referred values.</p></section><section class="tl-panel panel" id="s17"><h2>17. Knowledge Assessment</h2><p>Test your understanding of the OC and SC tests. Choose one answer for each multiple-choice question, then press <b>Check answers</b>. The numerical questions follow, with worked answers.</p><form class="quiz" id="quiz" novalidate><fieldset class="q" data-correct="B"><legend><span class="qn">Question 1</span>What is the primary purpose of the transformer open-circuit test?</legend><label class="opt"><input type="radio" name="q1" value="A"><span class="ol">A</span><span class="ot">To determine full-load copper loss</span></label><label class="opt"><input type="radio" name="q1" value="B"><span class="ol">B</span><span class="ot">To determine no-load loss and shunt-branch parameters</span></label><label class="opt"><input type="radio" name="q1" value="C"><span class="ol">C</span><span class="ot">To determine short-circuit withstand strength</span></label><label class="opt"><input type="radio" name="q1" value="D"><span class="ol">D</span><span class="ot">To measure insulation resistance</span></label><p class="qx" hidden><b></b> The answer is B: To determine no-load loss and shunt-branch parameters. OC testing establishes no-load loss and shunt parameters.</p></fieldset><fieldset class="q" data-correct="C"><legend><span class="qn">Question 2</span>During a conventional OC test, what is the condition of the other winding?</legend><label class="opt"><input type="radio" name="q2" value="A"><span class="ol">A</span><span class="ot">Short-circuited</span></label><label class="opt"><input type="radio" name="q2" value="B"><span class="ol">B</span><span class="ot">Connected to rated load</span></label><label class="opt"><input type="radio" name="q2" value="C"><span class="ol">C</span><span class="ot">Open-circuited</span></label><label class="opt"><input type="radio" name="q2" value="D"><span class="ol">D</span><span class="ot">Earthed at both terminals</span></label><p class="qx" hidden><b></b> The answer is C: Open-circuited. The other winding is left open-circuited.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 3</span>Why is the applied voltage low during the conventional SC test?</legend><label class="opt"><input type="radio" name="q3" value="A"><span class="ol">A</span><span class="ot">To reduce rated frequency</span></label><label class="opt"><input type="radio" name="q3" value="B"><span class="ol">B</span><span class="ot">To establish the required current without applying rated voltage</span></label><label class="opt"><input type="radio" name="q3" value="C"><span class="ol">C</span><span class="ot">To eliminate winding resistance</span></label><label class="opt"><input type="radio" name="q3" value="D"><span class="ol">D</span><span class="ot">To increase core flux</span></label><p class="qx" hidden><b></b> The answer is B: To establish the required current without applying rated voltage. A small voltage is sufficient to establish the required current.</p></fieldset><fieldset class="q" data-correct="A"><legend><span class="qn">Question 4</span>Which parameter is primarily obtained from the OC test?</legend><label class="opt"><input type="radio" name="q4" value="A"><span class="ol">A</span><span class="ot">Magnetising reactance</span></label><label class="opt"><input type="radio" name="q4" value="B"><span class="ol">B</span><span class="ot">Equivalent leakage reactance</span></label><label class="opt"><input type="radio" name="q4" value="C"><span class="ol">C</span><span class="ot">Short-circuit impedance</span></label><label class="opt"><input type="radio" name="q4" value="D"><span class="ol">D</span><span class="ot">Full-load copper loss</span></label><p class="qx" hidden><b></b> The answer is A: Magnetising reactance. The OC test provides the shunt-branch parameters.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 8</span>What is the correct conversion rule for referring a resistance from the secondary winding to the primary winding?</legend><label class="opt"><input type="radio" name="q8" value="A"><span class="ol">A</span><span class="ot">Multiply by <i>a</i></span></label><label class="opt"><input type="radio" name="q8" value="B"><span class="ol">B</span><span class="ot">Multiply by <i>a</i><sup>2</sup></span></label><label class="opt"><input type="radio" name="q8" value="C"><span class="ol">C</span><span class="ot">Divide by <i>a</i><sup>2</sup></span></label><label class="opt"><input type="radio" name="q8" value="D"><span class="ol">D</span><span class="ot">Divide by <i>a</i></span></label><p class="qx" hidden><b></b> The answer is B: Multiply by <i>a</i><sup>2</sup>. Referred impedance parameters are multiplied by the square of the turns ratio.</p></fieldset><fieldset class="q" data-correct="B"><legend><span class="qn">Question 10</span>Does a conventional SC test establish the transformer's ability to withstand a severe system short circuit?</legend><label class="opt"><input type="radio" name="q10" value="A"><span class="ol">A</span><span class="ot">Yes</span></label><label class="opt"><input type="radio" name="q10" value="B"><span class="ol">B</span><span class="ot">No</span></label><p class="qx" hidden><b></b> The answer is B: No. Withstand testing is a separate test with a different purpose.</p></fieldset><div class="qbar"><button type="button" class="btn" id="qcheck">Check answers</button> <button type="button" class="btn ghost" id="qreset">Reset</button> <span id="qscore" role="status" aria-live="polite"></span></div></form><details class="key"><summary>Answer key</summary><div class="tw"><table><thead><tr><th scope="col">Question</th><th scope="col">Correct answer and reason</th></tr></thead><tbody><tr><th scope="row">1</th><td>B &ndash; OC testing establishes no-load loss and shunt parameters</td></tr><tr><th scope="row">2</th><td>C &ndash; The other winding is left open-circuited</td></tr><tr><th scope="row">3</th><td>B &ndash; A small voltage is sufficient to establish the required current</td></tr><tr><th scope="row">4</th><td>A &ndash; The OC test provides the shunt-branch parameters</td></tr><tr><th scope="row">8</th><td>B &ndash; Referred impedance parameters are multiplied by the square of the turns ratio</td></tr><tr><th scope="row">10</th><td>B &ndash; Withstand testing is a separate test with a different purpose</td></tr></tbody></table></div></details><h3 id="numerical-questions">Numerical questions</h3><ol style="list-style:none;padding-left:0"><li><strong>Q5.</strong> A single-phase transformer has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{0} = 200\text{ V}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mn>2.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{0} = 2.5\text{ A}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{0} = 120\text{ W}</annotation></semantics></math>. Calculate its no-load power factor.</li><li><strong>Q6.</strong> A transformer SC test produces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>80</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{SC} = 80\text{ V}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{SC} = 5\text{ A}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>S</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{SC} = 200\text{ W}</annotation></semantics></math>. Calculate the equivalent resistance and impedance referred to the test winding.</li><li><strong>Q7.</strong> A 10 kVA, 2,000/200 V single-phase transformer has an SC voltage of 80 V when tested at rated HV current. Calculate its percentage impedance.</li><li><strong>Q9.</strong> A transformer has a rated test current of 5 A. Its measured load loss is 128 W at 4 A. What is the estimated load loss at 5 A before temperature correction?</li></ol><details class="key"><summary>Answers to the numerical questions</summary><ol style="list-style:none;padding-left:0"><li><strong>Q5.</strong> 0.24. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mo>/</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>200</mn><mo>×</mo><mn>2.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.24</mn></mrow><annotation encoding="application/x-tex">120/(200 \times 2.5) = 0.24</annotation></semantics></math>.</li><li><strong>Q6.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mn>8</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R_{eq} = 8\ \Omega</annotation></semantics></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mn>16</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">Z_{eq} = 16\ \Omega</annotation></semantics></math>. Calculated from power/current squared and voltage/current.</li><li><strong>Q7.</strong> 4%. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>/</mo><mn>2000</mn><mo>×</mo><mn>100</mn><mo>=</mo><mn>4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">80/2000 \times 100 = 4\%</annotation></semantics></math>.</li><li><strong>Q9.</strong> 200 W. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>128</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>/</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">128(5/4)^{2} = 200\text{ W}</annotation></semantics></math>.</li></ol></details></section><section class="tl-panel panel" id="s18"><h2>18. Frequently Asked Questions</h2><div class="faq"><details><summary>Why are open-circuit and short-circuit tests used instead of a full-load test?</summary><p>They are indirect tests that need only a small fraction of the rated power. The open-circuit test isolates the core loss and the shunt branch, and the short-circuit test isolates the copper loss and the series impedance, so the two types of loss are measured separately. The results are then used to calculate efficiency and voltage regulation at any load without loading the transformer.</p></details><details><summary>On which side of the transformer is each test usually carried out?</summary><p>The open-circuit test is usually made on the low-voltage winding, because the rated voltage there is easier to supply, with the high-voltage winding open. The short-circuit test is usually made on the high-voltage winding, where the rated current is smaller and only a low voltage is required, with the low-voltage winding shorted. Test results must be referred to a common side using the square of the turns ratio before they are combined.</p></details><details><summary>What do the wattmeter readings in each test represent?</summary><p>In the open-circuit test the wattmeter reading is essentially the core loss at rated voltage, since the no-load current is small and the copper loss is negligible. In the short-circuit test the reading is essentially the copper loss at rated current, since the applied voltage is only a few percent of rated and the core loss is negligible. R<sub>c</sub> and X<sub>m</sub> come from the open-circuit test, and R<sub>eq</sub> and X<sub>eq</sub> come from the short-circuit test.</p></details><details><summary>Why must winding resistance be corrected to a reference temperature?</summary><p>The short-circuit test is made at the winding temperature at the time of the test, which is usually not the temperature at which performance is guaranteed. Copper resistance is corrected to the reference temperature (75 °C for oil-immersed transformers with standard insulation in IEC 60076-1) using R<sub>2</sub> = R<sub>1</sub> × (235 + T<sub>2</sub>) / (235 + T<sub>1</sub>). Stray load losses move in the opposite direction with temperature, so the I²R and stray components should be corrected separately.</p></details><details><summary>What do the open-circuit and short-circuit tests not tell us?</summary><p>They do not verify insulation strength, which needs dielectric tests, nor the temperature rise, which needs a heat-run test, nor the short-circuit withstand capability, noise level, or behaviour under overvoltage and saturation. They also give parameters only at the test conditions. During the tests, safe procedures must be followed, including increasing the supply voltage slowly from zero, particularly in the short-circuit test.</p></details></div></section><section class="tl-panel panel" id="s19"><h2>19. Conclusion</h2><p>The open-circuit and short-circuit tests are fundamental methods for determining the approximate equivalent-circuit parameters of a transformer.</p>
+<p>The OC test provides no-load loss, excitation current and the shunt-branch parameters. The SC test provides load loss, equivalent series resistance, leakage reactance and short-circuit impedance.</p>
+<p>Together, their results support transformer efficiency and voltage-regulation estimates without requiring a conventional full-load test.</p>
+<p>For practical engineering work, however, the calculations must be supported by correct test connections, calibrated instruments, proper current and voltage bases, temperature corrections and comparison with the applicable guaranteed values.</p>
+<p>An engineer must also distinguish a conventional short-circuit impedance measurement from the separate short-circuit withstand test.</p>
+<p><strong>ELECMETRIC – Calculate. Check. Understand.</strong></p>
+</section><div id="refs" class="panel" role="list"><h2 class="nonum" id="technical-references-and-standards">Technical References and Standards</h2><ol type="1"><li><strong>IEC 60076-1:2011: Power Transformers, Part 1: General</strong>. General transformer requirements, ratings and tests. <a href="https://webstore.iec.ch/en/publication/588">webstore.iec.ch</a></li><li><strong>IS 2026 (Part 1):2011: Power Transformers, Part 1: General, Second Revision</strong>. Indian Standard covering general requirements and tests for applicable power transformers. Check the current BIS catalogue and amendments.</li><li><strong>IS 2026 (Part 5):2011: Power Transformers, Part 5: Ability to Withstand Short Circuit</strong>. Relevant to the distinction between short-circuit impedance measurement and short-circuit withstand testing.</li><li><strong>IEEE C57.12.90-2026: IEEE Standard Test Code for Liquid-Immersed Distribution, Power, and Regulating Transformers</strong>. Test methods for liquid-immersed transformers. <a href="https://standards.ieee.org/ieee/C57.12.90/10944/">standards.ieee.org</a></li><li><strong>IEEE C57.12.91-2026: IEEE Standard Test Code for Dry-Type Distribution and Power Transformers</strong>. Test methods for dry-type transformers. <a href="https://standards.ieee.org/ieee/C57.12.91/10863/">standards.ieee.org</a></li><li><strong>Central Electricity Authority (Technical Standards for Construction of Electrical Plants and Electric Lines) Regulations, 2022</strong>. Together with applicable amendments and project-specific requirements where relevant.</li><li><strong>Electrical Machines Laboratory Manual, Department of Electrical and Electronics Engineering, AVIT</strong>. Educational reference for the conventional single-phase OC and SC laboratory experiments.</li><li><strong>Testing of Transformers, Unit V, educational technical material</strong>. Supporting reference for conventional equivalent-circuit calculations and the distinction between OC/SC testing and Sumpner&rsquo;s test.</li></ol><div class="callout warn"><p><strong>Standards-use note:</strong> The article presents original educational explanations and calculations. It does not reproduce protected standards, standard diagrams, proprietary procedures or examination questions. The governing test standard and acceptance criteria must be selected for the transformer&rsquo;s type, rating, design, jurisdiction and purchase specification. Check the current editions and amendments of each standard before relying on it.</p></div></div><nav class="tl-nav" aria-label="Adjacent articles"><a href="transformer-efficiency-and-voltage-regulation.html"><small>&larr; Previous article</small>Transformer Efficiency and Voltage Regulation</a></nav><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="electrical-power-measurement-and-instrument-transformers.html">Electrical Power Measurement and Instrument Transformers</a></li><li><a href="per-unit-system-in-electrical-power-engineering.html">Per-Unit System in Electrical Power Engineering</a></li><li><a href="balanced-and-unbalanced-three-phase-circuit-analysis.html">Balanced and Unbalanced Three-Phase Circuit Analysis</a></li><li><a href="transformer-routine-type-and-special-tests-explained.html">Transformer Routine, Type and Special Tests Explained</a></li><li><a href="transformer-rating-kva-selection-and-load-calculation.html">Transformer Rating, kVA Selection and Load Calculation</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Why are OC and SC tests performed?</a></li><li><a href="#s4">4. Transformer equivalent circuit</a></li><li><a href="#s5">5. Open-Circuit (OC) Test</a></li><li><a href="#s6">6. Short-Circuit (SC) Test</a></li><li><a href="#s7">7. Percentage impedance</a></li><li><a href="#s8">8. Worked Example 1: Complete OC and SC test calculation</a></li><li><a href="#s9">9. Using OC and SC test data to estimate transformer performance</a></li><li><a href="#s10">10. Three-phase OC and SC test calculations</a></li><li><a href="#s11">11. Reduced-current SC test and load-loss correction</a></li><li><a href="#s12">12. Practical engineering checks</a></li><li><a href="#s13">13. Safety precautions</a></li><li><a href="#s14">14. What OC and SC tests do not establish</a></li><li><a href="#s15">15. Transformer Test Data Calculator</a></li><li><a href="#s16">16. Related Elecmetric Calculators and Learning Resources</a></li><li><a href="#s17">17. Knowledge Assessment</a></li><li><a href="#s18">18. Frequently Asked Questions</a></li><li><a href="#s19">19. Conclusion</a></li><li><a href="#refs">References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-041</dd><dt>Division</dt><dd>Transformers</dd><dt>Subject</dt><dd>Transformer testing</dd><dt>Level</dt><dd>Diploma to practising engineer</dd><dt>Reading time</dt><dd>About 16 to 19 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>11 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 15 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="transformer-working-principle-and-equivalent-circuit.html"><span>Before: Working Principle and Equivalent Circuit</span><span aria-hidden="true">&larr;</span></a><a href="transformer-efficiency-and-voltage-regulation.html"><span>After: Efficiency and Voltage Regulation</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Calculator for this topic</h3><div class="tl-cta"><a class="primary" href="../../calculators/transformer-engineering/"><span>Transformer Engineering</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/transformer-turns-ratio/"><span>Transformer Turns Ratio</span><span aria-hidden="true">&rarr;</span></a><a href="../../calculators/line-phase/"><span>Line and Phase Quantities</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

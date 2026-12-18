@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style data-crumbs>.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}.crumbs li+li::before{content:"\203A";margin:0 7px;opacity:.7}.crumbs a{color:inherit}.crumbs [aria-current]{color:var(--ink)}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'none'"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSBHF53Z"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest">
+<title>Combinations, Permutations and Probability Calculator (nCr, nPr, Factorial, With and Without Replacement) | Elecmetric</title>
+<meta name="description" content="Free combinations and permutations calculator with exact big-number results. Choose whether order matters and whether repetition is allowed, calculate nCr, nPr, factorials and arrangements, then turn counts into probabilities with and without replacement, with step-by-step working and sample-space analysis.">
+<meta property="og:title" content="Combinations, Permutations and Probability Calculator (nCr, nPr, Factorial, With and Without Replacement)">
+<meta property="og:description" content="Free combinations and permutations calculator with exact big-number results. Choose whether order matters and whether repetition is allowed, calculate nCr, nPr, factorials and arrangements, then turn counts into probabilities with and without replacement, with step-by-step working and sample-space analysis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elecmetric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Combinations, Permutations and Probability Calculator (nCr, nPr, Factorial, With and Without Replacement)">
+<meta name="twitter:description" content="Free combinations and permutations calculator with exact big-number results. Choose whether order matters and whether repetition is allowed, calculate nCr, nPr, factorials and arrangements, then turn counts into probabilities with and without replacement, with step-by-step working and sample-space analysis.">
+<style>
+:root{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{margin:4px 0 4px;font-size:clamp(22px,4vw,32px);line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px/1 inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:16px/1.3 inherit}
+textarea{min-height:92px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+input.bad,textarea.bad{border-color:var(--err)}
+.hint{font-size:12px;color:var(--muted);margin:3px 0 0}
+.err{font-size:12px;color:var(--err);margin:3px 0 0;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;padding:9px 13px;font:600 14px/1 inherit;cursor:pointer}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--field)}
+.card .l{font-size:12px;color:var(--muted);font-weight:600}
+.card .v{font-size:26px;font-weight:800;color:var(--num);line-height:1.15;word-break:break-word}
+.card .s{font-size:12px;color:var(--muted)}
+.card.key{background:var(--gold-fill);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n{font-variant-numeric:tabular-nums;color:var(--num);font-weight:700}
+tr.in td:first-child::after{content:" (input)";font-size:11px;color:var(--muted);font-weight:400}
+.sc{overflow-x:auto}
+.sec{margin-top:16px}
+.sec h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin:4px 0;font-variant-numeric:tabular-nums}
+.chk{list-style:none;margin:0;padding:0;font-size:14px}
+.chk li{margin:3px 0}
+.chk .ok::before{content:"\2713  ";color:var(--ok);font-weight:800}
+.chk .no::before{content:"\2717  ";color:var(--err);font-weight:800}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:14px}
+.msg.e{border-color:var(--err);color:var(--err)}
+.msg.w{border-color:var(--gold);background:var(--gold-fill);color:var(--ink)}
+.viz{max-width:460px}
+.viz svg{width:100%;height:auto;display:block}
+.v-frame{fill:none;stroke:var(--line);stroke-width:1.5}
+.v-a{fill:var(--cyan);fill-opacity:.28;stroke:var(--cyan);stroke-width:2}
+.v-b{fill:var(--orange);fill-opacity:.28;stroke:var(--orange);stroke-width:2}
+.v-x{fill:var(--navy-2);fill-opacity:.45}
+.v-t{fill:var(--ink);font:700 12px system-ui,sans-serif;text-anchor:middle}
+.v-s{fill:var(--muted);font:11px system-ui,sans-serif;text-anchor:middle}
+.bar{fill:var(--cyan)}.bar.hi{fill:var(--orange)}
+.ax{stroke:var(--line);stroke-width:1}
+.ref{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ref summary{cursor:pointer;font-weight:700}
+.ref table{margin-top:8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.hidden{display:none!important}
+@media print{.tabs,#inputs,.btns,.ref,.top .grid{display:block}.panel{border:0;padding:0}body{background:#fff;color:#000}:root{--surface:#fff;--field:#fff;--ink:#000;--num:#043B79;--muted:#333;--line:#bbb}}
+</style>
+<style>
+.grid>*{min-width:0}.tabs button{padding:9px 12px}
+tr.sel td{background:var(--gold-fill)}
+.cards{grid-template-columns:repeat(auto-fit,minmax(172px,1fr))}.card .v{font-size:22px}
+.cv-ax{stroke:var(--muted);fill:none;stroke-width:1}.cv-gl{stroke:var(--line);stroke-dasharray:3 3;fill:none}
+.cv-tx{fill:var(--muted);font:11px system-ui,sans-serif}
+.cv-l0{fill:none;stroke:var(--cyan);stroke-width:2.2}.cv-l1{fill:none;stroke:var(--orange);stroke-width:2.2}.cv-l2{fill:none;stroke:var(--ok);stroke-width:2.2}.cv-l3{fill:none;stroke:#9B6BD6;stroke-width:2.2}
+.cv-dot{fill:var(--ink)}.cv-b{fill:var(--cyan)}.cv-b.hi{fill:var(--orange)}
+.viz{max-width:560px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 0}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.note2{font-size:13px;color:var(--muted);margin:6px 0 0}
+.chip{display:inline-block;margin:2px;padding:2px 8px;border-radius:6px;background:var(--field);border:1px solid var(--line);font:13px ui-monospace,Consolas,monospace}
+pre.big{white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px ui-monospace,Consolas,monospace;margin:6px 0}
+details.dt{margin-top:12px}details.dt summary{cursor:pointer;font-weight:700;font-size:14px}
+.pickline{margin:10px 0 0;padding:9px 11px;border-radius:9px;background:var(--gold-fill);border:1px solid var(--gold);font-size:13.5px}
+</style>
+<style id="pr-theme">:root[data-theme="light"]{--bg:#F1F6FC;--surface:#fff;--field:#F4F8FE;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--navy-2:#0B4A98;--on-navy:#FFFFFF;--cyan:#0062DE;--orange:#FF7A00;--gold:#B34A00;--gold-fill:#FFEFDC;--num:#043B79;--err:#B3261E;--ok:#1B7F3B;color-scheme:light}:root[data-theme="dark"]{--bg:#04122B;--surface:#0A2046;--field:#071B3C;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--navy-2:#0A5BBB;--on-navy:#EAF2FF;--cyan:#4DA3FF;--orange:#FF8A1F;--gold:#FF9A3D;--gold-fill:#3D2410;--num:#FFB066;--err:#FF8A80;--ok:#6FD58F;color-scheme:dark}</style><style id="fmodes-css">.fmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.fmodes .ns-l{margin:0 4px 0 0;font-weight:600;font-size:13px}.fmodes .chip{margin:0}.jump{margin:8px 0 4px}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}a.chip{--c:var(--ac,var(--cyan));--chip-on:var(--ac-on,#fff);background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 34%,var(--line));color:var(--c);font-weight:600;cursor:pointer}a.chip::after{content:"\203A";display:inline-block;margin-left:7px;font-weight:700;opacity:.65;transition:transform .15s,opacity .15s}a.chip:hover,a.chip:focus-visible{background:var(--c);border-color:var(--c);color:var(--chip-on);box-shadow:0 6px 14px -6px var(--c)}a.chip:hover::after,a.chip:focus-visible::after{transform:translateX(2px);opacity:1}a.chip:active{box-shadow:none}:root:not([data-theme="light"]) a.chip{--chip-on:var(--ac-on,#06142E)}:root[data-theme="dark"] a.chip{--chip-on:var(--ac-on,#06142E)}:root{--cyan:#0062DE}.fmodes .chip.on{background:var(--gold-fill);border-color:var(--gold);color:var(--ink);font-weight:700}.fmodes .chip.on::after{display:none}</style><script data-em>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script><style id="layout-standard">header{position:sticky;top:0;z-index:30;background:var(--navy);background-image:none}header .w{max-width:1120px;flex-wrap:nowrap;gap:16px;padding-block:8px}header .brand{flex:0 0 auto}header .w>a.brand img{height:30px;width:auto}header nav{display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}header nav::-webkit-scrollbar{display:none}header nav a{margin-left:0;padding:8px 11px;border-radius:8px;opacity:.92;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:#DCE5F5}header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}main.w{max-width:1120px;padding-top:18px;padding-bottom:56px;overflow-wrap:anywhere}main.w>h1,main.w h1:first-of-type{font-size:28px;line-height:1.15;margin:0 0 6px}main.w h1::after{display:none}main.w .lede{max-width:70ch;margin:0 0 12px}main.w pre,main.w .tw,main.w .tbl{max-width:100%;overflow-x:auto}main.w table{max-width:100%}main.w img,main.w svg,main.w canvas{max-width:100%;height:auto}main.w input,main.w select,main.w textarea{max-width:100%;box-sizing:border-box}@media (max-width:640px),(pointer:coarse){main.w input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main.w select{min-height:44px;font-size:16px}main.w table input,main.w table select{min-height:36px}body :is(button,.btn,.btn2,.chipb):not(table *){min-height:44px!important}body .btn2{padding:8px 14px!important}body .chipb{padding-block:8px!important}header nav a{min-height:44px;display:inline-flex;align-items:center}}.mnav{display:none}@media (max-width:640px){main.w{padding-top:12px;padding-bottom:40px}main.w>h1,main.w h1:first-of-type{font-size:24px}header{position:relative}.crumbs ol{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}header .w{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-block:6px}.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}header nav{display:none;flex:1 1 100%;flex-direction:column;overflow:visible;white-space:normal;padding:6px 0 10px}header nav.open{display:flex}header nav a{padding:0 12px;font-size:15px}main.w .lede.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}main.w .lm{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 4px;border:0;background:none;color:var(--link,#0B5FD0);font:600 14px var(--body);text-decoration:underline;cursor:pointer}}@media (min-width:641px){.lm{display:none}}.eact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eact button{min-height:40px;padding:8px 16px;border:1px solid var(--line,#C9D6E8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#0F2A4A);font:600 14px var(--body);cursor:pointer}.eact button:hover,.eact button:focus-visible{border-color:var(--navy,#0B3A75);outline:none}@media print{.eact,.lm,.mnav{display:none}}</style></head>
+<body><a class="em-skip" href="#main">Skip to main content</a>
+<!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme" data-pin-u="calculators/combinations-permutations-probability-calculator/" data-pin-n="Combinations, Permutations and Probability Calculator (Probability Suite, Mode 06)"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end-->
+
+<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a></li><li><a href="../../categories/statistics-data-analysis/#probability">Probability</a></li><li><span aria-current="page">Combinations, Permutations &amp; Probability</span></li></ol></nav><h1>Combinations, Permutations &amp; Probability</h1><p class="lede">Exact counting with big numbers, with a clear choice of whether order matters and whether items can repeat, then probability from the counts.</p><nav class="fmodes" aria-label="Probability modes"><span class="ns-l">Probability &amp; Distribution Analysis</span><a class="chip" href="../event-probability-calculator/">Mode 01 · Event Probability</a><a class="chip" href="../conditional-probability-bayes-calculator/">Mode 02 · Conditional Probability &amp; Bayes</a><a class="chip" href="../binomial-repeated-events-calculator/">Mode 03 · Binomial &amp; Repeated Events</a><a class="chip" href="../discrete-distributions-calculator/">Mode 04 · Discrete Distributions</a><a class="chip" href="../continuous-distributions-calculator/">Mode 05 · Continuous Distributions</a><a class="chip on" href="../combinations-permutations-probability-calculator/" aria-current="page">Mode 06 · Combinations &amp; Permutations</a><a class="chip" href="../reliability-risk-probability-calculator/">Mode 07 · Reliability &amp; Risk</a></nav>
+<div class="tabs" role="tablist" aria-label="Calculator">
+<button role="tab" id="tab-cnt" aria-selected="true" data-tab="cnt">Combinations &amp; permutations</button>
+<button role="tab" id="tab-fact" aria-selected="false" data-tab="fact">Factorial</button>
+<button role="tab" id="tab-prob" aria-selected="false" data-tab="prob">Probability from counting</button>
+<button role="tab" id="tab-space" aria-selected="false" data-tab="space">Sample space</button>
+<button role="tab" id="tab-arr" aria-selected="false" data-tab="arr">Arrangements with repeats</button>
+</div>
+
+<div class="grid">
+<section class="panel" id="inputs" aria-label="Inputs">
+
+<div data-form="cnt">
+<h2>Choose r items from n</h2>
+<div class="row2">
+<div><label for="cn-n">Total items, n</label><input id="cn-n" inputmode="numeric" value="10" autocomplete="off"><div class="err" id="cn-n-e"></div></div>
+<div><label for="cn-r">Items chosen, r</label><input id="cn-r" inputmode="numeric" value="3" autocomplete="off"><div class="err" id="cn-r-e"></div></div>
+</div>
+<label for="cn-o">Does the order of the chosen items matter?</label>
+<select id="cn-o"><option value="no">No: only which items are chosen (combination)</option><option value="yes">Yes: the order or position matters (permutation)</option></select>
+<label for="cn-w">Can an item be chosen more than once?</label>
+<select id="cn-w"><option value="no">No: each item used at most once (without replacement)</option><option value="yes">Yes: repetition allowed (with replacement)</option></select>
+<div class="pickline" id="cn-line"></div>
+<div class="btns"><button class="btn" data-ex="cnt">Load example</button></div>
+</div>
+
+<div data-form="fact" class="hidden">
+<h2>Factorial</h2>
+<label for="fa-n">n</label><input id="fa-n" inputmode="numeric" value="20" autocomplete="off"><div class="err" id="fa-n-e"></div>
+<p class="hint">n! = n × (n − 1) × … × 1, and 0! = 1. Exact up to about 25,000; beyond that (to 100,000,000) a high-precision logarithmic form is shown.</p>
+<div class="btns"><button class="btn" data-ex="fact">Load example</button></div>
+</div>
+
+<div data-form="prob" class="hidden">
+<h2>Probability from counting</h2>
+<label for="pr-s">What do you want to find?</label>
+<select id="pr-s">
+<option value="sel">Exactly / at least / at most k special items in a sample</option>
+<option value="seq">A specific ordered sequence, or a specific set in any order</option>
+<option value="bday">Probability of a repeat (birthday-type problem)</option>
+<option value="dir">Favourable ÷ total, from counts I already have</option>
+</select>
+<div id="pb-nr" class="row2">
+<div><label for="pr-n" id="pr-nl">Population size, n</label><input id="pr-n" inputmode="numeric" value="50" autocomplete="off"><div class="err" id="pr-n-e"></div></div>
+<div><label for="pr-r" id="pr-rl">Sample size, r</label><input id="pr-r" inputmode="numeric" value="10" autocomplete="off"><div class="err" id="pr-r-e"></div></div>
+</div>
+<div id="pb-K"><label for="pr-K">Special items in the population, K</label><input id="pr-K" inputmode="numeric" value="5" autocomplete="off"><div class="err" id="pr-K-e"></div></div>
+<div id="pb-k" class="row2">
+<div><label for="pr-e">Event</label><select id="pr-e"><option value="eq">Exactly k</option><option value="ge" selected>At least k</option><option value="le">At most k</option></select></div>
+<div><label for="pr-k">k special items</label><input id="pr-k" inputmode="numeric" value="1" autocomplete="off"><div class="err" id="pr-k-e"></div></div>
+</div>
+<div id="pb-w"><label for="pr-w">Drawing rule</label><select id="pr-w"><option value="without">Without replacement (items are not put back)</option><option value="with">With replacement (items are put back)</option></select></div>
+<div id="pb-t"><label for="pr-t">Target</label><select id="pr-t"><option value="ordered">One specific ordered sequence</option><option value="set">A specific set of r items, in any order</option></select></div>
+<div id="pb-d" class="row2 hidden">
+<div><label for="pr-F">Favourable outcomes</label><input id="pr-F" inputmode="numeric" value="1" autocomplete="off"><div class="err" id="pr-F-e"></div></div>
+<div><label for="pr-T">Total outcomes</label><input id="pr-T" inputmode="numeric" value="6" autocomplete="off"><div class="err" id="pr-T-e"></div></div>
+</div>
+<div class="pickline" id="pr-line"></div>
+<div class="btns"><button class="btn" data-ex="prob">Load example</button></div>
+</div>
+
+<div data-form="space" class="hidden">
+<h2>Sample-space analysis</h2>
+<div class="row2">
+<div><label for="sp-n">Possible items, n</label><input id="sp-n" inputmode="numeric" value="5" autocomplete="off"><div class="err" id="sp-n-e"></div></div>
+<div><label for="sp-r">Selections, r</label><input id="sp-r" inputmode="numeric" value="3" autocomplete="off"><div class="err" id="sp-r-e"></div></div>
+</div>
+<label for="sp-o">Order matters?</label>
+<select id="sp-o"><option value="no">No (combinations)</option><option value="yes">Yes (permutations)</option></select>
+<label for="sp-w">Repetition allowed?</label>
+<select id="sp-w"><option value="no">No (without replacement)</option><option value="yes">Yes (with replacement)</option></select>
+<p class="hint">Lists the actual outcomes when there are few, and shows how the four rules differ in size.</p>
+<div class="btns"><button class="btn" data-ex="space">Load example</button></div>
+</div>
+
+<div data-form="arr" class="hidden">
+<h2>Arrangements of items that repeat</h2>
+<label for="ar-c">A word, or the group sizes</label><input id="ar-c" value="MISSISSIPPI" autocomplete="off"><div class="err" id="ar-c-e"></div>
+<p class="hint">Type a word (letters are counted, spaces ignored) or group sizes such as <code>4, 4, 2, 1</code>. Example: how many different orders can the letters of MISSISSIPPI take?</p>
+<div class="btns"><button class="btn" data-ex="arr">Load example</button></div>
+</div>
+</section>
+
+<section class="panel" id="results" aria-live="polite" aria-label="Results"></section>
+</div>
+
+<details class="ref"><summary>Formulas and how to choose the right rule</summary>
+<table>
+<tr><th>Order matters?</th><th>Repetition allowed?</th><th>Name</th><th>Count</th></tr>
+<tr><td>Yes</td><td>No</td><td>Permutation ⁿPᵣ</td><td><code>n! ÷ (n − r)!</code></td></tr>
+<tr><td>Yes</td><td>Yes</td><td>Arrangement with repetition</td><td><code>nʳ</code></td></tr>
+<tr><td>No</td><td>No</td><td>Combination ⁿCᵣ</td><td><code>n! ÷ (r! (n − r)!)</code></td></tr>
+<tr><td>No</td><td>Yes</td><td>Combination with repetition (multiset)</td><td><code>(n + r − 1)! ÷ (r! (n − 1)!)</code></td></tr>
+</table>
+<p class="note">Probability = favourable ÷ total only when every outcome counted in the total is equally likely. Ordered sequences are equally likely both with and without replacement, so they are the safe sample space. Unordered selections are equally likely only without replacement; with replacement, an unordered group such as {A, A, B} is more likely than {A, B, C}, so use ordered sequences. Counts are exact whole numbers up to 100,000 digits, and probabilities are exact fractions up to 3,000 digits; beyond that the page says so or switches to a logarithmic approximation and labels it. Where a brute-force listing of all outcomes is small enough, it is run to confirm the formula. This is a general counting and probability tool, not a certified reliability or compliance result.</p>
+</details>
+<section id="related"><h2>Related Calculators and Tools</h2><p>This is Mode 06 of the Elecmetric Probability &amp; Distribution Analysis suite. The other six modes are linked in the mode strip at the top of this page.<a class="chip" href="../event-probability-calculator/">Event Probability Calculator (Probability Suite, Mode 01)</a><a class="chip" href="../binomial-repeated-events-calculator/">Binomial Probability and Repeated Events Calculator (Probability Suite, Mode 03)</a><a class="chip" href="../combination-calculator/">Combination Calculator nCr (Mode 02)</a><a class="chip" href="../permutation-calculator/">Permutation Calculator nPr (Mode 01)</a><a class="chip" href="../permutation-combination-with-repetition/">Permutation and Combination with Repetition Calculator (Mode 03)</a><a class="chip" href="../combinatorial-probability-calculator/">Combinatorial Probability Calculator (Mode 08)</a><a class="chip" href="../circular-permutation-calculator/">Circular Permutation Calculator (Mode 05)</a><a class="chip" href="../probability-calculator/">Probability</a></p></section>
+</main>
+<!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end-->
+
+<script id="engine">
+(function (root) {
+'use strict';
+var big = BigInt;
+function babs(x) { return x < 0n ? -x : x; }
+function gcd(a, b) { a = babs(a); b = babs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function R(n, d) { n = big(n); d = d === undefined ? 1n : big(d); if (d === 0n) throw new Error('Division by zero'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+var ZERO = R(0), ONE = R(1), TWO = R(2);
+function add(a, b) { return R(a.n * b.d + b.n * a.d, a.d * b.d); }
+function sub(a, b) { return R(a.n * b.d - b.n * a.d, a.d * b.d); }
+function mul(a, b) { return R(a.n * b.n, a.d * b.d); }
+function div(a, b) { return R(a.n * b.d, a.d * b.n); }
+function cmp(a, b) { var x = a.n * b.d, y = b.n * a.d; return x < y ? -1 : x > y ? 1 : 0; }
+function eq(a, b) { return cmp(a, b) === 0; }
+function isZero(a) { return a.n === 0n; }
+function bl(x) { return x === 0n ? 0 : x.toString(2).length; }
+function num(a) {
+  if (a.n === 0n) return 0;
+  var neg = a.n < 0n, n = neg ? -a.n : a.n, s = bl(a.d) - bl(n) + 64, q;
+  q = s >= 0 ? (n << big(s)) / a.d : n / (a.d << big(-s));
+  var h = Math.trunc(s / 2), v = Number(q) * Math.pow(2, -h) * Math.pow(2, -(s - h));
+  return neg ? -v : v;
+}
+function fmt(x, sig) {
+  sig = sig || 6;
+  if (x === 0) return '0';
+  if (!isFinite(x)) return String(x);
+  return String(Number(x.toPrecision(sig)));
+}
+function pct(r) { return fmt(num(mul(r, R(100)))) + '%'; }
+function frac(r) {
+  if (r.d === 1n) return r.n.toString();
+  if (r.d.toString().length > 12 || babs(r.n).toString().length > 12) return null;
+  return r.n.toString() + '/' + r.d.toString();
+}
+function decStr(r) {
+  var x = num(r), s = String(Number(x.toPrecision(12)));
+  if (/e/i.test(s)) s = x.toFixed(20).replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function parseDec(t) {
+  var m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(t);
+  if (!m || (m[2] === '' && (m[3] === undefined || m[3] === ''))) return null;
+  var f = m[3] || '', n = big((m[2] + f) || '0'), e = (m[4] ? parseInt(m[4], 10) : 0) - f.length;
+  if (Math.abs(e) > 400) return null;
+  var r = e >= 0 ? R(n * big(10) ** big(e)) : R(n, big(10) ** big(-e));
+  return m[1] === '-' ? R(-r.n, r.d) : r;
+}
+// Parse one probability. mode: 'dec' | 'pct'. Returns {empty}|{err}|{r}
+function parseProb(txt, mode) {
+  var t = String(txt == null ? '' : txt).trim().replace(/\s+/g, '');
+  if (t === '') return { empty: true };
+  var isPct = mode === 'pct', r;
+  if (/%$/.test(t)) { isPct = true; t = t.slice(0, -1); }
+  var parts = t.split('/');
+  if (parts.length > 2) return { err: 'is not a number' };
+  if (parts.length === 2) {
+    var a = parseDec(parts[0]), b = parseDec(parts[1]);
+    if (!a || !b) return { err: 'is not a number' };
+    if (isZero(b)) return { err: 'has a zero denominator' };
+    r = div(a, b);
+    if (isPct && /%/.test(txt)) r = div(r, R(100));
+  } else {
+    r = parseDec(t);
+    if (!r) return { err: 'is not a number' };
+    if (isPct) r = div(r, R(100));
+  }
+  if (cmp(r, ZERO) < 0 || cmp(r, ONE) > 0) return { err: 'must be between 0 and 1 (0% to 100%)' };
+  return { r: r };
+}
+function bad(m) { return { ok: false, error: m }; }
+function d(r) { return fmt(num(r)); }
+
+// ===== Mode 06: counting and probability from counting =====
+var LN10 = Math.LN10, CAP = 100000, PCAP = 3000;
+function lnFact(n) {
+  if (n < 2) return 0;
+  var i, s = 0;
+  if (n <= 60) { for (i = 2; i <= n; i++) s += Math.log(i); return s; }
+  var x = n;
+  return (x + 0.5) * Math.log(x) - x + 0.5 * Math.log(2 * Math.PI) + 1 / (12 * x) - 1 / (360 * x * x * x) + 1 / (1260 * Math.pow(x, 5)) - 1 / (1680 * Math.pow(x, 7));
+}
+var sv = { n: 1, ps: [] };
+function primesUpTo(n) {
+  if (sv.n < n) {
+    var m = Math.max(n, 2 * sv.n), s = new Uint8Array(m + 1), ps = [], i, j;
+    for (i = 2; i <= m; i++) { if (!s[i]) { ps.push(i); for (j = i * i; j <= m; j += i) s[j] = 1; } }
+    sv = { n: m, ps: ps };
+  }
+  var out = [], k; for (k = 0; k < sv.ps.length && sv.ps[k] <= n; k++) out.push(sv.ps[k]); return out;
+}
+function legendre(n, p) { var e = 0; while (n > 0) { n = Math.floor(n / p); e += n; } return e; }
+function prodTree(a) { if (!a.length) return 1n; var i, nx; while (a.length > 1) { nx = []; for (i = 0; i < a.length; i += 2) nx.push(i + 1 < a.length ? a[i] * a[i + 1] : a[i]); a = nx; } return a[0]; }
+function bigFromFact(plus, minus) {
+  var mx = 2, i, k; plus.concat(minus).forEach(function (v) { if (v > mx) mx = v; });
+  var ps = primesUpTo(mx), fac = [];
+  for (k = 0; k < ps.length; k++) {
+    var p = ps[k], e = 0;
+    for (i = 0; i < plus.length; i++) e += legendre(plus[i], p);
+    for (i = 0; i < minus.length; i++) e -= legendre(minus[i], p);
+    if (e < 0) throw new Error('not an integer');
+    if (e > 0) fac.push(e === 1 ? big(p) : big(p) ** big(e));
+  }
+  return prodTree(fac);
+}
+function lnCount(kind, n, r) {
+  switch (kind) {
+    case 'perm': return lnFact(n) - lnFact(n - r);
+    case 'permRep': return r * Math.log(n);
+    case 'comb': return lnFact(n) - lnFact(r) - lnFact(n - r);
+    case 'combRep': return lnFact(n + r - 1) - lnFact(r) - lnFact(n - 1);
+    case 'fact': return lnFact(n);
+  }
+}
+function exactOf(kind, n, r) {
+  switch (kind) {
+    case 'perm': return bigFromFact([n], [n - r]);
+    case 'permRep': return big(n) ** big(r);
+    case 'comb': return bigFromFact([n], [r, n - r]);
+    case 'combRep': return bigFromFact([n + r - 1], [r, n - 1]);
+    case 'fact': return bigFromFact([n], []);
+  }
+}
+// returns {exact: BigInt | null, l10: log10 of the value (−Infinity for 0)}
+function count(kind, n, r) {
+  r = r || 0;
+  if (kind === 'perm' || kind === 'comb') { if (r > n) return { exact: 0n, l10: -Infinity }; }
+  if (kind === 'permRep') { if (r === 0) return { exact: 1n, l10: 0 }; if (n === 0) return { exact: 0n, l10: -Infinity }; if (n === 1) return { exact: 1n, l10: 0 }; }
+  if (kind === 'combRep') { if (r === 0) return { exact: 1n, l10: 0 }; if (n === 0) return { exact: 0n, l10: -Infinity }; }
+  var l10 = lnCount(kind, n, r) / LN10;
+  var big_ = Math.max(n, n + r);
+  if (l10 <= CAP && big_ <= 2500000) { var e = exactOf(kind, n, r); return { exact: e, l10: e === 0n ? -Infinity : (e.toString().length > 15 ? (e.toString().length - 1) + Math.log10(Number('0.' + e.toString().slice(0, 15)) * 10) - 0 : Math.log10(Number(e))) }; }
+  return { exact: null, l10: l10 };
+}
+function digitsOf(c) { return c.exact !== null ? (c.exact === 0n ? 1 : c.exact.toString().length) : Math.floor(c.l10) + 1; }
+function groupDigits(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function sci(c) {
+  if (c.exact !== null) { var s = c.exact.toString(); if (s.length <= 6) return s; return s[0] + '.' + s.slice(1, 6) + ' × 10^' + (s.length - 1); }
+  var f = Math.floor(c.l10), m = Math.pow(10, c.l10 - f);
+  return '≈ ' + m.toPrecision(5) + ' × 10^' + f;
+}
+function shortText(c) { if (c.exact !== null) { var s = c.exact.toString(); return s.length <= 16 ? groupDigits(s) : sci(c) + '  (' + s.length + ' digits)'; } return sci(c) + '  (≈ ' + digitsOf(c) + ' digits)'; }
+
+function parseNat(txt, max, name) {
+  var t = String(txt == null ? '' : txt).trim().replace(/[,_\s]/g, '');
+  if (t === '') return { empty: true };
+  if (!/^\d+$/.test(t)) return { err: name + ' must be a whole number, 0 or more' };
+  if (t.length > 12) return { err: name + ' is too large' };
+  var v = Number(t); if (v > max) return { err: name + ' must be at most ' + max.toLocaleString('en-US') };
+  return { v: v };
+}
+function parseBigNat(txt, name) {
+  var t = String(txt == null ? '' : txt).trim().replace(/[,_\s]/g, '');
+  if (t === '') return { empty: true };
+  if (!/^\d+$/.test(t)) return { err: name + ' must be a whole number, 0 or more' };
+  if (t.length > PCAP) return { err: name + ' has more than ' + PCAP + ' digits' };
+  return { b: big(t) };
+}
+
+var RULES = {
+  perm: { order: true, rep: false, name: 'Permutation', sym: 'ⁿPᵣ', formula: 'n! ÷ (n − r)!', desc: 'order matters, no repetition (without replacement)' },
+  permRep: { order: true, rep: true, name: 'Arrangement with repetition', sym: 'nʳ', formula: 'nʳ', desc: 'order matters, repetition allowed (with replacement)' },
+  comb: { order: false, rep: false, name: 'Combination', sym: 'ⁿCᵣ', formula: 'n! ÷ (r! (n − r)!)', desc: 'order does not matter, no repetition (without replacement)' },
+  combRep: { order: false, rep: true, name: 'Combination with repetition', sym: 'ⁿ⁺ʳ⁻¹Cᵣ', formula: '(n + r − 1)! ÷ (r! (n − 1)!)', desc: 'order does not matter, repetition allowed (with replacement)' }
+};
+function kindOf(order, rep) { return order ? (rep ? 'permRep' : 'perm') : (rep ? 'combRep' : 'comb'); }
+function product(from, steps) { var a = [], i; for (i = 0; i < steps; i++) a.push(from - i); return a; }
+
+// ---- brute-force enumeration (small sample spaces)
+function enumerate(kind, n, r, limit) {
+  var out = [], cur = [], total = 0, truncated = false, used = [], i;
+  function rec(start) {
+    if (truncated) return;
+    if (cur.length === r) { total++; if (out.length < limit) out.push(cur.slice()); else truncated = true; return; }
+    var from = (kind === 'comb' || kind === 'combRep') ? start : 0;
+    for (var x = from; x < n; x++) {
+      if ((kind === 'perm') && used[x]) continue;
+      if (kind === 'perm') used[x] = true;
+      cur.push(x); rec(kind === 'comb' ? x + 1 : x); cur.pop();
+      if (kind === 'perm') used[x] = false;
+      if (truncated) return;
+    }
+  }
+  rec(0);
+  return { list: out, truncated: truncated, shown: out.length };
+}
+function countByEnum(kind, n, r, K, cap) {
+  // counts ordered sequences (perm / permRep) by number of special items (items 0..K-1)
+  var by = [], i, total = 0, used = [], leaves = 0;
+  for (i = 0; i <= r; i++) by.push(0);
+  var tooBig = false;
+  function rec(depth, sp) {
+    if (tooBig) return;
+    if (depth === r) { by[sp]++; total++; if (++leaves > cap) tooBig = true; return; }
+    for (var x = 0; x < n; x++) {
+      if (kind === 'perm' && used[x]) continue;
+      if (kind === 'perm') used[x] = true;
+      rec(depth + 1, sp + (x < K ? 1 : 0));
+      if (kind === 'perm') used[x] = false;
+      if (tooBig) return;
+    }
+  }
+  rec(0, 0);
+  return tooBig ? null : { by: by, total: total };
+}
+function lnComb(n, k) { return k < 0 || k > n ? -Infinity : lnFact(n) - lnFact(k) - lnFact(n - k); }
+function cmb(n, k) { return (k < 0 || k > n) ? 0n : bigFromFact([n], [k, n - k]); }
+function ratOf(f, t) { return R(f, t); }
+
+// ---- probability scenarios
+function probSelect(n, K, r, k, ev, rule) {
+  if (K > n) return bad('The number of special items K cannot be larger than the population n');
+  if (rule === 'without' && r > n) return bad('Without replacement you cannot draw more items (r = ' + r + ') than there are (n = ' + n + ')');
+  if (k > r) return bad('The target number k cannot be larger than the number drawn r');
+  var l10tot = rule === 'without' ? lnComb(n, r) / LN10 : r * Math.log10(Math.max(n, 1));
+  if (l10tot > PCAP) return bad('The sample space has more than ' + PCAP.toLocaleString('en-US') + ' digits, too large for exact counting here. For large populations use the Discrete Distributions mode (hypergeometric or binomial).');
+  var steps = [], checks = [], jlo, jhi, j;
+  if (ev === 'eq') { jlo = k; jhi = k; } else if (ev === 'ge') { jlo = k; jhi = r; } else { jlo = 0; jhi = k; }
+  function favFor(jj, rl) {
+    if (rl === 'without') { if (jj > K || r - jj > n - K || jj < 0 || r - jj < 0) return 0n; return cmb(K, jj) * cmb(n - K, r - jj); }
+    if (jj > r || jj < 0) return 0n;
+    return cmb(r, jj) * (big(K) ** big(jj)) * (big(n - K) ** big(r - jj));
+  }
+  function totFor(rl) { return rl === 'without' ? cmb(n, r) : big(n) ** big(r); }
+  function solve(rl) {
+    var total = totFor(rl), fav = 0n, perJ = [];
+    for (j = 0; j <= r; j++) perJ.push(favFor(j, rl));
+    for (j = jlo; j <= jhi; j++) fav += perJ[j];
+    return { total: total, fav: fav, perJ: perJ, rat: total === 0n ? null : ratOf(fav, total) };
+  }
+  var main = solve(rule);
+  var evTxt = ev === 'eq' ? 'exactly ' + k : ev === 'ge' ? 'at least ' + k : 'at most ' + k;
+  steps.push(rule === 'without' ? 'Rule: ' + r + ' items drawn WITHOUT replacement from ' + n + ' (' + K + ' special). Order is irrelevant to the event, so count unordered selections: sample space = C(' + n + ', ' + r + ') = ' + groupDigits(main.total.toString().length > 40 ? sci({ exact: main.total }) : main.total.toString()) :
+    'Rule: ' + r + ' items drawn WITH replacement from ' + n + ' (' + K + ' special). The equally likely outcomes are ORDERED sequences: sample space = n^r = ' + n + '^' + r + ' = ' + (main.total.toString().length > 40 ? sci({ exact: main.total }) : groupDigits(main.total.toString())));
+  var one = function (jj) { return rule === 'without' ? 'C(' + K + ', ' + jj + ') × C(' + (n - K) + ', ' + (r - jj) + ')' : 'C(' + r + ', ' + jj + ') × ' + K + '^' + jj + ' × ' + (n - K) + '^' + (r - jj); };
+  if (jlo === jhi) steps.push('Favourable outcomes (' + evTxt + ' special): ' + one(jlo) + ' = ' + (main.fav.toString().length > 40 ? sci({ exact: main.fav }) : groupDigits(main.fav.toString())));
+  else steps.push('Favourable outcomes (' + evTxt + ' special) = sum over j = ' + jlo + ' to ' + jhi + ' of ' + one('j') + ' = ' + (main.fav.toString().length > 40 ? sci({ exact: main.fav }) : groupDigits(main.fav.toString())));
+  if (main.total === 0n) return bad('The sample space is empty for these values');
+  steps.push('Probability = favourable ÷ total = ' + fmt(num(main.rat)) + (frac(main.rat) ? ' = ' + frac(main.rat) : '') + ' = ' + pct(main.rat));
+  var other = rule === 'without' ? 'with' : 'without';
+  var oth = null;
+  if (!(other === 'without' && r > n)) { var l10o = other === 'without' ? lnComb(n, r) / LN10 : r * Math.log10(Math.max(n, 1)); if (l10o <= PCAP) oth = solve(other); }
+  if (oth && oth.rat) steps.push('For comparison, ' + other + ' replacement the same event has probability ' + fmt(num(oth.rat)) + ': the replacement rule changes the sample space and the answer');
+  // verification
+  var sumAll = main.perJ.reduce(function (a, b) { return a + b; }, 0n);
+  checks.push({ ok: sumAll === main.total, t: 'The favourable counts for k = 0 … r add up to the whole sample space' });
+  checks.push({ ok: cmp(main.rat, ZERO) >= 0 && cmp(main.rat, ONE) <= 0, t: 'The probability lies between 0 and 1' });
+  var tot = rule === 'without' ? count('perm', n, r) : count('permRep', n, r);
+  if (tot.exact !== null && tot.exact <= 200000n) {
+    var en = countByEnum(rule === 'without' ? 'perm' : 'permRep', n, r, K, 200000);
+    if (en) {
+      var fo = 0n; for (j = jlo; j <= jhi; j++) fo += big(en.by[j]);
+      checks.push({ ok: eq(ratOf(fo, big(en.total)), main.rat), t: 'Brute-force listing of all ' + en.total.toLocaleString('en-US') + ' ordered outcomes gives the same probability' });
+    }
+  }
+  return { ok: true, total: main.total, fav: main.fav, rat: main.rat, steps: steps, checks: checks, other: oth && oth.rat ? { rule: other, rat: oth.rat } : null, evTxt: evTxt, perJ: main.perJ };
+}
+function probSeq(n, r, rule, target) {
+  if (rule === 'without' && r > n) return bad('Without replacement you cannot draw more items (r = ' + r + ') than there are (n = ' + n + ')');
+  if (target === 'set' && r > n) return bad('A specific set of ' + r + ' different items needs n ≥ r');
+  var l10 = rule === 'without' ? lnCount('perm', n, r) / LN10 : r * Math.log10(Math.max(n, 1));
+  if (l10 > PCAP) return bad('The sample space has more than ' + PCAP.toLocaleString('en-US') + ' digits, too large for exact counting here.');
+  var steps = [], checks = [], total = rule === 'without' ? count('perm', n, r).exact : big(n) ** big(r);
+  if (total === 0n) return bad('The sample space is empty for these values');
+  var fav = target === 'ordered' ? 1n : bigFromFact([r], []);
+  var rat = ratOf(fav, total);
+  steps.push('Rule: ' + r + ' draws ' + (rule === 'without' ? 'WITHOUT replacement' : 'WITH replacement') + ' from ' + n + ' distinct items, and ORDER MATTERS, so the equally likely outcomes are ordered sequences.');
+  steps.push('Sample space = ' + (rule === 'without' ? 'ⁿPᵣ = ' + n + '!/(' + (n - r) + ')!' : 'n^r = ' + n + '^' + r) + ' = ' + (total.toString().length > 40 ? sci({ exact: total }) : groupDigits(total.toString())));
+  steps.push(target === 'ordered' ? 'Favourable outcomes: exactly one specific ordered sequence = 1' : 'Favourable outcomes: the r = ' + r + ' chosen items in any order = r! = ' + groupDigits(fav.toString().length > 40 ? sci({ exact: fav }) : fav.toString()));
+  steps.push('Probability = ' + fmt(num(rat)) + (frac(rat) ? ' = ' + frac(rat) : '') + ' = ' + pct(rat));
+  if (rule === 'without' && target === 'set') { var cc = count('comb', n, r); if (cc.exact !== null) checks.push({ ok: eq(rat, ratOf(1n, cc.exact)), t: 'Equals 1 ÷ C(n, r): the unordered view gives the same probability' }); }
+  var en = total <= 200000n ? enumerate(rule === 'without' ? 'perm' : 'permRep', n, r, 1) : null;
+  if (en) { var c2 = 0, tot2 = 0; var t2 = countByEnum(rule === 'without' ? 'perm' : 'permRep', n, r, 0, 200000); if (t2) checks.push({ ok: big(t2.total) === total, t: 'Brute-force listing finds exactly ' + t2.total.toLocaleString('en-US') + ' ordered outcomes, matching the formula' }); }
+  checks.push({ ok: cmp(rat, ZERO) > 0 && cmp(rat, ONE) <= 0, t: 'The probability lies between 0 and 1' });
+  return { ok: true, total: total, fav: fav, rat: rat, steps: steps, checks: checks };
+}
+function probBirthday(n, r) {
+  if (n < 1) return bad('There must be at least one possible value (n ≥ 1)');
+  var l10 = r * Math.log10(n); if (l10 > PCAP) return bad('The sample space has more than ' + PCAP.toLocaleString('en-US') + ' digits, too large for exact counting here.');
+  var total = big(n) ** big(r), distinct = r > n ? 0n : bigFromFact([n], [n - r]);
+  var pd = ratOf(distinct, total), pr = sub(ONE, pd), steps = [], checks = [];
+  steps.push('Each of the ' + r + ' draws is made WITH replacement from ' + n + ' possible values, and order matters: sample space = n^r = ' + n + '^' + r + ' = ' + (total.toString().length > 40 ? sci({ exact: total }) : groupDigits(total.toString())));
+  steps.push('All draws different: ⁿPᵣ = ' + (r > n ? '0, because r > n forces a repeat (pigeonhole principle)' : n + '!/(' + (n - r) + ')! = ' + (distinct.toString().length > 40 ? sci({ exact: distinct }) : groupDigits(distinct.toString()))));
+  steps.push('P(all different) = ⁿPᵣ ÷ n^r = ' + fmt(num(pd)) + ';  P(at least one repeat) = 1 − ' + fmt(num(pd)) + ' = ' + fmt(num(pr)));
+  var p = 1, i, firstHalf = null;
+  for (i = 1; i <= n + 1 && i < 100000; i++) { p *= (n - i + 1) / n; if (n - i + 1 <= 0) p = 0; if (1 - p >= 0.5) { firstHalf = i; break; } }
+  if (firstHalf) steps.push('A repeat becomes more likely than not once r reaches ' + firstHalf + ' draws');
+  if (total <= 200000n) { var en = countByEnum('permRep', n, r, 0, 200000), en2 = countByEnum('perm', n, r, 0, 200000); if (en && r <= n && en2) checks.push({ ok: big(en2.total) === distinct && big(en.total) === total, t: 'Brute-force listing confirms ' + en.total.toLocaleString('en-US') + ' outcomes and ' + en2.total.toLocaleString('en-US') + ' with no repeat' }); }
+  checks.push({ ok: eq(add(pd, pr), ONE), t: 'P(all different) + P(at least one repeat) = 1' });
+  return { ok: true, total: total, fav: distinct, pd: pd, pr: pr, rat: pr, firstHalf: firstHalf, steps: steps, checks: checks };
+}
+function probDirect(F, T) {
+  if (T === 0n) return bad('The total number of outcomes must be at least 1');
+  if (F > T) return bad('The favourable count cannot exceed the total count');
+  var rat = ratOf(F, T), steps = [], checks = [];
+  steps.push('Probability = favourable ÷ total = ' + groupDigits(F.toString().length > 40 ? sci({ exact: F }) : F.toString()) + ' ÷ ' + groupDigits(T.toString().length > 40 ? sci({ exact: T }) : T.toString()) + ' = ' + fmt(num(rat)) + (frac(rat) ? ' = ' + frac(rat) : ''));
+  steps.push('This is valid only if every outcome in the total is equally likely. Check the counting rule (order, replacement) that produced your two counts.');
+  checks.push({ ok: cmp(rat, ZERO) >= 0 && cmp(rat, ONE) <= 0, t: 'The probability lies between 0 and 1' });
+  checks.push({ ok: eq(sub(ONE, rat), ratOf(T - F, T)), t: 'P(event) + P(not event) = 1 using exact counts' });
+  return { ok: true, total: T, fav: F, rat: rat, steps: steps, checks: checks };
+}
+
+// ---- counting core with explanation and checks
+function counting(order, rep, n, r) {
+  var kind = kindOf(order, rep);
+  if (!rep && r > n) return bad('Without repetition you cannot choose more items (r = ' + r + ') than there are (n = ' + n + '). Allow repetition if items can be used again.');
+  var all = {}; ['perm', 'permRep', 'comb', 'combRep'].forEach(function (k) { all[k] = count(k, n, r); });
+  var sel = all[kind], steps = [], checks = [];
+  steps.push('Your choices: order ' + (order ? 'MATTERS' : 'does NOT matter') + ', repetition ' + (rep ? 'IS allowed (with replacement)' : 'is NOT allowed (without replacement)') + '  →  ' + RULES[kind].name + ' ' + RULES[kind].sym + ' = ' + RULES[kind].formula);
+  var expand = '';
+  if (kind === 'perm') { if (r === 0) expand = 'Choosing 0 items can be done in exactly 1 way'; else if (r <= 12) expand = 'ⁿPᵣ = ' + product(n, r).join(' × ') + ' = ' + shortText(sel); else expand = 'ⁿPᵣ = n × (n − 1) × … × (n − r + 1) = ' + shortText(sel); }
+  if (kind === 'permRep') { expand = r === 0 ? 'Choosing 0 items can be done in exactly 1 way' : (r <= 12 ? 'nʳ = ' + Array(r).fill(n).join(' × ') + ' = ' + shortText(sel) : 'nʳ = ' + n + '^' + r + ' = ' + shortText(sel)); }
+  if (kind === 'comb') { var kk = Math.min(r, n - r); if (kk === 0) expand = 'ⁿCᵣ = 1 (only one way to choose none, or all, of the items)'; else if (kk <= 10) expand = 'ⁿCᵣ = (' + product(n, kk).join(' × ') + ') ÷ (' + product(kk, kk).join(' × ') + ') = ' + shortText(sel) + '  (using the smaller of r and n − r)'; else expand = 'ⁿCᵣ = n! ÷ (r! (n − r)!) = ' + shortText(sel); }
+  if (kind === 'combRep') { expand = 'Multiset count = C(n + r − 1, r) = C(' + (n + r - 1) + ', ' + r + ') = ' + shortText(sel); }
+  steps.push(expand);
+  if (!rep && n >= r) steps.push('Link between the two: ⁿPᵣ = ⁿCᵣ × r!. Each unordered selection can be arranged in r! = ' + (r <= 20 ? groupDigits(String(factSmall(r))) : 'r!') + ' orders.');
+  if (rep) steps.push('With repetition an item may be chosen again, so r can exceed n and the counts are larger than without repetition.');
+  // checks
+  if (all.perm.exact !== null && all.comb.exact !== null && r <= n) checks.push({ ok: all.perm.exact === all.comb.exact * bigFromFact([r], []), t: 'ⁿPᵣ = ⁿCᵣ × r!' });
+  if (all.comb.exact !== null && r <= n && n - r <= 2500000) { var c2 = count('comb', n, n - r); if (c2.exact !== null) checks.push({ ok: c2.exact === all.comb.exact, t: 'Symmetry: ⁿCᵣ = ⁿC(n − r)' }); }
+  if (all.comb.exact !== null && n >= 1 && r >= 1 && r <= n - 1 && n <= 5000) { var a = count('comb', n - 1, r - 1).exact, b = count('comb', n - 1, r).exact; if (a !== null && b !== null) checks.push({ ok: a + b === all.comb.exact, t: "Pascal's rule: ⁿCᵣ = ⁿ⁻¹Cᵣ₋₁ + ⁿ⁻¹Cᵣ" }); }
+  if (sel.exact !== null && sel.exact <= 300000n) { var en = enumerate(kind, n, r, 1); var ec = countAll(kind, n, r); checks.push({ ok: big(ec) === sel.exact, t: 'Brute-force listing finds exactly ' + ec.toLocaleString('en-US') + ' outcomes, matching the formula' }); }
+  if (sel.exact === null) checks.push({ ok: true, t: 'Value is too large to list exactly; shown as a high-precision logarithmic approximation' });
+  return { ok: true, kind: kind, all: all, sel: sel, steps: steps, checks: checks };
+}
+function factSmall(r) { var x = 1, i; for (i = 2; i <= r; i++) x *= i; return x; }
+function countAll(kind, n, r) {
+  var c = 0, used = [];
+  function rec(d, start) {
+    if (d === r) { c++; return; }
+    var from = (kind === 'comb' || kind === 'combRep') ? start : 0;
+    for (var x = from; x < n; x++) { if (kind === 'perm' && used[x]) continue; if (kind === 'perm') used[x] = true; rec(d + 1, kind === 'comb' ? x + 1 : x); if (kind === 'perm') used[x] = false; }
+  }
+  rec(0, 0); return c;
+}
+// ---- factorial
+function trailingZeros(n) { return legendre(n, 5); }
+function factorial(n) {
+  var c = count('fact', n, 0), steps = [], checks = [], tz = trailingZeros(n);
+  var l10 = lnFact(n) / LN10, st = n >= 1 ? Math.exp(0.5 * Math.log(2 * Math.PI * n) + n * (Math.log(n) - 1)) : 1;
+  steps.push(n === 0 ? '0! = 1 by definition (there is exactly one way to arrange nothing)' : 'n! = n × (n − 1) × … × 2 × 1' + (n <= 15 ? ' = ' + product(n, n).join(' × ') + ' = ' + shortText(c) : ' = ' + shortText(c)));
+  steps.push('Digits: ' + groupDigits(String(digitsOf(c))) + ';  trailing zeros: ' + groupDigits(String(tz)) + ' (the number of factors of 5 in 1 × 2 × … × n)');
+  if (n >= 10) steps.push("Stirling's approximation √(2πn) (n/e)ⁿ has relative error about 1/(12n) = " + fmt(1 / (12 * n)) + '; ln(n!) = ' + fmt(lnFact(n)) + ', log₁₀(n!) = ' + fmt(l10));
+  if (c.exact !== null && n >= 1) {
+    checks.push({ ok: c.exact === big(n) * count('fact', n - 1, 0).exact, t: 'n! = n × (n − 1)!' });
+    checks.push({ ok: c.exact.toString().length === Math.floor(l10 + 1e-9) + 1 || Math.abs(l10 - Math.floor(l10)) < 1e-9 || n < 2, t: 'Digit count agrees with the logarithm of n!' });
+    var s = c.exact.toString(), z = 0; while (s[s.length - 1 - z] === '0') z++;
+    checks.push({ ok: z === tz, t: 'Trailing zeros counted directly equal the Legendre count (' + tz + ')' });
+  } else if (n === 0) checks.push({ ok: c.exact === 1n, t: '0! = 1' });
+  // derangements
+  var der = null;
+  if (n <= 3000) { var d0 = 1n, d1 = 0n, i; if (n === 0) der = 1n; else { for (i = 2; i <= n; i++) { var d2 = big(i - 1) * (d1 + d0); d0 = d1; d1 = d2; } der = n === 1 ? 0n : d1; } }
+  return { ok: true, c: c, tz: tz, l10: l10, stirling: st, der: der, steps: steps, checks: checks };
+}
+function arrangements(counts) {
+  var tot = counts.reduce(function (a, b) { return a + b; }, 0), steps = [], checks = [];
+  if (tot < 1) return bad('Enter at least one item');
+  if (tot > 2500000) return bad('Too many items (limit 2,500,000)');
+  var l10 = (lnFact(tot) - counts.reduce(function (a, b) { return a + lnFact(b); }, 0)) / LN10, c;
+  if (l10 <= CAP) { var e = bigFromFact([tot], counts.slice()); c = { exact: e, l10: Math.log10(Number('0.' + e.toString().slice(0, 15)) * 10) + e.toString().length - 1 }; } else c = { exact: null, l10: l10 };
+  steps.push('Total items N = ' + counts.join(' + ') + ' = ' + tot);
+  steps.push('Distinct arrangements = N! ÷ (n₁! × n₂! × …) = ' + tot + '! ÷ (' + counts.map(function (x) { return x + '!'; }).join(' × ') + ') = ' + shortText(c));
+  steps.push('If all N items were different there would be N! = ' + shortText(count('fact', tot, 0)) + ' orders; dividing by each group’s k! removes the orders that only swap identical items.');
+  if (c.exact !== null && tot <= 9) { var seen = {}, items = [], gi = 0; counts.forEach(function (k, g) { for (var i = 0; i < k; i++) items.push(g); }); var cnt = 0; (function perm(arr, d) { if (d === arr.length) { var key = arr.join(''); if (!seen[key]) { seen[key] = 1; cnt++; } return; } for (var i = d; i < arr.length; i++) { var a = arr.slice(); var t = a[d]; a[d] = a[i]; a[i] = t; perm(a, d + 1); } })(items, 0); checks.push({ ok: big(cnt) === c.exact, t: 'Brute-force listing of all orders finds ' + cnt + ' distinct arrangements' }); }
+  if (counts.length === 1 && c.exact !== null) checks.push({ ok: c.exact === 1n, t: 'All items identical gives exactly 1 arrangement' });
+  if (c.exact !== null) checks.push({ ok: c.exact <= (count('fact', tot, 0).exact || c.exact), t: 'Never more than N! (the all-different case)' });
+  return { ok: true, total: tot, c: c, steps: steps, checks: checks };
+}
+function listOutcomes(kind, n, r, limit) { var e = enumerate(kind, n, r, limit); return e; }
+root.ProbCount = { R: R, ZERO: ZERO, ONE: ONE, add: add, sub: sub, mul: mul, div: div, cmp: cmp, eq: eq, num: num, fmt: fmt, pct: pct, frac: frac, count: count, digitsOf: digitsOf, groupDigits: groupDigits, sci: sci, shortText: shortText, parseNat: parseNat, parseBigNat: parseBigNat, RULES: RULES, kindOf: kindOf, counting: counting, factorial: factorial, arrangements: arrangements, probSelect: probSelect, probSeq: probSeq, probBirthday: probBirthday, probDirect: probDirect, listOutcomes: listOutcomes, lnFact: lnFact, bigFromFact: bigFromFact, countByEnum: countByEnum };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="ui">
+(function () {
+'use strict';
+var P = window.ProbCount, $ = function (id) { return document.getElementById(id); };
+var st = { tab: 'cnt' }, last = null;
+var EX = {
+  cnt: { 'cn-n': '10', 'cn-r': '3', 'cn-o': 'no', 'cn-w': 'no' },
+  fact: { 'fa-n': '20' },
+  prob: { 'pr-s': 'sel', 'pr-n': '50', 'pr-r': '10', 'pr-K': '5', 'pr-e': 'ge', 'pr-k': '1', 'pr-w': 'without', 'pr-t': 'ordered', 'pr-F': '1', 'pr-T': '6' },
+  space: { 'sp-n': '5', 'sp-r': '3', 'sp-o': 'no', 'sp-w': 'no' },
+  arr: { 'ar-c': 'MISSISSIPPI' }
+};
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function setErr(id, m) { var e = $(id + '-e'), f = $(id); if (e) e.textContent = m || ''; if (f) f.classList.toggle('bad', !!m); }
+function rdN(id, name, max) { var r = P.parseNat($(id).value, max, name); if (r.err) { setErr(id, r.err); return { err: true }; } setErr(id, ''); return r; }
+function msg(t, c) { return '<div class="msg ' + (c || '') + '">' + esc(t) + '</div>'; }
+function card(l, v, s, key) { return '<div class="card' + (key ? ' key' : '') + '"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div>'; }
+function stepsHtml(a) { return '<div class="sec"><h3>Step-by-step solution</h3><ol class="steps">' + a.filter(Boolean).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>'; }
+function checksHtml(a) { return '<div class="sec"><h3>Verification</h3><ul class="chk">' + a.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'no') + '">' + esc(c.t) + '</li>'; }).join('') + '</ul></div>'; }
+function actions() { return '<div class="btns"><button class="btn pri" id="a-copy">Copy results</button><button class="btn" id="a-csv">Download CSV</button><button class="btn" id="a-print">Print / save PDF</button></div>'; }
+function show(html, exp) { $('results').innerHTML = html; last = exp || null; bindActions(); bindBig(); }
+function table(rows, head, selIdx) { return '<div class="sc"><table>' + (head ? '<thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (i === selIdx ? ' class="sel"' : '') + '>' + r.map(function (c, j) { return '<td' + (j === r.length - 1 ? ' class="n"' : '') + '>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
+function bigBox(label, c, id) {
+  if (c.exact === null || c.exact.toString().length <= 16) return '';
+  var s = c.exact.toString();
+  return '<details class="dt"><summary>' + esc(label) + ' in full (' + s.length.toLocaleString('en-US') + ' digits)</summary><pre class="big" id="' + id + '">' + esc(s.length > 200000 ? s.slice(0, 200000) : s) + '</pre><button class="btn" data-copybig="' + id + '">Copy all digits</button></details>';
+}
+function bindBig() { Array.prototype.forEach.call(document.querySelectorAll('[data-copybig]'), function (b) { b.onclick = function () { var t = $(b.dataset.copybig).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy not available'; }); setTimeout(function () { b.textContent = 'Copy all digits'; }, 1500); }; }); }
+
+// ---------- charts
+function niceTicks(a, b, n) { var span = b - a || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step; if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2; var t = [], v = Math.ceil(a / step - 1e-9) * step; for (; v <= b + step * 1e-9; v += step) t.push(Math.abs(v) < step * 1e-9 ? 0 : +v.toPrecision(12)); return t; }
+function lineChart(series, x0, x1, y0, y1, title, markX, yfmt) {
+  var W = 500, H = 240, L = 50, B = 30, T = 12, Rr = 12, X = function (x) { return L + (W - L - Rr) * (x - x0) / (x1 - x0 || 1); }, Y = function (y) { return H - B - (H - B - T) * (y - y0) / (y1 - y0 || 1); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title) + '">';
+  niceTicks(y0, y1, 5).forEach(function (t) { s += '<line class="cv-gl" x1="' + L + '" y1="' + Y(t).toFixed(1) + '" x2="' + (W - Rr) + '" y2="' + Y(t).toFixed(1) + '"/><text class="cv-tx" x="' + (L - 5) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (yfmt ? yfmt(t) : t) + '</text>'; });
+  niceTicks(x0, x1, 8).forEach(function (t) { s += '<text class="cv-tx" x="' + X(t).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + t + '</text>'; });
+  s += '<line class="cv-ax" x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - Rr) + '" y2="' + (H - B) + '"/><line class="cv-ax" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '"/>';
+  series.forEach(function (se, k) { if (se.pts.length > 1) s += '<polyline class="cv-l' + k + '" points="' + se.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>'; se.pts.length === 1 && (s += '<circle class="cv-dot" cx="' + X(se.pts[0][0]).toFixed(1) + '" cy="' + Y(se.pts[0][1]).toFixed(1) + '" r="3"/>'); });
+  if (markX != null && markX >= x0 && markX <= x1) series.forEach(function (se) { var p = se.pts.filter(function (q) { return q[0] === markX; })[0]; if (p) s += '<circle class="cv-dot" cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="4"/>'; });
+  return s + '</svg>';
+}
+function barChart(vals, hl, title) {
+  var n = vals.length, W = 500, H = 200, L = 46, B = 26, T = 8, bw = (W - L - 8) / n, max = Math.max.apply(null, vals.concat([1e-300]));
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title) + '"><line class="cv-ax" x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - 4) + '" y2="' + (H - B) + '"/><line class="cv-ax" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '"/><text class="cv-tx" x="' + (L - 4) + '" y="' + (T + 8) + '" text-anchor="end">' + P.fmt(max, 3) + '</text><text class="cv-tx" x="' + (L - 4) + '" y="' + (H - B) + '" text-anchor="end">0</text>';
+  var step = Math.max(1, Math.ceil(n / 15));
+  vals.forEach(function (v, i) { var h = (H - B - T) * v / max; s += '<rect class="cv-b' + (hl && hl[i] ? ' hi' : '') + '" x="' + (L + i * bw + bw * 0.1).toFixed(2) + '" y="' + (H - B - h).toFixed(2) + '" width="' + Math.max(bw * 0.8, 0.5).toFixed(2) + '" height="' + h.toFixed(2) + '"><title>j = ' + i + ': ' + P.fmt(v) + '</title></rect>'; if (i % step === 0) s += '<text class="cv-tx" x="' + (L + i * bw + bw / 2).toFixed(2) + '" y="' + (H - 9) + '" text-anchor="middle">' + i + '</text>'; });
+  return s + '</svg>';
+}
+
+// ---------- counting tab
+function rulesTable(all, kind) {
+  var order = ['perm', 'permRep', 'comb', 'combRep'], rows = order.map(function (k) { var R_ = P.RULES[k]; return [R_.order ? 'Yes' : 'No', R_.rep ? 'Yes' : 'No', R_.name + '  ' + R_.sym + ' = ' + R_.formula, P.shortText(all[k])]; });
+  return table(rows, ['Order matters?', 'Repetition?', 'Name and formula', 'Count'], order.indexOf(kind));
+}
+function cntLine() { var o = $('cn-o').value === 'yes', w = $('cn-w').value === 'yes', k = P.kindOf(o, w), R_ = P.RULES[k]; $('cn-line').innerHTML = '<b>' + esc(R_.name) + '</b> ' + esc(R_.sym) + ' = ' + esc(R_.formula) + ': ' + esc(R_.desc) + '.'; }
+function doCnt() {
+  cntLine();
+  var n = rdN('cn-n', 'n', 100000000), r = rdN('cn-r', 'r', 100000000);
+  if (n.err || r.err) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (n.empty || r.empty) return show(msg('Enter n and r to see the result.'));
+  var o = $('cn-o').value === 'yes', w = $('cn-w').value === 'yes', res = P.counting(o, w, n.v, r.v);
+  if (!res.ok) { setErr('cn-r', res.error); return show(msg(res.error, 'e')); }
+  var R_ = P.RULES[res.kind], sel = res.sel;
+  var cards = '<div class="cards">' + card(R_.name + ' ' + R_.sym, P.shortText(sel).split('  (')[0], R_.desc, 1) + card('Digits', P.groupDigits(String(P.digitsOf(sel))), sel.exact !== null ? 'exact value' : 'approximate value') + card('Your two choices', (o ? 'Order matters' : 'Order ignored'), w ? 'Repetition allowed' : 'No repetition') + '</div>';
+  var note = '<p class="note2">Same n = ' + n.v.toLocaleString('en-US') + ' and r = ' + r.v.toLocaleString('en-US') + ' under all four rules are compared in the table above: the two choices change the answer, sometimes enormously.</p>';
+  show('<h2>Result</h2>' + cards + rulesTable(res.all, res.kind) + note + bigBox(R_.name, sel, 'big1') + stepsHtml(res.steps) + checksHtml(res.checks) + actions(),
+    { title: 'Counting: ' + R_.name, inputs: [['n', String(n.v)], ['r', String(r.v)], ['Order matters', o ? 'yes' : 'no'], ['Repetition allowed', w ? 'yes' : 'no']], rows: ['perm', 'permRep', 'comb', 'combRep'].map(function (k) { return [P.RULES[k].name + ' ' + P.RULES[k].sym, res.all[k].exact !== null ? res.all[k].exact.toString() : P.sci(res.all[k]), (k === res.kind ? 'selected' : '')]; }) });
+}
+// ---------- factorial
+function doFact() {
+  var n = rdN('fa-n', 'n', 100000000);
+  if (n.err) return show(msg('Fix the highlighted input.', 'e'));
+  if (n.empty) return show(msg('Enter n to see the factorial.'));
+  var f = P.factorial(n.v), c = f.c;
+  var stl = n.v >= 1 ? { exact: null, l10: 0.5 * Math.log10(2 * Math.PI * n.v) + n.v * (Math.log10(n.v) - Math.LOG10E) } : null;
+  var rows = [['n!', P.shortText(c)], ['log₁₀(n!)', P.fmt(f.l10, 10)], ['Number of digits', P.groupDigits(String(P.digitsOf(c)))], ['Trailing zeros', P.groupDigits(String(f.tz))]];
+  if (stl && n.v >= 10) rows.push(["Stirling's approximation", P.sci(stl)], ['Stirling relative error (about 1/(12n))', P.fmt(1 / (12 * n.v))]);
+  if (f.der !== null) { rows.push(['Derangements !n (arrangements with no item in its original place)', P.shortText({ exact: f.der })]); if (n.v >= 1 && c.exact !== null) rows.push(['Chance a random shuffle has no item in place', P.fmt(Number(f.der * 10n ** 18n / c.exact) / 1e18) + '  (approaches 1/e = 0.367879)']); }
+  var cards = '<div class="cards">' + card(n.v + '!', P.shortText(c).split('  (')[0], c.exact !== null ? 'exact' : 'approximate', 1) + card('Digits', P.groupDigits(String(P.digitsOf(c)))) + card('Trailing zeros', P.groupDigits(String(f.tz))) + '</div>';
+  show('<h2>Factorial</h2>' + cards + table(rows, ['Quantity', 'Value']) + bigBox(n.v + '!', c, 'big1') + stepsHtml(f.steps) + checksHtml(f.checks) + actions(),
+    { title: 'Factorial', inputs: [['n', String(n.v)]], rows: rows.map(function (r) { return [r[0], r[1], '']; }).concat(c.exact !== null ? [['n! (full)', c.exact.toString(), '']] : []) });
+}
+// ---------- probability
+function prVis() {
+  var s = $('pr-s').value, w = $('pr-w').value;
+  $('pb-nr').classList.toggle('hidden', s === 'dir'); $('pb-K').classList.toggle('hidden', s !== 'sel'); $('pb-k').classList.toggle('hidden', s !== 'sel');
+  $('pb-w').classList.toggle('hidden', s === 'bday' || s === 'dir'); $('pb-t').classList.toggle('hidden', s !== 'seq'); $('pb-d').classList.toggle('hidden', s !== 'dir');
+  $('pr-nl').textContent = s === 'sel' ? 'Population size, n' : s === 'bday' ? 'Possible values, n (e.g. 365 days)' : 'Distinct items, n';
+  $('pr-rl').textContent = s === 'sel' ? 'Sample size, r' : s === 'bday' ? 'Number of draws, r (e.g. people)' : 'Items drawn, r';
+  var txt = { sel: w === 'without' ? 'Without replacement: the equally likely outcomes are the unordered selections, C(n, r).' : 'With replacement: the equally likely outcomes are ordered sequences, nʳ. Counting unordered groups here would give wrong probabilities.', seq: 'Order matters, so the equally likely outcomes are ordered sequences.', bday: 'Draws are made with replacement and order matters: n^r equally likely sequences.', dir: 'Valid only if every one of the total outcomes is equally likely.' };
+  $('pr-line').textContent = txt[s];
+}
+function doProb() {
+  prVis();
+  var s = $('pr-s').value, res, inputs, extra = '', rows = [];
+  ['pr-n', 'pr-r', 'pr-K', 'pr-k', 'pr-F', 'pr-T'].forEach(function (id) { setErr(id, ''); });
+  if (s === 'dir') {
+    var F = P.parseBigNat($('pr-F').value, 'Favourable outcomes'), T = P.parseBigNat($('pr-T').value, 'Total outcomes');
+    if (F.err) setErr('pr-F', F.err); if (T.err) setErr('pr-T', T.err);
+    if (F.err || T.err) return show(msg('Fix the highlighted inputs.', 'e'));
+    if (F.empty || T.empty) return show(msg('Enter the favourable and total counts.'));
+    res = P.probDirect(F.b, T.b); inputs = [['Favourable', $('pr-F').value], ['Total', $('pr-T').value]];
+    if (!res.ok) { setErr('pr-F', res.error); return show(msg(res.error, 'e')); }
+  } else {
+    var n = rdN('pr-n', 'n', 1000000), r = rdN('pr-r', 'r', 1000000), K = s === 'sel' ? rdN('pr-K', 'K', 1000000) : { v: 0 }, k = s === 'sel' ? rdN('pr-k', 'k', 1000000) : { v: 0 };
+    if (n.err || r.err || K.err || k.err) return show(msg('Fix the highlighted inputs.', 'e'));
+    if (n.empty || r.empty || K.empty || k.empty) return show(msg('Fill in every field to see the probability.'));
+    if (s === 'sel') { res = P.probSelect(n.v, K.v, r.v, k.v, $('pr-e').value, $('pr-w').value); inputs = [['n', n.v], ['K', K.v], ['r', r.v], ['Event', $('pr-e').selectedOptions[0].text + ' ' + k.v], ['Rule', $('pr-w').selectedOptions[0].text]]; }
+    else if (s === 'seq') { res = P.probSeq(n.v, r.v, $('pr-w').value, $('pr-t').value); inputs = [['n', n.v], ['r', r.v], ['Rule', $('pr-w').selectedOptions[0].text], ['Target', $('pr-t').selectedOptions[0].text]]; }
+    else { res = P.probBirthday(n.v, r.v); inputs = [['n', n.v], ['r', r.v]]; }
+    if (!res.ok) { setErr(/replacement|sample size|more items|r =/i.test(res.error) ? 'pr-r' : /\bK\b/.test(res.error) ? 'pr-K' : /\bk\b/.test(res.error) ? 'pr-k' : 'pr-n', res.error); return show(msg(res.error, 'e')); }
+  }
+  var p = res.rat, pn = P.num(p), fr = P.frac(p);
+  var tot = { exact: res.total }, fav = { exact: res.fav };
+  var cards = '<div class="cards">' + card('Probability', P.fmt(pn), P.pct(p) + (fr && p.d !== 1n ? ' · ' + fr : ''), 1) + card('Favourable outcomes', P.shortText(fav).split('  (')[0], P.digitsOf(fav) > 16 ? P.digitsOf(fav) + ' digits' : '') + card('Total outcomes', P.shortText(tot).split('  (')[0], P.digitsOf(tot) > 16 ? P.digitsOf(tot) + ' digits' : '') + '</div>';
+  rows = [['Sample space (total outcomes)', P.shortText(tot)], ['Favourable outcomes', P.shortText(fav)], ['Probability (decimal)', P.fmt(pn)], ['Probability (percent)', P.pct(p)], ['Probability (exact fraction)', fr || 'too large to display'], ['Odds in favour', p.n === 0n ? '0 : 1' : (P.digitsOf(tot) <= 12 ? res.fav.toString() + ' : ' + (res.total - res.fav).toString() : 'see counts')]];
+  var visual = '';
+  if (s === 'sel') {
+    if (res.other) rows.push(['Same event if drawn ' + res.other.rule + ' replacement', P.fmt(P.num(res.other.rat))]);
+    var rr = Number($('pr-r').value.replace(/[,_\s]/g, ''));
+    if (rr <= 60) { var jv = res.perJ.map(function (c) { return P.num(P.R(c, res.total)); }), ev = $('pr-e').value, kk = Number($('pr-k').value), hl = jv.map(function (v, j) { return ev === 'eq' ? j === kk : ev === 'ge' ? j >= kk : j <= kk; }); visual = '<div class="sec"><h3>Probability of j special items in the sample (orange = your event)</h3><div class="viz">' + barChart(jv, hl, 'Distribution of special items in the sample') + '</div></div>'; }
+  }
+  if (s === 'bday') {
+    var nn = Number($('pr-n').value.replace(/[,_\s]/g, '')), rr2 = Number($('pr-r').value.replace(/[,_\s]/g, '')), R2 = Math.min(Math.max(res.firstHalf ? res.firstHalf * 2 : 10, rr2 + 5, 10), Math.min(nn + 1, 120)), pts = [], pd = 1, i;
+    pts.push([0, 0]); for (i = 1; i <= R2; i++) { pd *= Math.max(0, (nn - i + 1) / nn); pts.push([i, 1 - pd]); }
+    visual = '<div class="sec"><h3>Chance of at least one repeat as the number of draws grows</h3><div class="viz">' + lineChart([{ pts: pts }], 0, R2, 0, 1, 'Probability of a repeat', rr2, function (t) { return t; }) + '</div></div>';
+    rows.push(['P(all different)', P.fmt(P.num(res.pd))], ['Draws needed for a repeat to be more likely than not', res.firstHalf ? String(res.firstHalf) : 'more than n']);
+    cards = '<div class="cards">' + card('P(at least one repeat)', P.fmt(P.num(res.pr)), P.pct(res.pr), 1) + card('P(all different)', P.fmt(P.num(res.pd)), P.pct(res.pd)) + card('Repeat likely from', res.firstHalf ? res.firstHalf + ' draws' : '—', 'probability ≥ 50%') + '</div>';
+  }
+  show('<h2>Probability</h2>' + cards + table(rows, ['Quantity', 'Value']) + visual + bigBox('Total outcomes', tot, 'big1') + bigBox('Favourable outcomes', fav, 'big2') + stepsHtml(res.steps) + checksHtml(res.checks) + actions(),
+    { title: 'Probability from counting (' + $('pr-s').selectedOptions[0].text + ')', inputs: inputs.map(function (x) { return [x[0], String(x[1])]; }), rows: rows.map(function (r) { return [r[0], r[1], '']; }) });
+}
+// ---------- sample space
+function doSpace() {
+  var n = rdN('sp-n', 'n', 100000000), r = rdN('sp-r', 'r', 100000000);
+  if (n.err || r.err) return show(msg('Fix the highlighted inputs.', 'e'));
+  if (n.empty || r.empty) return show(msg('Enter n and r to see the sample space.'));
+  var o = $('sp-o').value === 'yes', w = $('sp-w').value === 'yes', res = P.counting(o, w, n.v, r.v);
+  if (!res.ok) { setErr('sp-r', res.error); return show(msg(res.error, 'e')); }
+  var kind = res.kind, sel = res.sel, R_ = P.RULES[kind], list = '';
+  var labels = function (i) { return n.v <= 26 ? String.fromCharCode(65 + i) : String(i + 1); };
+  if (sel.exact !== null && sel.exact <= 100000n && n.v <= 500) {
+    var en = P.listOutcomes(kind, n.v, r.v, 150), sep = n.v <= 26 ? '' : ' ';
+    list = '<div class="sec"><h3>The outcomes' + (en.truncated ? ' (first ' + en.shown + ' of ' + P.groupDigits(sel.exact.toString()) + ')' : ' (all ' + en.shown + ')') + '</h3><div>' + en.list.map(function (o_) { var t = kind === 'comb' || kind === 'combRep' ? '{' + o_.map(labels).join(n.v <= 26 ? ', ' : ', ') + '}' : '(' + o_.map(labels).join(n.v <= 26 ? ', ' : ', ') + ')'; return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div><p class="note2">Items are labelled ' + (n.v <= 26 ? 'A to ' + String.fromCharCode(64 + Math.max(n.v, 1)) : '1 to ' + n.v) + '. Round brackets = ordered, braces = unordered.</p></div>';
+  } else list = '<p class="note2">Too many outcomes to list (' + P.shortText(sel) + '). The formula count above is exact' + (sel.exact === null ? ' to about 5 digits' : '') + '.</p>';
+  var Rm = Math.min(30, Math.max(n.v, r.v, 4)), ser = { perm: [], permRep: [], comb: [], combRep: [] }, k, rr;
+  for (rr = 0; rr <= Rm; rr++) { ['perm', 'permRep', 'comb', 'combRep'].forEach(function (kk) { if ((kk === 'perm' || kk === 'comb') && rr > n.v) return; var c = P.count(kk, n.v, rr); if (c.l10 > -Infinity) ser[kk].push([rr, Math.max(c.l10, 0)]); }); }
+  var ymax = 1; Object.keys(ser).forEach(function (kk) { ser[kk].forEach(function (p_) { if (p_[1] > ymax) ymax = p_[1]; }); });
+  var order = ['perm', 'permRep', 'comb', 'combRep'], series = order.map(function (kk) { return { pts: ser[kk] }; });
+  var cols = ['var(--cyan)', 'var(--orange)', 'var(--ok)', '#9B6BD6'];
+  var chart = '<div class="sec"><h3>How the sample space grows with r (log₁₀ of the count), for n = ' + n.v.toLocaleString('en-US') + '</h3><div class="viz">' + lineChart(series, 0, Rm, 0, Math.ceil(ymax), 'Sample space size by rule', r.v, function (t) { return '10^' + t; }) + '</div><div class="leg">' + order.map(function (kk, i) { return '<span><i style="background:' + cols[i] + '"></i>' + esc(P.RULES[kk].name + ' ' + P.RULES[kk].sym) + '</span>'; }).join('') + '</div></div>';
+  var warn = w && !o ? '<div class="msg w">With repetition and no order, the groups are not equally likely: {A, A, A} can occur only one way, but {A, B, C} can occur in 6 ordered ways. For probabilities, count ordered sequences (n^r) instead.</div><br>' : '';
+  var cards = '<div class="cards">' + card('Sample-space size', P.shortText(sel).split('  (')[0], R_.name + ' ' + R_.sym, 1) + card('Order', o ? 'matters' : 'ignored', '') + card('Repetition', w ? 'allowed' : 'not allowed', '') + '</div>';
+  show('<h2>Sample space</h2>' + cards + warn + rulesTable(res.all, kind) + list + chart + bigBox('Sample-space size', sel, 'big1') + stepsHtml(res.steps) + checksHtml(res.checks) + actions(),
+    { title: 'Sample space: ' + R_.name, inputs: [['n', String(n.v)], ['r', String(r.v)], ['Order matters', o ? 'yes' : 'no'], ['Repetition allowed', w ? 'yes' : 'no']], rows: order.map(function (kk) { return [P.RULES[kk].name, res.all[kk].exact !== null ? res.all[kk].exact.toString() : P.sci(res.all[kk]), '']; }) });
+}
+// ---------- arrangements
+function doArr() {
+  setErr('ar-c', '');
+  var t = $('ar-c').value.trim(), counts = [], names = [];
+  if (t === '') return show(msg('Enter a word or the group sizes.'));
+  if (/^[\d\s,;]+$/.test(t)) { counts = t.split(/[\s,;]+/).filter(Boolean).map(Number); if (counts.some(function (x) { return !(x >= 1) || x > 2500000; })) { setErr('ar-c', 'Group sizes must be whole numbers of at least 1'); return show(msg('Fix the highlighted input.', 'e')); } names = counts.map(function (x, i) { return 'Group ' + (i + 1); }); }
+  else { var map = {}, order = []; t.toUpperCase().replace(/\s+/g, '').split('').forEach(function (ch) { if (!(ch in map)) { map[ch] = 0; order.push(ch); } map[ch]++; }); counts = order.map(function (ch) { return map[ch]; }); names = order; if (t.replace(/\s+/g, '').length > 100000) { setErr('ar-c', 'Too long'); return show(msg('Fix the highlighted input.', 'e')); } }
+  var res = P.arrangements(counts);
+  if (!res.ok) { setErr('ar-c', res.error); return show(msg(res.error, 'e')); }
+  var rows = names.map(function (nm, i) { return [nm, String(counts[i]), counts[i] + '!']; });
+  show('<h2>Arrangements</h2><div class="cards">' + card('Distinct arrangements', P.shortText(res.c).split('  (')[0], 'N!/(n₁! n₂! …)', 1) + card('Total items N', String(res.total), '') + card('Groups', String(counts.length), 'identical within a group') + '</div>' + table(rows, ['Group', 'Size', 'Factor in the denominator']) + bigBox('Arrangements', res.c, 'big1') + stepsHtml(res.steps) + checksHtml(res.checks) + actions(),
+    { title: 'Arrangements with repeated items', inputs: [['Input', t]], rows: [['Distinct arrangements', res.c.exact !== null ? res.c.exact.toString() : P.sci(res.c), ''], ['Total items', String(res.total), '']] });
+}
+function update() { ({ cnt: doCnt, fact: doFact, prob: doProb, space: doSpace, arr: doArr })[st.tab](); }
+function setTab(t) {
+  st.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-form]'), function (f) { f.classList.toggle('hidden', f.dataset.form !== t); });
+  update();
+}
+// ---------- actions
+function expText() { if (!last) return ''; var t = ['Elecmetric — ' + last.title, '']; last.inputs.forEach(function (i) { t.push(i[0] + ' = ' + i[1]); }); t.push(''); last.rows.forEach(function (r) { t.push(r[0] + ': ' + r[1] + (r[2] ? ' (' + r[2] + ')' : '')); }); return t.join('\n'); }
+function csv() {
+  var q = function (x) { x = String(x == null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  var rows = [['Elecmetric calculation report'], ['Calculator', last.title], ['Date', new Date().toISOString().slice(0, 10)], [], ['Input', 'Value']];
+  last.inputs.forEach(function (i) { rows.push(i); }); rows.push([], ['Quantity', 'Value', 'Note']); last.rows.forEach(function (r) { rows.push([r[0], r[1], r[2] || '']); });
+  return rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+}
+function bindActions() {
+  var c = $('a-copy'), s = $('a-csv'), p = $('a-print');
+  if (c) c.onclick = function () { var t = expText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { c.textContent = 'Copied'; }, function () { c.textContent = 'Copy not available'; }); setTimeout(function () { c.textContent = 'Copy results'; }, 1600); };
+  if (s) s.onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv()], { type: 'text/csv' })); a.download = 'elecmetric-counting-probability.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+  if (p) p.onclick = function () { window.print(); };
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+Array.prototype.forEach.call(document.querySelectorAll('#inputs input, #inputs select'), function (el) { el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', update); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (b) { b.addEventListener('click', function () { var ex = EX[b.dataset.ex]; Object.keys(ex).forEach(function (id) { $(id).value = ex[id]; }); update(); }); });
+cntLine(); prVis(); setTab('cnt');
+})();
+</script>
+<script id="layout-standard-js">(function(){try{var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};var b=$('header .mnav'),n=document.getElementById('gnav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Close':'Menu'});var l=$('main .lede');if(l&&l.textContent.length>220){l.classList.add('clamp');var t=document.createElement('button');t.type='button';t.className='lm';t.textContent='Read more';t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){var c=l.classList.toggle('clamp');t.textContent=c?'Read more':'Show less';t.setAttribute('aria-expanded',c?'false':'true')});l.parentNode.insertBefore(t,l.nextSibling)}function lab(){$$('main input:not([type=hidden]),main select,main textarea').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||e.closest('label')||(e.id&&$('label[for="'+e.id.replace(/"/g,'')+'"]')))return;var t='',td=e.closest('td,th');if(td){var tr=td.parentElement,i=[].indexOf.call(tr.children,td),tb=td.closest('table'),th=tb&&tb.querySelectorAll('thead th')[i],f=tr.children[0];t=((f&&f!==td?f.textContent.trim():'')+' '+(th?th.textContent.trim():'')).trim()}if(!t){var p=e.previousElementSibling;if(p&&p.textContent.trim()&&p.textContent.trim().length<60&&!p.querySelector('input,select'))t=p.textContent.trim()}if(!t)t=e.placeholder||'';if(!t&&e.parentElement){var c=e.parentElement.cloneNode(true);$$('input,select,textarea,button,svg,script',c).forEach(function(x){x.remove()});t=c.textContent.trim().slice(0,60)}e.setAttribute('aria-label',(t||'Input value').replace(/\s+/g,' '))})}function svgfloor(){if(window.innerWidth>640)return;$$('main svg[viewBox]').forEach(function(s){var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width)return;var k=s.getBoundingClientRect().width/vb.width;if(!k)return;$$('text',s).forEach(function(x){var f=parseFloat(getComputedStyle(x).fontSize)*(x.__k?1:1);if(!x.__base)x.__base=f;var r=x.__base*k;x.style.fontSize=(r<12?12/k:x.__base)+'px'})})}function acts(){if($('.eact'))return;var m=$('main');if(!m)return;var all=$$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea',m).filter(function(e){return e.offsetParent!==null&&e.type!=='search'&&!/search/i.test(e.placeholder||'')});if(all.length<2)return;var box=all[0].closest('form')||all[0].closest('section.card,.card,section')||all[0].parentElement;var txt=$$('button,a.btn',m).map(function(x){return x.textContent.trim().toLowerCase()}).join('|');var need={reset:!/(^|\|)(reset|clear)/.test(txt),copy:!/copy/.test(txt),print:!/print|report|download/.test(txt)};if(!need.reset&&!need.copy&&!need.print)return;var bar=document.createElement('div');bar.className='eact';bar.setAttribute('role','group');bar.setAttribute('aria-label','Calculator actions');function add(label,fn){var x=document.createElement('button');x.type='button';x.textContent=label;x.addEventListener('click',function(){fn(x)});bar.appendChild(x)}var inner=$$('input,select,textarea',box).filter(function(e){return e.type!=='hidden'}),snap=inner.map(function(e){return[e,e.value,e.checked]});if(need.reset)add('Reset values',function(){snap.forEach(function(a){var e=a[0];if(e.type==='checkbox'||e.type==='radio')e.checked=a[2];else e.value=a[1];['input','change'].forEach(function(v){e.dispatchEvent(new Event(v,{bubbles:true}))})})});if(need.copy)add('Copy result',function(x){var r=$$('[aria-live]:not(.sr-only),output',m).filter(function(e){return e.innerText&&e.innerText.trim().length>0}).sort(function(a,b){return b.innerText.length-a.innerText.length})[0];if(!r)return;var s=r.innerText.trim(),done=function(){var o=x.textContent;x.textContent='Copied';setTimeout(function(){x.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});if(need.print)add('Print',function(){window.print()});box.parentNode.insertBefore(bar,box.nextSibling)}function go(){lab();svgfloor();acts()}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});var mo=window.MutationObserver&&new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(function(){lab();svgfloor()},200)});if(mo)mo.observe($('main')||document.body,{childList:true,subtree:true});window.addEventListener('resize',function(){clearTimeout(go.r);go.r=setTimeout(svgfloor,150)});}catch(e){}})();</script></body>
+</html>

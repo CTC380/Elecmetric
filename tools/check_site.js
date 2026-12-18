@@ -48,9 +48,9 @@ const refs = (s) => {
   const out = [];
   /* JavaScript is not markup: drop the body of every <script> (keeping the tag, so src= is still checked) before the attribute scan. */
   s = s.replace(/(<script\b[^>]*>)[\s\S]*?(<\/script\s*>)/gi, '$1$2');
-  for (const m of s.matchAll(/\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))/gi)) out.push(m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : m[3]);
+  for (const m of s.matchAll(/\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))/gi)) { /* An unquoted value that starts with an escaped quote is escaped code shown as text (for example &lt;img src=&quot;data:...&quot;&gt;), not an attribute. */ if (m[3] !== undefined && /^(?:&quot;|&#0*34;|&#x0*22;|&apos;|&#0*39;)/i.test(m[3])) continue; out.push(m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : m[3]); }
   for (const m of s.matchAll(/\bsrcset\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) (m[1] || m[2] || '').split(',').forEach((c) => { const u = c.trim().split(/\s+/)[0]; if (u) out.push(u); });
-  for (const m of s.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s"']+))\s*\)/gi)) out.push(m[1] || m[2] || m[3]);
+  for (const m of s.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s"']+))\s*\)/gi)) { if (m[3] !== undefined && /^(?:&quot;|&#0*34;|&#x0*22;|&apos;|&#0*39;)/i.test(m[3])) continue; out.push(m[1] || m[2] || m[3]); }
   return out;
 };
 

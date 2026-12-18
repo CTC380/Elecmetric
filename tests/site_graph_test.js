@@ -1,4 +1,4 @@
-/* tools/site_graph.js: Organization, WebSite and WebPage on every canonical page, sameAs from the footer social list, FAQPage only from a visible FAQ, one pass = two passes. */
+/* tools/site_graph.js: Organization, WebSite and WebPage on every canonical page, sameAs from the footer social list, no FAQPage in the production output (visible FAQs stay), one pass = two passes. */
 'use strict';
 const fs = require('fs'), path = require('path'), SG = require('../tools/site_graph.js');
 const BASE = 'https://elecmetric.com'; let fail = 0, n = 0;
@@ -17,8 +17,12 @@ ok(!g.some((x) => x['@type'] === 'FAQPage'), 'no FAQPage without a visible FAQ')
 ok(SG.inject(h, BASE, E) === h, 'second pass changes nothing');
 const faq = page('', '<h1>T</h1><h2>Frequently Asked Questions</h2><h3>Is it free?</h3><p>Yes.</p><h3>Why?</h3><p>Because.</p><h2>Next</h2><h3>Not a question</h3><p>x</p>');
 g = graphOf(SG.inject(faq, BASE, E));
-const f = g.find((x) => x['@type'] === 'FAQPage');
-ok(f && f.mainEntity.length === 2, 'FAQPage holds exactly the visible questions');
+ok(!g.some((x) => x['@type'] === 'FAQPage') && /Is it free\?/.test(SG.inject(faq, BASE, E)), 'a visible FAQ gets no FAQPage markup and the questions stay on the page');
+const faqLd = (o) => '<script type="application/ld+json">' + JSON.stringify(o) + '</script>';
+const withFaq = page(faqLd({ '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: [] }, { '@type': 'FAQPage', mainEntity: [] }] }) + faqLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [] }), '<h1>T</h1>');
+const stripped = SG.inject(withFaq, BASE, E);
+ok(!/FAQPage/.test(stripped) && stripped.split('application/ld+json').length === 2, 'existing FAQPage nodes are removed from every block, and an emptied block is dropped');
+ok(graphOf(stripped).some((x) => x['@type'] === 'BreadcrumbList'), 'the other nodes of that graph stay');
 ok(SG.inject(SG.inject(faq, BASE, E), BASE, E) === SG.inject(faq, BASE, E), 'FAQ page is stable on a second pass');
 const keep = page('<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"C","url":"' + BASE + '/test/"},{"@type":"ItemList","itemListElement":[]}]}</script>');
 g = graphOf(SG.inject(keep, BASE, E));

@@ -1,4 +1,4 @@
-# Elecmetric JavaScript API (v1.99.127)
+# Elecmetric JavaScript API (v1.99.167)
 
 Elecmetric is a client-side engine: `engine.js` has no dependencies and no DOM. It runs in a browser or in Node 18+. **There is no hosted REST API yet**; see "Hosted API" below.
 
@@ -28,7 +28,7 @@ Success:
   "ok": true,
   "id": "three-phase-current",
   "calculatorVersion": "1.0.0",
-  "engine": "1.99.127",
+  "engine": "1.99.167",
   "outputs": {
     "I": {
       "label": "Full-load current",
@@ -66,7 +66,7 @@ Every calculator is tested against separately generated reference vectors (`test
 
 Planned, not available. A hosted service would wrap this same `api()` function behind HTTPS (`POST /v1/calculate/<id>`), return the response above unchanged, version the path, and add authentication and rate limits. Until it exists, embed `engine.js` directly (it is a single file) or link to a calculator with pre-filled inputs: `/#three-phase-current?P=250:kW&V=415:V`.
 
-## Calculator reference (244)
+## Calculator reference (243)
 
 ### `ohms-law`: Ohm's Law
 
@@ -141,6 +141,7 @@ Outputs: `Vd` (Voltage drop, V); `pct` (Drop as % of system voltage)
 |---|---|---|---|
 | `I` | Design current | µA, mA, A, kA, MA, nA | 400.94 A |
 | `m` | Margin factor |  | 1 |
+| `Iz` | Cable current capacity (optional) | µA, mA, A, kA, MA, nA | 0 A |
 
 Outputs: `In` (Breaker rating, A)
 
@@ -2211,25 +2212,6 @@ Outputs: `mag` (Result magnitude |z|); `ang` (Result angle (degrees)); `re` (Res
 | `t3` | Phasor 3 angle (degrees) |  | 0 |
 
 Outputs: `mag` (Resultant magnitude); `ang` (Resultant angle (degrees)); `re` (Resultant real part); `im` (Resultant imaginary part (coefficient of j)); `angr` (Resultant angle (radians)); `arith` (Sum of the magnitudes (all in phase))
-
-### `mean-median-mode`: Mean, Median and Mode
-
-| Input key | Meaning | Unit or options | Default |
-|---|---|---|---|
-| `x1` | Reading 1 |  | 230.1 |
-| `x2` | Reading 2 |  | 229.8 |
-| `x3` | Reading 3 |  | 230.4 |
-| `x4` | Reading 4 |  | 229.8 |
-| `x5` | Reading 5 |  | 231 |
-| `x6` | Reading 6 |  | 230.2 |
-| `x7` | Reading 7 |  |  |
-| `x8` | Reading 8 |  |  |
-| `x9` | Reading 9 |  |  |
-| `x10` | Reading 10 |  |  |
-| `x11` | Reading 11 |  |  |
-| `x12` | Reading 12 |  |  |
-
-Outputs: `mean` (Mean (average)); `median` (Median); `mode` (Mode (smallest, if several)); `n` (Number of readings); `sum` (Sum); `min` (Smallest reading); `max` (Largest reading); `range` (Range (largest − smallest))
 
 ### `quadratic-solver`: Quadratic Equation Solver
 

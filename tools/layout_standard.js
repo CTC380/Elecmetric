@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'calculators');
 
-const HEADER = '<header><div class="w"><a class="brand" href="../../"><img src="../../logo.png" alt="Elecmetric" width="160" height="40"></a><button type="button" class="mnav" aria-expanded="false" aria-controls="gnav">Menu</button><nav id="gnav" aria-label="Site"><a href="../">Calculators</a><a href="../all-tools/">All Tools</a><a href="../../converters/index.html">Conversion Centre</a><a href="../../pages/index.html">Conversions</a><a href="../../technical-library/">Technical Library</a><a href="../../index.html#verification">How it is verified</a></nav></div></header>';
+const HEADER = '<header><div class="w"><a class="brand" href="../../"><img src="../../logo.png" alt="Elecmetric" width="160" height="40"></a><button type="button" class="mnav" aria-expanded="false" aria-controls="gnav">Menu</button><nav id="gnav" aria-label="Site"><a href="../">Calculators</a><a href="../all-tools/">All Tools</a><a href="../../converters/index.html">Conversion Centre</a><a href="../../pages/index.html">Conversions</a><a href="../../technical-library/">Technical Library</a><a href="../../#verification">How it is verified</a></nav></div></header>';
 
 const CSS = [
   /* header: same as the standard calculator template */

@@ -1,6 +1,6 @@
 # Elecmetric tests
 
-Run: `node tests/run_tests.js` (Node 18+, no dependencies). Exit code 1 on any failure.
+Run: `node tests/run_tests.js` (Node 18+, no dependencies). Exit code 1 on any failure. For every test script, run `node tests/ci_suite.js all`; each script is classified in `tests/ci_manifest.json`.
 
 | Layer | What it proves | Independent of engine.js? |
 |---|---|---|

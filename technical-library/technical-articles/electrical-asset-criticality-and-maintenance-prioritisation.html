@@ -1,0 +1,1489 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Electrical Asset Criticality and Maintenance Prioritisation</title><meta name="description" content="Learn how to rank electrical asset criticality and prioritise maintenance: failure modes, risk matrices, FMEA and risk priority number, work order priority, failure cost, single points of failure and resource allocation."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/electrical-asset-criticality-and-maintenance-prioritisation.html"><meta property="og:title" content="Electrical Asset Criticality and Maintenance Prioritisation | Elecmetric"><meta property="og:description" content="Learn how to rank electrical asset criticality and prioritise maintenance: failure modes, risk matrices, FMEA and risk priority number, work order priority, failure cost, single points of failure and resource allocation."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/electrical-asset-criticality-and-maintenance-prioritisation.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Electrical Asset Criticality and Maintenance Prioritisation | Elecmetric"><meta name="twitter:description" content="Learn how to rank electrical asset criticality and prioritise maintenance: failure modes, risk matrices, FMEA and risk priority number, work order priority, failure cost, single points of failure and resource allocation."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Electrical Asset Criticality and Maintenance Prioritisation", "description": "Learn how to rank electrical asset criticality and prioritise maintenance: failure modes, risk matrices, FMEA and risk priority number, work order priority, failure cost, single points of failure and resource allocation.", "dateModified": "2026-12-14", "inLanguage": "en", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/electrical-asset-criticality-and-maintenance-prioritisation.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Electrical Asset Criticality and Maintenance Prioritisation", "item": "https://elecmetric.com/technical-library/technical-articles/electrical-asset-criticality-and-maintenance-prioritisation.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is electrical asset criticality?", "acceptedAnswer": {"@type": "Answer", "text": "Electrical asset criticality is the assessment of the importance of electrical equipment based on the consequences associated with its failure and its role in plant operation."}}, {"@type": "Question", "name": "What is an asset criticality matrix?", "acceptedAnswer": {"@type": "Answer", "text": "An asset criticality matrix is a structured tool used to rank equipment by combining likelihood and consequence ratings."}}, {"@type": "Question", "name": "Why is electrical asset criticality important?", "acceptedAnswer": {"@type": "Answer", "text": "It helps identify important equipment, allocate maintenance resources, reduce equipment failure consequences and improve industrial reliability."}}, {"@type": "Question", "name": "What are the main factors affecting asset criticality?", "acceptedAnswer": {"@type": "Answer", "text": "Important factors include safety, production, environmental impact, financial loss, compliance, redundancy, repair time and failure likelihood."}}, {"@type": "Question", "name": "What is the difference between asset criticality and risk?", "acceptedAnswer": {"@type": "Answer", "text": "Criticality concerns the importance and consequences of asset failure. Risk combines the likelihood of an event with its consequences."}}, {"@type": "Question", "name": "What is the difference between asset criticality and maintenance priority?", "acceptedAnswer": {"@type": "Answer", "text": "Asset criticality identifies important equipment. Maintenance priority determines the urgency and order of specific maintenance work."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}.ladder{font:13px/1.35 var(--mono);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Industrial Engineering</p><h1>Electrical Asset Criticality and Maintenance Prioritisation</h1><p class="lede">A clear engineering guide to electrical asset risk: likelihood and consequence scales, risk matrices, criticality registers, FMEA, maintenance prioritisation, failure cost and resource allocation.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-146</span><span class="tl-badge b-id">Reliability</span><span class="tl-badge b-id">Beginner to advanced</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 14 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples, figures and references were checked. The scales, scores and worked calculations are illustrative. Real criticality assessments must use site-specific consequences, failure data and an approved risk-management method.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. What Is Electrical Asset Criticality?</a></li><li><a href="#s4">4. Difference Between Asset Criticality, Equipment Condition and Risk</a></li><li><a href="#s5">5. Why Is Electrical Asset Criticality Assessment Important?</a></li><li><a href="#s6">6. Electrical Asset Categories in Industrial Facilities</a></li><li><a href="#s7">7. Factors Affecting Electrical Asset Criticality</a></li><li><a href="#s8">8. Asset Criticality Assessment Methodology</a></li><li><a href="#s9">9. Likelihood Assessment for Electrical Assets</a></li><li><a href="#s10">10. Consequence Assessment for Electrical Assets</a></li><li><a href="#s11">11. Electrical Asset Criticality Matrix</a></li><li><a href="#s12">12. Worked Example 1: Electrical Asset Criticality Assessment</a></li><li><a href="#s13">13. Determining Asset Criticality Classes</a></li><li><a href="#s14">14. Failure Mode and Effects Analysis (FMEA)</a></li><li><a href="#s15">15. Failure Mode, Effects and Criticality Analysis (FMECA)</a></li><li><a href="#s16">16. Difference Between FMEA, FMECA and Risk Matrix Assessment</a></li><li><a href="#s17">17. Maintenance Prioritisation in Industrial Electrical Systems</a></li><li><a href="#s18">18. Maintenance Prioritisation Workflow</a></li><li><a href="#s19">19. Worked Example 3: Maintenance Work Order Prioritisation</a></li><li><a href="#s20">20. Financial Impact of Electrical Asset Failure</a></li><li><a href="#s21">21. Reliability Parameters in Asset Criticality Assessment</a></li><li><a href="#s22">22. Single Points of Failure in Electrical Distribution Systems</a></li><li><a href="#s23">23. Maintenance Strategy Selection Based on Asset Criticality</a></li><li><a href="#s24">24. Maintenance Resource Allocation</a></li><li><a href="#s25">25. Maintenance Performance Indicators for Asset Prioritisation</a></li><li><a href="#s26">26. Step-by-Step Procedure for Electrical Asset Criticality and Maintenance Prioritisation</a></li><li><a href="#s27">27. Common Mistakes in Electrical Asset Criticality Assessment</a></li><li><a href="#s28">28. Frequently Asked Questions</a></li><li><a href="#s29">29. Practical Electrical Asset Criticality Assessment Checklist</a></li><li><a href="#s30">30. Key Engineering Takeaways</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></details>
+<section class="tl-panel panel" id="s0"><h2 class="nonum" id="key-takeaways-at-a-glance">Key takeaways</h2><p>Maintenance resources should go to the greatest credible risks, not be spread evenly. Criticality assessment gives a consistent basis for deciding which electrical assets come first.</p><div class="qgrid"><div class="qcard"><p><strong>Risk</strong> <span class="sym">likelihood &times; consequence</span> A structured risk matrix ranks assets by how likely failure is and what it would cost.</p></div><div class="qcard"><p><strong>FMEA</strong> <span class="sym">RPN</span> Failure modes, effects and detection give a risk priority number to compare failure modes.</p></div><div class="qcard"><p><strong>Redundancy</strong> <span class="sym">single points of failure</span> Dual supplies and alternative paths change how critical an asset really is.</p></div><div class="qcard"><p><strong>Prioritisation</strong> <span class="sym">class &rarr; strategy</span> Criticality classes drive maintenance strategy, work order priority, spares and personnel.</p></div></div><ul><li>Reassess criticality when operating conditions change.</li><li>Track high-risk backlogs and review MTBF and availability.</li><li>The four worked examples are illustrative, not prescribed scoring rules.</li></ul></section>
+<section class="tl-panel panel" id="s1"><h2 id="1-introduction">1. Introduction</h2><p>Industrial facilities contain hundreds or thousands of electrical assets performing different functions within the power distribution and production systems.</p><p>These assets may include:</p><ul>
+<li><p>Power transformers.</p></li>
+<li><p>Distribution transformers.</p></li>
+<li><p>High-voltage switchgear.</p></li>
+<li><p>Low-voltage switchgear.</p></li>
+<li><p>Circuit breakers.</p></li>
+<li><p>Motor control centres.</p></li>
+<li><p>Industrial motors.</p></li>
+<li><p>Generators.</p></li>
+<li><p>Power cables.</p></li>
+<li><p>UPS systems.</p></li>
+<li><p>Battery banks.</p></li>
+<li><p>Capacitor banks.</p></li>
+<li><p>Protection relays.</p></li>
+<li><p>Electrical distribution panels.</p></li>
+<li><p>Earthing and grounding systems.</p></li>
+<li><p>Emergency electrical supplies.</p></li>
+</ul><p>Although all these assets contribute to plant operation, their importance is not equal.</p><p>For example, failure of a main incoming transformer may interrupt the electrical supply to an entire manufacturing facility.</p><p>Failure of a non-critical lighting distribution board may affect only a limited area.</p><p>Similarly, failure of an electrical motor supplying an essential cooling-water pump may have serious process consequences, whereas failure of a standby motor may have a smaller immediate impact if an adequately designed alternative supply is available.</p><p>This difference in operational importance is the basis of electrical asset criticality assessment.</p><p><strong>Asset criticality assessment</strong> is the structured process of evaluating the importance of equipment by considering the consequences of its failure, the likelihood of failure and the ability of the organization to manage the resulting event.</p><p>The assessment helps engineers determine which assets require more attention, what maintenance strategy is appropriate and how limited maintenance resources should be allocated.</p><p>Maintenance prioritisation uses the assessment results to establish the order in which maintenance activities should be planned and executed.</p><p>For example, consider an industrial facility with the following maintenance requirements:</p><ol type="1">
+<li><p>Main transformer inspection.</p></li>
+<li><p>Critical production MCC maintenance.</p></li>
+<li><p>Non-essential lighting panel inspection.</p></li>
+<li><p>Standby generator battery replacement.</p></li>
+</ol><p>The correct maintenance order cannot be determined by considering equipment age alone.</p><p>The engineer must consider safety consequences, operational dependency, redundancy, equipment condition, likelihood of failure, repair time and the consequences of delaying maintenance.</p><p>A well-developed asset criticality programme helps organizations:</p><ul>
+<li><p>Identify critical electrical equipment.</p></li>
+<li><p>Understand potential equipment failure consequences.</p></li>
+<li><p>Prioritise maintenance activities.</p></li>
+<li><p>Allocate technical and financial resources.</p></li>
+<li><p>Improve equipment reliability.</p></li>
+<li><p>Reduce production interruptions.</p></li>
+<li><p>Manage maintenance backlogs.</p></li>
+<li><p>Identify single points of failure.</p></li>
+<li><p>Improve spare-parts planning.</p></li>
+<li><p>Support long-term asset management decisions.</p></li>
+</ul><p>This article explains electrical asset criticality assessment, risk scoring, maintenance prioritisation, FMEA, FMECA and practical engineering calculations.</p></section>
+<section class="tl-panel panel" id="s2"><h2 id="2-learning-objectives">2. Learning Objectives</h2><p>After studying this article, readers should be able to:</p><ol type="1">
+<li><p>Understand the meaning of electrical asset criticality.</p></li>
+<li><p>Differentiate asset criticality, equipment condition and operational risk.</p></li>
+<li><p>Identify critical electrical assets in industrial plants.</p></li>
+<li><p>Understand the factors affecting equipment criticality.</p></li>
+<li><p>Evaluate the consequences of electrical equipment failure.</p></li>
+<li><p>Calculate preliminary asset risk scores.</p></li>
+<li><p>Develop a 5 × 5 asset criticality matrix.</p></li>
+<li><p>Understand likelihood and consequence assessment.</p></li>
+<li><p>Identify safety, environmental and production risks.</p></li>
+<li><p>Understand failure mode and effects analysis.</p></li>
+<li><p>Understand failure mode, effects and criticality analysis.</p></li>
+<li><p>Calculate a risk priority number.</p></li>
+<li><p>Understand reliability-centred maintenance.</p></li>
+<li><p>Rank electrical maintenance work orders.</p></li>
+<li><p>Identify single points of failure.</p></li>
+<li><p>Determine maintenance priority categories.</p></li>
+<li><p>Evaluate maintenance resource allocation.</p></li>
+<li><p>Calculate failure-related financial exposure.</p></li>
+<li><p>Understand MTBF, MTTR and availability in criticality assessment.</p></li>
+<li><p>Use the ELECMETRIC Asset Criticality Matrix for preliminary equipment ranking.</p></li>
+</ol></section>
+<section class="tl-panel panel" id="s3"><h2 id="3-what-is-electrical-asset-criticality">3. What Is Electrical Asset Criticality?</h2><p>Electrical asset criticality represents the importance of an electrical asset to the safe, reliable and effective operation of an industrial facility.</p><p>It is evaluated by considering the consequences of asset failure and the likelihood of those consequences occurring.</p><p>A critical asset is generally one whose failure could produce significant consequences for:</p><ul>
+<li><p>Personnel safety.</p></li>
+<li><p>Plant production.</p></li>
+<li><p>Electrical supply continuity.</p></li>
+<li><p>Environmental performance.</p></li>
+<li><p>Equipment integrity.</p></li>
+<li><p>Regulatory compliance.</p></li>
+<li><p>Operational expenditure.</p></li>
+</ul><p>Examples include:</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">3. What Is Electrical Asset Criticality?</caption>
+
+<thead>
+<tr>
+<th><strong>Electrical asset</strong></th>
+<th><strong>Potential failure consequence</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main incoming transformer</td>
+<td>Interruption of major plant electrical supply</td>
+</tr>
+<tr>
+<td>Main HT circuit breaker</td>
+<td>Loss of incoming power or failure to isolate a fault</td>
+</tr>
+<tr>
+<td>Emergency generator</td>
+<td>Loss of emergency electrical supply</td>
+</tr>
+<tr>
+<td>Critical motor</td>
+<td>Interruption of an essential process</td>
+</tr>
+<tr>
+<td>Main MCC</td>
+<td>Loss of multiple production motors</td>
+</tr>
+<tr>
+<td>UPS system</td>
+<td>Loss of critical control and instrumentation supply</td>
+</tr>
+<tr>
+<td>Fire pump electrical supply</td>
+<td>Reduced availability of an essential fire protection system</td>
+</tr>
+<tr>
+<td>Protection relay</td>
+<td>Incorrect or failed protection operation</td>
+</tr>
+<tr>
+<td>Main bus coupler</td>
+<td>Inability to transfer loads between bus sections</td>
+</tr>
+<tr>
+<td>Non-critical lighting panel</td>
+<td>Loss of lighting in a limited area</td>
+</tr>
+</tbody>
+</table></div><p>The same equipment type can have different criticality ratings in different plants.</p><p>For example, a 75 kW motor may be highly critical if it drives the only available process cooling pump.</p><p>A 250 kW motor may have lower operational criticality if a fully capable standby machine is available and can be transferred automatically.</p><p>Therefore, criticality is not determined by electrical rating alone.</p></section>
+<section class="tl-panel panel" id="s4"><h2 id="4-difference-between-asset-criticality-equipment-condition-and-risk">4. Difference Between Asset Criticality, Equipment Condition and Risk</h2><p>These three concepts are related but should not be treated as interchangeable.</p><h3 id="s41">4.1 Asset Criticality</h3><p>Asset criticality evaluates how important an asset is to the organization.</p><p>It mainly concerns the consequences associated with its failure.</p><p>For example, a main incoming transformer may have high criticality because its failure can interrupt the entire plant supply.</p><h3 id="s42">4.2 Equipment Condition</h3><p>Equipment condition describes the actual technical state of the asset.</p><p>It may be assessed using:</p><ul>
+<li><p>Inspection findings.</p></li>
+<li><p>Vibration measurements.</p></li>
+<li><p>Temperature readings.</p></li>
+<li><p><a href="insulation-resistance-testing-methods-and-interpretation.html">Insulation resistance</a>.</p></li>
+<li><p>Oil test results.</p></li>
+<li><p>Dissolved gas analysis.</p></li>
+<li><p>Mechanical condition.</p></li>
+<li><p>Maintenance history.</p></li>
+</ul><p>An asset may be highly critical but currently in excellent condition.</p><p>Another asset may have lower criticality but be in poor condition.</p><h3 id="s43">4.3 Operational Risk</h3><p>Operational risk combines the likelihood of an undesirable event with the consequences of that event.</p><p>A simplified assessment is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>R</mi><mo>=</mo><mi>L</mi><mo>×</mo><mi>C</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R = L \times C}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p>(R) = risk score.</p></li>
+<li><p>(L) = likelihood score.</p></li>
+<li><p>(C) = consequence score.</p></li>
+</ul><p>The actual risk assessment methodology must be defined by the organization.</p><h3 id="s44">4.4 Relationship Between the Three Concepts</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">4.4 Relationship Between the Three Concepts</caption>
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Main question</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asset criticality</td>
+<td>How important is the asset to the organization?</td>
+</tr>
+<tr>
+<td>Equipment condition</td>
+<td>What is the actual condition of the asset?</td>
+</tr>
+<tr>
+<td>Operational risk</td>
+<td>What is the likelihood and consequence of failure under current conditions?</td>
+</tr>
+</tbody>
+</table></div><p>A critical asset with deteriorating condition may require immediate maintenance attention.</p><p>A critical asset in good condition may still require a strong preventive and monitoring programme.</p><p>A non-critical asset with a serious safety defect may also require urgent intervention.</p><div class="callout"><p><strong>Important:</strong> Asset criticality should not be confused with the current maintenance priority of an individual work order. Work priority must reflect the current condition, safety implications and urgency of the required intervention.</p></div></section>
+<section class="tl-panel panel" id="s5"><h2 id="5-why-is-electrical-asset-criticality-assessment-important">5. Why Is Electrical Asset Criticality Assessment Important?</h2><p>Industrial maintenance departments often operate with limited resources.</p><p>There may be more maintenance work orders than available technicians, testing equipment, spare parts and planned shutdown opportunities.</p><p>Without a structured prioritisation process, maintenance teams may spend substantial time on less important activities while critical equipment remains exposed to significant risk.</p><p>Asset criticality assessment helps address this problem.</p><h3 id="s51">5.1 Improve Electrical System Reliability</h3><p>Critical electrical assets receive appropriate monitoring and maintenance attention.</p><h3 id="s52">5.2 Reduce Production Interruption</h3><p>Identifying important electrical equipment helps prevent failures that could interrupt manufacturing or process operations.</p><h3 id="s53">5.3 Improve Personnel Safety</h3><p>Equipment presenting serious electrical or operational safety consequences can receive suitable risk controls and maintenance priority.</p><h3 id="s54">5.4 Improve Maintenance Resource Allocation</h3><p>Maintenance resources can be allocated according to equipment importance and current risk.</p><h3 id="s55">5.5 Improve Spare-Parts Planning</h3><p>Critical equipment may require strategically selected spare parts to reduce restoration time following a failure.</p><h3 id="s56">5.6 Identify Single Points of Failure</h3><p>Criticality assessment helps identify equipment whose failure could interrupt an entire process or electrical distribution section.</p><h3 id="s57">5.7 Support Investment Decisions</h3><p>Asset criticality can help justify equipment replacement, redundancy, condition-monitoring systems and reliability improvement projects.</p></section>
+<section class="tl-panel panel" id="s6"><h2 id="6-electrical-asset-categories-in-industrial-facilities">6. Electrical Asset Categories in Industrial Facilities</h2><p>Electrical assets should be organized into categories before carrying out a criticality assessment.</p><h3 id="s61">6.1 Power Distribution Assets</h3><p>These assets receive and distribute electrical energy.</p><p>Examples:</p><ul>
+<li><p>Main transformers.</p></li>
+<li><p>HT switchgear.</p></li>
+<li><p>LT switchgear.</p></li>
+<li><p>Main distribution panels.</p></li>
+<li><p>Busbars.</p></li>
+<li><p>Bus couplers.</p></li>
+<li><p>Distribution boards.</p></li>
+</ul><p>Their failure may affect large sections of the electrical network.</p><h3 id="s62">6.2 Power Conversion Assets</h3><p>Examples:</p><ul>
+<li><p>Variable-frequency drives.</p></li>
+<li><p><a href="soft-starters-vs-vfds-selection-and-application-differences.html">Soft starters</a>.</p></li>
+<li><p>Rectifiers.</p></li>
+<li><p>Inverters.</p></li>
+<li><p>UPS systems.</p></li>
+<li><p>Battery chargers.</p></li>
+</ul><p>Their failure may interrupt the operation of specific industrial equipment or control systems.</p><h3 id="s63">6.3 Rotating Electrical Assets</h3><p>Examples:</p><ul>
+<li><p><a href="induction-motor-working-principle-and-slip.html">Induction motors</a>.</p></li>
+<li><p>Synchronous motors.</p></li>
+<li><p>Generators.</p></li>
+<li><p>Motor-driven standby equipment.</p></li>
+</ul><p>Their criticality depends on process duty, redundancy and the availability of alternative equipment.</p><h3 id="s64">6.4 Electrical Protection Assets</h3><p>Examples:</p><ul>
+<li><p>Numerical relays.</p></li>
+<li><p>Protection CTs.</p></li>
+<li><p>Voltage transformers.</p></li>
+<li><p>Trip circuits.</p></li>
+<li><p>Interlocking systems.</p></li>
+<li><p>Protection communication systems.</p></li>
+</ul><p>The failure of protection equipment may affect the safe interruption of electrical faults.</p><h3 id="s65">6.5 Cables and Connection Systems</h3><p>Examples:</p><ul>
+<li><p>HT cables.</p></li>
+<li><p>LT power cables.</p></li>
+<li><p>Busducts.</p></li>
+<li><p>Cable terminations.</p></li>
+<li><p>Cable joints.</p></li>
+<li><p>Earthing conductors.</p></li>
+</ul><p>Their criticality depends on their network location, fault consequences and available supply alternatives.</p><h3 id="s66">6.6 Emergency Electrical Assets</h3><p>Examples:</p><ul>
+<li><p>Diesel generators.</p></li>
+<li><p>Emergency switchboards.</p></li>
+<li><p>UPS systems.</p></li>
+<li><p>Battery banks.</p></li>
+<li><p>Emergency lighting supplies.</p></li>
+<li><p>Fire pump power supplies.</p></li>
+</ul><p>These assets may become particularly important during abnormal operating conditions.</p></section>
+<section class="tl-panel panel" id="s7"><h2 id="7-factors-affecting-electrical-asset-criticality">7. Factors Affecting Electrical Asset Criticality</h2><p>Several factors influence the consequences and likelihood of electrical equipment failure.</p><h3 id="s71">7.1 Personnel Safety Impact</h3><p>The most important consideration is whether asset failure could cause injury or endanger personnel.</p><p>Examples include:</p><ul>
+<li><p>Failure of electrical protection systems.</p></li>
+<li><p>Failure of emergency supplies.</p></li>
+<li><p>Loss of essential ventilation.</p></li>
+<li><p>Failure of electrical equipment in hazardous areas.</p></li>
+<li><p>Exposed live conductors due to insulation breakdown.</p></li>
+</ul><p>A high-consequence safety scenario must not be downgraded merely because its estimated frequency is low.</p><p>Applicable safety requirements must be satisfied independently of any numerical criticality score.</p><h3 id="s72">7.2 Production Impact</h3><p>Equipment failure may result in:</p><ul>
+<li><p>Complete plant shutdown.</p></li>
+<li><p>Partial production interruption.</p></li>
+<li><p>Reduced production capacity.</p></li>
+<li><p>Process instability.</p></li>
+<li><p>Product quality problems.</p></li>
+<li><p>Material loss.</p></li>
+</ul><p>The financial consequence depends on production dependency and the duration of interruption.</p><h3 id="s73">7.3 Environmental Impact</h3><p>Failure of electrical equipment may cause environmental consequences through:</p><ul>
+<li><p>Transformer oil leakage.</p></li>
+<li><p>Electrical fires.</p></li>
+<li><p>Release of harmful materials.</p></li>
+<li><p>Loss of pollution-control equipment.</p></li>
+<li><p>Failure of environmental monitoring systems.</p></li>
+</ul><h3 id="s74">7.4 Equipment Replacement Cost</h3><p>The cost of repairing or replacing equipment can influence asset importance.</p><p>Large transformers, generators and specialized electrical equipment may require substantial capital expenditure and long procurement periods.</p><h3 id="s75">7.5 Redundancy and Standby Availability</h3><p>An asset with a fully capable standby alternative may have lower operational consequence than a single, non-redundant asset.</p><p>However, standby availability must be verified rather than assumed.</p><p>Important checks include:</p><ul>
+<li><p>Standby equipment capacity.</p></li>
+<li><p>Automatic transfer arrangements.</p></li>
+<li><p>Independent supply paths.</p></li>
+<li><p>Transfer time.</p></li>
+<li><p>Common-cause failure.</p></li>
+<li><p>Standby equipment condition.</p></li>
+<li><p>Protection and interlocking arrangements.</p></li>
+</ul><h3 id="s76">7.6 Repair and Restoration Time</h3><p>Equipment requiring a long restoration period may have higher operational consequences.</p><p>Factors include:</p><ul>
+<li><p>Fault investigation time.</p></li>
+<li><p>Spare-parts availability.</p></li>
+<li><p>Manufacturer support.</p></li>
+<li><p>Equipment transportation.</p></li>
+<li><p>Specialized repair requirements.</p></li>
+<li><p>Commissioning and testing time.</p></li>
+</ul><h3 id="s77">7.7 Regulatory and Compliance Impact</h3><p>Failure of certain assets may affect compliance with:</p><ul>
+<li><p>Electrical safety requirements.</p></li>
+<li><p>Fire protection requirements.</p></li>
+<li><p>Environmental requirements.</p></li>
+<li><p>Industry-specific regulations.</p></li>
+<li><p>Contractual obligations.</p></li>
+<li><p>Insurance conditions.</p></li>
+</ul><p>Mandatory requirements must be treated as constraints, not simply as another optional score in a weighted model.</p><h3 id="s78">7.8 Failure History</h3><p>Historical failure information provides evidence for estimating equipment failure likelihood.</p><p>Relevant data include:</p><ul>
+<li><p>Number of failures.</p></li>
+<li><p>Failure frequency.</p></li>
+<li><p>Failure mechanisms.</p></li>
+<li><p>Operating hours.</p></li>
+<li><p>Repair duration.</p></li>
+<li><p>Repeated defects.</p></li>
+<li><p>Condition-monitoring trends.</p></li>
+</ul><h3 id="s79">7.9 Environmental and Operating Conditions</h3><p>Criticality and failure likelihood may be influenced by:</p><ul>
+<li><p>Ambient temperature.</p></li>
+<li><p>Dust.</p></li>
+<li><p>Moisture.</p></li>
+<li><p>Corrosive atmosphere.</p></li>
+<li><p>Vibration.</p></li>
+<li><p>Electrical loading.</p></li>
+<li><p>Switching frequency.</p></li>
+<li><p>Harmonic distortion.</p></li>
+<li><p>Maintenance quality.</p></li>
+</ul></section>
+<section class="tl-panel panel" id="s8"><h2 id="8-asset-criticality-assessment-methodology">8. Asset Criticality Assessment Methodology</h2><p>A structured asset criticality assessment normally involves the following stages.</p><div class="tw"><pre class="ladder" tabindex="0"><code>       ELECTRICAL ASSET
+           REGISTER
+               |
+               |
+       DEFINE ASSET FUNCTION
+               |
+               |
+       IDENTIFY FAILURE MODES
+               |
+               |
+       EVALUATE CONSEQUENCES
+               |
+               |
+       ASSESS FAILURE LIKELIHOOD
+               |
+               |
+       IDENTIFY RISK CONTROLS
+               |
+               |
+       CALCULATE RISK RANKING
+               |
+               |
+       ASSIGN CRITICALITY CLASS
+               |
+               |
+       SET MAINTENANCE PRIORITY
+               |
+               |
+       REVIEW AND UPDATE</code></pre></div><h3 id="s81">8.1 Step 1: Identify the Assets</h3><p>Prepare an electrical asset register.</p><p>Include:</p><ul>
+<li><p>Asset identification number.</p></li>
+<li><p>Equipment description.</p></li>
+<li><p>Equipment category.</p></li>
+<li><p>Manufacturer.</p></li>
+<li><p>Model.</p></li>
+<li><p>Rating.</p></li>
+<li><p>Location.</p></li>
+<li><p>Installation date.</p></li>
+<li><p>Process or electrical system served.</p></li>
+<li><p>Connected equipment.</p></li>
+<li><p>Available redundancy.</p></li>
+</ul><h3 id="s82">8.2 Step 2: Define Asset Function</h3><p>Identify the function of each asset.</p><p>For example:</p><p>A main HT circuit breaker may provide switching and fault interruption for the incoming electrical supply.</p><p>A transformer provides voltage transformation.</p><p>An MCC supplies and controls multiple motors.</p><p>A UPS provides uninterrupted power to designated critical loads.</p><p>The assessment should identify what the plant loses when that function is unavailable.</p><h3 id="s83">8.3 Step 3: Identify Potential Failure Modes</h3><p>Determine how the equipment may fail.</p><p>Examples:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">8.3 Step 3: Identify Potential Failure Modes</caption>
+
+<thead>
+<tr>
+<th><strong>Equipment</strong></th>
+<th><strong>Failure mode</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transformer</td>
+<td>Internal insulation failure</td>
+</tr>
+<tr>
+<td>Circuit breaker</td>
+<td>Failure to trip</td>
+</tr>
+<tr>
+<td>Motor</td>
+<td>Winding insulation breakdown</td>
+</tr>
+<tr>
+<td>MCC</td>
+<td>Busbar insulation failure</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Insulation breakdown</td>
+</tr>
+<tr>
+<td>UPS</td>
+<td>Inverter failure</td>
+</tr>
+<tr>
+<td>Battery</td>
+<td>Insufficient backup capacity</td>
+</tr>
+<tr>
+<td>Protection relay</td>
+<td>Failure to operate</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td>Failure to start</td>
+</tr>
+</tbody>
+</table></div><h3 id="s84">8.4 Step 4: Evaluate Failure Consequences</h3><p>Evaluate the effects of each relevant failure mode.</p><p>Consider:</p><ul>
+<li><p>Safety.</p></li>
+<li><p>Environment.</p></li>
+<li><p>Production.</p></li>
+<li><p>Equipment damage.</p></li>
+<li><p>Compliance.</p></li>
+<li><p>Financial impact.</p></li>
+<li><p>Supply continuity.</p></li>
+</ul><h3 id="s85">8.5 Step 5: Assess Failure Likelihood</h3><p>Estimate failure likelihood using:</p><ul>
+<li><p>Historical failure data.</p></li>
+<li><p>Equipment condition.</p></li>
+<li><p>Age and duty.</p></li>
+<li><p>Operating environment.</p></li>
+<li><p>Maintenance history.</p></li>
+<li><p>Diagnostic results.</p></li>
+<li><p>Manufacturer information.</p></li>
+</ul><p>Where sufficient data are unavailable, document the uncertainty rather than presenting an unsupported numerical probability.</p><h3 id="s86">8.6 Step 6: Evaluate Existing Risk Controls</h3><p>Identify whether the asset has:</p><ul>
+<li><p>Redundant equipment.</p></li>
+<li><p>Alternative power supply.</p></li>
+<li><p>Automatic transfer.</p></li>
+<li><p>Protective relays.</p></li>
+<li><p>Condition monitoring.</p></li>
+<li><p>Spare parts.</p></li>
+<li><p>Standby equipment.</p></li>
+<li><p>Emergency operating procedures.</p></li>
+</ul><p>Only controls that are implemented, tested and demonstrably available should be credited in the assessment.</p><h3 id="s87">8.7 Step 7: Calculate Risk and Assign Criticality</h3><p>Use the organization's approved risk assessment methodology.</p><p>A simple qualitative model can use:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>R</mi><mo>=</mo><mi>L</mi><mo>×</mo><mi>C</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R = L \times C}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p>(L) = likelihood rating.</p></li>
+<li><p>(C) = consequence rating.</p></li>
+</ul><h3 id="s88">8.8 Step 8: Establish Maintenance Priorities</h3><p>Use the assessed risk and current equipment condition to determine the required maintenance response.</p><h3 id="s89">8.9 Step 9: Review the Assessment</h3><p>Update the assessment when:</p><ul>
+<li><p>Equipment is modified.</p></li>
+<li><p>The operating process changes.</p></li>
+<li><p>Redundancy arrangements change.</p></li>
+<li><p>A significant equipment failure occurs.</p></li>
+<li><p>New inspection information becomes available.</p></li>
+<li><p>Production dependency changes.</p></li>
+</ul>
+<figure class="fig"><svg role="img" aria-labelledby="gt1 gd1" viewBox="0 0 560 255" xmlns="http://www.w3.org/2000/svg"><title id="gt1">Nine-step asset criticality assessment workflow</title><desc id="gd1">Nine boxes in a snaking sequence from identifying assets to reviewing the assessment.</desc><rect class="part bg" x="10" y="30" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="90" y="49">Step 1</text><text class="lbl s" text-anchor="middle" x="90" y="67">Identify the assets</text><rect class="part bg" x="200" y="30" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="280" y="49">Step 2</text><text class="lbl s" text-anchor="middle" x="280" y="67">Define asset function</text><rect class="part bg" x="390" y="30" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="470" y="49">Step 3</text><text class="lbl s" text-anchor="middle" x="470" y="67">Identify failure modes</text><rect class="part bg" x="390" y="110" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="470" y="129">Step 4</text><text class="lbl s" text-anchor="middle" x="470" y="147">Evaluate consequences</text><rect class="part bg" x="200" y="110" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="280" y="129">Step 5</text><text class="lbl s" text-anchor="middle" x="280" y="147">Assess likelihood</text><rect class="part bg" x="10" y="110" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="90" y="129">Step 6</text><text class="lbl s" text-anchor="middle" x="90" y="147">Evaluate controls</text><rect class="part bg" x="10" y="190" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="90" y="209">Step 7</text><text class="lbl s" text-anchor="middle" x="90" y="227">Calculate risk, class</text><rect class="part bg" x="200" y="190" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="280" y="209">Step 8</text><text class="lbl s" text-anchor="middle" x="280" y="227">Set maintenance priority</text><rect class="part bg" x="390" y="190" width="160" height="46" rx="5"></rect><text class="lbl b" text-anchor="middle" x="470" y="209">Step 9</text><text class="lbl s" text-anchor="middle" x="470" y="227">Review assessment</text><path class="wire" d="M170.0 53.0L190.0 53.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="200.0,53.0 190.0,48.5 190.0,57.5" style="fill:var(--orange)"></polygon><path class="wire" d="M360.0 53.0L380.0 53.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="390.0,53.0 380.0,48.5 380.0,57.5" style="fill:var(--orange)"></polygon><path class="wire" d="M470.0 76.0L470.0 100.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="470.0,110.0 474.5,100.0 465.5,100.0" style="fill:var(--orange)"></polygon><path class="wire" d="M390.0 133.0L370.0 133.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="360.0,133.0 370.0,137.5 370.0,128.5" style="fill:var(--orange)"></polygon><path class="wire" d="M200.0 133.0L180.0 133.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="170.0,133.0 180.0,137.5 180.0,128.5" style="fill:var(--orange)"></polygon><path class="wire" d="M90.0 156.0L90.0 180.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="90.0,190.0 94.5,180.0 85.5,180.0" style="fill:var(--orange)"></polygon><path class="wire" d="M170.0 213.0L190.0 213.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="200.0,213.0 190.0,208.5 190.0,217.5" style="fill:var(--orange)"></polygon><path class="wire" d="M360.0 213.0L380.0 213.0" style="stroke:var(--orange);stroke-width:2.4;fill:none"></path><polygon points="390.0,213.0 380.0,208.5 380.0,217.5" style="fill:var(--orange)"></polygon></svg><figcaption>Figure 1. The nine-step criticality assessment workflow (Section 8): identify assets, define function, find failure modes, rate consequences and likelihood, evaluate existing controls, calculate risk and class, set maintenance priorities and review. The review step feeds back into the next assessment cycle.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s9"><h2 id="9-likelihood-assessment-for-electrical-assets">9. Likelihood Assessment for Electrical Assets</h2><p>Likelihood assessment estimates how probable a defined failure event is within a specified period or operating exposure.</p><p>A 1–5 qualitative scale can be used for preliminary asset assessment.</p><h3 id="s91">9.1 Example Likelihood Scale</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">9.1 Example Likelihood Scale</caption>
+
+<thead>
+<tr>
+<th><strong>Score</strong></th>
+<th><strong>Rating</strong></th>
+<th><strong>General interpretation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rare</td>
+<td>Failure is considered highly unlikely</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unlikely</td>
+<td>Failure is possible but not expected under normal conditions</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Possible</td>
+<td>Failure has a credible possibility of occurring</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Likely</td>
+<td>Failure is expected to occur under existing conditions unless controlled</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Almost certain</td>
+<td>Failure is occurring or is highly expected in the near term</td>
+</tr>
+</tbody>
+</table></div><p>These descriptions must be supported by the plant's approved risk criteria.</p><p>Where historical data are available, the likelihood categories should be associated with defined time horizons and failure-frequency ranges.</p><h3 id="s92">9.2 Factors Used to Estimate Likelihood</h3><p>The engineer should consider:</p><ul>
+<li><p>Equipment condition.</p></li>
+<li><p>Equipment age.</p></li>
+<li><p>Historical failure rate.</p></li>
+<li><p>Operating duty.</p></li>
+<li><p>Environmental exposure.</p></li>
+<li><p>Maintenance quality.</p></li>
+<li><p>Known defects.</p></li>
+<li><p>Manufacturer advisories.</p></li>
+<li><p>Condition-monitoring results.</p></li>
+</ul><h3 id="s93">9.3 Likelihood Versus Age</h3><p>Equipment age alone is not a reliable indication of failure likelihood.</p><p>A properly maintained older transformer may be in good condition.</p><p>A relatively new circuit breaker may have high failure likelihood because of incorrect installation, contamination or mechanical defects.</p><p>The assessment should use technical evidence rather than relying only on installation date.</p></section>
+<section class="tl-panel panel" id="s10"><h2 id="10-consequence-assessment-for-electrical-assets">10. Consequence Assessment for Electrical Assets</h2><p>Consequence represents the impact of equipment failure.</p><p>It should consider more than the direct repair cost.</p><h3 id="s101">10.1 Example Consequence Scale</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">10.1 Example Consequence Scale</caption>
+
+<thead>
+<tr>
+<th><strong>Score</strong></th>
+<th><strong>Rating</strong></th>
+<th><strong>General interpretation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Negligible</td>
+<td>Little operational impact; no significant injury or environmental consequence</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Minor</td>
+<td>Limited equipment or production impact</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Moderate</td>
+<td>Noticeable production interruption or repair expenditure</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Major</td>
+<td>Major plant interruption, significant equipment damage or serious safety consequences</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Severe</td>
+<td>Potential fatality, major environmental impact or extensive loss of critical plant function</td>
+</tr>
+</tbody>
+</table></div><p>The organization must define detailed consequence descriptors for its specific industry, site and risk tolerance.</p><p>The same consequence category should not be assumed for all plants.</p><h3 id="s102">10.2 Multiple Consequence Categories</h3><p>The assessment should consider separate consequence dimensions.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">10.2 Multiple Consequence Categories</caption>
+
+<thead>
+<tr>
+<th><strong>Consequence category</strong></th>
+<th><strong>Assessment question</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personnel safety</td>
+<td>Could failure injure or endanger personnel?</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Could failure stop or reduce production?</td>
+</tr>
+<tr>
+<td>Environmental</td>
+<td>Could failure cause environmental damage?</td>
+</tr>
+<tr>
+<td>Financial</td>
+<td>What could the failure cost the organization?</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Could failure result in regulatory or contractual non-compliance?</td>
+</tr>
+<tr>
+<td>Equipment damage</td>
+<td>Could failure damage other electrical or mechanical assets?</td>
+</tr>
+<tr>
+<td>Reputation</td>
+<td>Could the event cause significant stakeholder or customer impact?</td>
+</tr>
+</tbody>
+</table></div><p>A conservative assessment may use the highest credible consequence category as the consequence score.</p><p>An organization may also use a formally approved weighted methodology, but it must ensure that averaging does not hide a catastrophic safety or environmental outcome.</p></section>
+<section class="tl-panel panel" id="s11"><h2 id="11-electrical-asset-criticality-matrix">11. Electrical Asset Criticality Matrix</h2><p>An asset criticality matrix combines likelihood and consequence ratings to create a risk ranking.</p><p>A 5 × 5 matrix is a practical approach for preliminary industrial maintenance prioritisation.</p><h3 id="s111">11.1 Risk Score Equation</h3><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>R</mi><mo>=</mo><mi>L</mi><mo>×</mo><mi>C</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{R = L \times C}</annotation></semantics></math></p><p>The maximum score is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mo>max</mo></msub><mo>=</mo><mn>5</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">R_{\max} = 5 \times 5 = 25</annotation></semantics></math></p><p>The minimum score is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mo>min</mo></msub><mo>=</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_{\min} = 1 \times 1 = 1</annotation></semantics></math></p><h3 id="s112">11.2 Example 5 × 5 Risk Matrix</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">11.2 Example 5 × 5 Risk Matrix</caption>
+
+<thead>
+<tr>
+<th><strong>Likelihood / Consequence</strong></th>
+<th><strong>1 Negligible</strong></th>
+<th><strong>2 Minor</strong></th>
+<th><strong>3 Moderate</strong></th>
+<th><strong>4 Major</strong></th>
+<th><strong>5 Severe</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 Almost certain</td>
+<td>5</td>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+<td>25</td>
+</tr>
+<tr>
+<td>4 Likely</td>
+<td>4</td>
+<td>8</td>
+<td>12</td>
+<td>16</td>
+<td>20</td>
+</tr>
+<tr>
+<td>3 Possible</td>
+<td>3</td>
+<td>6</td>
+<td>9</td>
+<td>12</td>
+<td>15</td>
+</tr>
+<tr>
+<td>2 Unlikely</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>8</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1 Rare</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div><h3 id="s113">11.3 Example Risk Classification</h3><p>The following categories are illustrative and must be approved by the organization.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">11.3 Example Risk Classification</caption>
+
+<thead>
+<tr>
+<th><strong>Risk score</strong></th>
+<th><strong>Classification</strong></th>
+<th><strong>Maintenance response</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17–25</td>
+<td>Very high</td>
+<td>Immediate management attention and urgent risk treatment</td>
+</tr>
+<tr>
+<td>10–16</td>
+<td>High</td>
+<td>Priority engineering review and planned risk reduction</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>Moderate</td>
+<td>Scheduled maintenance and continued monitoring</td>
+</tr>
+<tr>
+<td>1–4</td>
+<td>Low</td>
+<td>Routine maintenance and normal monitoring</td>
+</tr>
+</tbody>
+</table></div><p><strong>Important safety qualification:</strong> A low numerical score must not override a serious safety, legal or environmental requirement. Mandatory controls, statutory inspections and unacceptable safety conditions require action regardless of the calculated score.</p><h3 id="s114">11.4 Understanding the Matrix</h3><p>For example:</p><p>If:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L = 4</annotation></semantics></math></p><p>And:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">C = 5</annotation></semantics></math></p><p>Then:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>4</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">R = 4 \times 5</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>R</mi><mo>=</mo><mn>20</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{R = 20}</annotation></semantics></math></p><p>This result falls in the very high risk category under the illustrative matrix.</p><p>The assessment should trigger an engineering review and suitable risk treatment.</p>
+<figure class="fig"><svg role="img" aria-labelledby="gt2 gd2" viewBox="0 0 600 305" xmlns="http://www.w3.org/2000/svg"><title id="gt2">5 by 5 risk matrix with the Example 1 assets</title><desc id="gd2">Five by five grid of likelihood times consequence scores shaded by risk class with the main transformer, production MCC and lighting panel plotted.</desc><text class="lbl s" text-anchor="end" x="102" y="66.0">5 Almost certain</text><rect x="110" y="40" width="60" height="44" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="120" y="58">5</text><rect x="170" y="40" width="60" height="44" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="180" y="58">10</text><rect x="230" y="40" width="60" height="44" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="240" y="58">15</text><rect x="290" y="40" width="60" height="44" style="fill:var(--orange);fill-opacity:0.85;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="300" y="58">20</text><rect x="350" y="40" width="60" height="44" style="fill:var(--orange);fill-opacity:0.85;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="360" y="58">25</text><text class="lbl s" text-anchor="end" x="102" y="110.0">4 Likely</text><rect x="110" y="84" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="120" y="102">4</text><rect x="170" y="84" width="60" height="44" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="180" y="102">8</text><rect x="230" y="84" width="60" height="44" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="240" y="102">12</text><rect x="290" y="84" width="60" height="44" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="300" y="102">16</text><rect x="350" y="84" width="60" height="44" style="fill:var(--orange);fill-opacity:0.85;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="360" y="102">20</text><text class="lbl s" text-anchor="end" x="102" y="154.0">3 Possible</text><rect x="110" y="128" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="120" y="146">3</text><rect x="170" y="128" width="60" height="44" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="180" y="146">6</text><rect x="230" y="128" width="60" height="44" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="240" y="146">9</text><rect x="290" y="128" width="60" height="44" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="300" y="146">12</text><rect x="350" y="128" width="60" height="44" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="360" y="146">15</text><text class="lbl s" text-anchor="end" x="102" y="198.0">2 Unlikely</text><rect x="110" y="172" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="120" y="190">2</text><rect x="170" y="172" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="180" y="190">4</text><rect x="230" y="172" width="60" height="44" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="240" y="190">6</text><rect x="290" y="172" width="60" height="44" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="300" y="190">8</text><rect x="350" y="172" width="60" height="44" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="360" y="190">10</text><text class="lbl s" text-anchor="end" x="102" y="242.0">1 Rare</text><rect x="110" y="216" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="120" y="234">1</text><rect x="170" y="216" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="180" y="234">2</text><rect x="230" y="216" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="240" y="234">3</text><rect x="290" y="216" width="60" height="44" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="300" y="234">4</text><rect x="350" y="216" width="60" height="44" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.2"></rect><text class="lbl s" text-anchor="start" x="360" y="234">5</text><text class="lbl s" text-anchor="middle" x="140.0" y="276">Negligible</text><text class="lbl s" text-anchor="middle" x="200.0" y="276">Minor</text><text class="lbl s" text-anchor="middle" x="260.0" y="276">Moderate</text><text class="lbl s" text-anchor="middle" x="320.0" y="276">Major</text><text class="lbl s" text-anchor="middle" x="380.0" y="276">Severe</text><text class="lbl b" text-anchor="middle" x="260" y="296">Consequence →</text><text class="lbl b" text-anchor="start" x="110" y="26">Likelihood ↓</text><circle cx="392.0" cy="116.0" r="11" style="fill:var(--field);stroke:var(--ink);stroke-width:2"></circle><text class="lbl b" text-anchor="middle" x="392.0" y="121.0">T</text><circle cx="332.0" cy="160.0" r="11" style="fill:var(--field);stroke:var(--ink);stroke-width:2"></circle><text class="lbl b" text-anchor="middle" x="332.0" y="165.0">M</text><circle cx="212.0" cy="204.0" r="11" style="fill:var(--field);stroke:var(--ink);stroke-width:2"></circle><text class="lbl b" text-anchor="middle" x="212.0" y="209.0">L</text><rect x="430" y="50" width="16" height="16" style="fill:var(--orange);fill-opacity:0.85;stroke:var(--ink);stroke-width:1"></rect><text class="lbl s" text-anchor="start" x="454" y="63">17–25 Very high</text><rect x="430" y="74" width="16" height="16" style="fill:var(--orange);fill-opacity:0.5;stroke:var(--ink);stroke-width:1"></rect><text class="lbl s" text-anchor="start" x="454" y="87">10–16 High</text><rect x="430" y="98" width="16" height="16" style="fill:var(--orange);fill-opacity:0.25;stroke:var(--ink);stroke-width:1"></rect><text class="lbl s" text-anchor="start" x="454" y="111">5–9 Moderate</text><rect x="430" y="122" width="16" height="16" style="fill:var(--orange);fill-opacity:0.1;stroke:var(--ink);stroke-width:1"></rect><text class="lbl s" text-anchor="start" x="454" y="135">1–4 Low</text><circle cx="438" cy="170" r="9" style="fill:var(--field);stroke:var(--ink);stroke-width:1.6"></circle><text class="lbl b" text-anchor="middle" x="438" y="174">T</text><text class="lbl s" text-anchor="start" x="454" y="175">Transformer: 20</text><circle cx="438" cy="194" r="9" style="fill:var(--field);stroke:var(--ink);stroke-width:1.6"></circle><text class="lbl b" text-anchor="middle" x="438" y="198">M</text><text class="lbl s" text-anchor="start" x="454" y="199">Production MCC: 12</text><circle cx="438" cy="218" r="9" style="fill:var(--field);stroke:var(--ink);stroke-width:1.6"></circle><text class="lbl b" text-anchor="middle" x="438" y="222">L</text><text class="lbl s" text-anchor="start" x="454" y="223">Lighting panel: 4</text></svg><figcaption>Figure 2. The illustrative 5 × 5 risk matrix (Section 11.2) with the three Example 1 assets plotted: the main transformer (L = 4, C = 5, score 20, very high), the production MCC (3 × 4 = 12, high) and the lighting panel (2 × 2 = 4, low). The classes are illustrative and must be approved by the organisation; a low score never overrides a safety or legal requirement.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s12"><h2 id="12-worked-example-1-electrical-asset-criticality-assessment">12. Worked Example 1: Electrical Asset Criticality Assessment</h2><div class="example"><p><strong>Problem</strong></p><p>An industrial plant wants to assess the criticality of three electrical assets.</p><p>The following information is available:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">12. Worked Example 1: Electrical Asset Criticality Assessment</caption>
+
+<thead>
+<tr>
+<th><strong>Equipment</strong></th>
+<th><strong>Likelihood</strong></th>
+<th><strong>Consequence</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main power transformer</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Critical production MCC</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Non-critical lighting panel</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div><p>Calculate the risk score and assign the risk classification.</p><p><strong>Step 1: Calculate Transformer Risk Score</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mi>L</mi><mo>×</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">R_{T} = L \times C</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mn>4</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">R_{T} = 4 \times 5</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mn>20</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{T} = 20}</annotation></semantics></math></p><p>Classification: Very high.</p><p><strong>Step 2: Calculate Production MCC Risk Score</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext mathvariant="normal">MCC</mtext></msub><mo>=</mo><mn>3</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">R_{\text{MCC}} = 3 \times 4</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mtext mathvariant="normal">MCC</mtext></msub><mo>=</mo><mn>12</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{\text{MCC}} = 12}</annotation></semantics></math></p><p>Classification: High.</p><p><strong>Step 3: Calculate Lighting Panel Risk Score</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">R_{L} = 2 \times 2</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>R</mi><mi>L</mi></msub><mo>=</mo><mn>4</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{L} = 4}</annotation></semantics></math></p><p>Classification: Low.</p><p><strong>Final Assessment</strong></p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">12. Worked Example 1: Electrical Asset Criticality Assessment</caption>
+
+<thead>
+<tr>
+<th><strong>Equipment</strong></th>
+<th><strong>Likelihood</strong></th>
+<th><strong>Consequence</strong></th>
+<th><strong>Risk score</strong></th>
+<th><strong>Classification</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main transformer</td>
+<td>4</td>
+<td>5</td>
+<td>20</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>Critical production MCC</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Lighting panel</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div><p><strong>Engineering Interpretation</strong></p><p>The main transformer receives the highest priority under the illustrative risk matrix because its failure could cause a severe interruption of the plant electrical supply.</p><p>The critical production MCC also requires significant maintenance attention because its failure may interrupt essential production equipment.</p><p>The lighting panel receives a lower operational risk score, but its electrical safety and mandatory inspection requirements must still be satisfied.</p><p>The ranking should be reviewed after considering actual redundancy, equipment condition and current operating circumstances.</p></div></section>
+<section class="tl-panel panel" id="s13"><h2 id="13-determining-asset-criticality-classes">13. Determining Asset Criticality Classes</h2><p>Risk scores can be converted into broader asset criticality classes for easier maintenance planning.</p><p>An organization may use three or four classes.</p><h3 id="s131">13.1 Class A – Critical Assets</h3><p>These assets have significant consequences associated with failure.</p><p>Typical examples:</p><ul>
+<li><p>Main incoming transformers.</p></li>
+<li><p>Main HT incomers.</p></li>
+<li><p>Critical plant busbars.</p></li>
+<li><p>Essential protection systems.</p></li>
+<li><p>Emergency generators.</p></li>
+<li><p>Critical process MCCs.</p></li>
+<li><p>Essential UPS systems.</p></li>
+</ul><p>Typical management approach:</p><ul>
+<li><p>High maintenance attention.</p></li>
+<li><p>Suitable condition monitoring.</p></li>
+<li><p>Verified redundancy arrangements.</p></li>
+<li><p>Critical spare-parts planning.</p></li>
+<li><p>Documented recovery procedures.</p></li>
+</ul><h3 id="s132">13.2 Class B – Important Assets</h3><p>Failure can interrupt important parts of the plant or reduce operating performance.</p><p>Examples:</p><ul>
+<li><p>Production motors.</p></li>
+<li><p>Sub-distribution panels.</p></li>
+<li><p>Important process feeders.</p></li>
+<li><p>Cooling system motors.</p></li>
+<li><p>Auxiliary transformers.</p></li>
+</ul><p>Typical management approach:</p><ul>
+<li><p>Planned preventive maintenance.</p></li>
+<li><p>Periodic condition assessment.</p></li>
+<li><p>Suitable spare-parts planning.</p></li>
+<li><p>Monitoring of recurring failures.</p></li>
+</ul><h3 id="s133">13.3 Class C – Non-Critical Assets</h3><p>Failure generally has limited operational consequences when adequate alternative arrangements exist.</p><p>Examples may include:</p><ul>
+<li><p>Non-essential lighting circuits.</p></li>
+<li><p>Small auxiliary motors.</p></li>
+<li><p>Non-critical distribution boards.</p></li>
+<li><p>Selected general-purpose loads.</p></li>
+</ul><p>Typical management approach:</p><ul>
+<li><p>Routine maintenance.</p></li>
+<li><p>Appropriate inspections.</p></li>
+<li><p>Planned corrective maintenance where suitable.</p></li>
+</ul><h3 id="s134">13.4 Example Criticality Register</h3><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">13.4 Example Criticality Register</caption>
+
+<thead>
+<tr>
+<th><strong>Asset</strong></th>
+<th><strong>Risk score</strong></th>
+<th><strong>Example class</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main transformer</td>
+<td>20</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Critical production MCC</td>
+<td>12</td>
+<td>A or B, subject to policy</td>
+</tr>
+<tr>
+<td>Essential UPS</td>
+<td>16</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Production motor</td>
+<td>9</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Auxiliary transformer</td>
+<td>8</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Non-critical lighting panel</td>
+<td>4</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div><p>The classification boundaries must be defined by the organization.</p><p>An asset classified as Class B may still require urgent work where its current condition presents a serious hazard.</p></section>
+<section class="tl-panel panel" id="s14"><h2 id="14-failure-mode-and-effects-analysis-fmea">14. Failure Mode and Effects Analysis (FMEA)</h2><p>Failure Mode and Effects Analysis is a systematic method for identifying possible failure modes and evaluating their effects.</p><p>It helps the engineer understand how a component may fail and what consequences may result.</p><p>FMEA can be applied to:</p><ul>
+<li><p>Transformers.</p></li>
+<li><p>Motors.</p></li>
+<li><p>Switchgear.</p></li>
+<li><p>Circuit breakers.</p></li>
+<li><p>Electrical cables.</p></li>
+<li><p>Protection systems.</p></li>
+<li><p>UPS installations.</p></li>
+<li><p>Battery systems.</p></li>
+<li><p>Industrial electrical processes.</p></li>
+</ul><h3 id="s141">14.1 Main FMEA Elements</h3><p>A typical FMEA includes:</p><ol type="1">
+<li><p>Equipment or component.</p></li>
+<li><p>Intended function.</p></li>
+<li><p>Potential failure mode.</p></li>
+<li><p>Potential failure cause.</p></li>
+<li><p>Local effect.</p></li>
+<li><p>System-level effect.</p></li>
+<li><p>Existing controls.</p></li>
+<li><p>Severity.</p></li>
+<li><p>Occurrence.</p></li>
+<li><p>Detectability.</p></li>
+<li><p>Recommended action.</p></li>
+</ol><h3 id="s142">14.2 Example: Circuit Breaker FMEA</h3><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">14.2 Example: Circuit Breaker FMEA</caption>
+
+<thead>
+<tr>
+<th><strong>Component</strong></th>
+<th><strong>Failure mode</strong></th>
+<th><strong>Possible cause</strong></th>
+<th><strong>Potential effect</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trip coil</td>
+<td>Coil open circuit</td>
+<td>Electrical failure</td>
+<td>Breaker may fail to open</td>
+</tr>
+<tr>
+<td>Operating mechanism</td>
+<td>Mechanical seizure</td>
+<td>Wear or contamination</td>
+<td>Failure to operate</td>
+</tr>
+<tr>
+<td>Auxiliary contacts</td>
+<td>Contact malfunction</td>
+<td>Wear or damage</td>
+<td>Incorrect indication</td>
+</tr>
+<tr>
+<td>Main contacts</td>
+<td>Excessive resistance</td>
+<td>Contact deterioration</td>
+<td>Overheating</td>
+</tr>
+<tr>
+<td>Protection relay</td>
+<td>Incorrect operation</td>
+<td>Setting or hardware issue</td>
+<td>Incorrect tripping behaviour</td>
+</tr>
+</tbody>
+</table></div><p>FMEA helps identify what may fail.</p><p>A criticality assessment determines the importance of those failures.</p></section>
+<section class="tl-panel panel" id="s15"><h2 id="15-failure-mode-effects-and-criticality-analysis-fmeca">15. Failure Mode, Effects and Criticality Analysis (FMECA)</h2><p>FMECA extends FMEA by systematically ranking failure modes according to their criticality.</p><p>It is useful where multiple failure modes need to be compared and maintenance attention must be prioritized.</p><p>FMECA may consider:</p><ul>
+<li><p>Failure severity.</p></li>
+<li><p>Failure frequency or probability.</p></li>
+<li><p>Failure detection capability.</p></li>
+<li><p>Failure consequences.</p></li>
+<li><p>Criticality classification.</p></li>
+</ul><p>IEC 60812:2018 provides guidance for FMEA and the FMECA variant, including criticality-matrix approaches and alternative risk-priority-number methods.</p><h3 id="s151">15.1 Risk Priority Number (RPN)</h3><p>A commonly used FMEA scoring approach calculates the Risk Priority Number.</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">RPN</mtext><mo>=</mo><mi>S</mi><mo>×</mo><mi>O</mi><mo>×</mo><mi>D</mi></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{RPN} = S \times O \times D}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p>(S) = severity score.</p></li>
+<li><p>(O) = occurrence score.</p></li>
+<li><p>(D) = detectability score.</p></li>
+</ul><p>Each variable is commonly assigned a scale such as 1–10 in a locally defined assessment.</p><p>A higher detectability score typically indicates that the failure is harder to detect before its effect occurs.</p><h3 id="s152">15.2 Worked Example 2: Calculate FMEA Risk Priority Number</h3><div class="example"><p>Consider a protection relay failure that could prevent the required protective action.</p><p>Assume:</p><div class="tw"><table class="eqt" style="width:97%;"><caption class="sr">15.2 Worked Example 2: Calculate FMEA Risk Priority Number</caption>
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Score</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Severity</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Occurrence</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Detectability</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div><p>Calculate the RPN.</p><p><strong>Step 1: Apply the Equation</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">RPN</mtext><mo>=</mo><mi>S</mi><mo>×</mo><mi>O</mi><mo>×</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\text{RPN} = S \times O \times D</annotation></semantics></math></p><p><strong>Step 2: Substitute the Values</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">RPN</mtext><mo>=</mo><mn>8</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\text{RPN} = 8 \times 3 \times 6</annotation></semantics></math></p><p><strong>Step 3: Calculate the Result</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">RPN</mtext><mo>=</mo><mn>144</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{RPN} = 144}</annotation></semantics></math></p><p><strong>Final Answer</strong></p><p>The calculated RPN is 144.</p><div class="callout"><p><strong>Engineering observation:</strong></p></div><p>The score identifies a failure mode requiring review under the organization's FMEA procedure.</p><p>However, an RPN of 144 does not automatically define a universal high-risk category.</p><p>RPN thresholds must be established locally, and high-severity failure modes must receive appropriate attention even when their combined RPN is relatively low.</p><p>A numerical RPN should not replace a safety or operational risk assessment.</p></div>
+<figure class="fig"><svg role="img" aria-labelledby="gt3 gd3" viewBox="0 0 560 225" xmlns="http://www.w3.org/2000/svg"><title id="gt3">FMEA risk priority number</title><desc id="gd3">Severity 8, occurrence 3 and detectability 6 multiplied to give a risk priority number of 144.</desc><path class="wire" d="M70.0 190.0L330.0 190.0" style=";fill:none"></path><rect x="85" y="78" width="60" height="112" rx="2" style="fill:var(--cyan)"></rect><text class="lbl b" text-anchor="middle" x="115" y="70">8</text><text class="lbl s" text-anchor="middle" x="115" y="208">Severity</text><rect x="170" y="148" width="60" height="42" rx="2" style="fill:var(--gold)"></rect><text class="lbl b" text-anchor="middle" x="200" y="140">3</text><text class="lbl s" text-anchor="middle" x="200" y="208">Occurrence</text><rect x="255" y="106" width="60" height="84" rx="2" style="fill:var(--orange)"></rect><text class="lbl b" text-anchor="middle" x="285" y="98">6</text><text class="lbl s" text-anchor="middle" x="285" y="208">Detectability</text><rect class="part bg" x="370" y="70" width="170" height="100" rx="5"></rect><text class="lbl b" text-anchor="middle" x="455" y="100">RPN = S × O × D</text><text class="lbl b" text-anchor="middle" x="455" y="126">= 8 × 3 × 6</text><text class="lbl b" text-anchor="middle" x="455" y="154">= 144</text><text class="lbl s" text-anchor="middle" x="200" y="36">Scores on a 1–10 scale (locally defined)</text><text class="lbl s" text-anchor="middle" x="455" y="190">Higher D = harder to detect</text></svg><figcaption>Figure 3. RPN for the protection-relay failure mode of Example 2 (Section 15.2): severity 8, occurrence 3 and detectability 6 give RPN = 144. An RPN has no universal high-risk threshold, and a high-severity failure mode needs attention even when its RPN is modest.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s16"><h2 id="16-difference-between-fmea-fmeca-and-risk-matrix-assessment">16. Difference Between FMEA, FMECA and Risk Matrix Assessment</h2><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">16. Difference Between FMEA, FMECA and Risk Matrix Assessment</caption>
+
+<thead>
+<tr>
+<th><strong>Method</strong></th>
+<th><strong>Main purpose</strong></th>
+<th><strong>Typical output</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FMEA</td>
+<td>Identify failure modes and effects</td>
+<td>Structured failure analysis</td>
+</tr>
+<tr>
+<td>FMECA</td>
+<td>Evaluate and rank failure-mode criticality</td>
+<td>Criticality ranking</td>
+</tr>
+<tr>
+<td>Risk matrix</td>
+<td>Combine likelihood and consequence</td>
+<td>Risk category</td>
+</tr>
+<tr>
+<td>FTA</td>
+<td>Investigate combinations of events leading to a top event</td>
+<td>Fault logic and probability analysis</td>
+</tr>
+<tr>
+<td>RCM</td>
+<td>Select appropriate maintenance strategy</td>
+<td>Maintenance task selection</td>
+</tr>
+</tbody>
+</table></div><p>These methods support different stages of reliability and maintenance engineering.</p><p>They should not be treated as competing techniques.</p><p>For example, an engineer may use FMEA to identify transformer failure modes, a risk matrix to assess their consequences and RCM to determine suitable maintenance tasks.</p></section>
+<section class="tl-panel panel" id="s17"><h2 id="17-maintenance-prioritisation-in-industrial-electrical-systems">17. Maintenance Prioritisation in Industrial Electrical Systems</h2><p>Asset criticality ranking identifies important equipment.</p><p>Maintenance prioritisation determines which actual maintenance tasks should be completed first.</p><p>These are related but separate activities.</p><p>A highly critical asset may be operating normally and have no overdue maintenance.</p><p>A less critical asset may have a serious electrical defect requiring immediate intervention.</p><p>Therefore, maintenance prioritisation should consider both asset importance and the urgency of the current maintenance requirement.</p><h3 id="s171">17.1 Main Factors Affecting Maintenance Priority</h3><p>Important factors include:</p><ol type="1">
+<li><p>Safety consequences.</p></li>
+<li><p>Current equipment condition.</p></li>
+<li><p>Risk assessment score.</p></li>
+<li><p>Failure severity.</p></li>
+<li><p>Regulatory requirements.</p></li>
+<li><p>Production dependency.</p></li>
+<li><p>Availability of standby equipment.</p></li>
+<li><p>Maintenance due date.</p></li>
+<li><p>Potential for further equipment damage.</p></li>
+<li><p>Availability of technicians and spare parts.</p></li>
+<li><p>Required equipment shutdown.</p></li>
+<li><p>Expected restoration time.</p></li>
+</ol><h3 id="s172">17.2 Maintenance Priority Categories</h3><p>A four-level maintenance priority system can be used.</p><p>The following categories are illustrative.</p><p><strong>Priority P1 – Critical / Urgent</strong></p><p>Typical conditions:</p><ul>
+<li><p>Immediate safety hazard.</p></li>
+<li><p>Serious equipment defect.</p></li>
+<li><p>Critical protection failure.</p></li>
+<li><p>High probability of severe equipment failure.</p></li>
+<li><p>Loss of an essential safety function.</p></li>
+<li><p>Unacceptable risk requiring immediate controls.</p></li>
+</ul><p>Response:</p><ul>
+<li><p>Apply appropriate immediate safety and operational controls.</p></li>
+<li><p>Notify responsible engineering and site management.</p></li>
+<li><p>Arrange urgent assessment and corrective action.</p></li>
+<li><p>Verify restoration before returning equipment to service.</p></li>
+</ul><p><strong>Priority P2 – High</strong></p><p>Typical conditions:</p><ul>
+<li><p>Significant deterioration.</p></li>
+<li><p>High asset risk.</p></li>
+<li><p>Critical equipment with declining condition.</p></li>
+<li><p>Defects likely to affect reliability.</p></li>
+<li><p>Limited redundancy.</p></li>
+</ul><p>Response:</p><ul>
+<li><p>Prioritize engineering review.</p></li>
+<li><p>Schedule maintenance at the earliest suitable opportunity.</p></li>
+<li><p>Ensure necessary spares and resources are available.</p></li>
+<li><p>Monitor the equipment until the defect is resolved.</p></li>
+</ul><p><strong>Priority P3 – Medium</strong></p><p>Typical conditions:</p><ul>
+<li><p>Moderate equipment deterioration.</p></li>
+<li><p>Non-urgent corrective work.</p></li>
+<li><p>Planned maintenance activities.</p></li>
+<li><p>Equipment requiring improvement or servicing.</p></li>
+</ul><p>Response:</p><ul>
+<li><p>Schedule work in the normal maintenance programme.</p></li>
+<li><p>Complete within the approved planning period.</p></li>
+<li><p>Monitor equipment condition.</p></li>
+</ul><p><strong>Priority P4 – Low</strong></p><p>Typical conditions:</p><ul>
+<li><p>Minor defects.</p></li>
+<li><p>Improvement activities.</p></li>
+<li><p>Non-critical maintenance.</p></li>
+<li><p>Work with limited impact under existing controls.</p></li>
+</ul><p>Response:</p><ul>
+<li><p>Plan work within the normal maintenance backlog.</p></li>
+<li><p>Combine with other suitable maintenance activities where practical.</p></li>
+<li><p>Review the task during periodic maintenance planning.</p></li>
+</ul><p>A priority classification must not postpone legally required inspections or necessary safety interventions.</p></section>
+<section class="tl-panel panel" id="s18"><h2 id="18-maintenance-prioritisation-workflow">18. Maintenance Prioritisation Workflow</h2><p>The maintenance team should use a consistent method for ranking work orders.</p><div class="tw"><pre class="ladder" tabindex="0"><code>       MAINTENANCE WORK ORDER
+                 |
+                 |
+         REVIEW THE DEFECT
+                 |
+                 |
+       CHECK SAFETY IMPLICATIONS
+                 |
+                 |
+       CHECK ASSET CRITICALITY
+                 |
+                 |
+       REVIEW CURRENT CONDITION
+                 |
+                 |
+        EVALUATE FAILURE RISK
+                 |
+                 |
+       CHECK REDUNDANCY AND
+       AVAILABLE CONTROLS
+                 |
+                 |
+       ASSIGN WORK PRIORITY
+                 |
+                 |
+       REVIEW SPARES AND LABOUR
+                 |
+                 |
+        PREPARE WORK SCHEDULE
+                 |
+                 |
+         EXECUTE AND VERIFY
+                 |
+                 |
+       UPDATE EQUIPMENT HISTORY</code></pre></div><h3 id="s181">18.1 Safety and Statutory Requirements First</h3><p>Safety hazards, legally mandated activities and unacceptable operating conditions must be addressed according to applicable requirements.</p><h3 id="s182">18.2 Review Current Equipment Condition</h3><p>Review recent inspection and testing results.</p><p>For example, a critical transformer showing deteriorating condition may require a higher work priority than an equivalent asset with normal test results.</p><h3 id="s183">18.3 Review Operational Consequences</h3><p>Identify the impact of failure and whether alternative equipment is available.</p><h3 id="s184">18.4 Evaluate Maintenance Urgency</h3><p>Determine whether the defect is worsening or whether delaying work could increase risk.</p><h3 id="s185">18.5 Confirm Work Readiness</h3><p>Verify:</p><ul>
+<li><p>Spare parts.</p></li>
+<li><p>Qualified technicians.</p></li>
+<li><p>Test equipment.</p></li>
+<li><p>Isolation arrangements.</p></li>
+<li><p>Permit requirements.</p></li>
+<li><p>Shutdown availability.</p></li>
+</ul><p>Resource availability should influence scheduling but must not be used to downgrade an unacceptable risk.</p></section>
+<section class="tl-panel panel" id="s19"><h2 id="19-worked-example-3-maintenance-work-order-prioritisation">19. Worked Example 3: Maintenance Work Order Prioritisation</h2><div class="example"><p><strong>Problem</strong></p><p>An industrial maintenance department has received four electrical maintenance work orders.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">19. Worked Example 3: Maintenance Work Order Prioritisation</caption>
+
+<thead>
+<tr>
+<th><strong>Work order</strong></th>
+<th><strong>Equipment</strong></th>
+<th><strong>Condition</strong></th>
+<th><strong>Asset risk score</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WO-101</td>
+<td>Main transformer</td>
+<td>Abnormal diagnostic trend</td>
+<td>20</td>
+</tr>
+<tr>
+<td>WO-102</td>
+<td>Critical production MCC</td>
+<td>Localized overheating</td>
+<td>12</td>
+</tr>
+<tr>
+<td>WO-103</td>
+<td>Auxiliary motor</td>
+<td>Minor bearing noise</td>
+<td>9</td>
+</tr>
+<tr>
+<td>WO-104</td>
+<td>Lighting panel</td>
+<td>Cosmetic enclosure defect</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div><p>The plant uses the illustrative criticality matrix from Section 11.</p><p>Determine the preliminary maintenance priority.</p><p><strong>Step 1: Review the Asset Risk</strong></p><p>WO-101 has the highest asset risk score of 20.</p><p>It requires an urgent transformer diagnostic and engineering assessment.</p><p><strong>Step 2: Review Current Condition</strong></p><p>WO-102 shows localized overheating.</p><p>Even though its risk score is lower than the transformer, the actual defect could require urgent investigation and safe corrective action.</p><p><strong>Step 3: Assess the Motor Condition</strong></p><p>WO-103 has a minor bearing noise condition.</p><p>The maintenance team should determine whether vibration or temperature measurements indicate developing deterioration.</p><p><strong>Step 4: Assess the Lighting Panel</strong></p><p>WO-104 has a cosmetic defect.</p><p>The team should first confirm that the defect does not compromise enclosure integrity, electrical safety or protection against ingress.</p><p><strong>Preliminary Prioritisation</strong></p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">19. Worked Example 3: Maintenance Work Order Prioritisation</caption>
+
+<thead>
+<tr>
+<th><strong>Work order</strong></th>
+<th><strong>Asset risk</strong></th>
+<th><strong>Suggested preliminary priority</strong></th>
+<th><strong>Required action</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WO-101</td>
+<td>20</td>
+<td>P1</td>
+<td>Urgent transformer condition investigation</td>
+</tr>
+<tr>
+<td>WO-102</td>
+<td>12</td>
+<td>P1 or P2</td>
+<td>Investigate overheating and apply appropriate controls</td>
+</tr>
+<tr>
+<td>WO-103</td>
+<td>9</td>
+<td>P3</td>
+<td>Condition assessment and planned maintenance</td>
+</tr>
+<tr>
+<td>WO-104</td>
+<td>4</td>
+<td>P4</td>
+<td>Routine corrective work, subject to safety inspection</td>
+</tr>
+</tbody>
+</table></div><div class="callout"><p><strong>Engineering observation:</strong></p></div><p>This example demonstrates that maintenance priority should consider both the asset's underlying criticality and the current defect.</p><p>The MCC may require urgent intervention despite having a lower overall asset risk score than the transformer.</p><p>The final work order priority should be approved by the responsible electrical engineer after reviewing actual measurements, operating conditions, safety requirements and available controls.</p></div></section>
+<section class="tl-panel panel" id="s20"><h2 id="20-financial-impact-of-electrical-asset-failure">20. Financial Impact of Electrical Asset Failure</h2><p>Asset criticality can also be evaluated using the potential financial consequences of equipment failure.</p><p>The economic consequences may include:</p><ul>
+<li><p>Lost production.</p></li>
+<li><p>Emergency repair costs.</p></li>
+<li><p>Equipment replacement.</p></li>
+<li><p>Contractor costs.</p></li>
+<li><p>Spare-parts procurement.</p></li>
+<li><p>Energy losses.</p></li>
+<li><p>Product rejection.</p></li>
+<li><p>Restart expenditure.</p></li>
+<li><p>Contractual penalties.</p></li>
+</ul><p>Financial evaluation is useful for investment planning but must not replace safety and environmental risk evaluation.</p><h3 id="s201">20.1 Expected Annual Failure Cost</h3><p>For a simplified financial model:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">EAC</mtext><mo>=</mo><msub><mi>P</mi><mi>f</mi></msub><mo>×</mo><msub><mi>C</mi><mi>f</mi></msub></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{EAC} = P_{f} \times C_{f}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p>(EAC) = expected annual failure cost.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>f</mi></msub><annotation encoding="application/x-tex">P_{f}</annotation></semantics></math> = estimated annual failure probability.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>f</mi></msub><annotation encoding="application/x-tex">C_{f}</annotation></semantics></math> = financial consequence of one failure event.</p></li>
+</ul><p>The probability and consequence must use compatible definitions and the same assessment period.</p><h3 id="s202">20.2 Worked Example 4: Expected Annual Failure Cost</h3><div class="example"><p>An industrial transformer has:</p><ul>
+<li><p>Estimated annual probability of failure = 0.15.</p></li>
+<li><p>Financial consequence of failure = ₹30 lakh.</p></li>
+</ul><p>Calculate the expected annual failure cost.</p><p><strong>Step 1: Apply the Equation</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">EAC</mtext><mo>=</mo><msub><mi>P</mi><mi>f</mi></msub><mo>×</mo><msub><mi>C</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">\text{EAC} = P_{f} \times C_{f}</annotation></semantics></math></p><p><strong>Step 2: Substitute the Values</strong></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">EAC</mtext><mo>=</mo><mn>0.15</mn><mo>×</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">\text{EAC} = 0.15 \times 30</annotation></semantics></math></p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">EAC</mtext><mo>=</mo><mi>₹</mi><mn>4.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> lakh/year</mtext></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{EAC} = ₹4.5\text{ lakh/year}}</annotation></semantics></math></p><p><strong>Final Answer</strong></p><p>The estimated expected annual financial exposure is ₹4.5 lakh.</p><div class="callout"><p><strong>Engineering observation:</strong></p></div><p>This is an expected-value calculation, not a prediction that the plant will incur exactly ₹4.5 lakh in losses each year.</p><p>The calculation also excludes non-financial consequences such as injury, environmental impact and regulatory exposure.</p><p>A complete investment decision must consider these separately.</p></div>
+<figure class="fig"><svg role="img" aria-labelledby="gt4 gd4" viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg"><title id="gt4">Expected annual failure cost</title><desc id="gd4">A 30 lakh rupee consequence multiplied by a 0.15 annual failure probability gives an expected annual cost of 4.5 lakh rupees.</desc><path class="wire" d="M70.0 200.0L520.0 200.0" style=";fill:none"></path><rect x="110" y="50" width="110" height="150" rx="2" style="fill:var(--cyan)"></rect><text class="lbl b" text-anchor="middle" x="165" y="42">₹30 lakh</text><text class="lbl s" text-anchor="middle" x="165" y="220">consequence if it fails</text><rect x="330" y="177.5" width="110" height="22.5" rx="2" style="fill:var(--orange)"></rect><text class="lbl b" text-anchor="middle" x="385" y="169.5">₹4.5 lakh</text><text class="lbl s" text-anchor="middle" x="385" y="220">expected annual cost</text><path class="wire" d="M232.0 110.0L308.0 110.0" style="stroke:var(--gold);stroke-width:2.6;fill:none"></path><polygon points="318.0,110.0 308.0,105.5 308.0,114.5" style="fill:var(--gold)"></polygon><text class="lbl b" text-anchor="middle" x="275" y="98">× 0.15</text><text class="lbl s" text-anchor="middle" x="275" y="128">annual probability</text></svg><figcaption>Figure 4. Expected annual failure cost for the transformer of Example 4 (Section 20.2): EAC = P<sub>f</sub> × C<sub>f</sub> = 0.15 × ₹30 lakh = ₹4.5 lakh. It is an expected value, not a forecast of each year's loss, and it excludes safety, environmental and regulatory consequences.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s21"><h2 id="21-reliability-parameters-in-asset-criticality-assessment">21. Reliability Parameters in Asset Criticality Assessment</h2><p>Reliability parameters provide useful evidence for understanding the historical performance of electrical assets.</p><p>They can support likelihood assessment and maintenance prioritisation.</p><h3 id="s211">21.1 Mean Time Between Failures (MTBF)</h3><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">MTBF</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Total Operating Time</mtext><mtext mathvariant="normal">Number of Failures</mtext></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{MTBF} = \frac{\text{Total Operating Time}}{\text{Number of Failures}}}</annotation></semantics></math></p><p>A higher MTBF generally indicates fewer failures over the evaluated operating period.</p><h3 id="s212">21.2 Mean Time to Repair (MTTR)</h3><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">MTTR</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Total Repair Time</mtext><mtext mathvariant="normal">Number of Failures</mtext></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{MTTR} = \frac{\text{Total Repair Time}}{\text{Number of Failures}}}</annotation></semantics></math></p><p>A lower MTTR indicates faster restoration under the defined repair-time measurement method.</p><h3 id="s213">21.3 Availability</h3><p>For a simplified repairable system:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>A</mi><mo>=</mo><mfrac><mtext mathvariant="normal">MTBF</mtext><mrow><mtext mathvariant="normal">MTBF</mtext><mo>+</mo><mtext mathvariant="normal">MTTR</mtext></mrow></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{A = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}}}</annotation></semantics></math></p><p>This expression is useful as a simplified reliability indicator.</p><p>Planned maintenance and logistical delay may require separate availability calculations.</p><h3 id="s214">21.4 Why Reliability Is Not the Same as Criticality</h3><p>An asset may have a high MTBF but still be critical because its failure consequences are severe.</p><p>Similarly, an asset may fail frequently but have relatively low criticality because a readily available standby system prevents significant production impact.</p><p>Both failure behaviour and consequence must be evaluated.</p></section>
+<section class="tl-panel panel" id="s22"><h2 id="22-single-points-of-failure-in-electrical-distribution-systems">22. Single Points of Failure in Electrical Distribution Systems</h2><p>A single point of failure is a component whose failure can cause an unacceptable loss of a system function when no suitable alternative path or redundancy is available.</p><p>Industrial plants should identify such components during criticality assessment.</p><p>Examples include:</p><ul>
+<li><p>A single incoming transformer.</p></li>
+<li><p>A main busbar without an alternative supply.</p></li>
+<li><p>A single protection DC supply.</p></li>
+<li><p>A sole emergency generator.</p></li>
+<li><p>A single UPS supporting critical control systems.</p></li>
+<li><p>A common protection relay or trip circuit.</p></li>
+<li><p>A single cable supplying multiple critical loads.</p></li>
+</ul><h3 id="s221">22.1 Importance of Redundancy Assessment</h3><p>Redundancy may reduce the operational consequences of individual equipment failure.</p><p>However, the assessment must verify:</p><ul>
+<li><p>Independence of supply.</p></li>
+<li><p>Capacity of standby equipment.</p></li>
+<li><p>Automatic or manual transfer operation.</p></li>
+<li><p>Protection coordination.</p></li>
+<li><p>Common-cause failure.</p></li>
+<li><p>Shared cable routes.</p></li>
+<li><p>Shared auxiliary supplies.</p></li>
+<li><p>Maintenance status of standby equipment.</p></li>
+</ul><p>Two transformers do not necessarily provide effective redundancy if both depend on the same upstream supply or common vulnerable switchgear.</p><h3 id="s222">22.2 Example: Dual-Transformer Arrangement</h3><p>Consider a plant with two transformers supplying separate LV bus sections.</p><p>If one transformer fails, the healthy transformer may supply selected loads through a bus coupler.</p><p>However, the N-1 capability must be verified against:</p><ul>
+<li><p>Remaining transformer rating.</p></li>
+<li><p>Total transferred load.</p></li>
+<li><p>Busbar rating.</p></li>
+<li><p>Cable capacity.</p></li>
+<li><p>Circuit-breaker ratings.</p></li>
+<li><p>Protection coordination.</p></li>
+<li><p><a href="motor-starting-methods-and-starting-current.html">Motor starting</a>.</p></li>
+<li><p>Voltage drop.</p></li>
+<li><p>Load-shedding requirements.</p></li>
+</ul><p>The availability of a second transformer should not automatically reduce the criticality assessment without checking the actual operating philosophy.</p>
+<figure class="fig"><svg role="img" aria-labelledby="gt5 gd5" viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg"><title id="gt5">Dual-transformer arrangement and N-1 support</title><desc id="gd5">Two transformers feeding separate LV bus sections joined by a bus coupler, with a dashed path showing the healthy transformer supplying the other bus.</desc><path class="wire" d="M100.0 30.0L460.0 30.0" style=";fill:none"></path><text class="lbl s" text-anchor="middle" x="280" y="20">MV supply</text><path class="wire" d="M140.0 30.0L140.0 70.0" style=";fill:none"></path><circle class="part bg" cx="140" cy="82" r="15"></circle><circle class="part bg" cx="140" cy="100" r="15"></circle><path class="wire" d="M140.0 115.0L140.0 150.0" style=";fill:none"></path><text class="lbl b" text-anchor="start" x="168" y="95">T1</text><path class="wire" d="M420.0 30.0L420.0 70.0" style=";fill:none"></path><circle class="part bg" cx="420" cy="82" r="15"></circle><circle class="part bg" cx="420" cy="100" r="15"></circle><path class="wire" d="M420.0 115.0L420.0 150.0" style=";fill:none"></path><text class="lbl b" text-anchor="start" x="448" y="95">T2</text><path class="wire" d="M60.0 150.0L230.0 150.0" style=";fill:none"></path><path class="wire" d="M330.0 150.0L500.0 150.0" style=";fill:none"></path><path class="wire" d="M230.0 150.0L270.0 150.0" style=";fill:none"></path><rect class="part bg" x="270" y="140" width="20" height="20" rx="5"></rect><path class="wire" d="M290.0 150.0L330.0 150.0" style=";fill:none"></path><text class="lbl b" text-anchor="middle" x="145" y="172">LV Bus A</text><text class="lbl b" text-anchor="middle" x="415" y="172">LV Bus B</text><text class="lbl s" text-anchor="middle" x="280" y="132">bus coupler</text><path class="wire" d="M145.0 150.0L145.0 190.0" style=";fill:none"></path><rect class="part bg" x="105" y="190" width="80" height="28" rx="5"></rect><text class="lbl s" text-anchor="middle" x="145" y="209">Loads A</text><path class="wire" d="M415.0 150.0L415.0 190.0" style=";fill:none"></path><rect class="part bg" x="375" y="190" width="80" height="28" rx="5"></rect><text class="lbl s" text-anchor="middle" x="415" y="209">Loads B</text><path class="wire" d="M330.0 120.0L225.0 120.0" style="stroke-dasharray:6 4;stroke:var(--orange);stroke-width:2.6;fill:none"></path><polygon points="215.0,120.0 225.0,124.5 225.0,115.5" style="fill:var(--orange)"></polygon><text class="lbl s" text-anchor="middle" x="280" y="108">N-1: T2 can feed Bus A</text><text class="lbl s" text-anchor="middle" x="280" y="244">Verify T2 rating, bus, cables, breakers, protection, motor starting, voltage drop, load shedding</text></svg><figcaption>Figure 5. Dual-transformer arrangement (Section 22.2): each transformer normally supplies its own LV bus section. If one fails, the healthy transformer may supply selected loads through the bus coupler, but the N-1 capability must be verified before the second transformer lowers the first one's criticality.</figcaption></figure>
+</section>
+<section class="tl-panel panel" id="s23"><h2 id="23-maintenance-strategy-selection-based-on-asset-criticality">23. Maintenance Strategy Selection Based on Asset Criticality</h2><p>Criticality assessment can support the selection of maintenance strategies.</p><p>Different assets may require different maintenance approaches.</p><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">23. Maintenance Strategy Selection Based on Asset Criticality</caption>
+
+<thead>
+<tr>
+<th><strong>Asset criticality</strong></th>
+<th><strong>Possible maintenance approach</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very high</td>
+<td>Condition monitoring, planned inspection, suitable diagnostic testing and reliability review</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Planned preventive maintenance and suitable condition monitoring</td>
+</tr>
+<tr>
+<td>Moderate</td>
+<td>Scheduled inspection and risk-based testing</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Routine preventive or justified run-to-failure strategy</td>
+</tr>
+</tbody>
+</table></div><p>This is a general planning framework, not a universal rule.</p><p>Maintenance selection must also depend on failure mode, detectability, equipment design, technical feasibility and mandatory requirements.</p><h3 id="s231">23.1 Critical Transformers</h3><p>Potential maintenance approaches:</p><ul>
+<li><p>Regular condition assessment.</p></li>
+<li><p>Oil quality monitoring.</p></li>
+<li><p>DGA where applicable.</p></li>
+<li><p>Temperature monitoring.</p></li>
+<li><p>Protection system verification.</p></li>
+<li><p>Detailed maintenance review.</p></li>
+</ul><h3 id="s232">23.2 Critical Motors</h3><p>Potential approaches:</p><ul>
+<li><p>Vibration monitoring.</p></li>
+<li><p>Temperature monitoring.</p></li>
+<li><p>Insulation condition assessment.</p></li>
+<li><p>Operating-current monitoring.</p></li>
+<li><p>Bearing condition monitoring.</p></li>
+<li><p>Suitable standby arrangements.</p></li>
+</ul><h3 id="s233">23.3 Critical Switchgear</h3><p>Potential approaches:</p><ul>
+<li><p>Condition inspection.</p></li>
+<li><p>Functional testing.</p></li>
+<li><p>Mechanical mechanism assessment.</p></li>
+<li><p>Protection relay verification.</p></li>
+<li><p>Suitable switching and trip-circuit testing.</p></li>
+</ul></section>
+<section class="tl-panel panel" id="s24"><h2 id="24-maintenance-resource-allocation">24. Maintenance Resource Allocation</h2><p>Maintenance departments must allocate personnel, tools, testing equipment and expenditure to different assets.</p><p>Criticality assessment helps determine where resources are likely to have the greatest reliability benefit.</p><h3 id="s241">24.1 Labour Requirement</h3><p>A basic resource estimate is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><msub><mi>H</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>N</mi><mi>i</mi></msub><msub><mi>T</mi><mi>i</mi></msub></mrow></mrow><annotation encoding="application/x-tex">\boxed{H_{\text{total}} = \sum_{i = 1}^{n}N_{i}T_{i}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mtext mathvariant="normal">total</mtext></msub><annotation encoding="application/x-tex">H_{\text{total}}</annotation></semantics></math> = total maintenance labour hours.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>i</mi></msub><annotation encoding="application/x-tex">N_{i}</annotation></semantics></math> = number of maintenance tasks of type i.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_{i}</annotation></semantics></math> = labour hours required per task.</p></li>
+</ul><h3 id="s242">24.2 Maintenance Resource Utilization</h3><p>A simple labour utilization indicator is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>U</mi><mo>=</mo><mfrac><msub><mi>H</mi><mtext mathvariant="normal">planned work</mtext></msub><msub><mi>H</mi><mtext mathvariant="normal">available productive work</mtext></msub></mfrac><mo>×</mo><mn>100</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{U = \frac{H_{\text{planned work}}}{H_{\text{available productive work}}} \times 100}</annotation></semantics></math></p><p>For practical resource planning, the organization should compare planned workload with net available working hours after accounting for leave, training, meetings and other non-maintenance activities.</p><h3 id="s243">24.3 Spare-Parts Prioritisation</h3><p>Critical equipment may justify stocking selected spare parts.</p><p>Examples:</p><ul>
+<li><p>Circuit-breaker trip coils.</p></li>
+<li><p>Protection relays.</p></li>
+<li><p>Critical contactors.</p></li>
+<li><p>Motor bearings.</p></li>
+<li><p>UPS components.</p></li>
+<li><p>Cooling fans.</p></li>
+<li><p>Transformer auxiliary components.</p></li>
+<li><p>Essential control power supplies.</p></li>
+</ul><p>Spare-parts criticality should consider failure impact, procurement lead time, interchangeability, storage life and replacement cost.</p><p>A spare part's importance is not necessarily the same as the criticality of the equipment in which it is installed.</p></section>
+<section class="tl-panel panel" id="s25"><h2 id="25-maintenance-performance-indicators-for-asset-prioritisation">25. Maintenance Performance Indicators for Asset Prioritisation</h2><p>Asset criticality programmes should be reviewed using measurable performance indicators.</p><h3 id="s251">25.1 Critical Asset Coverage</h3><p>The proportion of identified critical assets with approved maintenance strategies.</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mtext mathvariant="normal">CAC</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">Critical Assets with Approved Maintenance Plans</mtext><mtext mathvariant="normal">Total Identified Critical Assets</mtext></mfrac><mo>×</mo><mn>100</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{\text{CAC} = \frac{\text{Critical Assets with Approved Maintenance Plans}}{\text{Total Identified Critical Assets}} \times 100}</annotation></semantics></math></p><h3 id="s252">25.2 High-Risk Maintenance Backlog</h3><p>Measure outstanding high-risk work orders using number of tasks, labour hours or estimated risk exposure.</p><h3 id="s253">25.3 Critical Asset Failure Rate</h3><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>λ</mi><mo>=</mo><mfrac><mtext mathvariant="normal">Failures</mtext><mtext mathvariant="normal">Total Operating Hours</mtext></mfrac></mrow></mrow><annotation encoding="application/x-tex">\boxed{\lambda = \frac{\text{Failures}}{\text{Total Operating Hours}}}</annotation></semantics></math></p><p>The metric must use consistent failure definitions and observation periods.</p><h3 id="s254">25.4 Critical Asset Availability</h3><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>A</mi><mo>=</mo><mfrac><mtext mathvariant="normal">Available Time</mtext><mtext mathvariant="normal">Total Required Time</mtext></mfrac><mo>×</mo><mn>100</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{A = \frac{\text{Available Time}}{\text{Total Required Time}} \times 100}</annotation></semantics></math></p><p>The organization should define treatment of planned maintenance, standby operation and external supply interruptions.</p><h3 id="s255">25.5 Risk Reduction</h3><p>A simple risk reduction measure is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mi>R</mi><mi>R</mi><mo>=</mo><msub><mi>R</mi><mtext mathvariant="normal">before</mtext></msub><mo>−</mo><msub><mi>R</mi><mtext mathvariant="normal">after</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\boxed{RR = R_{\text{before}} - R_{\text{after}}}</annotation></semantics></math></p><p>Where:</p><ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mtext mathvariant="normal">before</mtext></msub><annotation encoding="application/x-tex">R_{\text{before}}</annotation></semantics></math> = assessed risk before corrective action.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mtext mathvariant="normal">after</mtext></msub><annotation encoding="application/x-tex">R_{\text{after}}</annotation></semantics></math> = residual risk after corrective action.</p></li>
+</ul><p>Numerical subtraction is appropriate only when the same scoring method and comparable assessment conditions are used.</p></section>
+<section class="tl-panel panel" id="s26"><h2 id="26-step-by-step-procedure-for-electrical-asset-criticality-and-maintenance-prioritisation">26. Step-by-Step Procedure for Electrical Asset Criticality and Maintenance Prioritisation</h2><p>The following procedure can be applied in an industrial electrical maintenance department.</p><p><strong>Step 1: Prepare an Asset Register</strong></p><p>List electrical assets with unique identification numbers and locations.</p><p><strong>Step 2: Define Asset Functions</strong></p><p>Identify the role of each asset within the electrical system or production process.</p><p><strong>Step 3: Identify Failure Modes</strong></p><p>Determine how each asset can fail and which functions may be lost.</p><p><strong>Step 4: Evaluate Failure Consequences</strong></p><p>Assess personnel, production, environmental, financial, equipment and compliance impacts.</p><p><strong>Step 5: Review Existing Redundancy</strong></p><p>Verify alternative supply paths, standby assets and transfer systems.</p><p><strong>Step 6: Assess Failure Likelihood</strong></p><p>Use condition monitoring, equipment age, operating duty, historical data and known defects.</p><p><strong>Step 7: Apply the Risk Assessment Method</strong></p><p>Use the approved consequence and likelihood scales.</p><p><strong>Step 8: Calculate Criticality or Risk Ranking</strong></p><p>Apply the organization's established methodology and record the underlying assumptions.</p><p><strong>Step 9: Assign Asset Criticality Classes</strong></p><p>Group equipment according to the approved criticality categories.</p><p><strong>Step 10: Establish Maintenance Strategies</strong></p><p>Select appropriate preventive, predictive, condition-based or other maintenance approaches.</p><p><strong>Step 11: Review Current Maintenance Work Orders</strong></p><p>Compare the asset ranking with actual equipment defects and safety conditions.</p><p><strong>Step 12: Assign Work Priorities</strong></p><p>Identify urgent, high, medium and low maintenance activities.</p><p><strong>Step 13: Allocate Maintenance Resources</strong></p><p>Assign qualified personnel, testing equipment, spare parts and shutdown opportunities.</p><p><strong>Step 14: Monitor Equipment Condition</strong></p><p>Review inspection and diagnostic results.</p><p><strong>Step 15: Update the Criticality Assessment</strong></p><p>Revise the assessment after significant failures, equipment modifications or changes in operating conditions.</p><p><strong>Step 16: Document Decisions</strong></p><p>Record the criticality score, supporting evidence, reviewer, risk controls and approved maintenance response.</p></section>
+<section class="tl-panel panel" id="s27"><h2 id="27-common-mistakes-in-electrical-asset-criticality-assessment">27. Common Mistakes in Electrical Asset Criticality Assessment</h2><p><strong>Mistake 1: Ranking assets only by equipment rating</strong></p><p>A larger motor is not automatically more critical than a smaller motor. Process dependency and failure consequences matter.</p><p><strong>Mistake 2: Treating asset criticality as equipment condition</strong></p><p>Asset criticality evaluates importance, while equipment condition evaluates technical health.</p><p><strong>Mistake 3: Ignoring redundancy</strong></p><p>A verified standby arrangement can reduce operational consequences, but assumed redundancy should not be credited.</p><p><strong>Mistake 4: Ignoring personnel safety</strong></p><p>A low financial loss does not imply low overall risk. Safety consequences must be evaluated independently.</p><p><strong>Mistake 5: Using arbitrary risk scores</strong></p><p>Likelihood and consequence scales must have defined descriptions and a consistent assessment basis.</p><p><strong>Mistake 6: Treating a 5 × 5 matrix as a universal standard requirement</strong></p><p>Risk matrices are organizational assessment tools. Their scoring and acceptance criteria should be approved for the specific application.</p><p><strong>Mistake 7: Using RPN without understanding its limitations</strong></p><p>A high-severity failure may deserve attention even when its combined RPN is not particularly high.</p><p><strong>Mistake 8: Ignoring historical failure information</strong></p><p>Failure records and diagnostic findings provide important evidence for likelihood assessment.</p><p><strong>Mistake 9: Prioritising work orders solely by asset class</strong></p><p>A serious defect in an otherwise less-critical asset may require more urgent intervention.</p><p><strong>Mistake 10: Ignoring spare-parts lead time</strong></p><p>Critical assets with long replacement lead times require suitable contingency planning.</p><p><strong>Mistake 11: Ignoring common-cause failure</strong></p><p>Two nominally redundant assets may fail together when they share common supply, control or environmental vulnerabilities.</p><p><strong>Mistake 12: Failing to review assessments</strong></p><p>Criticality ratings can become outdated when plant operating conditions change.</p><p><strong>Mistake 13: Allowing low risk scores to override mandatory requirements</strong></p><p>Regulatory, electrical safety and environmental obligations must be satisfied independently.</p><p><strong>Mistake 14: Failing to record assessment assumptions</strong></p><p>A score without evidence, definitions and supporting reasoning is difficult to defend or reproduce.</p><p><strong>Mistake 15: Treating the calculator result as automatic engineering approval</strong></p><p>Final asset criticality and maintenance decisions require suitable technical review and organizational approval.</p></section>
+<section class="tl-panel panel" id="s28"><h2 id="28-frequently-asked-questions">28. Frequently Asked Questions</h2><div class="faq"><details><summary>What is electrical asset criticality?</summary><p>Electrical asset criticality is the assessment of the importance of electrical equipment based on the consequences associated with its failure and its role in plant operation.</p></details><details><summary>What is an asset criticality matrix?</summary><p>An asset criticality matrix is a structured tool used to rank equipment by combining likelihood and consequence ratings.</p></details><details><summary>Why is electrical asset criticality important?</summary><p>It helps identify important equipment, allocate maintenance resources, reduce equipment failure consequences and improve industrial reliability.</p></details><details><summary>What are the main factors affecting asset criticality?</summary><p>Important factors include safety, production, environmental impact, financial loss, compliance, redundancy, repair time and failure likelihood.</p></details><details><summary>What is the difference between asset criticality and risk?</summary><p>Criticality concerns the importance and consequences of asset failure. Risk combines the likelihood of an event with its consequences.</p></details><details><summary>What is the difference between asset criticality and maintenance priority?</summary><p>Asset criticality identifies important equipment. Maintenance priority determines the urgency and order of specific maintenance work.</p></details><details><summary>How is a preliminary asset risk score calculated?</summary><p>A simple method is:</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>L</mi><mo>×</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">R = L \times C</annotation></semantics></math></p><p>Where L is the likelihood score and C is the consequence score.</p></details><details><summary>What is a 5 × 5 risk matrix?</summary><p>It is a matrix combining five likelihood levels and five consequence levels to produce a preliminary risk classification.</p></details><details><summary>What is FMEA?</summary><p>Failure Mode and Effects Analysis is a systematic method for identifying equipment or process failure modes and evaluating their potential effects.</p></details><details><summary>What is FMECA?</summary><p>Failure Mode, Effects and Criticality Analysis extends FMEA by evaluating and ranking failure-mode criticality.</p></details><details><summary>What is a Risk Priority Number?</summary><p>RPN is a numerical ranking commonly calculated from severity, occurrence and detectability ratings.</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">RPN</mtext><mo>=</mo><mi>S</mi><mo>×</mo><mi>O</mi><mo>×</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\text{RPN} = S \times O \times D</annotation></semantics></math></p></details><details><summary>What is reliability-centred maintenance?</summary><p>Reliability-centred maintenance is a structured method for determining appropriate maintenance tasks based on asset functions, failure modes and failure consequences.</p></details><details><summary>Which electrical equipment is usually highly critical?</summary><p>Common examples include main transformers, incoming switchgear, essential motor control centres, emergency generators, critical UPS systems and important protection systems. Actual criticality depends on the plant configuration.</p></details><details><summary>How does redundancy affect asset criticality?</summary><p>Verified redundancy can reduce the consequences of an individual asset failure by providing an alternative supply or equipment path.</p></details><details><summary>What is a single point of failure?</summary><p>It is a component whose failure can cause an unacceptable system or process interruption because no suitable alternative arrangement is available.</p></details><details><summary>Can equipment age determine criticality?</summary><p>No. Equipment age may influence failure likelihood, but criticality also depends on equipment function, operational dependency and failure consequences.</p></details><details><summary>How often should asset criticality be reviewed?</summary><p>It should be reviewed periodically according to the organization's governance process and whenever important equipment, process, condition or redundancy changes occur.</p></details><details><summary>What is maintenance prioritisation?</summary><p>It is the process of ranking maintenance tasks according to their safety, operational, technical and business urgency.</p></details><details><summary>What is the difference between risk matrix assessment and FMECA?</summary><p>A risk matrix ranks scenarios using likelihood and consequence. FMECA examines individual failure modes, their effects and their criticality.</p></details><details><summary>What is expected annual failure cost?</summary><p>It is a simplified financial estimate calculated by multiplying annual failure probability by the financial consequence of a failure.</p></details><details><summary>How does asset criticality support spare-parts planning?</summary><p>It helps identify equipment and components for which long replacement times or spare-part shortages could cause significant operational consequences.</p></details><details><summary>What is the purpose of MTBF in criticality assessment?</summary><p>MTBF provides historical reliability information that can support estimation of equipment failure likelihood.</p></details><details><summary>Does a high criticality score always require immediate maintenance?</summary><p>Not necessarily. Criticality identifies asset importance. Actual maintenance urgency also depends on equipment condition, defect severity, safety requirements and available risk controls.</p></details><details><summary>Can low-criticality equipment be maintained using run-to-failure?</summary><p>In appropriate cases, yes. However, run-to-failure must be justified and must not compromise safety, legal requirements or plant operation.</p></details><details><summary>What is the purpose of the ELECMETRIC Asset Criticality Matrix?</summary><p>It helps engineers rank electrical equipment according to defined likelihood and consequence criteria and supports structured maintenance prioritisation.</p></details></div></section>
+<section class="tl-panel panel" id="s29"><h2 id="29-practical-electrical-asset-criticality-assessment-checklist">29. Practical Electrical Asset Criticality Assessment Checklist</h2><div class="tw"><table class="eqt" style="width:98%;"><caption class="sr">29. Practical Electrical Asset Criticality Assessment Checklist</caption>
+
+<thead>
+<tr>
+<th><strong>Verification item</strong></th>
+<th><strong>Engineering check</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asset register</td>
+<td>Verify all electrical assets are recorded</td>
+</tr>
+<tr>
+<td>Asset identification</td>
+<td>Confirm unique equipment tag</td>
+</tr>
+<tr>
+<td>Asset function</td>
+<td>Define the purpose of each asset</td>
+</tr>
+<tr>
+<td>System dependency</td>
+<td>Identify connected equipment and process functions</td>
+</tr>
+<tr>
+<td>Failure modes</td>
+<td>Identify credible failure mechanisms</td>
+</tr>
+<tr>
+<td>Personnel safety</td>
+<td>Assess potential injury consequences</td>
+</tr>
+<tr>
+<td>Production impact</td>
+<td>Evaluate interruption and capacity reduction</td>
+</tr>
+<tr>
+<td>Environmental impact</td>
+<td>Evaluate potential environmental consequences</td>
+</tr>
+<tr>
+<td>Financial impact</td>
+<td>Estimate equipment and production losses</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Identify applicable mandatory requirements</td>
+</tr>
+<tr>
+<td>Failure likelihood</td>
+<td>Review historical and condition information</td>
+</tr>
+<tr>
+<td>Equipment condition</td>
+<td>Examine current inspection results</td>
+</tr>
+<tr>
+<td>Equipment age</td>
+<td>Record age and service history</td>
+</tr>
+<tr>
+<td>Operating environment</td>
+<td>Evaluate temperature, dust, moisture and contamination</td>
+</tr>
+<tr>
+<td>Redundancy</td>
+<td>Verify actual standby capability</td>
+</tr>
+<tr>
+<td>Single-point failure</td>
+<td>Identify critical dependencies</td>
+</tr>
+<tr>
+<td>Repair time</td>
+<td>Estimate restoration duration</td>
+</tr>
+<tr>
+<td>Spare parts</td>
+<td>Verify availability and lead times</td>
+</tr>
+<tr>
+<td>Risk scoring</td>
+<td>Apply approved likelihood and consequence criteria</td>
+</tr>
+<tr>
+<td>Criticality class</td>
+<td>Assign approved equipment category</td>
+</tr>
+<tr>
+<td>FMEA</td>
+<td>Review important equipment failure modes</td>
+</tr>
+<tr>
+<td>Maintenance strategy</td>
+<td>Select an appropriate maintenance approach</td>
+</tr>
+<tr>
+<td>Work priority</td>
+<td>Assign maintenance urgency</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>Confirm personnel and testing equipment</td>
+</tr>
+<tr>
+<td>Outage planning</td>
+<td>Verify required shutdown arrangements</td>
+</tr>
+<tr>
+<td>Risk controls</td>
+<td>Document existing and additional controls</td>
+</tr>
+<tr>
+<td>Residual risk</td>
+<td>Evaluate risk after controls</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>Record evidence and assumptions</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Obtain engineering and management review</td>
+</tr>
+<tr>
+<td>Review period</td>
+<td>Establish an assessment review schedule</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="tl-panel panel" id="s30"><h2 id="30-key-engineering-takeaways">30. Key Engineering Takeaways</h2><p>Electrical asset criticality assessment is an important part of industrial reliability engineering and maintenance management.</p><p>It helps engineers understand which electrical assets are most important, what could happen if they fail and how maintenance resources should be prioritized.</p><p>The major engineering considerations are:</p><ol type="1">
+<li><p>Identify all electrical assets.</p></li>
+<li><p>Understand the functions performed by each asset.</p></li>
+<li><p>Identify credible equipment failure modes.</p></li>
+<li><p>Assess safety and operational consequences.</p></li>
+<li><p>Evaluate failure likelihood using available evidence.</p></li>
+<li><p>Verify redundancy and alternative supply arrangements.</p></li>
+<li><p>Apply a structured risk matrix.</p></li>
+<li><p>Use FMEA and FMECA where appropriate.</p></li>
+<li><p>Assign equipment criticality classes.</p></li>
+<li><p>Establish maintenance priorities.</p></li>
+<li><p>Allocate qualified personnel and spare parts.</p></li>
+<li><p>Monitor critical equipment condition.</p></li>
+<li><p>Review reliability performance using MTBF and availability.</p></li>
+<li><p>Track high-risk maintenance backlogs.</p></li>
+<li><p>Reassess asset criticality when operating conditions change.</p></li>
+</ol><p>The most important principle is that maintenance resources should be directed towards managing the greatest credible risks rather than simply following equipment age, size or maintenance history.</p><p>A well-structured criticality assessment provides a consistent engineering basis for maintenance prioritisation, operational risk management and long-term electrical asset reliability.</p></section>
+<section class="tl-panel panel" id="s-related"><h2 class="nonum" id="related-tools-and-learning-resources">Related tools and learning resources</h2><p>Browse the full set of Elecmetric tools, or continue learning in the Technical Library:</p><div class="rgrid"><p><a class="rcard" href="../../calculators/all-tools/"><strong>All Tools</strong> The searchable catalogue of Elecmetric calculators and converters.</a></p></div><p><strong>Related articles</strong></p><div class="rgrid"><p><a class="rcard" href="electrical-preventive-and-predictive-maintenance-planning.html"><strong>Electrical Preventive and Predictive Maintenance Planning</strong> The maintenance programme that criticality ranking feeds into.</a> <a class="rcard" href="industrial-plant-electrical-distribution-from-utility-to-loads.html"><strong>Industrial Plant Electrical Distribution</strong> The network whose redundancy and failure points are assessed here.</a></p></div><p>The criticality calculator described in the draft is not yet available.</p></section>
+
+<div class="panel" id="refs" role="list"><h2 class="nonum" id="31-technical-references-and-standards">31. Technical References and Standards</h2><p>The following documents provide guidance for asset management, risk assessment, failure analysis, reliability-centred maintenance and equipment reliability data.</p><p>There is no single universal IEC or ISO formula that mandates the same electrical asset criticality matrix for every industrial facility.</p><p>The numerical scoring system in this article is an illustrative engineering framework. An organization must define and approve its own risk criteria, acceptance thresholds and assessment methodology.</p><p>Verify exact editions, amendments and applicability before publication.</p><h3 id="31-1-international-organization-for-standardization-iso" style="margin:18px 0 6px">31.1 International Organization for Standardization (ISO)</h3><p><strong>1. ISO 55000:2024 – Asset Management: Vocabulary, Overview and Principles.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Asset management principles.</p></li>
+<li><p>Asset lifecycle management.</p></li>
+<li><p>Value realization.</p></li>
+<li><p>Organizational objectives.</p></li>
+<li><p>Risk and performance considerations.</p></li>
+</ul><p>Official reference:</p><p><a href="https://www.iso.org/standard/83053.html"><u>https://www.iso.org/standard/83053.html</u></a></p><p><strong>2. ISO 55001:2024 – Asset Management: Asset Management System Requirements.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Asset management decision-making.</p></li>
+<li><p>Asset management policy.</p></li>
+<li><p>Asset management objectives.</p></li>
+<li><p>Risk and opportunity management.</p></li>
+<li><p>Asset lifecycle planning.</p></li>
+<li><p>Continual improvement.</p></li>
+</ul><p>Official reference:</p><p><a href="https://www.iso.org/standard/83054.html"><u>https://www.iso.org/standard/83054.html</u></a></p><p><strong>3. ISO 55002:2018 – Asset Management: Guidelines for the Application of ISO 55001.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Asset management system implementation.</p></li>
+<li><p>Asset management planning.</p></li>
+<li><p>Risk-based decision-making.</p></li>
+<li><p>Asset management performance.</p></li>
+</ul><p>Status note: ISO lists ISO/DIS 55002 as under development in November 2026 to replace the 2018 edition. The published edition remains the reference until superseded.</p><p>Official reference:</p><p><a href="https://www.iso.org/standard/70402.html"><u>https://www.iso.org/standard/70402.html</u></a></p><p><strong>4. ISO 31000:2018 – Risk Management: Guidelines.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Risk identification.</p></li>
+<li><p>Risk analysis.</p></li>
+<li><p>Risk evaluation.</p></li>
+<li><p>Risk treatment.</p></li>
+<li><p>Risk monitoring.</p></li>
+<li><p>Organizational risk management.</p></li>
+</ul><p>Status note: ISO/DIS 31000, Edition 3, entered the enquiry stage in November 2026. It is a draft, not a replacement published standard. ISO 31000:2018 remains the published edition at the time of this article.</p><p>Official reference:</p><p><a href="https://www.iso.org/standard/31000"><u>https://www.iso.org/standard/31000</u></a></p><p><strong>5. ISO 14224:2016 – Petroleum, Petrochemical and Natural Gas Industries: Collection and Exchange of Reliability and Maintenance Data for Equipment.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Equipment taxonomy.</p></li>
+<li><p>Failure data.</p></li>
+<li><p>Failure modes.</p></li>
+<li><p>Maintenance records.</p></li>
+<li><p>Reliability performance.</p></li>
+<li><p>Downtime information.</p></li>
+</ul><p>Scope note: This standard is specifically developed for petroleum, natural gas and petrochemical industries. Its data-collection framework may provide useful ideas for other industries, but its scope should not be misrepresented.</p><p>Official reference:</p><p><a href="https://www.iso.org/standard/64076.html"><u>https://www.iso.org/standard/64076.html</u></a></p><h3 id="31-2-international-electrotechnical-commission-iec" style="margin:18px 0 6px">31.2 International Electrotechnical Commission (IEC)</h3><p><strong>6. IEC 60812:2018 – Failure Modes and Effects Analysis (FMEA and FMECA).</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Failure-mode identification.</p></li>
+<li><p>Failure effect analysis.</p></li>
+<li><p>Criticality matrix methods.</p></li>
+<li><p>Risk priority numbers.</p></li>
+<li><p>Failure analysis documentation.</p></li>
+<li><p>Maintenance and risk treatment decisions.</p></li>
+</ul><p>Official reference:</p><p><a href="https://webstore.iec.ch/en/publication/26359"><u>https://webstore.iec.ch/en/publication/26359</u></a></p><p><strong>7. IEC 60300-3-11:2009 – Dependability Management: Application Guide – Reliability Centred Maintenance.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Reliability-centred maintenance.</p></li>
+<li><p>Equipment failure management.</p></li>
+<li><p>Maintenance strategy selection.</p></li>
+<li><p>RCM analysis methods.</p></li>
+</ul><p>Official reference:</p><p><a href="https://webstore.iec.ch/en/publication/1296"><u>https://webstore.iec.ch/en/publication/1296</u></a></p><p><strong>8. IEC 61025:2006 – Fault Tree Analysis (FTA).</strong></p><p>Relevant subjects:</p><ul>
+<li><p>System failure analysis.</p></li>
+<li><p>Fault event relationships.</p></li>
+<li><p>Failure probability modelling.</p></li>
+<li><p>Identification of critical system dependencies.</p></li>
+</ul><p>Official reference:</p><p><a href="https://webstore.iec.ch/en/publication/4311"><u>https://webstore.iec.ch/en/publication/4311</u></a></p><p><strong>9. IEC 60300-3-1:2003 – Dependability Management: Application Guide – Analysis Techniques for Dependability.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Reliability analysis methods.</p></li>
+<li><p>Selection of analysis techniques.</p></li>
+<li><p>Failure assessment.</p></li>
+<li><p>Dependability studies.</p></li>
+</ul><p>Official reference:</p><p><a href="https://webstore.iec.ch/en/publication/1294"><u>https://webstore.iec.ch/en/publication/1294</u></a></p><h3 id="31-3-society-of-automotive-engineers-sae" style="margin:18px 0 6px">31.3 Society of Automotive Engineers (SAE)</h3><p><strong>10. SAE JA1011_202411 – Evaluation Criteria for Reliability-Centered Maintenance (RCM) Processes.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>RCM process evaluation.</p></li>
+<li><p>Equipment function.</p></li>
+<li><p>Functional failure.</p></li>
+<li><p>Failure consequences.</p></li>
+<li><p>Appropriate maintenance task selection.</p></li>
+</ul><p>Latest revision identified: November 2024.</p><p>Official reference:</p><p><a href="https://saemobilus.sae.org/standards/ja1011_202411-evaluation-criteria-reliability-centered-maintenance-rcm-processes"><u>https://saemobilus.sae.org/standards/ja1011_202411-evaluation-criteria-reliability-centered-maintenance-rcm-processes</u></a></p><h3 id="31-4-indian-regulatory-references" style="margin:18px 0 6px">31.4 Indian Regulatory References</h3><p><strong>11. Central Electricity Authority (CEA) – Measures Relating to Safety and Electric Supply Regulations, 2023, with applicable notified amendments.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Electrical installation safety.</p></li>
+<li><p>Inspection and maintenance responsibilities.</p></li>
+<li><p>Protective equipment.</p></li>
+<li><p>Safe operation of electrical installations.</p></li>
+</ul><p>Official reference:</p><p><a href="https://cea.nic.in/cei-regulations/?lang=en"><u>https://cea.nic.in/cei-regulations/?lang=en</u></a></p><p><strong>12. Bureau of Indian Standards (BIS) – Applicable Electrical Equipment and Installation Standards.</strong></p><p>Relevant subjects:</p><ul>
+<li><p>Electrical installation requirements.</p></li>
+<li><p>Earthing.</p></li>
+<li><p>Electrical equipment safety.</p></li>
+<li><p>Equipment performance and testing.</p></li>
+</ul><p>Official reference:</p><p><a href="https://www.bis.gov.in/"><u>https://www.bis.gov.in/</u></a></p><p>BIS and CEA requirements must be checked against the actual installation, equipment category and applicable jurisdiction. These documents establish technical and safety requirements but should not be represented as prescribing the illustrative 5 × 5 asset criticality scoring model used here.</p></div><nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="engineering-failure-analysis-from-symptoms-to-root-cause.html">Engineering Failure Analysis: From Symptoms to Root Cause</a></li><li><a href="electrical-permit-to-work-and-site-risk-assessment.html">Electrical Permit-to-Work and Site Risk Assessment</a></li><li><a href="electrical-safety-inspection-common-findings-and-corrective-actions.html">Electrical Safety Inspection: Common Findings and Corrective Actions</a></li><li><a href="power-system-reliability-saidi-saifi-and-availability.html">Power System Reliability: SAIDI, SAIFI and Availability</a></li><li><a href="airport-electrical-infrastructure-systems-interfaces-and-redundancy.html">Airport Electrical Infrastructure: Systems, Interfaces and Redundancy</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning Objectives</a></li><li><a href="#s3">3. What Is Electrical Asset Criticality?</a></li><li><a href="#s4">4. Difference Between Asset Criticality, Equipment Condition and Risk</a></li><li><a href="#s5">5. Why Is Electrical Asset Criticality Assessment Important?</a></li><li><a href="#s6">6. Electrical Asset Categories in Industrial Facilities</a></li><li><a href="#s7">7. Factors Affecting Electrical Asset Criticality</a></li><li><a href="#s8">8. Asset Criticality Assessment Methodology</a></li><li><a href="#s9">9. Likelihood Assessment for Electrical Assets</a></li><li><a href="#s10">10. Consequence Assessment for Electrical Assets</a></li><li><a href="#s11">11. Electrical Asset Criticality Matrix</a></li><li><a href="#s12">12. Worked Example 1: Electrical Asset Criticality Assessment</a></li><li><a href="#s13">13. Determining Asset Criticality Classes</a></li><li><a href="#s14">14. Failure Mode and Effects Analysis (FMEA)</a></li><li><a href="#s15">15. Failure Mode, Effects and Criticality Analysis (FMECA)</a></li><li><a href="#s16">16. Difference Between FMEA, FMECA and Risk Matrix Assessment</a></li><li><a href="#s17">17. Maintenance Prioritisation in Industrial Electrical Systems</a></li><li><a href="#s18">18. Maintenance Prioritisation Workflow</a></li><li><a href="#s19">19. Worked Example 3: Maintenance Work Order Prioritisation</a></li><li><a href="#s20">20. Financial Impact of Electrical Asset Failure</a></li><li><a href="#s21">21. Reliability Parameters in Asset Criticality Assessment</a></li><li><a href="#s22">22. Single Points of Failure in Electrical Distribution Systems</a></li><li><a href="#s23">23. Maintenance Strategy Selection Based on Asset Criticality</a></li><li><a href="#s24">24. Maintenance Resource Allocation</a></li><li><a href="#s25">25. Maintenance Performance Indicators for Asset Prioritisation</a></li><li><a href="#s26">26. Step-by-Step Procedure for Electrical Asset Criticality and Maintenance Prioritisation</a></li><li><a href="#s27">27. Common Mistakes in Electrical Asset Criticality Assessment</a></li><li><a href="#s28">28. Frequently Asked Questions</a></li><li><a href="#s29">29. Practical Electrical Asset Criticality Assessment Checklist</a></li><li><a href="#s30">30. Key Engineering Takeaways</a></li><li><a href="#s-related">Related tools and learning resources</a></li><li><a href="#refs">References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-146</dd><dt>Division</dt><dd>Industrial Engineering</dd><dt>Subject</dt><dd>Reliability</dd><dt>Level</dt><dd>Beginner to advanced</dd><dt>Reading time</dt><dd>About 45 to 50 min</dd><dt>Version</dt><dd>1.0</dd><dt>Drafted</dt><dd>30 Nov 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 14 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Reading path</h3><div class="tl-cta"><a href="electrical-preventive-and-predictive-maintenance-planning.html"><span>Related: Preventive and Predictive Maintenance</span><span aria-hidden="true">&rarr;</span></a><a href="industrial-plant-electrical-distribution-from-utility-to-loads.html"><span>Related: Plant Electrical Distribution</span><span aria-hidden="true">&rarr;</span></a></div></div><div class="tl-panel"><h3>Tools</h3><div class="tl-cta"><a class="primary" href="../../calculators/all-tools/"><span>All Tools</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

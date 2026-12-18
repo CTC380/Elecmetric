@@ -52,10 +52,10 @@ const OHM = [
 function build(ctx) {
   const { esc, FOOT, table, faqHtml, head, ld, styleHead, chip, url, BASE, convNum, page } = ctx;
   const pages = {}, meta = [];
-  const finish = (slug, h1, desc, body, faq, tail, kind, extra) => {
+  const finish = (slug, h1, desc, body, faq, tail, kind, extra, title) => {
     if (desc.length > 160 || desc.length < 50) throw new Error(slug + ': description length ' + desc.length);
-    if ((h1 + ' | Elecmetric').length > 60) throw new Error(slug + ': title too long');
-    pages[slug + '.html'] = page(slug, h1, desc, body, ld(h1, slug, desc, faq) + styleHead + (extra || ''), tail || '', { url: BASE ? url(slug) : '', prefix: '../' });
+    if (((title || h1) + ' | Elecmetric').length > 60) throw new Error(slug + ': title too long');
+    pages[slug + '.html'] = page(slug, h1, desc, body, ld(h1, slug, desc, faq) + styleHead + (extra || ''), tail || '', Object.assign({ url: BASE ? url(slug) : '', prefix: '../' }, title ? { title: title + ' | Elecmetric' } : {}));
     meta.push({ slug, title: h1 + ' | Elecmetric', desc, kind });
   };
   const wrap = (h1, desc, inner, faq, related) => head() + '<main class="w"><h1>' + esc(h1) + '</h1><p class="lede">' + esc(desc) + '</p>' + inner + faqHtml(faq) +
@@ -359,6 +359,8 @@ function build(ctx) {
       '<div><label for="lt-sys">Supply</label><select id="lt-sys"><option value="dc">DC</option><option value="1ph" selected>Single-phase AC</option><option value="3ph">Three-phase AC (line voltage)</option></select></div></div>' +
       '<div class="tres cvr" aria-live="polite"><div class="big"><small>' + (wa ? 'Current' : 'Power') + '</small><span id="lt-out">' + esc(r230.text) + '</span></div></div><p class="err" id="lt-err" role="status"></p></section>' +
       '<div class="card ans"><div>' + esc(xs + ' ' + unitIn + ' at 230 V, single-phase, power factor 1 =') + '</div><div class="big">' + esc(r230.text) + '</div></div>' +
+      '<h2>Quick answer</h2><ul><li>' + esc(xs + ' ' + unitIn + ' at 230 V single-phase, power factor 1: ' + r230.text) + '</li><li>' + esc(xs + ' ' + unitIn + ' at 120 V single-phase, power factor 1: ' + r120.text) + '</li><li>' + esc(xs + ' ' + unitIn + ' at 400 V three-phase, power factor 0.8: ' + r400.text) + '</li></ul>' +
+      '<p class="note">Assumptions: single-phase rows use the supply voltage shown, the three-phase row uses the line-to-line voltage, and the power factor is 1 unless stated. A DC supply ignores the power factor. Change the supply, voltage or power factor in the calculator above for your own case.</p>' +
       '<h2>Formula</h2><div class="f">' + esc(formulaLine) + '</div>' +
       '<h2>Worked example</h2><ol class="steps"><li>' + esc(wa ? 'I = ' + xs + (kw ? ' \u00d7 1,000' : '') + ' / (230 \u00d7 1) = ' + r230.text : 'P = 230 \u00d7 ' + xs + ' \u00d7 1' + (kw ? ' / 1,000' : '') + ' = ' + r230.text) + '</li><li>' + esc(wa ? 'With a power factor of 0.9: I = ' + xs + (kw ? ' \u00d7 1,000' : '') + ' / (230 \u00d7 0.9) = ' + r09.text : 'With a power factor of 0.9: P = 230 \u00d7 ' + xs + ' \u00d7 0.9' + (kw ? ' / 1,000' : '') + ' = ' + r09.text) + '</li></ol>' +
       '<h2>On other supplies</h2>' + table(['Supply', 'Voltage', wa ? 'Current at pf 1' : 'Power at pf 1', wa ? 'Current at pf 0.8' : 'Power at pf 0.8'], rows) +
@@ -368,8 +370,10 @@ function build(ctx) {
     const tail = '<script>' + fns(L.ltCalc, L.ltInit) + '\nltInit(' + JSON.stringify(p.mode) + ', document);</script>';
     const rel = kw ? (wa ? [['../pages/kw-to-amps.html', 'kW to Amps Calculator'], ['../pages/kva-to-amps.html', 'kVA to Amps']] : [['../pages/amps-to-kw.html', 'Amps to kW Calculator'], ['../pages/kw-to-kva.html', 'kW to kVA']]) : wa ? [['../pages/watts-to-amps.html', 'Watts to Amps Calculator'], ['../pages/kw-to-amps.html', 'kW to Amps']] : [['../pages/amps-to-watts.html', 'Amps to Watts Calculator'], ['../pages/amps-to-kw.html', 'Amps to kW']];
     const same = lt.filter((o) => o.mode === p.mode), idx = same.findIndex((o) => o.slug === p.slug), nb = (o) => [o.slug + '.html', convNum(o.x) + (wa ? ' ' + U + ' to A' : ' A to ' + U)];
-    const near = [same[(idx + same.length - 1) % same.length], same[(idx + 1) % same.length], same[(idx + 2) % same.length]].filter((o, i, a) => o.slug !== p.slug && a.indexOf(o) === i).map(nb);
-    finish(p.slug, h1, desc, wrap(h1, desc, inner, faq, rel.concat(near, [[wa ? 'power-converter.html' : 'current-converter.html', wa ? 'Power Converter' : 'Current Converter']])), faq, tail, 'example');
+    /* Three neighbours either side, plus the same value in the opposite direction, so each numeric page has more links in from its own family (search audit 11 Dec 2026, finding 1). */
+    const OPP = { wa: 'aw', aw: 'wa', ka: 'ak', ak: 'ka' }, opp = lt.find((o) => o.mode === OPP[p.mode] && o.x === p.x);
+    const near = [-3, -2, -1, 1, 2, 3].map((d) => same[((idx + d) % same.length + same.length) % same.length]).filter((o, i, a) => o.slug !== p.slug && a.indexOf(o) === i).map(nb).concat(opp ? [[opp.slug + '.html', convNum(opp.x) + (opp.mode === 'aw' ? ' A to W' : opp.mode === 'ak' ? ' A to kW' : opp.mode === 'wa' ? ' W to A' : ' kW to A')]] : []);
+    finish(p.slug, h1, desc, wrap(h1, desc, inner, faq, rel.concat(near, [[wa ? 'power-converter.html' : 'current-converter.html', wa ? 'Power Converter' : 'Current Converter']])), faq, tail, 'example', '', h1 + (p.mode === 'ka' ? ' at 230V & 400V' : ' at 120V & 230V'));
     meta[meta.length - 1].mode = p.mode; meta[meta.length - 1].x = p.x;
   });
 

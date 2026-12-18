@@ -1,4 +1,4 @@
-/* Writes docs/REVIEW_PACK.md: one checklist entry per calculator (formula, assumptions, notes, independent-vector count) for an independent technical reviewer.
+/* Writes docs/REVIEW_PACK.md: one checklist entry per calculator (formula, assumptions, notes and reference-vector count) for a qualified technical peer reviewer.
    It does NOT record any approval. A record goes into tools/review_records.json only after a person has actually reviewed that calculator.
    Run: node tools/build_review_pack.js */
 const fs = require('fs'), path = require('path');
@@ -18,14 +18,14 @@ const WAVE1 = [
 WAVE1.forEach((g) => g[1].forEach((id) => { if (!E.BY_ID[id]) throw new Error('Wave 1 lists an unknown calculator: ' + id); }));
 const byDiv = {}; E.CALCS.forEach((c) => { (byDiv[c.division] = byDiv[c.division] || []).push(c); });
 const md = [];
-md.push('# Elecmetric independent review pack (v' + E.VERSION + ')', '',
-  'Purpose: give a reviewer everything needed to check each calculator without reading `engine.js`. ' + E.CALCS.length + ' calculators in ' + Object.keys(byDiv).length + ' divisions.', '',
+md.push('# Elecmetric technical peer-review pack (v' + E.VERSION + ')', '',
+  'Purpose: give a qualified technical peer everything needed to check each calculator without reading `engine.js`. External independent review is optional and is not required for publication or release. ' + E.CALCS.length + ' calculators in ' + Object.keys(byDiv).length + ' divisions.', '',
   '## How to review one calculator',
   '1. Use the licensed standard edition adopted by the project. Check the exact clauses, tables, annexes and calculation assumptions.',
   '2. Check each assumption and note is true and stated honestly.',
   '3. Work one example by hand and compare it with the calculator.',
   '4. The team-level designation in `tools/team_review_approval.json` is administrative only. Only after a qualified individual has actually approved a calculator should an entry be added to `tools/review_records.json` (format in its `_example`). Never record a review that has not been done.', '',
-  'Team-level reviewer designation: Elecmetric project team (self-designation, not independent) (recorded 12 November 2026).', '', 'Individual reviewer name and qualification: ____________________   Date: ____________', '');
+  'Team-level reviewer designation: Elecmetric project team (self-designation, not independent) (recorded 12 November 2026).', '', 'Technical peer reviewer name and qualification: ____________________   Date: ____________', '');
 md.push('## Wave 1: review these first (' + WAVE1.reduce((n, g) => n + g[1].length, 0) + ' calculators)', '',
   'For each calculator the reviewer fills in: standard and edition used, exact clauses/tables checked, date, name and professional qualification. A public catalogue scope-screen is not a clause review. Set review_status to clause_reviewed only after checking the licensed text. A standard review and a reviewer approval are separate records and either can exist alone.', '');
 WAVE1.forEach((g) => {
@@ -35,7 +35,7 @@ WAVE1.forEach((g) => {
 });
 md.push('Record format for each completed review (add under `records` in `tools/review_records.json`; `node tests/run_tests.js` rejects incomplete or placeholder records):', '',
   '```json', '"cable-size-vd": {', '  "standard": { "name": "<standard>", "edition": "<project-adopted edition>", "date": "YYYY-MM-DD", "review_status": "clause_reviewed", "review_basis": "Licensed text checked: exact clauses, tables and annexes recorded in the reference field" },', '  "approved": { "reviewer": "<full name>", "qualification": "<e.g. CEng>", "date": "YYYY-MM-DD", "next_review": "YYYY-MM-DD" },', '  "reference": { "formula_source": "<textbook or standard>", "exact": "<chapter, equation, clause or table>", "author": "<name of the calculation author, if not set in site_info.json>" }', '}', '```', '',
-  'A calculator is classified **Verified** only when its record has the reviewer (name, qualification, date), an explicitly `clause_reviewed` standard and edition (unless Not applicable is justified), the formula source and exact reference, a next review date that has not passed, a named calculation author, and independent test cases. `scope_screened` is Partial only. See `docs/VERIFICATION_REGISTER.md`.', '');
+  'A calculator is classified **Verified** only when its record has a named qualified reviewer other than the calculation author (name, qualification, date), an explicitly `clause_reviewed` standard and edition (unless Not applicable is justified), the formula source and exact reference, a next review date that has not passed, a named calculation author, and independent test cases. `scope_screened` is Partial only. This reviewer may be an appropriately qualified internal or external peer; an external independent review is not required. See `docs/VERIFICATION_REGISTER.md`.', '');
 Object.keys(byDiv).sort().forEach((d) => {
   md.push('## Division ' + d, '');
   byDiv[d].forEach((c) => {

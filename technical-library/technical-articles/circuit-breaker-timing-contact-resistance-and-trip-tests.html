@@ -1,0 +1,2041 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Circuit Breaker Timing, Contact Resistance and Trip Tests | Elecmetric</title><meta name="description" content="Learn how circuit breakers are tested: opening and closing time, pole spread, travel and velocity, contact resistance, contact heating, trip and closing coil tests, procedures, result evaluation, safety and a test record template."><link rel="canonical" href="https://elecmetric.com/technical-library/technical-articles/circuit-breaker-timing-contact-resistance-and-trip-tests.html"><meta property="og:title" content="Circuit Breaker Timing, Contact Resistance and Trip Tests | Elecmetric"><meta property="og:description" content="Learn how circuit breakers are tested: opening and closing time, pole spread, travel and velocity, contact resistance, contact heating, trip and closing coil tests, procedures, result evaluation, safety and a test record template."><meta property="og:type" content="website"><meta property="og:site_name" content="Elecmetric"><meta property="og:url" content="https://elecmetric.com/technical-library/technical-articles/circuit-breaker-timing-contact-resistance-and-trip-tests.html"><meta property="og:image" content="https://elecmetric.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elecmetric: electrical engineering calculators with formulas and working shown"><meta name="twitter:image" content="https://elecmetric.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Circuit Breaker Timing, Contact Resistance and Trip Tests | Elecmetric"><meta name="twitter:description" content="Learn how circuit breakers are tested: opening and closing time, pole spread, travel and velocity, contact resistance, contact heating, trip and closing coil tests, procedures, result evaluation, safety and a test record template."><meta name="theme-color" content="#043B79"><link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><style>.tlw{max-width:1080px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px}.tl-hero{background:var(--hero);color:var(--on-navy);border-radius:var(--r);padding:28px clamp(18px,4vw,36px);box-shadow:var(--sh-2);border-bottom:3px solid var(--orange)}.tl-hero h1{color:#fff;font-size:clamp(28px,5vw,42px);margin:6px 0 10px}.tl-hero .lede{color:#D6E4FA;max-width:64ch;margin:0}.tl-hero a{color:#fff}.tl-crumb{font-size:13px;color:#BFD3F2;margin:0}.tl-crumb a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.tl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tl-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;min-width:110px}.tl-stat b{display:block;font:600 24px var(--display);color:#fff}.tl-stat span{font-size:12px;color:#BFD3F2}.tl-badge{display:inline-block;font:600 12px var(--body);padding:3px 10px;border-radius:999px;border:1px solid transparent;margin:0 6px 6px 0;letter-spacing:.02em}.b-soon{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}.b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}.b-p2{background:var(--field);color:var(--cyan);border-color:var(--line)}.b-p3{background:var(--field);color:var(--muted);border-color:var(--line)}.b-id{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}@media(prefers-color-scheme:dark){.b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}}.tl-tools{padding:14px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tl-tools input[type=search],.tl-tools select{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}.tl-tools input[type=search]{flex:1 1 260px}.tl-tools select{flex:0 1 260px}.tl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.tl-seg button{font:600 13px var(--body);padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}.tl-seg button+button{border-left:1px solid var(--line)}.tl-seg button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}.tl-seg button:focus-visible,.tl-tools input:focus-visible,.tl-tools select:focus-visible,.tl-card:focus-visible,.tl-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-count{font-size:13px;color:var(--muted);margin:10px 0 0}.tl-sec{font:600 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 12px}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}.tl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s;height:100%}.tl-card:hover{border-color:var(--cyan);box-shadow:var(--sh-1);transform:translateY(-1px)}.tl-card strong{font:600 16px/1.3 var(--body)}.tl-card .note{margin:0}.tl-card .tl-id{font:600 12px var(--mono);color:var(--muted)}.tlw li>a.tl-card:only-child{display:flex;padding:14px 16px}.tlw li>a.tl-card strong{display:block}.tl-div strong{font:600 18px var(--display);letter-spacing:.02em}.tl-bar{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.tl-bar i{display:block;height:100%;background:var(--gold-grad)}.tl-empty{display:none;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.tl-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}.tl-aside{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.tl-layout{grid-template-columns:1fr}.tl-aside{position:static;order:-1}}.tl-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-0)}.tl-panel h2,.tl-panel h3{margin:0 0 8px}.tl-panel h2{font-size:18px}.tl-panel h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tl-main .tl-panel{margin-bottom:14px}.tl-status{border-left:5px solid var(--orange);background:var(--gold-fill);border-radius:10px;padding:14px 18px}.tl-status strong{color:var(--gold)}.tl-status p{margin:4px 0 0}.tl-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.tl-dl dt{color:var(--muted)}.tl-dl dd{margin:0;font-weight:600}.tl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.tl-steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font:600 13px/28px var(--body);text-align:center}.tl-steps b{display:block}.tl-steps span{color:var(--muted);font-size:14px}.tl-cta{display:flex;flex-direction:column;gap:8px}.tl-cta a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;min-height:44px}.tl-cta a:hover{border-color:var(--cyan)}.tl-cta a.primary{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tl-nav a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.tl-nav a:hover{border-color:var(--cyan)}.tl-nav small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tl-nav .nx{text-align:right;grid-column:2}@media(max-width:560px){.tl-nav{grid-template-columns:1fr}.tl-nav .nx{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tl-card{transition:none}.tl-card:hover{transform:none}}@media print{.tl-tools,.tl-nav,header,footer{display:none}.tl-hero{background:none;color:#000;box-shadow:none}.tl-hero h1,.tl-hero .lede{color:#000}}.tl-card.static{cursor:default}.tl-card.static:hover{border-color:var(--line);box-shadow:var(--sh-0);transform:none}.tl-card{position:relative;overflow:hidden;padding-top:18px!important}.tl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--line)}.tl-card.p-P1::before{background:var(--gold-grad)}.tl-card.p-P2::before{background:var(--cyan)}.tl-card.live{border-color:var(--cyan)}.tl-card .tl-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.tl-card .tl-tool{font-size:13px;color:var(--muted);margin:0}.tl-card .tl-go{margin-top:auto;font:600 13px var(--body);color:var(--cyan)}.b-live{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}@media(prefers-color-scheme:dark){.b-live{background:#0F3A22;color:#8BE0AA;border-color:#2E9E57}}.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.tl-chips button{font:600 13px var(--body);padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.tl-chips button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--gold)}.tl-chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-chips small{opacity:.7;margin-left:4px}.tl-card .tl-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.3 var(--body);color:var(--ink)}.tl-card .tl-tool .tl-k{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}.tl-card .tl-toollink{color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}.tl-card .tl-toollink:hover{color:var(--gold)}.tl-card .tl-toollink:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}.tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}.tl-card .tl-foot .tl-badge{margin:0}.tl-card .tl-foot .tl-go{margin:0 0 0 auto}.tl-card.p-P3::before{background:var(--muted);opacity:.45}.tl-card.static{background:color-mix(in srgb,var(--field) 55%,var(--surface))}.tl-card.static .tl-title{color:var(--muted)}a.tl-card.live:hover .tl-go{text-decoration:underline}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:16px!important}.tl-grid>li{--dv:var(--orange);--dvt:var(--gold);--dvbg:var(--gold-fill)}.tl-grid .tl-card{padding:0!important;gap:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;color:var(--ink)}.tl-grid .tl-card::before{height:3px;background:var(--gold-grad)!important;opacity:1}.tl-grid .tl-card .tc-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 12px;flex:1}.tl-grid .tl-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tl-grid .tl-card .tc-div{display:inline-flex;align-items:center;gap:7px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:none;padding:0;border-radius:0;max-width:100%}.tl-grid .tl-card .tc-div i{width:7px;height:7px;border-radius:50%;background:var(--dv);flex:none}.tl-grid .tl-card .tc-div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-grid .tl-card .tl-id{font:600 12px var(--mono);color:var(--muted);flex:none}.tl-grid .tl-card .tl-title{font:700 17px/1.32 var(--body);-webkit-line-clamp:3;margin-top:4px;color:var(--ink)}.tl-grid .tl-card.static .tl-title{color:var(--ink)}.tl-grid .tl-card .tc-sub{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px}.tl-grid .tl-card .tc-sub svg{flex:none;opacity:.7}.tl-grid .tl-card .tc-tool{display:flex;align-items:center;gap:10px;margin:2px 18px 0;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.3}.tl-grid .tl-card .tc-tool svg{flex:none;color:var(--cyan)}.tl-grid .tl-card .tc-tool b{display:block;font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}.tl-grid .tl-card .tc-tool .tc-tn{flex:1;min-width:0;font-weight:600;color:var(--ink)}.tl-grid .tl-card .tl-toollink{flex:none;font:700 12px var(--body);color:var(--dvt);text-decoration:none;border:1px solid var(--dv);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}.tl-grid .tl-card .tl-toollink:hover{background:var(--dv);color:#fff}.tl-grid .tl-card .tl-foot{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px 16px;border-top:0}.tl-grid .tl-card .tc-st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--body);padding:4px 11px;border-radius:999px;border:1px solid transparent}.tl-grid .tl-card .tc-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.tl-grid .tl-card .tc-st.on{background:#DDF5E4;color:#0B5A2A;border-color:#2E9E57}.tl-grid .tl-card .tc-st.off{background:var(--gold-fill);color:var(--gold);border-color:var(--gold)}@media(prefers-color-scheme:dark){.tl-grid .tl-card .tc-st.on{background:#0F3A22;color:#8BE0AA}}.tl-grid .tl-card .tc-pri{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.tl-grid .tl-card.p-P1 .tc-pri{color:#6B4A00;background:#FFF3C4;border-color:#E3B800}@media(prefers-color-scheme:dark){.tl-grid .tl-card.p-P1 .tc-pri{color:#FFD866;background:#3D3410;border-color:#9A7B00}}.tl-grid .tl-card .tl-go{margin-left:auto;font:700 13px var(--body);color:var(--dvt);display:inline-flex;align-items:center;gap:6px}.tl-grid .tl-card .tl-go i{font-style:normal;transition:transform .15s}.tl-grid a.tl-card.live:hover .tl-go i{transform:translateX(4px)}.tl-grid a.tl-card.live:hover{border-color:var(--dv);box-shadow:var(--sh-2)}a.tl-card.live:hover .tl-go{text-decoration:none!important}.tl-grid .tl-card.static{border-style:dashed;background:var(--surface);box-shadow:none}.tl-grid .tl-card.static:hover{border-color:var(--line);box-shadow:none}.tl-grid .tl-card.static::before{opacity:1}.tl-row2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.tl-row2 .tl-count{margin:0}.tl-clear{font:600 13px var(--body);color:var(--cyan);background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:6px 2px;min-height:32px}.tl-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.tl-empty{padding:32px 24px!important}.tl-empty .tl-clear{margin-top:8px}@media(max-width:560px){.tl-grid .tl-card .tc-body{padding:16px 16px 10px}.tl-grid .tl-card .tc-tool{margin:2px 16px 0}.tl-grid .tl-card .tl-foot{padding:12px 16px 14px;flex-wrap:wrap}}@media print{.tl-grid .tl-card{break-inside:avoid;box-shadow:none}}:root[data-theme=light]{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light}:root[data-theme=dark]{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34);color-scheme:dark}:root[data-theme=light] .tc-st.on,:root[data-theme=light] .b-live{background:#DDF5E4;color:#0B5A2A}:root[data-theme=light] .tl-card.p-P1 .tc-pri,:root[data-theme=light] .b-p1{background:#FFF3C4;color:#6B4A00;border-color:#E3B800}:root[data-theme=dark] .tc-st.on,:root[data-theme=dark] .b-live{background:#0F3A22;color:#8BE0AA}:root[data-theme=dark] .tl-card.p-P1 .tc-pri,:root[data-theme=dark] .b-p1{background:#3D3410;color:#FFD866;border-color:#9A7B00}.th{font:600 12px var(--body);color:#DCE5F5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;min-height:34px;margin-left:10px;cursor:pointer}.th:hover{background:rgba(255,255,255,.2);color:#FFB066}.th:focus-visible{outline:2px solid #fff;outline-offset:2px}header nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.ls-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-0)}.ls-in{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ls-bar ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}.ls-bar li{flex:none}.ls-bar a{display:inline-flex;align-items:center;gap:7px;padding:13px 14px 11px;font:600 14px var(--body);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.ls-bar a:hover{color:var(--ink);border-bottom-color:var(--line)}.ls-bar a[aria-current=page]{color:var(--ink);border-bottom-color:var(--orange)}.ls-bar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:6px}.ls-bar small{font:700 10px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-fill);border-radius:999px;padding:2px 7px}.ls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;margin:18px 0 4px;padding:0}.ls-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;box-shadow:var(--sh-0);transition:border-color .15s,box-shadow .15s,transform .15s}a.ls-card:hover{border-color:var(--orange);box-shadow:var(--sh-1);transform:translateY(-1px)}a.ls-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.ls-card.here{border-color:var(--orange);box-shadow:inset 0 3px 0 var(--orange),var(--sh-0)}.tlw .ls-grid li>a.ls-card{display:flex;padding:14px 16px}.ls-card strong{font:700 16px/1.25 var(--body);color:var(--ink)}.ls-card span.s{font-size:13px;color:var(--muted);line-height:1.4}.ls-card .st{margin-top:auto;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ls-card.live .st{color:#0B5A2A}.ls-card.plan .st{color:var(--gold)}@media(prefers-color-scheme:dark){.ls-card.live .st{color:#8BE0AA}}:root[data-theme=dark] .ls-card.live .st{color:#8BE0AA}:root[data-theme=light] .ls-card.live .st{color:#0B5A2A}@media(prefers-reduced-motion:reduce){.ls-card{transition:none}a.ls-card:hover{transform:none}}@media print{.ls-bar{display:none}}.lt-wrap{margin-top:14px}.lt-root{display:inline-block;margin:0;padding:0}.lt-root span{display:inline-block;font:700 15px var(--body);color:var(--on-navy);background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 16px}.lt{list-style:none;margin:0 0 0 22px;padding:6px 0 0 24px;border-left:2px solid var(--line)}.lt>li{position:relative;margin:0 0 12px}.lt>li::before{content:"";position:absolute;left:-24px;top:28px;width:24px;border-top:2px solid var(--line)}.lt>li:last-child{margin-bottom:0}.lt .ls-card{min-height:0}@media(max-width:480px){.lt{margin-left:10px;padding-left:16px}.lt>li::before{left:-16px;width:16px}}</style><script>try{var t=localStorage.getItem("elecmetric-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Circuit Breaker Timing, Contact Resistance and Trip Tests", "description": "Learn how circuit breakers are tested: opening and closing time, pole spread, travel and velocity, contact resistance, contact heating, trip and closing coil tests, procedures, result evaluation, safety and a test record template.", "dateModified": "2026-12-14", "inLanguage": "en", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "Elecmetric"}, "publisher": {"@type": "Organization", "name": "Elecmetric"}, "mainEntityOfPage": "https://elecmetric.com/technical-library/technical-articles/circuit-breaker-timing-contact-resistance-and-trip-tests.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elecmetric", "item": "https://elecmetric.com/"}, {"@type": "ListItem", "position": 2, "name": "Technical Library", "item": "https://elecmetric.com/technical-library/"}, {"@type": "ListItem", "position": 3, "name": "Technical Articles", "item": "https://elecmetric.com/technical-library/technical-articles/"}, {"@type": "ListItem", "position": 4, "name": "Circuit Breaker Timing, Contact Resistance and Trip Tests", "item": "https://elecmetric.com/technical-library/technical-articles/circuit-breaker-timing-contact-resistance-and-trip-tests.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a circuit breaker timing test measure?", "acceptedAnswer": {"@type": "Answer", "text": "It measures the opening time, the closing time and the close-open time of the main contacts, usually with a timing analyser that records contact movement from the moment the command is issued. The results are compared with the manufacturer's values and with earlier tests. Changes in timing can indicate mechanism wear, lubrication problems or a weak spring or coil."}}, {"@type": "Question", "name": "Why is pole synchronisation important?", "acceptedAnswer": {"@type": "Answer", "text": "The three poles of a breaker should open and close almost at the same time. A large time difference between poles can cause unbalanced currents and switching overvoltages, and it can lead to incorrect protection operation. The permitted difference is normally a few milliseconds, but the exact limit is given by the manufacturer."}}, {"@type": "Question", "name": "How is contact resistance measured and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "A micro-ohmmeter injects a DC current, typically around 100 A or the value specified by the manufacturer, through the closed breaker, and the voltage drop across each pole is measured. The result in micro-ohms is compared with the manufacturer's value and the previous test. High contact resistance causes heating, since the power loss is I²R, and can lead to failure."}}, {"@type": "Question", "name": "What is dynamic contact resistance measurement?", "acceptedAnswer": {"@type": "Answer", "text": "Dynamic contact resistance measurement records the contact resistance while the breaker is operated, giving information on the arcing contact length, wear and the condition of the contact system. It is not a routine test on every breaker, but it is useful for diagnosing problems in HV circuit breakers."}}, {"@type": "Question", "name": "What are the usual checks on the trip and closing circuits?", "acceptedAnswer": {"@type": "Answer", "text": "The coil resistance and the minimum operating voltage of the trip and closing coils are checked, and the breaker should operate reliably across the permitted range of control voltage. As a guide, the IEC common specification for HV switchgear (IEC 62271-1, referenced by IEC 62271-100) expects a shunt opening release to operate from 70% to 110% of rated supply voltage on a DC supply (85% to 110% on AC) and a shunt closing release from 85% to 110%. Confirm the range for the actual breaker in its documentation. The spring charging motor and charging time and the operating counter are also checked."}}]}]}</script><style>.fb textarea{width:100%;font:15px/1.5 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}:root{--bg:#F1F6FC;--surface:#fff;--ink:#0A2347;--muted:#4B5F86;--line:#D3DFEF;--navy:#043B79;--on-navy:#FFFFFF;--gold:#B34A00;--gold-fill:#FFEFDC;--field:#F4F8FE;--err:#B3261E;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--navy-2:#0A5BBB;--cyan:#0062DE;--num:#043B79;--orange:#FF7A00;--gold-grad:linear-gradient(135deg,#FFA43D 0%,#FF7A00 52%,#E85F00 100%);--hero:radial-gradient(1000px 360px at 90% -35%,rgba(0,98,222,.55),transparent 62%),radial-gradient(640px 240px at 0% 110%,rgba(255,122,0,.20),transparent 60%),linear-gradient(135deg,#032A58,#043B79 58%,#0A55A8);--r:14px;--sh-0:0 1px 2px rgba(4,35,80,.06);--sh-1:0 1px 2px rgba(4,35,80,.05),0 6px 18px rgba(4,35,80,.07);--sh-2:0 2px 4px rgba(4,35,80,.05),0 22px 44px -14px rgba(4,35,80,.24);--ring:0 0 0 3px rgba(0,98,222,.26);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#04122B;--surface:#0A2046;--ink:#EAF2FF;--muted:#A0B5DA;--line:#183868;--navy:#031B3F;--on-navy:#EAF2FF;--gold:#FF9A3D;--gold-fill:#3D2410;--field:#071B3C;--err:#FF8A80;--navy-2:#0B4A98;--cyan:#4DA3FF;--orange:#FF8A1F;--num:#FFB066;--sh-0:0 1px 2px rgba(0,0,0,.4);--sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh-2:0 2px 4px rgba(0,0,0,.4),0 24px 48px -14px rgba(0,0,0,.7);--ring:0 0 0 3px rgba(77,163,255,.34)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit}header{background:var(--navy);color:var(--on-navy);border-bottom:3px solid var(--gold)}.w{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}header a{text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase}header nav a{font:500 13px var(--body);text-transform:none;letter-spacing:0;margin-left:14px;opacity:.9}main{padding-block:24px 56px}h1{font:600 32px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}h2{font:600 20px var(--display);letter-spacing:.02em;margin:28px 0 8px;text-transform:uppercase}.lede{color:var(--muted);margin:0 0 16px;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.ans{border-left:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.big{font:600 28px var(--display)}.jump{margin:8px 0 4px}details.more{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;padding:0 16px;box-shadow:var(--sh-0)}details.more>summary{cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary h2{margin:14px 0}details.more>summary h2::after{content:"+";margin-left:auto;color:var(--gold)}details.more[open]>summary h2::after{content:"\2212"}details.more[open]{padding-bottom:12px}@media print{.jump{display:none}}.btn{display:inline-block;background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}.chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}.chip:hover{border-color:var(--gold)}main li>a:only-child{display:inline-block;padding:3px 0}code,pre,.f,td.n{font-family:var(--mono)}.f{background:var(--field);border:1px solid var(--line);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}ol.steps{padding-left:22px;font-family:var(--mono);font-size:13px}ol.steps li{margin:4px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}td.n{text-align:right}tr.me td{background:var(--gold-fill)}th{background:var(--field);font-weight:600}.note{color:var(--muted);font-size:13px}ul{padding-left:20px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:16px}h3{font:600 16px var(--body);margin:18px 0 4px}h3+p{margin:0;max-width:68ch}.tres .phasor{flex:0 0 100%;margin-top:12px}.phasor svg{display:block;width:100%;max-width:360px;height:auto;font:11px var(--body)}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}.tgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.trow{display:flex;gap:6px}.trow input,.trow select,.tgrid>div>select{font:16px var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px}.trow input{flex:1;min-width:0}.tgrid>div>select{width:100%}.hint{color:var(--muted);font-size:12px;margin-top:3px}.err{color:var(--err)}.tres{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.tres .big small{display:block;font:500 13px var(--body);color:var(--muted)}::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}body{background-image:radial-gradient(900px 520px at 100% -8%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 62%),radial-gradient(700px 420px at -5% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}header{position:relative;overflow:hidden;background:var(--hero);border-bottom:0;box-shadow:0 10px 30px -14px rgba(5,14,34,.6)}header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14'%3E%3Cpath d='M0 12.5H8L14 2l7 10.5 5-6 4 6H44' fill='none' stroke='%23FF7A00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 36px bottom 3px/44px 14px,linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00) no-repeat bottom/100% 4px;pointer-events:none}header .w{position:relative;z-index:1;padding-block:16px 22px}header .w>a.brand{display:block;line-height:0;letter-spacing:0;text-transform:none;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 12px rgba(2,16,42,.4),0 0 0 1px rgba(255,255,255,.5)}header .w>a.brand img{display:block;height:48px;width:auto}@media(max-width:600px){header .w>a.brand img{height:42px}}header a:focus-visible{outline-color:#FFB066}header nav a{color:#DCE5F5;opacity:1;padding:6px 12px;border-radius:999px;margin-left:6px;transition:background .15s,color .15s}header nav a:hover{background:rgba(255,255,255,.12);color:#FFB066}main.w{padding-top:36px;padding-bottom:64px}h1{font-size:36px;letter-spacing:.005em}h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold-grad);margin-top:12px}h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:4px;height:.95em;border-radius:2px;background:var(--gold-grad);flex:none}h3{color:var(--gold)}.card{border-radius:14px;box-shadow:var(--sh-1)}.ans{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface) 65%);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:var(--sh-2)}.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-grad)}.big{color:var(--num);font-weight:700}.btn{border-radius:10px;border:0;background:var(--gold-grad);color:#0A2347;font-weight:700;box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,filter .15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2);filter:brightness(1.06)}.chip{box-shadow:var(--sh-0);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}.f{border-radius:12px;border-left:3px solid var(--cyan)}.tw{border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-0)}.tw table{border:0}table{border-collapse:separate;border-spacing:0}th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--field)}tbody tr:hover td{background:color-mix(in srgb,var(--cyan) 7%,transparent)}tr.me td{background:var(--gold-fill)}.trow input,.trow select,.tgrid>div>select{border-radius:10px;transition:border-color .15s,box-shadow .15s}.trow select{background-color:color-mix(in srgb,var(--navy) 5%,var(--field))}.trow input:focus,.trow select:focus,.tgrid>div>select:focus{outline:0;border-color:var(--cyan);box-shadow:var(--ring)}.tgrid label{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}footer{padding-block:20px}footer.mf{margin-top:24px;padding:0;border-top:0;background:var(--hero);color:#DCE5F5;font-size:13px;position:relative}footer.mf::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#FF7A00,#FFA43D 55%,#FF7A00)}.mf-w{max-width:1100px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.mf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}.mf-h{display:block;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFB066}.mf-col ul{list-style:none;margin:0;padding:0}.mf-col li{margin:0}.mf-col a{display:inline-block;padding:4px 0;color:#DCE5F5;text-decoration:none}.mf-h a{padding:0;color:inherit}.mf-col a:hover,.mf-legal a:hover{color:#FFB066;text-decoration:underline}.mf a:focus-visible{outline:2px solid #FFB066;outline-offset:2px;border-radius:2px}.mf-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#A9BADB;max-width:80ch}.mf-legal a{color:#DCE5F5}@media(max-width:980px){.mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-col a{padding:7px 0}}@media print{footer.mf{background:none;color:inherit}footer.mf::before,.mf-grid{display:none}.mf-legal{border:0;color:inherit}}@media(prefers-reduced-motion:reduce){.btn,.chip{transition:none;transform:none!important}}@media print{header{background:none;box-shadow:none}header::before,header::after,.ans::before,h1::after,h2::before{display:none}header .w>a.brand{box-shadow:none;padding:0}body{background-image:none}.card,.ans,.tw{box-shadow:none}.ans{padding-left:18px}}.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFA43D,#FF7A00 52%,#E85F00);color:#0A2347;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 4px rgba(4,35,80,.2),0 14px 30px -8px rgba(4,35,80,.45);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,bottom .2s}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.06)}.totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0062DE}@media(prefers-reduced-motion:reduce){.totop{transition:none}}@media print{.totop{display:none}}.vstat{padding:12px 16px;border-left:4px solid var(--muted,#6b7a90)}.vstat.v-verified{border-left-color:#1f9d57}.vstat.v-reference{border-left-color:#2a7fd4}.vstat.v-indicative{border-left-color:#c98a10}</style><style>.tl-main .panel{padding:22px clamp(16px,3vw,28px)}
+.tl-main .panel>*{max-width:76ch}
+.tl-main .panel>.tw,.tl-main .panel>.fig,.tl-main .panel>.qgrid,.tl-main .panel>.trio,.tl-main .panel>.agrid,.tl-main .panel>.rgrid,.tl-main .panel>form,.tl-main .panel>details.key,.tl-main .panel>.faq,.tl-main .panel>.example{max-width:none}
+.tl-main .panel h2{font:600 clamp(22px,3.4vw,28px)/1.2 var(--display);letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--orange);color:var(--ink)}
+.tl-main .panel h3{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tl-main .panel h2+h3{margin-top:6px;padding-top:0;border-top:0}
+.tl-main .panel h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}
+.tl-main .panel p,.tl-main .panel li{line-height:1.65}
+.tl-main .panel li{margin:3px 0}
+.tl-main .panel p{margin:0 0 12px}
+.panel[id],.tl-status{scroll-margin-top:16px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* maths */
+.panel math{color:var(--ink)}
+.panel math[display=block]{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 18px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;overflow-x:auto;overflow-y:hidden;font-size:1.3em}
+.panel math[display=inline]{font-size:1.1em}
+.panel .boxed{border:2px solid var(--orange);border-radius:5px;padding:3px 12px;background:var(--gold-fill)}
+.panel .trio math[display=block],.panel .example math[display=block]{margin:10px auto}
+/* key takeaways */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.qcard{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;position:relative}
+.qcard p{margin:0}.qcard strong{display:block;font-size:17px}
+.qcard .sym{position:absolute;right:12px;top:10px;font:700 26px var(--display);color:var(--orange);font-style:italic}
+/* Ohm's law cards */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tcard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.tcard p{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* examples */
+.example{background:var(--field);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:16px 0}
+.example>:first-child{margin-top:0}.example>:last-child{margin-bottom:0}
+.example h4.ex{color:var(--ink);font-size:17px;margin-top:0}
+.callout{border-left:5px solid var(--cyan);background:var(--field);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--orange);background:var(--gold-fill)}
+.callout p{margin:0}
+.btn{margin:4px 8px 4px 0}.panel a.btn{color:var(--on-navy);text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-within,summary:focus-visible,.rcard:focus-visible,.toc a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* tables */
+table.eqt th[scope=row]{background:var(--field);font-weight:700}
+.panel table{font-size:15px}
+.panel td,.panel th{vertical-align:top}
+.wheel th{white-space:nowrap}
+/* figures */
+.fig{margin:16px 0;text-align:center}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.part{stroke:var(--ink);stroke-width:2.5}.bg{fill:var(--field)}
+.fig .lbl{font:600 15px var(--body);fill:var(--ink)}.fig .lbl.b{font-weight:800;font-size:18px}.fig .lbl.s{font-size:12.5px;fill:var(--muted);font-weight:500}
+.acc{stroke:var(--orange);stroke-width:3;fill:none}.acc-t{fill:var(--orange)}.fill-acc{fill:var(--orange)}.fill-ink{fill:var(--ink)}
+/* applications / related */
+.agrid,.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.acard{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.acard p{margin:0}.acard strong{display:block;font-size:16px;margin-bottom:4px}
+.rgrid{align-items:stretch}
+.rcard{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rcard strong{display:block;font-size:16px;margin-bottom:2px;color:var(--cyan)}
+.rcard:hover{border-color:var(--orange)}
+/* toc */
+ol.toc{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:2px}
+ol.toc a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink)}
+ol.toc a:hover{background:var(--field);color:var(--cyan)}
+.toc-m{display:none;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.toc-m summary{cursor:pointer;font-weight:700;padding:12px 0}
+.toc-m .toc{padding-bottom:12px}
+@media(max-width:860px){.toc-m{display:block}.tl-aside{order:2!important}.tl-aside .tl-panel:first-child{display:none}}
+/* quiz */
+.quiz{margin-top:10px}
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 12px;background:var(--field);min-width:0}
+fieldset.q legend{padding:0 6px;font-weight:600;line-height:1.45;max-width:100%}
+.qn{display:block;font:700 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--orange);flex:none}
+.opt .ol{font:700 13px var(--mono);color:var(--muted);flex:none}
+.q.ok .opt.right,.q.done .opt.right{border-color:#2E9E57;background:#DDF5E4;color:#0B5A2A}
+.q.done .opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 12%,var(--surface))}
+:root[data-theme=dark] .q.done .opt.right{background:#0F3A22;color:#8BE0AA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q.done .opt.right{background:#0F3A22;color:#8BE0AA}}
+.qx{margin:8px 0 0!important;font-size:14px;color:var(--ink)}
+.qx b{color:var(--gold)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#qscore{font-weight:700}
+details.key,.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;padding:0 16px}
+details.key summary,.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.key summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+details.key summary::after,.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+details.key .tw{margin-bottom:14px}
+@media(max-width:560px){.tl-main .panel{padding:18px 14px}.panel math[display=block]{font-size:1.1em;padding:10px 12px}}
+@media print{.toc-m,.qbar,.tl-aside .tl-cta{display:none}details{display:block}details>*{display:block}.tl-panel{break-inside:avoid-page;box-shadow:none}}
+.tl-layout>*{min-width:0}.tl-main{min-width:0}.panel .tw{max-width:100%;overflow-x:auto}
+fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 8px}
+fieldset.q legend+*{clear:both}
+</style><style>.ax{stroke:var(--muted);stroke-width:1.2;fill:none}.cv{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linejoin:round}.cv2{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-dasharray:6 4}.cv3{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4}.qcard .sym{position:static;display:block;margin:0 0 4px;font-size:22px}.shade{fill:var(--orange);opacity:.18;stroke:none}.shade2{fill:var(--cyan);opacity:.3;stroke:none}.tri{fill:var(--field);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig svg text{font-family:var(--body)}</style><style>.task-list{list-style:none;padding-left:0;margin:.2rem 0}.task-list li{margin:.3rem 0}.task-list input{margin-right:.5rem}</style><style id="mobile-fit">.tlw a,.tlw li,.tlw p{overflow-wrap:break-word}.tlw pre{overflow-x:auto;max-width:100%}.tlw .tw{max-width:100%}</style><style id="layout-fixes">.tl-aside{align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}.qgrid>*{min-width:0}.qcard{overflow-x:auto}@media(max-width:860px){.tl-aside{max-height:none;overflow:visible}}@media print{.tl-aside{max-height:none;overflow:visible}}.tl-main .panel h4.h4{font:700 15px/1.3 var(--body);color:var(--gold);letter-spacing:.02em;margin:20px 0 6px}</style><link rel="stylesheet" href="../../nav.css" data-em><script defer src="../../nav-data.js" data-em></script><script defer src="../../i18n.js" data-em></script><script defer src="../../nav.js" data-em></script><script defer src="../../share.js" data-em></script></head><body><a class="em-skip" href="#main">Skip to main content</a><!--em-hd:start--><div class="em-hd" id="em-hd" role="banner" data-base="../../" data-prefs="theme"><div class="em-bar"><a class="em-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" decoding="async"></a><div class="em-nav" role="navigation" aria-label="Main"><ul class="em-menu"><li class="em-item" data-menu="calculators" data-match="calculators categories"><a class="em-link" href="../../calculators/">Calculators</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-calculators" aria-label="Calculators menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="converters" data-match="converters pages"><a class="em-link" href="../../converters/index.html">Converters</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-converters" aria-label="Converters menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="library" data-match="technical-library lessons"><a class="em-link" href="../../technical-library/">Library</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-library" aria-label="Library menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="learn" data-match="learn"><a class="em-link" href="../../learn/">Learn</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-learn" aria-label="Learn menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="em-item" data-menu="help" data-match="methodology calculation-engine technical-review-policy sources-references-policy editorial-policy corrections-policy advertising-disclosure accessibility report-error changelog how-to-use help faq contact about why-choose-elecmetric privacy.html terms.html"><a class="em-link" href="../../methodology/">Method &amp; Help</a><button type="button" class="em-caret" aria-expanded="false" aria-controls="em-p-help" aria-label="Method &amp; Help menu"><svg class="em-i" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="em-tools"><button type="button" class="em-search" aria-label="Search calculators and pages" aria-keyshortcuts="/ Control+K Meta+K"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><div class="em-disp"><button type="button" class="em-icon em-disp-b" aria-expanded="false" aria-controls="em-disp" aria-label="Display settings"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><div class="em-pop" id="em-disp" role="group" aria-label="Display settings" hidden></div></div><a class="em-cta" href="../../calculators/all-tools/">All tools</a><button type="button" class="em-burger" aria-expanded="false" aria-controls="em-drawer" aria-label="Open menu"><svg class="em-i em-i-open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="em-i em-i-close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div><div class="em-panels" id="em-panels"></div><div class="em-drawer" id="em-drawer" hidden></div></div><!--em-hd:end--><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,k="elecmetric-theme";if(!b)return;function g(){try{return localStorage.getItem(k)}catch(e){return null}}function a(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");b.textContent=t==="dark"?"Dark":t==="light"?"Light":"Auto"}a(g());b.onclick=function(){var c=r.getAttribute("data-theme"),n=c==="dark"?"light":c==="light"?null:"dark";a(n);try{if(n)localStorage.setItem(k,n);else localStorage.removeItem(k)}catch(e){}}})()</script><main id="main" class="tlw"><section class="tl-hero"><p class="tl-crumb"><a href="../../">Elecmetric</a> &rsaquo; <a href="../">Technical Library</a> &rsaquo; <a href="./">Technical Articles</a> &rsaquo; Testing &amp; Commissioning</p><h1>Circuit Breaker Timing, Contact Resistance and Trip Tests</h1><p class="lede">How circuit breaker timing, contact resistance, travel and coil tests are carried out and evaluated, with worked examples, safety precautions and a test record template.</p><p style="margin:14px 0 0"><span class="tl-badge b-id">TA-172</span><span class="tl-badge b-id">Switchgear Testing</span><span class="tl-badge b-id">Advanced / specialist</span><span class="tl-badge b-live">Technically reviewed</span></p></section><div class="tl-layout"><div class="tl-main"><div class="tl-status" id="status"><strong>Version 1.0: technical review completed 14 Dec 2026 (Rahul Sharma).</strong><p>All formulas, units, worked examples and figures were checked. Always follow the breaker manufacturer&rsquo;s instructions and your site safety procedures.</p></div><details class="toc-m"><summary>On this page</summary><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Circuit breakers</a></li><li><a href="#s4">4. Stages of testing</a></li><li><a href="#s5">5. Timing test</a></li><li><a href="#s6">6. Pole synchronisation</a></li><li><a href="#s7">7. Travel and motion</a></li><li><a href="#s8">8. Contact resistance</a></li><li><a href="#s9">9. Contact heating</a></li><li><a href="#s10">10. Dynamic resistance</a></li><li><a href="#s11">11. Trip and closing coils</a></li><li><a href="#s12">12. Mechanical operation</a></li><li><a href="#s13">13. Spring charging motor</a></li><li><a href="#s14">14. Test procedure</a></li><li><a href="#s15">15. Worked examples</a></li><li><a href="#s16">16. Result evaluation</a></li><li><a href="#s17">17. Requirements by breaker type</a></li><li><a href="#s18">18. Defects and troubleshooting</a></li><li><a href="#s19">19. Safety precautions</a></li><li><a href="#s20">20. Breaker test record</a></li><li><a href="#s21">21. Common mistakes</a></li><li><a href="#s22">22. FAQ</a></li><li><a href="#s23">23. Conclusion</a></li><li><a href="#s24">24. Related resources</a></li><li><a href="#s25">25. References</a></li></ol></details>
+<section class="tl-panel panel" id="s0">
+<h2 class="nonum" id="key-takeaways">Key takeaways</h2>
+<p>Timing, contact resistance and coil tests show whether a breaker&rsquo;s mechanism, main contacts and trip circuits are healthy. Every result is judged against manufacturer data and the commissioning baseline.</p>
+<div class="qgrid">
+<div class="qcard"><p><strong>Pole spread</strong> <span class="sym">t<sub>max</sub> &minus; t<sub>min</sub></span> Opening times of 42.5, 43.2 and 42.8 ms give a spread of 0.7 ms.</p></div>
+<div class="qcard"><p><strong>Contact resistance</strong> <span class="sym">R = V/I</span> 4.5 mV at 100 A DC is 45 &mu;&Omega;.</p></div>
+<div class="qcard"><p><strong>Contact loss</strong> <span class="sym">P = I&sup2;R</span> 1 600 A through 45 &mu;&Omega; dissipates 115.2 W.</p></div>
+<div class="qcard"><p><strong>Average velocity</strong> <span class="sym">v = &Delta;s/&Delta;t</span> 120 mm in 60 ms is 2 m/s over that interval, which is not the rated speed.</p></div>
+</div>
+<ul>
+<li>There is no universal acceptance limit for pole spread or contact resistance. Compare with the manufacturer, the baseline and the other poles.</li>
+<li>A steady-state V/I check of a trip coil (110 V, 2.2 A gives 50 &Omega;) does not replace the coil current waveform.</li>
+<li>Follow the safety precautions in section 19 for every test.</li>
+</ul>
+</section>
+<section class="tl-panel panel" id="s1">
+<h2 id="introduction">1. Introduction</h2>
+
+<p>Circuit breakers are essential components of electrical power systems because they establish, carry and interrupt electrical current under normal operating and specified abnormal conditions.</p>
+<p>They protect electrical equipment against faults such as:</p>
+<ul>
+<li>Short circuits.</li>
+<li>Earth faults.</li>
+<li>Overcurrent.</li>
+<li>Transformer internal faults.</li>
+<li>Busbar faults.</li>
+<li>Motor faults.</li>
+<li>Generator faults.</li>
+</ul>
+<p>Circuit breakers are installed in:</p>
+<ul>
+<li>Power generation stations.</li>
+<li>Transmission substations.</li>
+<li>Distribution substations.</li>
+<li>Industrial electrical systems.</li>
+<li>Transformer protection panels.</li>
+<li>Motor control centres.</li>
+<li>Renewable-energy installations.</li>
+<li>Airport electrical substations.</li>
+</ul>
+<p>A circuit breaker must operate reliably when required.</p>
+<p>It must close correctly, carry rated current without excessive heating and interrupt fault current within its specified operating characteristics.</p>
+<p>However, mechanical and electrical components can deteriorate during operation.</p>
+<p>Common problems include:</p>
+<ul>
+<li>Slow opening or closing.</li>
+<li>Increased main-contact resistance.</li>
+<li>Worn arcing contacts.</li>
+<li>Weak operating springs.</li>
+<li>Trip coil deterioration.</li>
+<li>Closing coil problems.</li>
+<li>Incorrect auxiliary contact operation.</li>
+<li>Mechanical linkage friction.</li>
+<li>Lubrication deterioration.</li>
+<li>Pole timing differences.</li>
+<li>Contact bounce.</li>
+<li>Inadequate control voltage.</li>
+</ul>
+<p>These problems can affect the circuit breaker's ability to interrupt a fault safely.</p>
+<p>Three important diagnostic tests used during circuit breaker commissioning and maintenance are:</p>
+<h3 id="s1-x1">1. Timing Test</h3>
+<p>Measures the operating time of the circuit breaker's main contacts, auxiliary contacts and associated operating mechanism.</p>
+<h3 id="s1-x2">2. Contact Resistance Test</h3>
+<p>Measures the resistance of the closed main-current path to identify abnormal contact resistance and possible deterioration.</p>
+<h3 id="s1-x3">3. Trip Test</h3>
+<p>Verifies the correct operation of the trip mechanism, trip coil, associated control circuits and required circuit-breaker response.</p>
+<p>Additional tests, including travel analysis, coil-current measurement and dynamic contact resistance measurement, can provide further information about the mechanical and electrical condition of the breaker.</p>
+<p>This article explains these tests, their principles, practical procedures, calculations, result interpretation and reporting requirements.</p>
+
+</section>
+<section class="tl-panel panel" id="s2">
+<h2 id="learning-objectives">2. Learning Objectives</h2>
+
+<p>After studying this article, readers should be able to:</p>
+<ol type="1">
+<li>Understand circuit breaker construction and operation.</li>
+<li>Differentiate between LV, MV and HV circuit breakers.</li>
+<li>Understand vacuum, SF6 and air circuit breaker technologies.</li>
+<li>Explain the importance of timing tests.</li>
+<li>Understand opening and closing time.</li>
+<li>Calculate pole operating-time spread.</li>
+<li>Understand contact resistance measurement.</li>
+<li>Perform four-wire Kelvin resistance measurements.</li>
+<li>Calculate contact voltage drop and power loss.</li>
+<li>Understand dynamic contact resistance testing.</li>
+<li>Explain trip coil and closing coil operation.</li>
+<li>Understand spring charging mechanisms.</li>
+<li>Perform trip and close functional checks.</li>
+<li>Understand minimum operating voltage testing.</li>
+<li>Verify auxiliary contacts and interlocking.</li>
+<li>Interpret travel and velocity characteristics.</li>
+<li>Identify common breaker defects.</li>
+<li>Prepare a professional breaker test report.</li>
+<li>Understand the applicable IEC, IEEE and BIS standards.</li>
+</ol>
+
+</section>
+<section class="tl-panel panel" id="s3">
+<h2 id="understanding-circuit-breakers">3. Understanding Circuit Breakers</h2>
+
+<h3 id="s3-1">3.1 What Is a Circuit Breaker?</h3>
+<p>A circuit breaker is a switching device capable of making, carrying and breaking current under specified normal operating conditions and specified abnormal circuit conditions.</p>
+<p>Its main functions are:</p>
+<ul>
+<li>Switching electrical circuits.</li>
+<li>Carrying continuous current.</li>
+<li>Interrupting fault currents.</li>
+<li>Protecting electrical equipment.</li>
+<li>Isolating electrical sections through an appropriate system arrangement.</li>
+</ul>
+<p>A circuit breaker generally operates in two principal positions:</p>
+<p><strong>Closed position:</strong> Main contacts are connected and current can flow.</p>
+<p><strong>Open position:</strong> Main contacts are separated and the current path is interrupted, subject to the circuit breaker's specified operating and isolation characteristics.</p>
+<h3 id="s3-2">3.2 Main Components of a Circuit Breaker</h3>
+<p>A typical circuit breaker may contain:</p>
+<ol type="1">
+<li>Fixed main contact.</li>
+<li>Moving main contact.</li>
+<li>Arcing contacts.</li>
+<li>Arc interruption chamber.</li>
+<li>Operating mechanism.</li>
+<li>Opening spring.</li>
+<li>Closing spring.</li>
+<li>Trip coil.</li>
+<li>Closing coil.</li>
+<li>Auxiliary contacts.</li>
+<li>Mechanical linkage.</li>
+<li>Control circuit.</li>
+<li>Indication mechanism.</li>
+<li>Operating counter.</li>
+</ol>
+<p>The actual construction varies with breaker technology and voltage class.</p>
+<h3 id="s3-3">3.3 Types of Circuit Breakers</h3>
+<h4 class="h4">A. Vacuum Circuit Breaker (VCB)</h4>
+<p>Vacuum circuit breakers interrupt current inside sealed vacuum interrupters.</p>
+<p>Common applications include:</p>
+<ul>
+<li>11 kV distribution systems.</li>
+<li>22 kV and 33 kV distribution systems.</li>
+<li>Industrial substations.</li>
+<li>Motor feeders.</li>
+<li>Transformer feeders.</li>
+<li>Metal-clad switchgear.</li>
+</ul>
+<p>Important testing parameters include opening time, closing time, contact resistance, mechanism travel and trip coil performance.</p>
+<h4 class="h4">B. SF6 Circuit Breaker</h4>
+<p>SF6 circuit breakers use sulphur hexafluoride gas as an insulating and arc-interrupting medium in designs that employ this technology.</p>
+<p>They are used in medium- and high-voltage systems, depending on the equipment design.</p>
+<p>Important testing parameters include:</p>
+<ul>
+<li>Timing.</li>
+<li>Contact resistance.</li>
+<li>Contact travel.</li>
+<li>Gas density and pressure monitoring.</li>
+<li>Trip and close mechanism operation.</li>
+<li>Coil-current signature.</li>
+<li>Dynamic contact resistance, where applicable.</li>
+</ul>
+<p>SF6 handling, servicing and environmental controls must follow the equipment manufacturer's procedure and applicable regulations.</p>
+<h4 class="h4">C. Air Circuit Breaker (ACB)</h4>
+<p>Air circuit breakers are commonly used in low-voltage power distribution systems.</p>
+<p>They are found in:</p>
+<ul>
+<li>Main distribution boards.</li>
+<li>Power control centres.</li>
+<li>Generator protection panels.</li>
+<li>Industrial switchboards.</li>
+<li>Low-voltage substations.</li>
+</ul>
+<p>Testing may include:</p>
+<ul>
+<li>Contact resistance.</li>
+<li>Opening and closing operation.</li>
+<li>Trip unit testing.</li>
+<li>Overcurrent protection.</li>
+<li>Undervoltage release.</li>
+<li>Shunt trip.</li>
+<li>Mechanical interlocking.</li>
+<li>Auxiliary contact verification.</li>
+</ul>
+<h4 class="h4">D. Oil Circuit Breakers</h4>
+<p>Oil circuit breakers use insulating oil as the interrupting and insulating medium.</p>
+<p>They are older technologies that may still be found in existing installations.</p>
+<p>Testing and maintenance require specific procedures for contact condition, oil condition, dielectric performance and operating mechanisms.</p>
+
+</section>
+<section class="tl-panel panel" id="s4">
+<h2 id="stages-of-circuit-breaker-testing">4. Stages of Circuit Breaker Testing</h2>
+
+<p>Circuit breaker testing is performed during manufacturing, commissioning and operational maintenance.</p>
+<h3 id="s4-1">4.1 Factory Testing</h3>
+<p>Factory testing establishes whether the manufactured breaker meets its approved design and applicable product requirements.</p>
+<p>It may include:</p>
+<ul>
+<li>Routine tests.</li>
+<li>Mechanical operation checks.</li>
+<li>Main-circuit resistance measurement.</li>
+<li>Dielectric tests.</li>
+<li>Functional checks.</li>
+<li>Design verification and type tests.</li>
+</ul>
+<h3 id="s4-2">4.2 Site Commissioning Testing</h3>
+<p>Site commissioning tests verify the condition of the breaker after transportation and installation.</p>
+<p>Typical tests include:</p>
+<ul>
+<li>Visual and mechanical inspection.</li>
+<li>Main-contact timing.</li>
+<li>Contact resistance.</li>
+<li>Trip and close operations.</li>
+<li>Coil-current analysis.</li>
+<li>Operating voltage checks.</li>
+<li>Auxiliary contact verification.</li>
+<li>Interlock verification.</li>
+<li>Protection trip circuit checks.</li>
+</ul>
+<h3 id="s4-3">4.3 Preventive Maintenance Testing</h3>
+<p>Periodic maintenance tests help identify deterioration before a failure occurs.</p>
+<p>Useful diagnostic measurements include:</p>
+<ul>
+<li>Contact resistance trend.</li>
+<li>Opening and closing time.</li>
+<li>Pole operating-time spread.</li>
+<li>Travel characteristics.</li>
+<li>Trip coil current.</li>
+<li>Closing coil current.</li>
+<li>Spring charging motor current.</li>
+<li>Gas condition and density, where applicable.</li>
+</ul>
+<h3 id="s4-4">4.4 Post-Fault Testing</h3>
+<p>After a significant fault interruption, testing may be required to assess:</p>
+<ul>
+<li>Main contact erosion.</li>
+<li>Arcing contact condition.</li>
+<li>Mechanical damage.</li>
+<li>Operating mechanism condition.</li>
+<li>Contact resistance.</li>
+<li>Timing characteristics.</li>
+<li>Gas or vacuum interrupter condition.</li>
+<li>Trip circuit performance.</li>
+</ul>
+
+</section>
+<section class="tl-panel panel" id="s5">
+<h2 id="circuit-breaker-timing-test">5. Circuit Breaker Timing Test</h2>
+
+<h3 id="s5-1">5.1 What Is a Circuit Breaker Timing Test?</h3>
+<p>A circuit breaker timing test measures the time taken by the breaker to perform switching operations.</p>
+<p>The test evaluates:</p>
+<ul>
+<li>Opening time.</li>
+<li>Closing time.</li>
+<li>Pole synchronisation.</li>
+<li>Auxiliary contact timing.</li>
+<li>Operating sequence.</li>
+<li>Contact transition behaviour.</li>
+<li>Timing stability.</li>
+</ul>
+<p>A dedicated circuit breaker analyser is generally used.</p>
+<p>The instrument records contact state changes and the associated operating command signals.</p>
+<h3 id="s5-2">5.2 Why Is Timing Testing Necessary?</h3>
+<p>The operating time of a circuit breaker influences the performance of the protection system.</p>
+<p>If a breaker operates too slowly:</p>
+<ul>
+<li>Fault duration may increase.</li>
+<li>Equipment thermal stress may increase.</li>
+<li>Arc energy may increase.</li>
+<li>Protection coordination may be affected.</li>
+<li>Power system stability may be adversely affected.</li>
+</ul>
+<p>If opening or closing times differ significantly between phases, the breaker may operate incorrectly during three-phase switching.</p>
+<h3 id="s5-3">5.3 Important Timing Definitions</h3>
+<p><strong>Opening time:</strong></p>
+<p>The interval between energisation of the opening release and separation of the relevant main arcing contacts in all poles, according to the applicable test definition.</p>
+<p><strong>Closing time:</strong></p>
+<p>The interval between energisation of the closing device and the touching of the relevant main arcing contacts in all poles.</p>
+<p><strong>Arcing time:</strong></p>
+<p>The period between contact separation and final current interruption during an actual current interruption operation.</p>
+<p><strong>Break time:</strong></p>
+<p>The period from the opening command until final current interruption.</p>
+<p>For an actual interruption:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>t</mi><mtext mathvariant="normal">break</mtext></msub><mo>=</mo><msub><mi>t</mi><mtext mathvariant="normal">opening</mtext></msub><mo>+</mo><msub><mi>t</mi><mtext mathvariant="normal">arcing</mtext></msub></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{t_{\text{break}} = t_{\text{opening}} + t_{\text{arcing}}}</annotation></semantics></math></p>
+<p>An off-service timing test does not normally establish the actual arcing time because there is no fault current being interrupted during the measurement.</p>
+<p><strong>Pole spread:</strong></p>
+<p>The difference between the earliest and latest operating times of the poles during a common switching operation.</p>
+<h3 id="s5-4">5.4 Timing Test Diagram</h3>
+<figure class="fig"><svg aria-labelledby="tdt tdd" role="img" viewBox="0 0 600 270" xmlns="http://www.w3.org/2000/svg"><title id="tdt">Opening operation timing diagram</title><desc id="tdd">After a trip command, the three poles separate their contacts at slightly different times. The opening time runs from the trip command to contact separation in all poles, that is, the latest pole, and the pole spread is the difference between the earliest and latest pole.</desc><path d="M120 40V215" fill="none" stroke="currentColor" stroke-dasharray="5 4"></path><text class="lbl" text-anchor="middle" x="120" y="30">Trip command</text><text class="lbl s" text-anchor="end" x="52" y="89">Pole A</text><path class="wire" d="M60 73H300L306 97H540"></path><text class="lbl s" text-anchor="end" x="52" y="131">Pole B</text><path class="wire" d="M60 115H312L318 139H540"></path><text class="lbl s" text-anchor="end" x="52" y="173">Pole C</text><path class="wire" d="M60 157H306L312 181H540"></path><path d="M300 66V50M312 66V50" fill="none" stroke="currentColor"></path><path class="wire" d="M300 56H312"></path><text class="lbl s" x="360" y="58">Pole spread</text><path class="wire" d="M120 226H312"></path><path d="M120 220V232M312 220V232" fill="none" stroke="currentColor"></path><text class="lbl s" text-anchor="middle" x="216" y="248">Opening time (to separation in all poles)</text><text class="lbl s" text-anchor="end" x="540" y="62">Contacts closed</text><text class="lbl s" text-anchor="end" x="540" y="196">Contacts open</text></svg><figcaption>Figure 1. Illustrative opening timing diagram. Times shown are not measured values.</figcaption></figure>
+<p>The timing analyser identifies contact state transitions and calculates the relevant operating intervals.</p>
+<h3 id="s5-5">5.5 Timing Test Equipment</h3>
+<p>A circuit breaker timing analyser may include:</p>
+<ul>
+<li>Main contact timing channels.</li>
+<li>Auxiliary contact channels.</li>
+<li>Trip coil control.</li>
+<li>Close coil control.</li>
+<li>Coil-current measurement.</li>
+<li>Battery voltage measurement.</li>
+<li>Travel transducers.</li>
+<li>Displacement measurement.</li>
+<li>Timing software.</li>
+</ul>
+<h3 id="s5-6">5.6 Main Contact Timing Procedure</h3>
+<ol type="1">
+<li>Identify the breaker and rated operating mechanism.</li>
+<li>Obtain the manufacturer's timing specifications.</li>
+<li>Isolate the breaker from all energy sources.</li>
+<li>Verify safe discharge and grounding arrangements.</li>
+<li>Confirm the breaker is in the required initial condition.</li>
+<li>Connect the timing analyser.</li>
+<li>Connect contact monitoring channels to each pole.</li>
+<li>Connect the approved trip and close command circuits.</li>
+<li>Verify the analyser setup.</li>
+<li>Perform an opening operation.</li>
+<li>Record opening times of all poles.</li>
+<li>Perform a closing operation.</li>
+<li>Record closing times of all poles.</li>
+<li>Perform specified operating sequences.</li>
+<li>Compare measured results with manufacturer limits.</li>
+<li>Prepare the timing report.</li>
+</ol>
+<p>Testing must follow the approved switching and safety procedure. Operating mechanisms contain stored mechanical energy.</p>
+<h3 id="s5-7">5.7 Common Circuit Breaker Operating Sequences</h3>
+<p>Operating sequences may include:</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Sequence</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>Opening operation</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Closing operation</td>
+</tr>
+<tr>
+<td>O-C</td>
+<td>Open and then close</td>
+</tr>
+<tr>
+<td>CO</td>
+<td>Close followed by opening</td>
+</tr>
+<tr>
+<td>O-CO</td>
+<td>Opening followed by close-open sequence</td>
+</tr>
+<tr>
+<td>O-CO-CO</td>
+<td>Multiple operations where specifically required</td>
+</tr>
+</tbody>
+</table></div>
+<p>The timing sequence must follow the breaker design and manufacturer specification.</p>
+<p>Not every breaker is qualified for every possible operating sequence.</p>
+
+</section>
+<section class="tl-panel panel" id="s6">
+<h2 id="pole-synchronisation-and-timing-spread">6. Pole Synchronisation and Timing Spread</h2>
+
+<h3 id="s6-1">6.1 What Is Pole Synchronisation?</h3>
+<p>A three-phase circuit breaker contains three separate pole assemblies.</p>
+<p>During operation, their contacts must move within specified time limits relative to one another.</p>
+<p>Significant timing differences may create:</p>
+<ul>
+<li>Phase imbalance.</li>
+<li>Unequal switching conditions.</li>
+<li>Increased mechanical stress.</li>
+<li>Unwanted transient conditions.</li>
+<li>Performance problems during switching operations.</li>
+</ul>
+<h3 id="s6-2">6.2 Pole Spread Calculation</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>t</mi><mtext mathvariant="normal">spread</mtext></msub><mo>=</mo><msub><mi>t</mi><mo>max</mo></msub><mo>−</mo><msub><mi>t</mi><mo>min</mo></msub></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{t_{\text{spread}} = t_{\max} - t_{\min}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mtext mathvariant="normal">spread</mtext></msub><annotation encoding="application/x-tex">t_{\text{spread}}</annotation></semantics></math> = Pole operating-time spread (ms).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mo>max</mo></msub><annotation encoding="application/x-tex">t_{\max}</annotation></semantics></math> = Latest pole operating time (ms).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mo>min</mo></msub><annotation encoding="application/x-tex">t_{\min}</annotation></semantics></math> = Earliest pole operating time (ms).</li>
+</ul>
+<h3 id="s6-3">6.3 Worked Example 1: Opening Pole Spread</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A three-phase circuit breaker gives the following opening times:</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Pole</th>
+<th scope="col">Opening time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase A</td>
+<td>42.5 ms</td>
+</tr>
+<tr>
+<td>Phase B</td>
+<td>43.2 ms</td>
+</tr>
+<tr>
+<td>Phase C</td>
+<td>42.8 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calculate the operating-time spread.</p>
+<p><strong>Step 1: Identify the maximum time</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mo>max</mo></msub><mo>=</mo><mn>43.2</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">t_{\max} = 43.2\ ms</annotation></semantics></math></p>
+<p><strong>Step 2: Identify the minimum time</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mo>min</mo></msub><mo>=</mo><mn>42.5</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">t_{\min} = 42.5\ ms</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate the spread</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext mathvariant="normal">spread</mtext></msub><mo>=</mo><mn>43.2</mn><mo>−</mo><mn>42.5</mn></mrow><annotation encoding="application/x-tex">t_{\text{spread}} = 43.2 - 42.5</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>t</mi><mtext mathvariant="normal">spread</mtext></msub><mo>=</mo><mn>0.7</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>s</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{t_{\text{spread}} = 0.7\ ms}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The opening-time spread between the three poles is 0.7 ms.</p>
+<p>Whether this is acceptable must be established from the circuit breaker manufacturer's maximum permitted pole discrepancy and the applicable product requirements.</p>
+<p>There is no universal pole-spread limit suitable for every breaker type and voltage class.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 560 224" role="img" aria-labelledby="gt172 gd172" xmlns="http://www.w3.org/2000/svg"><title id="gt172">Opening pole spread for Worked Example 1</title><desc id="gd172">Three pole opening times of 42.5, 42.8 and 43.2 milliseconds for phases A, C and B, with the spread between earliest and latest of 0.7 milliseconds.</desc><defs><marker id="cb172" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-acc"/></marker></defs><path d="M60 190H540" style="fill:none;stroke:var(--muted);stroke-width:1.3"/><text class="lbl s" x="540" y="210" text-anchor="end">opening time (ms)</text><text class="lbl s" x="70" y="55" text-anchor="end">Phase A</text><path d="M80 50H100.0" style="fill:none;stroke:var(--muted);stroke-width:1.3"/><circle cx="100.0" cy="50" r="7" class="fill-acc"/><text class="lbl s" x="114.0" y="55" text-anchor="start">42.5 ms</text><text class="lbl s" x="70" y="95" text-anchor="end">Phase B</text><path d="M80 90H310.0" style="fill:none;stroke:var(--muted);stroke-width:1.3"/><circle cx="310.0" cy="90" r="7" class="fill-acc"/><text class="lbl s" x="324.00000000000085" y="95" text-anchor="start">43.2 ms</text><text class="lbl s" x="70" y="135" text-anchor="end">Phase C</text><path d="M80 130H190.0" style="fill:none;stroke:var(--muted);stroke-width:1.3"/><circle cx="190.0" cy="130" r="7" class="fill-acc"/><text class="lbl s" x="203.99999999999915" y="135" text-anchor="start">42.8 ms</text><path d="M100.0 30V190" style="fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4"/><text class="lbl s" x="100.0" y="206" text-anchor="middle">t<tspan font-size="9" dy="3">min</tspan><tspan dy="-3"></tspan></text><path d="M310.0 30V190" style="fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4"/><text class="lbl s" x="310.00000000000085" y="206" text-anchor="middle">t<tspan font-size="9" dy="3">max</tspan><tspan dy="-3"></tspan></text><path d="M100 168H310.0" class="acc" marker-start="url(#cb172)" marker-end="url(#cb172)"/><text class="lbl" style="font-size:14px" x="205.0" y="160" text-anchor="middle">t<tspan font-size="9" dy="3">spread</tspan><tspan dy="-3"></tspan> = 43.2 − 42.5 = 0.7 ms</text></svg>
+<figcaption>Figure 2. Pole spread for Worked Example 1: opening times 42.5, 43.2 and 42.8 ms give t<sub>spread</sub> = 0.7 ms.</figcaption>
+</figure>
+</section>
+<section class="tl-panel panel" id="s7">
+<h2 id="circuit-breaker-travel-and-motion-analysis">7. Circuit Breaker Travel and Motion Analysis</h2>
+
+<h3 id="s7-1">7.1 What Is Contact Travel?</h3>
+<p>Contact travel is the distance through which the moving contact or associated operating linkage travels during an opening or closing operation.</p>
+<p>It is an important mechanical performance parameter.</p>
+<p>Travel measurement helps evaluate:</p>
+<ul>
+<li>Mechanical linkage condition.</li>
+<li>Contact stroke.</li>
+<li>Contact engagement.</li>
+<li>Overtravel.</li>
+<li>Rebound.</li>
+<li>Contact wipe.</li>
+<li>Operating mechanism deterioration.</li>
+</ul>
+<h3 id="s7-2">7.2 Important Motion Parameters</h3>
+<h3 id="s7-x1">A. Stroke</h3>
+<p>The total specified travel of the moving operating system between its open and closed positions, measured according to the manufacturer's reference points.</p>
+<h3 id="s7-x2">B. Overtravel</h3>
+<p>The additional movement beyond the initial contact engagement position during the closing operation.</p>
+<h3 id="s7-x3">C. Contact Wipe</h3>
+<p>The relative sliding or compression movement occurring after the contact surfaces first engage, according to the breaker design.</p>
+<h3 id="s7-x4">D. Rebound</h3>
+<p>The movement of the contacts in the reverse direction after an operating transition, such as contact bounce after closing.</p>
+<h3 id="s7-x5">E. Operating Velocity</h3>
+<p>The speed of contact movement during a defined region of travel.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>s</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{v = \frac{\Delta s}{\Delta t}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li>(v) = Average contact velocity (m/s or mm/s).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\Delta s</annotation></semantics></math> = Change in displacement.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math> = Time interval.</li>
+</ul>
+<p>For practical breaker analysis, instantaneous velocity is often calculated from the travel-time curve.</p>
+<figure class="fig">
+<svg viewBox="0 0 560 262" role="img" aria-labelledby="gt173 gd173" xmlns="http://www.w3.org/2000/svg"><title id="gt173">Closing travel curve with overtravel and rebound</title><desc id="gd173">A schematic travel-time curve for a closing operation. The contact travels from the open position, engages, travels on to the closed position through the wipe and overtravel region, and shows a small rebound before settling.</desc><defs><marker id="cb173" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-acc"/></marker></defs><path d="M70 30V200H520" style="fill:none;stroke:var(--muted);stroke-width:1.3"/><text class="lbl s" x="520" y="222" text-anchor="end">time</text><text class="lbl s" x="76" y="28" text-anchor="start">travel</text><path d="M80.0 200.0 L81.0 200.0 L82.0 199.9 L83.0 199.9 L84.0 199.8 L85.0 199.7 L86.0 199.6 L87.0 199.5 L88.0 199.3 L89.0 199.2 L90.0 199.1 L91.0 198.9 L92.0 198.7 L93.0 198.6 L94.0 198.4 L95.0 198.2 L96.0 198.0 L97.0 197.8 L98.0 197.6 L99.0 197.4 L100.0 197.2 L101.0 196.9 L102.0 196.7 L103.0 196.4 L104.0 196.2 L105.0 195.9 L106.0 195.7 L107.0 195.4 L108.0 195.1 L109.0 194.8 L110.0 194.6 L111.0 194.3 L112.0 194.0 L113.0 193.7 L114.0 193.4 L115.0 193.0 L116.0 192.7 L117.0 192.4 L118.0 192.1 L119.0 191.7 L120.0 191.4 L121.0 191.0 L122.0 190.7 L123.0 190.3 L124.0 190.0 L125.0 189.6 L126.0 189.2 L127.0 188.8 L128.0 188.5 L129.0 188.1 L130.0 187.7 L131.0 187.3 L132.0 186.9 L133.0 186.5 L134.0 186.1 L135.0 185.7 L136.0 185.2 L137.0 184.8 L138.0 184.4 L139.0 184.0 L140.0 183.5 L141.0 183.1 L142.0 182.6 L143.0 182.2 L144.0 181.7 L145.0 181.3 L146.0 180.8 L147.0 180.3 L148.0 179.9 L149.0 179.4 L150.0 178.9 L151.0 178.4 L152.0 177.9 L153.0 177.4 L154.0 176.9 L155.0 176.4 L156.0 175.9 L157.0 175.4 L158.0 174.9 L159.0 174.4 L160.0 173.9 L161.0 173.4 L162.0 172.8 L163.0 172.3 L164.0 171.8 L165.0 171.2 L166.0 170.7 L167.0 170.1 L168.0 169.6 L169.0 169.0 L170.0 168.5 L171.0 167.9 L172.0 167.3 L173.0 166.8 L174.0 166.2 L175.0 165.6 L176.0 165.0 L177.0 164.4 L178.0 163.9 L179.0 163.3 L180.0 162.7 L181.0 162.1 L182.0 161.5 L183.0 160.9 L184.0 160.3 L185.0 159.6 L186.0 159.0 L187.0 158.4 L188.0 157.8 L189.0 157.2 L190.0 156.5 L191.0 155.9 L192.0 155.3 L193.0 154.6 L194.0 154.0 L195.0 153.3 L196.0 152.7 L197.0 152.0 L198.0 151.4 L199.0 150.7 L200.0 150.0 L201.0 149.4 L202.0 148.7 L203.0 148.0 L204.0 147.3 L205.0 146.7 L206.0 146.0 L207.0 145.3 L208.0 144.6 L209.0 143.9 L210.0 143.2 L211.0 142.5 L212.0 141.8 L213.0 141.1 L214.0 140.4 L215.0 139.7 L216.0 138.9 L217.0 138.2 L218.0 137.5 L219.0 136.8 L220.0 136.0 L221.0 135.3 L222.0 134.6 L223.0 133.8 L224.0 133.1 L225.0 132.4 L226.0 131.6 L227.0 130.9 L228.0 130.1 L229.0 129.3 L230.0 128.6 L231.0 127.8 L232.0 127.1 L233.0 126.3 L234.0 125.5 L235.0 124.7 L236.0 124.0 L237.0 123.2 L238.0 122.4 L239.0 121.6 L240.0 120.8 L241.0 120.0 L242.0 119.2 L243.0 118.4 L244.0 117.6 L245.0 116.8 L246.0 116.0 L247.0 115.2 L248.0 114.4 L249.0 113.6 L250.0 112.8 L251.0 111.9 L252.0 111.1 L253.0 110.3 L254.0 109.4 L255.0 108.6 L256.0 107.8 L257.0 106.9 L258.0 106.1 L259.0 105.2 L260.0 104.4 L261.0 103.5 L262.0 102.7 L263.0 101.8 L264.0 101.0 L265.0 100.1 L266.0 99.2 L267.0 98.4 L268.0 97.5 L269.0 96.6 L270.0 95.8 L271.0 94.9 L272.0 94.0 L273.0 93.1 L274.0 92.2 L275.0 91.3 L276.0 90.4 L277.0 89.5 L278.0 88.6 L279.0 87.7 L280.0 86.8 L281.0 85.9 L282.0 85.0 L283.0 84.1 L284.0 83.2 L285.0 82.3 L286.0 81.4 L287.0 80.4 L288.0 79.5 L289.0 78.6 L290.0 77.7 L291.0 76.7 L292.0 75.8 L293.0 74.8 L294.0 73.9 L295.0 73.0 L296.0 72.0 L297.0 71.1 L298.0 70.1 L299.0 69.2 L300.0 68.2 L301.0 67.2 L302.0 66.3 L303.0 65.3 L304.0 64.3 L305.0 63.4 L306.0 62.4 L307.0 61.4 L308.0 60.4 L309.0 59.5 L310.0 58.5 L311.0 57.5 L312.0 57.0 L313.0 56.5 L314.0 55.9 L315.0 55.4 L316.0 54.9 L317.0 54.4 L318.0 53.9 L319.0 53.4 L320.0 52.9 L321.0 52.5 L322.0 52.0 L323.0 51.6 L324.0 51.2 L325.0 50.8 L326.0 50.4 L327.0 50.0 L328.0 49.6 L329.0 49.3 L330.0 49.0 L331.0 48.7 L332.0 48.4 L333.0 48.2 L334.0 47.9 L335.0 47.7 L336.0 47.5 L337.0 47.4 L338.0 47.3 L339.0 47.2 L340.0 47.1 L341.0 47.0 L342.0 47.0 L343.0 47.0 L344.0 47.0 L345.0 47.1 L346.0 47.2 L347.0 47.3 L348.0 47.4 L349.0 47.5 L350.0 47.7 L351.0 47.9 L352.0 48.2 L353.0 48.4 L354.0 48.7 L355.0 49.0 L356.0 49.3 L357.0 49.6 L358.0 50.0 L359.0 50.4 L360.0 50.8 L361.0 51.2 L362.0 51.6 L363.0 52.0 L364.0 52.5 L365.0 52.9 L366.0 53.4 L367.0 53.9 L368.0 54.4 L369.0 54.9 L370.0 55.4 L371.0 55.9 L372.0 56.5 L373.0 57.0 L374.0 50.0 L375.0 50.6 L376.0 51.1 L377.0 51.7 L378.0 52.2 L379.0 52.7 L380.0 53.3 L381.0 53.8 L382.0 54.2 L383.0 54.7 L384.0 55.1 L385.0 55.5 L386.0 55.9 L387.0 56.2 L388.0 56.5 L389.0 56.8 L390.0 57.0 L391.0 57.2 L392.0 57.3 L393.0 57.4 L394.0 57.5 L395.0 57.5 L396.0 57.5 L397.0 57.4 L398.0 57.3 L399.0 57.2 L400.0 57.0 L401.0 56.8 L402.0 56.5 L403.0 56.2 L404.0 55.9 L405.0 55.5 L406.0 55.1 L407.0 54.7 L408.0 54.2 L409.0 53.8 L410.0 53.3 L411.0 52.7 L412.0 52.2 L413.0 51.7 L414.0 51.1 L415.0 50.6 L416.0 50.0 L417.0 50.0 L418.0 50.0 L419.0 50.0 L420.0 50.0 L421.0 50.0 L422.0 50.0 L423.0 50.0 L424.0 50.0 L425.0 50.0 L426.0 50.0 L427.0 50.0 L428.0 50.0 L429.0 50.0 L430.0 50.0 L431.0 50.0 L432.0 50.0 L433.0 50.0 L434.0 50.0 L435.0 50.0 L436.0 50.0 L437.0 50.0 L438.0 50.0 L439.0 50.0 L440.0 50.0 L441.0 50.0 L442.0 50.0 L443.0 50.0 L444.0 50.0 L445.0 50.0 L446.0 50.0 L447.0 50.0 L448.0 50.0 L449.0 50.0 L450.0 50.0 L451.0 50.0 L452.0 50.0 L453.0 50.0 L454.0 50.0 L455.0 50.0 L456.0 50.0 L457.0 50.0 L458.0 50.0 L459.0 50.0 L460.0 50.0 L461.0 50.0 L462.0 50.0 L463.0 50.0 L464.0 50.0 L465.0 50.0 L466.0 50.0 L467.0 50.0 L468.0 50.0 L469.0 50.0 L470.0 50.0 L471.0 50.0 L472.0 50.0 L473.0 50.0 L474.0 50.0 L475.0 50.0 L476.0 50.0 L477.0 50.0 L478.0 50.0 L479.0 50.0 L480.0 50.0 L481.0 50.0 L482.0 50.0 L483.0 50.0 L484.0 50.0 L485.0 50.0 L486.0 50.0 L487.0 50.0 L488.0 50.0 L489.0 50.0 L490.0 50.0 L491.0 50.0 L492.0 50.0 L493.0 50.0 L494.0 50.0 L495.0 50.0 L496.0 50.0 L497.0 50.0 L498.0 50.0 L499.0 50.0 L500.0 50.0" style="fill:none;stroke:var(--orange);stroke-width:2.8"/><path d="M70 50H520" style="fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 4"/><text class="lbl s" x="76" y="44" text-anchor="start">closed position</text><path d="M70 72.5H520" style="fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 4"/><text class="lbl s" x="76" y="88.5" text-anchor="start">initial contact engagement</text><text class="lbl s" x="76" y="194" text-anchor="start">open position</text><path d="M44 200V50" class="acc" marker-start="url(#cb173)" marker-end="url(#cb173)"/><text class="lbl s" x="36" y="129.0" text-anchor="end">stroke</text><path d="M500 72.5V50" class="acc" marker-start="url(#cb173)" marker-end="url(#cb173)"/><text class="lbl s" x="490" y="90.5" text-anchor="end">wipe / overtravel</text><text class="lbl s" style="fill:var(--orange)" x="360" y="26" text-anchor="middle">rebound</text><text class="lbl s" x="280" y="248" text-anchor="middle">Schematic closing travel curve: refer to the manufacturer’s travel reference for actual points</text></svg>
+<figcaption>Figure 3. Travel curve (schematic): stroke, initial contact engagement, wipe/overtravel and rebound during a closing operation.</figcaption>
+</figure>
+<h3 id="s7-3">7.3 Travel Test Procedure</h3>
+<ol type="1">
+<li>Identify the appropriate transducer mounting location.</li>
+<li>Obtain the manufacturer's travel reference diagram.</li>
+<li>Fit the displacement transducer.</li>
+<li>Verify the transducer orientation.</li>
+<li>Connect the measurement cable.</li>
+<li>Set the required measurement range.</li>
+<li>Perform opening and closing operations.</li>
+<li>Record the displacement-time curve.</li>
+<li>Calculate speed, stroke and other relevant parameters.</li>
+<li>Compare with manufacturer's specifications.</li>
+</ol>
+<p>The transducer arrangement must not interfere with the breaker operating mechanism or create mechanical hazards.</p>
+<h3 id="s7-4">7.4 Worked Example 2: Average Contact Velocity</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A moving contact travels 120 mm in 60 ms during a specified operating interval.</p>
+<p>Calculate average contact velocity.</p>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>s</mi><mo>=</mo><mn>120</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\Delta s = 120\ mm</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mn>60</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\Delta t = 60\ ms</annotation></semantics></math></p>
+<p>Convert units:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>m</mi><mo>=</mo><mn>0.12</mn><mspace width="0.222em"></mspace><mi>m</mi></mrow><annotation encoding="application/x-tex">120\ mm = 0.12\ m</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>s</mi><mo>=</mo><mn>0.06</mn><mspace width="0.222em"></mspace><mi>s</mi></mrow><annotation encoding="application/x-tex">60\ ms = 0.06\ s</annotation></semantics></math></p>
+<p><strong>Formula:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>s</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v = \frac{\Delta s}{\Delta t}</annotation></semantics></math></p>
+<p><strong>Substitution:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mn>0.12</mn><mn>0.06</mn></mfrac></mrow><annotation encoding="application/x-tex">v = \frac{0.12}{0.06}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>v</mi><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mi>m</mi><mo>/</mo><mi>s</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{v = 2\ m/s}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The average contact velocity is 2 m/s over the specified interval.</p>
+<p>This does not necessarily represent the rated opening speed of the breaker. The manufacturer's defined travel region must be used for a valid performance comparison.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s8">
+<h2 id="circuit-breaker-contact-resistance-test">8. Circuit Breaker Contact Resistance Test</h2>
+
+<h3 id="s8-1">8.1 What Is Contact Resistance?</h3>
+<p>Contact resistance is the resistance of the closed electrical current path through the circuit breaker's main contacts and associated conducting components.</p>
+<p>When the breaker is closed, current flows through the fixed and moving contacts.</p>
+<p>An ideally designed contact system provides low resistance.</p>
+<p>However, contact resistance may increase due to:</p>
+<ul>
+<li>Contact surface oxidation.</li>
+<li>Contact erosion.</li>
+<li>Mechanical wear.</li>
+<li>Reduced contact pressure.</li>
+<li>Contamination.</li>
+<li>Corrosion.</li>
+<li>Poor connections.</li>
+<li>Degradation of contact materials.</li>
+</ul>
+<h3 id="s8-2">8.2 Why Is Contact Resistance Testing Necessary?</h3>
+<p>A high-resistance connection causes additional electrical heating.</p>
+<p>According to Joule's Law:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P = I^{2}R}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li>(P) = Electrical power loss (W).</li>
+<li>(I) = Current (A).</li>
+<li>(R) = Contact resistance (Ω).</li>
+</ul>
+<p>Excessive contact resistance can result in:</p>
+<ul>
+<li>Localised overheating.</li>
+<li>Contact deterioration.</li>
+<li>Increased operating losses.</li>
+<li>Insulation damage nearby.</li>
+<li>Premature equipment failure.</li>
+</ul>
+<h3 id="s8-3">8.3 Contact Resistance Test Equipment</h3>
+<p>A low-resistance micro-ohmmeter is used.</p>
+<p>The preferred measurement arrangement normally uses the four-wire Kelvin method.</p>
+<p>The test instrument consists of:</p>
+<ul>
+<li>High-current injection terminals.</li>
+<li>Independent voltage sensing terminals.</li>
+<li>DC current source.</li>
+<li>Precision voltage measurement.</li>
+<li>Resistance calculation function.</li>
+</ul>
+<p>The measurement current is selected according to the breaker manufacturer and test procedure.</p>
+<p>A commonly used test current for many MV/HV field measurements is 100 A DC, but this must not be treated as a universal requirement.</p>
+<h3 id="s8-4">8.4 Four-Wire Kelvin Measurement Principle</h3>
+<p>Two leads carry the test current.</p>
+<p>Two separate leads measure the voltage drop directly across the defined section of the current path.</p>
+<p>This arrangement reduces errors caused by resistance in the current injection leads.</p>
+<figure class="fig"><svg aria-labelledby="fwt fwd" role="img" viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg"><title id="fwt">Four-wire contact resistance test</title><desc id="fwd">A micro-ohmmeter injects current through the outer connections of the fixed and moving contacts and senses the voltage drop across the contact interface with two inner sense leads.</desc><rect class="part bg" height="170" rx="10" width="150" x="30" y="40"></rect><text class="lbl" text-anchor="middle" x="105" y="130">Micro-ohmmeter</text><rect class="part bg" height="60" rx="8" width="170" x="330" y="30"></rect><text class="lbl" text-anchor="middle" x="415" y="66">Fixed contact</text><rect class="part bg" height="60" rx="8" width="170" x="330" y="150"></rect><text class="lbl" text-anchor="middle" x="415" y="186">Moving contact</text><path class="wire" d="M180 48H330"></path><text class="lbl s" x="190" y="42">Current (+)</text><path class="wire" d="M180 76H330"></path><text class="lbl s" x="190" y="70">Sense (+)</text><path class="wire" d="M180 164H330"></path><text class="lbl s" x="190" y="158">Sense (−)</text><path class="wire" d="M180 192H330"></path><text class="lbl s" x="190" y="186">Current (−)</text><path d="M415 90V150" fill="none" stroke="currentColor" stroke-dasharray="5 4"></path><text class="lbl s" x="425" y="124">Contact interface</text></svg><figcaption>Figure 4. Four-wire (Kelvin) connection: the current leads carry the test current and the sense leads measure the voltage drop across the contact interface.</figcaption></figure>
+<p>The voltage sensing leads should be connected at the prescribed measurement boundaries.</p>
+<p>Consistent connection points are essential for meaningful comparison between tests.</p>
+<h3 id="s8-5">8.5 Contact Resistance Calculation</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>c</mi></msub><msub><mi>I</mi><mi>t</mi></msub></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{c} = \frac{V_{c}}{I_{t}}}</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>c</mi></msub><annotation encoding="application/x-tex">R_{c}</annotation></semantics></math> = Contact resistance (Ω).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>c</mi></msub><annotation encoding="application/x-tex">V_{c}</annotation></semantics></math> = Measured voltage drop (V).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>t</mi></msub><annotation encoding="application/x-tex">I_{t}</annotation></semantics></math> = Test current (A).</li>
+</ul>
+<h3 id="s8-6">8.6 Worked Example 3: Contact Resistance Calculation</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A circuit breaker main contact is tested using:</p>
+<ul>
+<li>Test current = 100 A DC.</li>
+<li>Measured voltage drop = 4.5 mV.</li>
+</ul>
+<p>Calculate contact resistance.</p>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>t</mi></msub><mo>=</mo><mn>100</mn><mspace width="0.222em"></mspace><mi>A</mi></mrow><annotation encoding="application/x-tex">I_{t} = 100\ A</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>c</mi></msub><mo>=</mo><mn>4.5</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>V</mi><mo>=</mo><mn>0.0045</mn><mspace width="0.222em"></mspace><mi>V</mi></mrow><annotation encoding="application/x-tex">V_{c} = 4.5\ mV = 0.0045\ V</annotation></semantics></math></p>
+<p><strong>Formula:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>c</mi></msub><msub><mi>I</mi><mi>t</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">R_{c} = \frac{V_{c}}{I_{t}}</annotation></semantics></math></p>
+<p><strong>Substitution:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>0.0045</mn><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">R_{c} = \frac{0.0045}{100}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mn>0.000045</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R_{c} = 0.000045\ \Omega</annotation></semantics></math></p>
+<p>Converting into micro-ohms:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mn>0.000045</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">R_{c} = 0.000045 \times 10^{6}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mn>45</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>Ω</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{c} = 45\ \mu\Omega}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The measured contact resistance is 45 micro-ohms.</p>
+<p>This value must be assessed against the breaker manufacturer's specified resistance, commissioning baseline and comparable pole measurements.</p>
+<p>There is no universal contact-resistance acceptance value for every circuit breaker.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s9">
+<h2 id="contact-heating-and-power-loss">9. Contact Heating and Power Loss</h2>
+
+<h3 id="s9-1">9.1 Contact Power Loss</h3>
+<p>The electrical loss across the closed contact path is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><msub><mi>R</mi><mi>c</mi></msub></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P = I^{2}R_{c}}</annotation></semantics></math></p>
+<p>The power loss is related to the actual current passing through the resistance being measured.</p>
+<h3 id="s9-2">9.2 Worked Example 4: Contact Heating Calculation</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A circuit breaker carries 1,600 A.</p>
+<p>Its measured main-path resistance is 45 µΩ.</p>
+<p>Calculate the power dissipation.</p>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>1600</mn><mspace width="0.222em"></mspace><mi>A</mi></mrow><annotation encoding="application/x-tex">I = 1600\ A</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>45</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R = 45 \times 10^{- 6}\ \Omega</annotation></semantics></math></p>
+<p><strong>Formula:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">P = I^{2}R</annotation></semantics></math></p>
+<p><strong>Substitution:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mn>1600</mn><mn>2</mn></msup><mo>×</mo><mn>45</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P = 1600^{2} \times 45 \times 10^{- 6}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>2560000</mn><mo>×</mo><mn>0.000045</mn></mrow><annotation encoding="application/x-tex">P = 2560000 \times 0.000045</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>P</mi><mo>=</mo><mn>115.2</mn><mspace width="0.222em"></mspace><mi>W</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P = 115.2\ W}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The calculated resistance-related loss is 115.2 W at 1,600 A.</p>
+<p>This is a theoretical steady-current estimate, not a temperature-rise test result.</p>
+<p>The actual contact temperature depends on heat transfer, terminal construction, conductor temperature, enclosure conditions and current distribution.</p>
+<p>The manufacturer's continuous-current temperature-rise qualification remains the appropriate acceptance reference.</p>
+</div><h3 id="s9-3">9.3 Comparing Contact Resistance Between Poles</h3>
+<p>For a three-pole breaker:</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Pole</th>
+<th scope="col">Measured resistance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>42 µΩ</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>45 µΩ</td>
+</tr>
+<tr>
+<td>B</td>
+<td>75 µΩ</td>
+</tr>
+</tbody>
+</table></div>
+<p>The B-phase value is noticeably higher than the other two measurements.</p>
+<p>This should trigger:</p>
+<ol type="1">
+<li>Repeat measurement using the same test current.</li>
+<li>Verify the measurement lead positions.</li>
+<li>Check sense lead contact quality.</li>
+<li>Compare the temperature and test conditions.</li>
+<li>Inspect the corresponding contact system and connections according to the OEM procedure.</li>
+</ol>
+<p>A relative difference is useful diagnostically, but it does not by itself establish a failed contact.</p>
+
+</section>
+<section class="tl-panel panel" id="s10">
+<h2 id="dynamic-contact-resistance-measurement">10. Dynamic Contact Resistance Measurement</h2>
+
+<h3 id="s10-1">10.1 What Is Dynamic Contact Resistance Measurement?</h3>
+<p>Dynamic Contact Resistance Measurement (DRM) records the resistance of the breaker current path while the breaker performs a specified switching operation.</p>
+<p>Unlike static contact resistance testing, DRM evaluates the changing resistance during contact movement.</p>
+<p>It may provide useful information about:</p>
+<ul>
+<li>Main contact condition.</li>
+<li>Arcing contact condition.</li>
+<li>Contact wear.</li>
+<li>Interrupter condition.</li>
+<li>Contact transition characteristics.</li>
+</ul>
+<h3 id="s10-2">10.2 Working Principle</h3>
+<p>A DC test current is injected through the breaker while the breaker is appropriately isolated.</p>
+<p>The voltage drop is recorded during the opening operation.</p>
+<p>The test system calculates resistance against time or contact travel.</p>
+<p>For certain breaker designs, the resistance transition can provide information about the remaining arcing contact length.</p>
+<p>DRM is particularly design-dependent and must only be used where the manufacturer and interrupter construction support the method.</p>
+<figure class="fig">
+<svg viewBox="0 0 560 266" role="img" aria-labelledby="gt175 gd175" xmlns="http://www.w3.org/2000/svg"><title id="gt175">Dynamic contact resistance during an opening operation</title><desc id="gd175">A schematic dynamic resistance curve against contact travel. Resistance is low while the main contacts carry the current, rises through a transition to the arcing contact region, and then rises sharply at contact separation.</desc><defs><marker id="cb175" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-acc"/></marker></defs><path d="M70 30V200H520" style="fill:none;stroke:var(--muted);stroke-width:1.3"/><text class="lbl s" x="520" y="222" text-anchor="end">contact travel (opening)</text><text class="lbl s" x="76" y="28" text-anchor="start">resistance</text><path d="M70.0 172.0 L220.0 172.0 L236.0 160.0 L252.0 120.0 L268.0 112.0 L370.0 112.0 L384.0 100.0 L396.0 34.0" style="fill:none;stroke:var(--orange);stroke-width:2.8"/><text class="lbl s" x="145" y="158" text-anchor="middle">main contact (low resistance)</text><text class="lbl s" x="318" y="100" text-anchor="middle">arcing contact</text><text class="lbl s" x="244" y="92" text-anchor="middle">transition</text><path d="M396 34V200" style="fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4"/><text class="lbl s" x="404" y="70" text-anchor="start">contact</text><text class="lbl s" x="404" y="86" text-anchor="start">separation</text><text class="lbl s" x="280" y="238" text-anchor="middle">Illustrative shape only. DRM is design-dependent:</text><text class="lbl s" x="280" y="256" text-anchor="middle">compare with the reference fingerprint and OEM limits.</text></svg>
+<figcaption>Figure 5. Dynamic resistance measurement (schematic): resistance recorded against travel or time during an opening operation.</figcaption>
+</figure>
+<h3 id="s10-3">10.3 DRM Test Procedure</h3>
+<ol type="1">
+<li>Isolate the breaker from the electrical system.</li>
+<li>Apply approved grounding and discharge arrangements.</li>
+<li>Verify the breaker test configuration.</li>
+<li>Connect the high-current injection leads.</li>
+<li>Connect the voltage sensing leads.</li>
+<li>Install the motion transducer where required.</li>
+<li>Apply the manufacturer's specified DC test current.</li>
+<li>Record the resistance during the opening operation.</li>
+<li>Record the contact travel.</li>
+<li>Compare the result with the reference fingerprint and OEM limits.</li>
+</ol>
+<h3 id="s10-4">10.4 Important Limitation</h3>
+<p>A dynamic resistance curve should not be interpreted using a generic contact-wear threshold.</p>
+<p>The curve shape and interpretation depend on the interrupter design, contact geometry, test current and measurement arrangement.</p>
+
+</section>
+<section class="tl-panel panel" id="s11">
+<h2 id="trip-coil-and-closing-coil-testing">11. Trip Coil and Closing Coil Testing</h2>
+
+<h3 id="s11-1">11.1 What Is a Trip Coil?</h3>
+<p>A trip coil is an electromagnetic actuator that releases the circuit breaker's operating mechanism to initiate opening.</p>
+<p>When the appropriate control voltage is applied, the trip coil operates the latch or release mechanism.</p>
+<p>The breaker then opens through its stored mechanical energy.</p>
+<h3 id="s11-2">11.2 What Is a Closing Coil?</h3>
+<p>A closing coil initiates the closing operation by releasing or operating the closing mechanism.</p>
+<p>Depending on the breaker design, the closing mechanism may use:</p>
+<ul>
+<li>Stored springs.</li>
+<li>Hydraulic pressure.</li>
+<li>Pneumatic pressure.</li>
+<li>Electromagnetic operating mechanisms.</li>
+</ul>
+<h3 id="s11-3">11.3 Why Are Trip and Close Coil Tests Important?</h3>
+<p>Coil testing helps identify:</p>
+<ul>
+<li>Open-circuit coils.</li>
+<li>Shorted turns.</li>
+<li>Incorrect coil voltage.</li>
+<li>Mechanical binding.</li>
+<li>Abnormal current signatures.</li>
+<li>Poor auxiliary contact operation.</li>
+<li>DC supply problems.</li>
+<li>Latch and release problems.</li>
+</ul>
+<h3 id="s11-4">11.4 Trip Coil Testing Procedure</h3>
+<ol type="1">
+<li>Identify the trip coil rating.</li>
+<li>Verify the DC control supply.</li>
+<li>Confirm the approved circuit arrangement.</li>
+<li>Isolate the trip circuit from unintended operation where necessary.</li>
+<li>Connect a suitable control voltage source or test system.</li>
+<li>Perform the specified trip operation.</li>
+<li>Record the coil voltage and current.</li>
+<li>Record the breaker opening time.</li>
+<li>Verify auxiliary contact changes.</li>
+<li>Confirm successful mechanical opening.</li>
+<li>Restore the normal trip circuit.</li>
+</ol>
+<h3 id="s11-5">11.5 Closing Coil Testing Procedure</h3>
+<ol type="1">
+<li>Verify the closing coil rating.</li>
+<li>Confirm the spring or energy-storage mechanism is in the required condition.</li>
+<li>Check closing circuit interlocks.</li>
+<li>Apply the specified closing command.</li>
+<li>Record closing coil current.</li>
+<li>Record closing time.</li>
+<li>Verify all pole positions.</li>
+<li>Check auxiliary contacts.</li>
+<li>Verify spring recharge.</li>
+<li>Restore normal operating control.</li>
+</ol>
+<h3 id="s11-6">11.6 Coil Current Signature Analysis</h3>
+<p>Coil current is recorded over time during breaker operation.</p>
+<p>The current waveform can reveal changes in:</p>
+<ul>
+<li>Coil resistance and inductive behaviour.</li>
+<li>Latch release.</li>
+<li>Plunger movement.</li>
+<li>Auxiliary contact transition.</li>
+<li>Operating mechanism response.</li>
+</ul>
+<p>An abnormal coil-current signature can indicate mechanical or electrical problems even when the breaker still completes the operation.</p>
+<h3 id="s11-7">11.7 Minimum Operating Voltage Testing</h3>
+<p>A minimum operating voltage test identifies whether the breaker can successfully trip or close at the required control voltage.</p>
+<p>The permitted trip-coil and closing-coil voltage ranges must be obtained from the applicable IEC product requirements and the manufacturer's documentation.</p>
+<p>Different voltage ranges may apply to trip coils, closing coils and motor charging mechanisms.</p>
+<p>Do not assume a single voltage threshold applies to all breaker designs.</p>
+
+</section>
+<section class="tl-panel panel" id="s12">
+<h2 id="circuit-breaker-mechanical-operation-tests">12. Circuit Breaker Mechanical Operation Tests</h2>
+
+<p>Several operating tests are required to establish mechanical reliability.</p>
+<h3 id="s12-1">12.1 Opening Operation</h3>
+<p>Verify:</p>
+<ul>
+<li>Trip coil operation.</li>
+<li>Main contact separation.</li>
+<li>Pole timing.</li>
+<li>Auxiliary contact transition.</li>
+<li>Mechanism movement.</li>
+<li>Open position indication.</li>
+</ul>
+<h3 id="s12-2">12.2 Closing Operation</h3>
+<p>Verify:</p>
+<ul>
+<li>Closing coil operation.</li>
+<li>Main contact engagement.</li>
+<li>Pole synchronisation.</li>
+<li>Auxiliary contact transition.</li>
+<li>Mechanism locking.</li>
+<li>Closed position indication.</li>
+</ul>
+<h3 id="s12-3">12.3 Trip-Free Operation</h3>
+<p>Trip-free operation ensures that the breaker can interrupt a closing attempt when a trip command is present, according to its designed control arrangement.</p>
+<p>This is important for ensuring that an attempted close cannot defeat an active protective trip command.</p>
+<h3 id="s12-4">12.4 Anti-Pumping Operation</h3>
+<p>The anti-pumping function prevents repeated closing operations when a closing command remains continuously applied.</p>
+<p>It is particularly important when the circuit breaker is subjected to a sustained close command while a protection trip condition exists.</p>
+<h3 id="s12-5">12.5 Mechanical Interlocking</h3>
+<p>Verify that the breaker cannot operate under prohibited mechanical or electrical conditions.</p>
+<p>Examples include:</p>
+<ul>
+<li>Incorrect racking position.</li>
+<li>Earthing switch interlock.</li>
+<li>Isolator interlock.</li>
+<li>Door interlock.</li>
+<li>Incorrect spring or mechanism condition.</li>
+</ul>
+<h3 id="s12-6">12.6 Auxiliary Contact Testing</h3>
+<p>Common auxiliary contacts include:</p>
+<ul>
+<li>52a.</li>
+<li>52b.</li>
+</ul>
+<p>Typically:</p>
+<ul>
+<li>52a is closed when the breaker is closed.</li>
+<li>52b is closed when the breaker is open.</li>
+</ul>
+<p>The exact auxiliary contact arrangement must be verified against the manufacturer's wiring diagram.</p>
+
+</section>
+<section class="tl-panel panel" id="s13">
+<h2 id="spring-charging-motor-testing">13. Spring Charging Motor Testing</h2>
+
+<p>Many circuit breakers use stored-energy spring operating mechanisms.</p>
+<p>The closing spring stores energy that is released during the closing operation.</p>
+<p>A spring charging motor restores the required stored energy after operation.</p>
+<h3 id="s13-1">13.1 Purpose</h3>
+<p>Spring charging motor testing verifies:</p>
+<ul>
+<li>Motor operation.</li>
+<li>Charging time.</li>
+<li>Motor current.</li>
+<li>Limit switch operation.</li>
+<li>Spring charged indication.</li>
+<li>Correct motor stopping behaviour.</li>
+</ul>
+<h3 id="s13-2">13.2 Test Procedure</h3>
+<ol type="1">
+<li>Verify the motor supply rating.</li>
+<li>Check control circuit wiring.</li>
+<li>Confirm the spring mechanism is in the required state.</li>
+<li>Initiate the charging operation.</li>
+<li>Record motor starting current.</li>
+<li>Record running current.</li>
+<li>Record charging time.</li>
+<li>Verify spring charged indication.</li>
+<li>Confirm automatic motor stopping.</li>
+<li>Check abnormal noise or vibration.</li>
+</ol>
+<p>An increase in charging time or an abnormal motor-current signature can indicate mechanical friction, lubrication problems or motor deterioration.</p>
+
+</section>
+<section class="tl-panel panel" id="s14">
+<h2 id="circuit-breaker-timing-and-contact-test-procedure">14. Circuit Breaker Timing and Contact Test Procedure</h2>
+
+<p>A combined circuit breaker testing programme may be organised into the following stages.</p>
+<p><strong>Stage 1: Documentation and Inspection</strong></p>
+<ol type="1">
+<li>Obtain the equipment datasheet.</li>
+<li>Obtain manufacturer's operating-time specifications.</li>
+<li>Review approved drawings.</li>
+<li>Verify breaker model and serial number.</li>
+<li>Check mechanism type.</li>
+<li>Verify rated control voltage.</li>
+<li>Confirm the maintenance history.</li>
+<li>Inspect external condition.</li>
+</ol>
+<p><strong>Stage 2: Safety Preparation</strong></p>
+<ol type="1">
+<li>Isolate the breaker from the supply.</li>
+<li>Apply the approved lockout/tagout procedure.</li>
+<li>Verify absence of voltage.</li>
+<li>Apply appropriate grounding.</li>
+<li>Discharge stored electrical energy where required.</li>
+<li>Verify spring mechanism status.</li>
+<li>Confirm safe control of all operating supplies.</li>
+<li>Establish a controlled test area.</li>
+</ol>
+<p><strong>Stage 3: Contact Resistance Testing</strong></p>
+<ol type="1">
+<li>Confirm the breaker is fully closed.</li>
+<li>Connect the micro-ohmmeter.</li>
+<li>Verify Kelvin lead connections.</li>
+<li>Select the approved test current.</li>
+<li>Record each pole resistance.</li>
+<li>Compare results.</li>
+<li>Repeat abnormal measurements.</li>
+<li>Record the final result.</li>
+</ol>
+<p><strong>Stage 4: Timing Testing</strong></p>
+<ol type="1">
+<li>Connect the timing analyser.</li>
+<li>Connect main contact channels.</li>
+<li>Connect auxiliary contact channels.</li>
+<li>Connect trip and close control circuits.</li>
+<li>Verify test configuration.</li>
+<li>Perform opening operation.</li>
+<li>Perform closing operation.</li>
+<li>Record timing results.</li>
+<li>Calculate pole spread.</li>
+<li>Compare with manufacturer limits.</li>
+</ol>
+<p><strong>Stage 5: Trip and Close Tests</strong></p>
+<ol type="1">
+<li>Verify trip coil operation.</li>
+<li>Verify closing coil operation.</li>
+<li>Verify trip voltage range.</li>
+<li>Verify closing voltage range.</li>
+<li>Verify auxiliary contact operation.</li>
+<li>Verify trip-free operation.</li>
+<li>Verify anti-pumping.</li>
+<li>Verify electrical and mechanical interlocks.</li>
+</ol>
+<p><strong>Stage 6: Final Restoration</strong></p>
+<ol type="1">
+<li>Stop all test operations.</li>
+<li>Remove instrumentation.</li>
+<li>Restore control wiring and test links.</li>
+<li>Verify normal circuit arrangement.</li>
+<li>Confirm protection and trip circuits are functional.</li>
+<li>Restore approved settings and operating configuration.</li>
+<li>Complete independent verification.</li>
+<li>Prepare the final test report.</li>
+</ol>
+
+</section>
+<section class="tl-panel panel" id="s15">
+<h2 id="worked-engineering-examples">15. Worked Engineering Examples</h2>
+
+<h3 id="s15-x1">Example 5: Circuit Breaker Opening and Closing Time</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A circuit breaker gives the following measured operating times:</p>
+<ul>
+<li>Opening time = 38 ms.</li>
+<li>Closing time = 62 ms.</li>
+</ul>
+<p>Express the operating times in cycles for a 50 Hz supply.</p>
+<p><strong>Step 1: Calculate one cycle duration</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext mathvariant="normal">cycle</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac></mrow><annotation encoding="application/x-tex">t_{\text{cycle}} = \frac{1}{f}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext mathvariant="normal">cycle</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mn>50</mn></mfrac></mrow><annotation encoding="application/x-tex">t_{\text{cycle}} = \frac{1}{50}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0.02</mn><mspace width="0.222em"></mspace><mi>s</mi><mo>=</mo><mn>20</mn><mspace width="0.222em"></mspace><mi>m</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">= 0.02\ s = 20\ ms</annotation></semantics></math></p>
+<p><strong>Step 2: Opening cycles</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>O</mi></msub><mo>=</mo><mfrac><mn>38</mn><mn>20</mn></mfrac></mrow><annotation encoding="application/x-tex">N_{O} = \frac{38}{20}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>N</mi><mi>O</mi></msub><mo>=</mo><mn>1.9</mn><mspace width="0.222em"></mspace><mi>c</mi><mi>y</mi><mi>c</mi><mi>l</mi><mi>e</mi><mi>s</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{N_{O} = 1.9\ cycles}</annotation></semantics></math></p>
+<p><strong>Step 3: Closing cycles</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>62</mn><mn>20</mn></mfrac></mrow><annotation encoding="application/x-tex">N_{C} = \frac{62}{20}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>N</mi><mi>C</mi></msub><mo>=</mo><mn>3.1</mn><mspace width="0.222em"></mspace><mi>c</mi><mi>y</mi><mi>c</mi><mi>l</mi><mi>e</mi><mi>s</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{N_{C} = 3.1\ cycles}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The measured opening time corresponds to 1.9 cycles and the closing time to 3.1 cycles at 50 Hz.</p>
+<p>The results must be compared with the manufacturer's specified operating times for the applicable mechanism and control conditions.</p>
+</div><h3 id="s15-x2">Example 6: Contact Resistance Comparison</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A three-pole breaker gives the following measurements:</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Pole</th>
+<th scope="col">Contact resistance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>38 µΩ</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>40 µΩ</td>
+</tr>
+<tr>
+<td>B</td>
+<td>55 µΩ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calculate the mean resistance and the maximum deviation from the mean.</p>
+<p><strong>Step 1: Calculate mean</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext mathvariant="normal">mean</mtext></msub><mo>=</mo><mfrac><mrow><mn>38</mn><mo>+</mo><mn>40</mn><mo>+</mo><mn>55</mn></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">R_{\text{mean}} = \frac{38 + 40 + 55}{3}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><msub><mi>R</mi><mtext mathvariant="normal">mean</mtext></msub><mo>=</mo><mn>44.33</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>Ω</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{R_{\text{mean}} = 44.33\ \mu\Omega}</annotation></semantics></math></p>
+<p><strong>Step 2: Calculate maximum absolute deviation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>R</mi><mo>max</mo></msub><mo>=</mo><mn>55</mn><mo>−</mo><mn>44.33</mn></mrow><annotation encoding="application/x-tex">\Delta R_{\max} = 55 - 44.33</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>Δ</mi><msub><mi>R</mi><mo>max</mo></msub><mo>=</mo><mn>10.67</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>Ω</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\Delta R_{\max} = 10.67\ \mu\Omega}</annotation></semantics></math></p>
+<p><strong>Step 3: Calculate percentage deviation</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mtext mathvariant="normal">Deviation</mtext><mo>=</mo><mfrac><mn>10.67</mn><mn>44.33</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\text{Deviation} = \frac{10.67}{44.33} \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>%</mi><mtext mathvariant="normal">Deviation</mtext><mo>≈</mo><mn>24.06</mn><mi>%</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\%\text{Deviation} \approx 24.06\%}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The B-phase resistance is higher than the other two phases.</p>
+<p>The measurement should be repeated under identical test conditions before the breaker is assessed for possible contact deterioration.</p>
+<p>The calculated deviation is a comparative diagnostic indicator, not a universal breaker acceptance limit.</p>
+</div><figure class="fig">
+<svg viewBox="0 0 560 250" role="img" aria-labelledby="gt176 gd176" xmlns="http://www.w3.org/2000/svg"><title id="gt176">Contact resistance comparison for Example 6</title><desc id="gd176">Bars for red, yellow and blue phase contact resistance of 38, 40 and 55 micro-ohms with the 44.33 micro-ohm mean marked. The blue phase is highest.</desc><defs><marker id="cb176" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-acc"/></marker></defs><path d="M80 30V190H500" style="fill:none;stroke:var(--muted);stroke-width:1.3"/><text class="lbl s" x="76" y="30" text-anchor="end">µΩ</text><rect x="130" y="91.2" width="70" height="98.8" style="fill:rgba(255,122,0,.28);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="165" y="113.2" text-anchor="middle">38 µΩ</text><text class="lbl" x="165" y="210" text-anchor="middle">R</text><rect x="250" y="86.0" width="70" height="104.0" style="fill:rgba(255,122,0,.28);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="285" y="108.0" text-anchor="middle">40 µΩ</text><text class="lbl" x="285" y="210" text-anchor="middle">Y</text><rect x="370" y="47.0" width="70" height="143.0" style="fill:rgba(255,122,0,.28);stroke:var(--ink);stroke-width:2"/><text class="lbl" x="405" y="69.0" text-anchor="middle">55 µΩ</text><text class="lbl" x="405" y="210" text-anchor="middle">B</text><path d="M80 74.7H500" style="fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-dasharray:6 4"/><text class="lbl s" x="446" y="68.73333333333332" text-anchor="start">mean = 44.33 µΩ</text><text class="lbl s" x="280" y="238" text-anchor="middle">B-phase deviation = 55 − 44.33 = 10.67 µΩ ≈ 24.06% of the mean</text></svg>
+<figcaption>Figure 6. Example 6: phase resistances 38, 40 and 55 &micro;&Omega;; the B phase is highest and deviates from the 44.33 &micro;&Omega; mean (repeat the test under identical conditions).</figcaption>
+</figure>
+<h3 id="s15-x3">Example 7: Opening-Time Error</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A breaker manufacturer's specified opening time is 40 ms.</p>
+<p>The measured opening time is 42 ms.</p>
+<p>Calculate the percentage deviation.</p>
+<p><strong>Formula:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mtext mathvariant="normal">Error</mtext><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mi>m</mi></msub><mo>−</mo><msub><mi>t</mi><mi>s</mi></msub></mrow><msub><mi>t</mi><mi>s</mi></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\text{Error} = \frac{t_{m} - t_{s}}{t_{s}} \times 100</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>m</mi></msub><annotation encoding="application/x-tex">t_{m}</annotation></semantics></math> = Measured time.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>s</mi></msub><annotation encoding="application/x-tex">t_{s}</annotation></semantics></math> = Specified time.</li>
+</ul>
+<p><strong>Substitution:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>%</mi><mtext mathvariant="normal">Error</mtext><mo>=</mo><mfrac><mrow><mn>42</mn><mo>−</mo><mn>40</mn></mrow><mn>40</mn></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\%\text{Error} = \frac{42 - 40}{40} \times 100</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>%</mi><mtext mathvariant="normal">Error</mtext><mo>=</mo><mn>5</mn><mi>%</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{\%\text{Error} = 5\%}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The actual opening time is 5% longer than the specified reference.</p>
+<p>The final decision must account for the manufacturer's permissible timing range and instrument uncertainty.</p>
+</div><h3 id="s15-x4">Example 8: Trip Coil Electrical Calculation</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A breaker trip coil operates from a 110 V DC supply.</p>
+<p>During a steady-state diagnostic check, its measured current is 2.2 A.</p>
+<p>Calculate the apparent DC resistance using the steady-state values.</p>
+<p><strong>Given:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>110</mn><mspace width="0.222em"></mspace><mi>V</mi></mrow><annotation encoding="application/x-tex">V = 110\ V</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>2.2</mn><mspace width="0.222em"></mspace><mi>A</mi></mrow><annotation encoding="application/x-tex">I = 2.2\ A</annotation></semantics></math></p>
+<p><strong>Formula:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mi>V</mi><mi>I</mi></mfrac></mrow><annotation encoding="application/x-tex">R = \frac{V}{I}</annotation></semantics></math></p>
+<p><strong>Substitution:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mn>110</mn><mn>2.2</mn></mfrac></mrow><annotation encoding="application/x-tex">R = \frac{110}{2.2}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>R</mi><mo>=</mo><mn>50</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{R = 50\ \Omega}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The calculated steady-state ratio of voltage to current is 50 Ω.</p>
+<p>This is not a substitute for measuring coil current waveform during the transient switching operation.</p>
+<p>The actual coil is inductive, and its current changes as the magnetic circuit and auxiliary contacts operate.</p>
+</div><h3 id="s15-x5">Example 9: Circuit Breaker Contact Power Loss</h3><div class="example">
+<p><strong>Problem:</strong></p>
+<p>A circuit breaker carries a rated current of 1,250 A.</p>
+<p>Measured contact resistance is 60 µΩ.</p>
+<p>Calculate the corresponding contact path power loss.</p>
+<p><strong>Formula:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">P = I^{2}R</annotation></semantics></math></p>
+<p>Substituting:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mn>1250</mn><mn>2</mn></msup><mo>×</mo><mn>60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P = 1250^{2} \times 60 \times 10^{- 6}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>1562500</mn><mo>×</mo><mn>0.00006</mn></mrow><annotation encoding="application/x-tex">P = 1562500 \times 0.00006</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow class="boxed"><mrow><mrow><mi>P</mi><mo>=</mo><mn>93.75</mn><mspace width="0.222em"></mspace><mi>W</mi></mrow></mrow></mrow><annotation encoding="application/x-tex">\boxed{P = 93.75\ W}</annotation></semantics></math></p>
+<p><strong>Engineering Interpretation:</strong></p>
+<p>The estimated resistance-related power loss is 93.75 W.</p>
+<p>The actual temperature rise must be established by the manufacturer's thermal qualification or the appropriate temperature measurement and evaluation procedure.</p>
+</div>
+</section>
+<section class="tl-panel panel" id="s16">
+<h2 id="result-evaluation-and-acceptance-criteria">16. Result Evaluation and Acceptance Criteria</h2>
+
+<p>The purpose of circuit breaker testing is not simply to obtain measurements.</p>
+<p>The results must be evaluated against suitable technical requirements.</p>
+<h3 id="s16-1">16.1 Timing Test Evaluation</h3>
+<p>Check:</p>
+<ul>
+<li>Opening time.</li>
+<li>Closing time.</li>
+<li>Pole spread.</li>
+<li>Auxiliary contact timing.</li>
+<li>Contact travel.</li>
+<li>Contact velocity.</li>
+<li>Overtravel.</li>
+<li>Rebound.</li>
+<li>Coil-current signature.</li>
+<li>Control voltage.</li>
+</ul>
+<h3 id="s16-2">16.2 Contact Resistance Evaluation</h3>
+<p>Check:</p>
+<ul>
+<li>Each pole resistance.</li>
+<li>Mean resistance.</li>
+<li>Pole-to-pole variation.</li>
+<li>Measurement repeatability.</li>
+<li>Test current.</li>
+<li>Temperature conditions.</li>
+<li>Manufacturer's reference value.</li>
+<li>Historical measurement trend.</li>
+</ul>
+<h3 id="s16-3">16.3 Trip Test Evaluation</h3>
+<p>Check:</p>
+<ul>
+<li>Trip command response.</li>
+<li>Coil current.</li>
+<li>Coil voltage.</li>
+<li>Minimum operating voltage, where specified.</li>
+<li>Opening time.</li>
+<li>Trip-free behaviour.</li>
+<li>Auxiliary contacts.</li>
+<li>Trip circuit continuity.</li>
+<li>Indication and alarm.</li>
+<li>Interlocking.</li>
+</ul>
+<h3 id="s16-4">16.4 Pass / Fail Evaluation</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Required comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening time</td>
+<td>Manufacturer specification</td>
+</tr>
+<tr>
+<td>Closing time</td>
+<td>Manufacturer specification</td>
+</tr>
+<tr>
+<td>Pole spread</td>
+<td>Manufacturer permissible limit</td>
+</tr>
+<tr>
+<td>Contact resistance</td>
+<td>OEM limit and commissioning baseline</td>
+</tr>
+<tr>
+<td>Contact travel</td>
+<td>Manufacturer travel curve</td>
+</tr>
+<tr>
+<td>Trip coil current</td>
+<td>Manufacturer reference signature</td>
+</tr>
+<tr>
+<td>Closing coil current</td>
+<td>Manufacturer reference signature</td>
+</tr>
+<tr>
+<td>Control voltage</td>
+<td>Applicable operating voltage range</td>
+</tr>
+<tr>
+<td>Auxiliary contact timing</td>
+<td>Approved logic and wiring</td>
+</tr>
+<tr>
+<td>Interlocking</td>
+<td>Approved operation matrix</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no single universal maximum contact resistance, opening time, closing time or pole spread that applies to every breaker.</p>
+<p>Acceptance criteria must correspond to the actual breaker model, mechanism and operating conditions.</p>
+
+</section>
+<section class="tl-panel panel" id="s17">
+<h2 id="testing-requirements-according-to-circuit-breaker-type">17. Testing Requirements According to Circuit Breaker Type</h2>
+
+<h3 id="s17-1">17.1 Low-Voltage Circuit Breakers</h3>
+<p>For LV ACB and MCCB systems, typical tests may include:</p>
+<ul>
+<li>Visual and mechanical inspection.</li>
+<li>Main circuit contact resistance.</li>
+<li>Mechanical operation.</li>
+<li>Trip unit functional tests.</li>
+<li>Overcurrent pickup verification.</li>
+<li>Short-time and instantaneous protection testing, where applicable.</li>
+<li>Earth fault protection testing, where provided.</li>
+<li>Undervoltage release.</li>
+<li>Shunt trip.</li>
+<li>Auxiliary contact operation.</li>
+</ul>
+<p>Electronic trip unit testing may require primary injection, secondary injection or a manufacturer's dedicated test interface.</p>
+<p>A mechanical timing test should only be applied where the breaker design and OEM instructions support it.</p>
+<h3 id="s17-2">17.2 Vacuum Circuit Breakers</h3>
+<p>For VCBs, testing commonly includes:</p>
+<ul>
+<li>Contact resistance.</li>
+<li>Opening and closing times.</li>
+<li>Pole synchronisation.</li>
+<li>Contact travel.</li>
+<li>Operating mechanism analysis.</li>
+<li>Coil current.</li>
+<li>Minimum operating voltage.</li>
+<li>Trip and close functional checks.</li>
+</ul>
+<p>Vacuum interrupter integrity requires its own approved dielectric test or diagnostic method where specified.</p>
+<p>A low contact resistance measurement does not by itself establish satisfactory vacuum integrity.</p>
+<h3 id="s17-3">17.3 SF6 Circuit Breakers</h3>
+<p>For SF6 circuit breakers, testing may additionally include:</p>
+<ul>
+<li>Gas density monitor.</li>
+<li>Gas pressure or density alarm.</li>
+<li>Gas leakage monitoring.</li>
+<li>Gas quality where specified.</li>
+<li>Operating mechanism.</li>
+<li>Opening and closing characteristics.</li>
+<li>Contact resistance.</li>
+<li>Dynamic contact resistance where supported.</li>
+<li>Gas-related interlocks.</li>
+</ul>
+<p>Gas work must be performed by suitably qualified personnel according to the manufacturer's service and environmental procedures.</p>
+<h3 id="s17-4">17.4 Circuit Breaker Type Comparison</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">LV ACB/MCCB</th>
+<th scope="col">MV VCB</th>
+<th scope="col">HV SF6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contact resistance</td>
+<td>Applicable</td>
+<td>Applicable</td>
+<td>Applicable</td>
+</tr>
+<tr>
+<td>Timing test</td>
+<td>Model-dependent</td>
+<td>Common</td>
+<td>Common</td>
+</tr>
+<tr>
+<td>Trip mechanism test</td>
+<td>Applicable</td>
+<td>Applicable</td>
+<td>Applicable</td>
+</tr>
+<tr>
+<td>Travel analysis</td>
+<td>Design-dependent</td>
+<td>Useful where specified</td>
+<td>Useful</td>
+</tr>
+<tr>
+<td>Coil current analysis</td>
+<td>Where applicable</td>
+<td>Common diagnostic</td>
+<td>Common diagnostic</td>
+</tr>
+<tr>
+<td>Gas condition</td>
+<td>Not applicable</td>
+<td>Not applicable</td>
+<td>Applicable</td>
+</tr>
+<tr>
+<td>Vacuum integrity</td>
+<td>Not applicable</td>
+<td>Applicable</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>Dynamic contact resistance</td>
+<td>Design-dependent</td>
+<td>Model-dependent</td>
+<td>Model-dependent</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+<section class="tl-panel panel" id="s18">
+<h2 id="common-circuit-breaker-defects-and-troubleshooting">18. Common Circuit Breaker Defects and Troubleshooting</h2>
+
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Observed condition</th>
+<th scope="col">Possible cause</th>
+<th scope="col">Recommended action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow opening</td>
+<td>Mechanism friction or weak trip system</td>
+<td>Review timing and coil-current signature</td>
+</tr>
+<tr>
+<td>Slow closing</td>
+<td>Spring, motor or mechanical problem</td>
+<td>Check stored energy and charging mechanism</td>
+</tr>
+<tr>
+<td>High contact resistance</td>
+<td>Contact oxidation or deterioration</td>
+<td>Repeat measurement and inspect contacts</td>
+</tr>
+<tr>
+<td>Pole timing difference</td>
+<td>Mechanical linkage issue</td>
+<td>Perform motion and mechanism inspection</td>
+</tr>
+<tr>
+<td>Abnormal coil current</td>
+<td>Coil or latch problem</td>
+<td>Compare current waveform with reference</td>
+</tr>
+<tr>
+<td>Contact bounce</td>
+<td>Incorrect contact adjustment or mechanical response</td>
+<td>Review travel and rebound</td>
+</tr>
+<tr>
+<td>Breaker fails to trip</td>
+<td>Trip circuit or mechanism problem</td>
+<td>Verify DC supply and trip chain</td>
+</tr>
+<tr>
+<td>Breaker fails to close</td>
+<td>Interlock or closing circuit issue</td>
+<td>Check control logic and spring status</td>
+</tr>
+<tr>
+<td>Repeated tripping</td>
+<td>Protection or anti-pumping issue</td>
+<td>Review relay and mechanism logic</td>
+</tr>
+<tr>
+<td>Abnormal charging time</td>
+<td>Motor or mechanical load problem</td>
+<td>Check motor current and mechanism condition</td>
+</tr>
+<tr>
+<td>Unequal pole resistance</td>
+<td>Pole contact problem or test connection</td>
+<td>Repeat measurements and inspect</td>
+</tr>
+<tr>
+<td>Incorrect auxiliary contact operation</td>
+<td>Adjustment or wiring problem</td>
+<td>Verify contact operation against drawings</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+<section class="tl-panel panel" id="s19">
+<h2 id="safety-precautions-during-circuit-breaker-testing">19. Safety Precautions During Circuit Breaker Testing</h2>
+<div class="callout warn"><p><strong>Safety first:</strong> follow the site <a href="electrical-permit-to-work-and-site-risk-assessment.html">permit-to-work</a>, isolation and earthing procedures and the manufacturer&rsquo;s instructions for every test in this article.</p></div>
+
+<p>Circuit breaker testing can involve stored electrical and mechanical energy.</p>
+<p>Testing must only be performed by competent personnel using an approved procedure.</p>
+<h3 id="s19-1">19.1 Before Testing</h3>
+<ul>
+<li>Obtain work permit.</li>
+<li>Review risk assessment and method statement.</li>
+<li>Isolate all power sources.</li>
+<li>Apply lockout/tagout.</li>
+<li>Verify absence of voltage.</li>
+<li>Confirm all relevant sides of the breaker are isolated.</li>
+<li>Apply approved grounding.</li>
+<li>Check spring energy status.</li>
+<li>Isolate trip and close supplies according to the test plan.</li>
+<li>Verify CT and VT circuit conditions.</li>
+<li>Establish safe test boundaries.</li>
+</ul>
+<h3 id="s19-2">19.2 During Testing</h3>
+<ul>
+<li>Keep clear of moving mechanisms.</li>
+<li>Avoid placing hands near contact linkages.</li>
+<li>Use suitable test equipment.</li>
+<li>Do not bypass mechanical interlocks without an approved procedure.</li>
+<li>Do not energise a breaker with incomplete grounding or unsafe circuit connections.</li>
+<li>Prevent unintended circuit breaker tripping.</li>
+<li>Use the correct test leads and terminals.</li>
+<li>Follow manufacturer instructions.</li>
+</ul>
+<h3 id="s19-3">19.3 After Testing</h3>
+<ul>
+<li>Restore control wiring.</li>
+<li>Restore trip and close circuits.</li>
+<li>Verify CT and VT circuit restoration.</li>
+<li>Confirm all test leads are removed.</li>
+<li>Confirm spring mechanism status.</li>
+<li>Restore approved interlocks.</li>
+<li>Verify normal breaker operation.</li>
+<li>Record final configuration.</li>
+<li>Obtain authorised release.</li>
+</ul>
+<p><strong>Critical safety note:</strong> Circuit breakers contain stored mechanical energy, and their electrical terminals may remain dangerous even when the operating mechanism is in the open position. Isolation, discharge, grounding and verification must follow the approved equipment-specific safety procedure.</p>
+
+</section>
+<section class="tl-panel panel" id="s20">
+<h2 id="breaker-test-record-engineering-report-template">20. Breaker Test Record – Engineering Report Template</h2>
+
+<p>The associated Breaker Test Record should provide a complete history of inspection, testing, measurements and final acceptance.</p>
+<h3 id="s20-1">20.1 General Equipment Details</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Substation</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Panel number</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Equipment identification</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Manufacturer</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Serial number</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Circuit breaker type</td>
+<td>ACB / MCCB / VCB / SF6</td>
+</tr>
+<tr>
+<td>Rated voltage</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Rated current</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Rated short-circuit breaking current</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Control voltage</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Operating mechanism</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Test date</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Responsible engineer</td>
+<td>Input</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s20-2">20.2 Contact Resistance Test Record</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Pole</th>
+<th scope="col">Test current</th>
+<th scope="col">Voltage drop</th>
+<th scope="col">Resistance</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>Input</td>
+<td>Input</td>
+<td>Calculate</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Input</td>
+<td>Input</td>
+<td>Calculate</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Input</td>
+<td>Input</td>
+<td>Calculate</td>
+<td>Pass / Fail</td>
+</tr>
+</tbody>
+</table></div>
+<p>Record:</p>
+<ul>
+<li>Test instrument.</li>
+<li>Kelvin connection points.</li>
+<li>Test current stability.</li>
+<li>Ambient temperature.</li>
+<li>Measurement repeatability.</li>
+<li>Manufacturer acceptance limit.</li>
+</ul>
+<h3 id="s20-3">20.3 Timing Test Record</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Phase R</th>
+<th scope="col">Phase Y</th>
+<th scope="col">Phase B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening time</td>
+<td>Input</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Closing time</td>
+<td>Input</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Pole spread</td>
+<td>Calculate</td>
+<td>Calculate</td>
+<td>Calculate</td>
+</tr>
+<tr>
+<td>Auxiliary contact transition</td>
+<td>Input</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Timing assessment</td>
+<td>Input</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s20-4">20.4 Motion and Travel Test Record</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Measured value</th>
+<th scope="col">OEM reference</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contact stroke</td>
+<td>Input</td>
+<td>Input</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Opening velocity</td>
+<td>Input</td>
+<td>Input</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Closing velocity</td>
+<td>Input</td>
+<td>Input</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Overtravel</td>
+<td>Input</td>
+<td>Input</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Contact wipe</td>
+<td>Input</td>
+<td>Input</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Rebound</td>
+<td>Input</td>
+<td>Input</td>
+<td>Pass / Fail</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s20-5">20.5 Coil and Trip Test Record</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Trip coil</th>
+<th scope="col">Close coil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rated voltage</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Applied voltage</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Current signature</td>
+<td>Attach curve</td>
+<td>Attach curve</td>
+</tr>
+<tr>
+<td>Operating result</td>
+<td>Pass / Fail</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Operating time</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>Minimum pickup voltage</td>
+<td>Input</td>
+<td>Input</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s20-6">20.6 Functional Test Record</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening operation</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Closing operation</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Trip-free operation</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Anti-pumping</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Auxiliary contact operation</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Mechanical interlocking</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Electrical interlocking</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Spring charging</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Trip circuit supervision</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Alarm and indication</td>
+<td>Pass / Fail</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s20-7">20.7 Test Equipment Details</h3>
+<p>Record:</p>
+<ul>
+<li>Manufacturer.</li>
+<li>Model.</li>
+<li>Serial number.</li>
+<li>Instrument calibration certificate.</li>
+<li>Calibration due date.</li>
+<li>Test lead details.</li>
+<li>Test current rating.</li>
+<li>Timing accuracy.</li>
+<li>Measurement range.</li>
+</ul>
+<h3 id="s20-8">20.8 Observations and Corrective Actions</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th scope="col">Observation</th>
+<th scope="col">Possible cause</th>
+<th scope="col">Corrective action</th>
+<th scope="col">Retest</th>
+<th scope="col">Closure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Input</td>
+<td>Input</td>
+<td>Input</td>
+<td>Open / Closed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s20-9">20.9 Final Acceptance</h3>
+<p>Record:</p>
+<ul>
+<li>Overall test result.</li>
+<li>Deviations from specification.</li>
+<li>Maintenance recommendations.</li>
+<li>Final breaker condition.</li>
+<li>Restoration status.</li>
+<li>Testing engineer signature.</li>
+<li>Commissioning engineer approval.</li>
+<li>Client witness approval, where applicable.</li>
+</ul>
+<h3 id="s20-10">20.10 Recommended Test Report Conclusion</h3>
+<p>"The circuit breaker has been subjected to the specified timing, contact resistance and functional trip tests in accordance with the approved test procedure and manufacturer recommendations. The recorded results have been evaluated against the relevant equipment specifications and historical reference measurements. Deviations and corrective actions have been documented. The final acceptance recommendation is subject to closure of outstanding observations, restoration of the normal protection and control circuits, and completion of the authorised equipment release procedure."</p>
+
+</section>
+<section class="tl-panel panel" id="s21">
+<h2 id="common-engineering-mistakes">21. Common Engineering Mistakes</h2>
+
+<p><strong>Mistake 1: Using Generic Timing Acceptance Limits</strong></p>
+<p>Opening and closing times vary according to breaker design, rated voltage and operating mechanism. Manufacturer specifications must be used.</p>
+<p><strong>Mistake 2: Ignoring Pole Spread</strong></p>
+<p>A breaker may have acceptable overall operating time but unacceptable differences between poles.</p>
+<p><strong>Mistake 3: Measuring Contact Resistance with an Ordinary Multimeter</strong></p>
+<p>A four-wire micro-ohmmeter is generally more suitable for main-circuit contact resistance measurements.</p>
+<p><strong>Mistake 4: Changing Contact Resistance Measurement Points</strong></p>
+<p>Different voltage sensing points can change the measured resistance. Use consistent connection points for comparison.</p>
+<p><strong>Mistake 5: Using an Arbitrary Test Current</strong></p>
+<p>Test current must follow the breaker manufacturer's test requirements.</p>
+<p><strong>Mistake 6: Ignoring Temperature</strong></p>
+<p>Contact resistance may change with temperature. Trend measurements should be taken under comparable thermal conditions where practicable.</p>
+<p><strong>Mistake 7: Measuring Only Static Contact Resistance</strong></p>
+<p>For suitable breaker designs, dynamic contact resistance and travel analysis may reveal additional information about contact wear.</p>
+<p><strong>Mistake 8: Ignoring Coil Current</strong></p>
+<p>Abnormal coil-current signatures can reveal mechanical and electrical problems not identified through timing measurements alone.</p>
+<p><strong>Mistake 9: Testing Trip Operation Without Checking Control Logic</strong></p>
+<p>The relay, output contact, trip wiring, DC supply and trip coil must be considered in a complete trip circuit test.</p>
+<p><strong>Mistake 10: Failing to Restore Protection Circuits</strong></p>
+<p>An otherwise successful test is incomplete if trip circuits, auxiliary wiring or interlocks are left in a temporary test configuration.</p>
+
+</section>
+<section class="tl-panel panel" id="s22">
+<h2 id="frequently-asked-questions">22. Frequently Asked Questions</h2>
+<div class="faq"><details><summary>What does a circuit breaker timing test measure?</summary><p>It measures the opening time, the closing time and the close-open time of the main contacts, usually with a timing analyser that records contact movement from the moment the command is issued. The results are compared with the manufacturer&#x27;s values and with earlier tests. Changes in timing can indicate mechanism wear, lubrication problems or a weak spring or coil.</p></details><details><summary>Why is pole synchronisation important?</summary><p>The three poles of a breaker should open and close almost at the same time. A large time difference between poles can cause unbalanced currents and switching overvoltages, and it can lead to incorrect protection operation. The permitted difference is normally a few milliseconds, but the exact limit is given by the manufacturer.</p></details><details><summary>How is contact resistance measured and why does it matter?</summary><p>A micro-ohmmeter injects a DC current, typically around 100 A or the value specified by the manufacturer, through the closed breaker, and the voltage drop across each pole is measured. The result in micro-ohms is compared with the manufacturer&#x27;s value and the previous test. High contact resistance causes heating, since the power loss is I²R, and can lead to failure.</p></details><details><summary>What is dynamic contact resistance measurement?</summary><p>Dynamic contact resistance measurement records the contact resistance while the breaker is operated, giving information on the arcing contact length, wear and the condition of the contact system. It is not a routine test on every breaker, but it is useful for diagnosing problems in HV circuit breakers.</p></details><details><summary>What are the usual checks on the trip and closing circuits?</summary><p>The coil resistance and the minimum operating voltage of the trip and closing coils are checked, and the breaker should operate reliably across the permitted range of control voltage. As a guide, the IEC common specification for HV switchgear (IEC 62271-1, referenced by IEC 62271-100) expects a shunt opening release to operate from 70% to 110% of rated supply voltage on a DC supply (85% to 110% on AC) and a shunt closing release from 85% to 110%. Confirm the range for the actual breaker in its documentation. The spring charging motor and charging time and the operating counter are also checked.</p></details></div>
+</section>
+<section class="tl-panel panel" id="s23">
+<h2 id="conclusion">23. Conclusion</h2>
+
+<p>Circuit breaker timing, contact resistance and trip testing are essential activities in switchgear commissioning, maintenance and reliability assessment.</p>
+<p>Timing testing evaluates the mechanical operating characteristics of the breaker.</p>
+<p>Contact resistance testing helps identify abnormal electrical resistance in the closed main-current path.</p>
+<p>Trip testing verifies that the operating mechanism responds correctly to the required control signals.</p>
+<p>Additional assessments, including contact travel, coil current, dynamic resistance and auxiliary contact verification, provide further information about breaker condition.</p>
+<p>A reliable testing programme must consider:</p>
+<ul>
+<li>Breaker type and operating mechanism.</li>
+<li>Opening and closing time.</li>
+<li>Pole synchronisation.</li>
+<li>Main contact resistance.</li>
+<li>Contact travel and velocity.</li>
+<li>Trip and closing coil behaviour.</li>
+<li>Auxiliary contacts.</li>
+<li>Interlocking.</li>
+<li>Operating sequences.</li>
+<li>Manufacturer specifications.</li>
+<li>Applicable test standards.</li>
+<li>Measurement repeatability.</li>
+<li>Historical test results.</li>
+<li>Safety and final restoration.</li>
+</ul>
+<p><strong>Engineering Takeaway:</strong></p>
+<p>A circuit breaker should not be considered healthy merely because it can open and close.</p>
+<p>Reliable breaker performance requires acceptable mechanical timing, low and stable main-contact resistance, correct trip and closing operation, and proper functioning of the complete control and protection arrangement.</p>
+<p>Systematic testing and historical measurement records help engineers identify deterioration before it results in an operational failure.</p>
+
+</section>
+<section class="tl-panel panel" id="s24">
+<h2 id="related-elecmetric-learning-resources">24. Related ELECMETRIC Learning Resources</h2>
+<p>Related articles in the Technical Library:</p><div class="rgrid"><p><a href="relay-secondary-injection-testing-method-and-result-evaluation.html" class="rcard"><strong>Relay Secondary Injection Testing: Method and Result Evaluation</strong> Testing the protection that trips the breaker.</a> <a href="instrument-calibration-range-span-accuracy-and-traceability.html" class="rcard"><strong>Instrument Calibration: Range, Span, Accuracy and Traceability</strong> Error, uncertainty and traceability in testing.</a> <a href="power-in-ac-circuits-instantaneous-and-average-values.html" class="rcard"><strong>Power in AC Circuits: Instantaneous and Average Values</strong> Basic power relationships.</a></p></div><p>The Breaker Test Record format is set out in section 20.</p>
+<p><strong>Related Engineering Topics:</strong></p>
+<ol type="1">
+<li>Circuit Breaker Fundamentals.</li>
+<li>Vacuum Circuit Breaker Construction and Operation.</li>
+<li>SF6 Circuit Breaker Testing and Maintenance.</li>
+<li>Air Circuit Breaker Testing.</li>
+<li>Circuit Breaker Operating Mechanisms.</li>
+<li>Electrical Contact Resistance.</li>
+<li>Circuit Breaker Protection and Trip Logic.</li>
+<li>Protection Relay Secondary Injection Testing.</li>
+<li>Switchgear Testing and Commissioning.</li>
+<li>Circuit Breaker Maintenance.</li>
+<li>Trip Circuit Supervision.</li>
+<li>Electrical Installation Testing Before Energisation.</li>
+</ol>
+<p><strong>Related Engineering Tool:</strong> Breaker Test Record.</p>
+<p><strong>Recommended Learning Path:</strong></p>
+<ol type="1">
+<li>Circuit Breaker Fundamentals.</li>
+<li>Circuit Breaker Construction and Operating Mechanisms.</li>
+<li>Opening and Closing Time Measurement.</li>
+<li>Pole Synchronisation.</li>
+<li>Contact Resistance Testing.</li>
+<li>Contact Travel and Motion Analysis.</li>
+<li>Trip Coil and Closing Coil Testing.</li>
+<li>Trip-Free and Anti-Pumping Testing.</li>
+<li>Dynamic Contact Resistance Measurement.</li>
+<li>Circuit Breaker Commissioning.</li>
+<li>Breaker Test Reporting and Condition Assessment.</li>
+</ol>
+<p><strong>Recommended Practical Assignment</strong></p>
+<p>Prepare a complete commissioning test report for a three-phase, 11 kV vacuum circuit breaker.</p>
+<p><strong>Equipment details:</strong></p>
+<ul>
+<li>Breaker voltage: 11 kV.</li>
+<li>Rated current: 1,250 A.</li>
+<li>Operating mechanism: Spring-operated.</li>
+<li>Trip supply: 110 V DC.</li>
+<li>Closing supply: 110 V DC.</li>
+</ul>
+<p>Perform the following activities using an approved test procedure:</p>
+<ol type="1">
+<li>Visual and mechanical inspection.</li>
+<li>Main-contact resistance measurement.</li>
+<li>Opening-time measurement.</li>
+<li>Closing-time measurement.</li>
+<li>Pole synchronisation calculation.</li>
+<li>Contact travel measurement.</li>
+<li>Trip coil current measurement.</li>
+<li>Closing coil current measurement.</li>
+<li>Minimum operating voltage verification where specified.</li>
+<li>Trip-free and anti-pumping tests.</li>
+<li>Auxiliary contact verification.</li>
+<li>Final restoration inspection.</li>
+</ol>
+<p>Prepare a complete Breaker Test Record, including raw readings, calculations, test equipment details, acceptance criteria and observations.</p>
+<p>Conclude with a technical recommendation regarding the breaker's suitability for return to service.</p>
+
+</section>
+<section class="tl-panel panel" id="s25">
+<h2 id="technical-references-and-further-reading">25. Technical References and Further Reading</h2>
+
+<h3 id="s25-x1">A. International Electrotechnical Commission (IEC)</h3>
+<p><strong>1. IEC 62271-100:2021 + AMD1:2024 CSV</strong></p>
+<p>High-Voltage Switchgear and Controlgear – Part 100: Alternating-Current Circuit-Breakers.</p>
+<p>The principal product reference for three-phase AC high-voltage circuit breakers operating above 1,000 V.</p>
+<p>Relevant to circuit breaker ratings, operation, making and breaking performance and testing requirements.</p>
+<p><strong>2. IEC 62271-1:2017 + AMD1:2021 CSV</strong></p>
+<p>High-Voltage Switchgear and Controlgear – Part 1: Common Specifications for Alternating-Current Switchgear and Controlgear.</p>
+<p>Provides general requirements applicable to high-voltage switchgear.</p>
+<p><strong>3. IEC 62271-200:2021 + AMD1:2024 CSV</strong></p>
+<p>High-Voltage Switchgear and Controlgear – Part 200: AC Metal-Enclosed Switchgear and Controlgear for Rated Voltages Above 1 kV and Up to and Including 52 kV.</p>
+<p>Relevant to medium-voltage metal-enclosed switchgear assemblies.</p>
+<p><strong>4. IEC 60947-1:2020</strong></p>
+<p>Low-Voltage Switchgear and Controlgear – Part 1: General Rules.</p>
+<p>Relevant to low-voltage switching equipment.</p>
+<p>Include applicable corrigenda, particularly COR2:2024, when establishing the publication reference.</p>
+<p><strong>5. IEC 60947-2:2024</strong></p>
+<p>Low-Voltage Switchgear and Controlgear – Part 2: Circuit-Breakers.</p>
+<p>The sixth edition addresses circuit breakers intended for systems up to 1,000 V AC or 1,500 V DC.</p>
+<p><strong>6. IEC 62271-4:2022</strong></p>
+<p>High-Voltage Switchgear and Controlgear – Part 4: Handling Procedures for Gases for Insulation and/or Switching.</p>
+<p>Relevant to gas handling in equipment using insulating and switching gases.</p>
+<h3 id="s25-x8">B. IEEE Standards</h3>
+<p><strong>1. IEEE C37.09-2018 + COR1:2021 + AMD1:2025 (IEEE C37.09a-2025)</strong></p>
+<p>IEEE Standard Test Procedures for AC High-Voltage Circuit Breakers with Rated Maximum Voltage Above 1,000 V.</p>
+<p>Important reference for design and performance test procedures.</p>
+<p><strong>2. IEEE C37.04-2018 + COR1:2021 + AMD1:2025</strong></p>
+<p>IEEE Standard for Ratings and Requirements for AC High-Voltage Circuit Breakers with Rated Maximum Voltage Above 1,000 V.</p>
+<p>Important for high-voltage circuit breaker ratings and capabilities.</p>
+<p><strong>3. IEEE C37.20.2</strong></p>
+<p>IEEE Standard for Metal-Clad Switchgear.</p>
+<p>Consult the applicable edition for the design and verification of metal-clad switchgear assemblies.</p>
+<h3 id="s25-x12">C. Indian Standards – BIS</h3>
+<p><strong>1. IS/IEC 60947-2:2016</strong></p>
+<p>Low-Voltage Switchgear and Controlgear – Part 2: Circuit-Breakers.</p>
+<p>BIS lists this adoption in its low-voltage switchgear product certification information. Verify current adoption and Quality Control Order applicability before using it as the controlling procurement standard.</p>
+<p><strong>2. IS 13118</strong></p>
+<p>High-voltage alternating-current circuit breaker requirements.</p>
+<p>Verify the current BIS edition, amendments and relationship to the adopted IEC 62271-100 requirements before specifying it.</p>
+<p><strong>3. IS/IEC 62271 series</strong></p>
+<p>High-voltage switchgear and controlgear – relevant Indian-adopted parts as applicable.</p>
+<p><strong>4. IS 13947 series</strong></p>
+<p>Low-voltage switchgear and controlgear, including applicable legacy Indian adoptions. Consult the latest BIS catalogue and supersession records.</p>
+<h3 id="s25-x17">D. Manufacturer and Technical References</h3>
+<ol type="1">
+<li>Megger – Circuit Breaker Testing Guide.</li>
+<li>Megger – Diagnostic Testing of High-Voltage Circuit Breakers.</li>
+<li>OMICRON – Testing of Medium-Voltage Circuit Breakers.</li>
+<li>OMICRON – Diagnostic Testing and Monitoring of High-Voltage Switchgear.</li>
+<li>ABB – Vacuum Circuit Breaker Installation and Maintenance Manuals.</li>
+<li>Siemens – High-Voltage Circuit Breaker Maintenance Documentation.</li>
+<li>Schneider Electric – Air Circuit Breaker Testing and Maintenance Manuals.</li>
+<li>Hitachi Energy – High-Voltage Circuit Breaker Technical Documentation.</li>
+<li>Manufacturer-specific breaker timing, contact resistance and operating mechanism specifications.</li>
+</ol>
+<p><strong>Standards publication note:</strong> The editions above are a November 2026 research starting point. Check the current IEC, IEEE and BIS catalogues, amendments and corrigenda before publication. In particular, IEC 62271-100 should be referenced using its consolidated 2021 edition with Amendment 1:2024 and incorporated corrigenda. Test acceptance limits should be taken from the actual manufacturer's documentation and approved project specification, not inferred from a general standard title.</p>
+
+</section>
+<nav class="tl-nav" aria-label="Back to the library"><a href="./"><small>&larr; Back</small>All Technical Articles</a><a href="../"><small>Technical Library</small>All library branches</a><a href="../../"><small>Home</small>Elecmetric calculators and conversions &rarr;</a></nav><h2 class="nonum" id="related-articles">Related articles</h2><ul><li><a href="circuit-breaker-ratings-and-selection.html">Circuit Breaker Ratings and Selection</a></li><li><a href="industrial-sensors-proximity-photoelectric-and-limit-switches.html">Industrial Sensors: Proximity, Photoelectric and Limit Switches</a></li><li><a href="electrical-installation-testing-before-energisation.html">Electrical Installation Testing Before Energisation</a></li><li><a href="electrical-contacts-and-connectors-resistance-heating-and-reliability.html">Electrical Contacts and Connectors: Resistance, Heating and Reliability</a></li><li><a href="safe-isolation-lockout-and-tagout-procedures.html">Safe Isolation, Lockout and Tagout Procedures</a></li></ul></div><aside class="tl-aside" aria-label="Article details"><div class="tl-panel"><h3>On this page</h3><ol class="toc"><li><a href="#s0">Key takeaways</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Learning objectives</a></li><li><a href="#s3">3. Circuit breakers</a></li><li><a href="#s4">4. Stages of testing</a></li><li><a href="#s5">5. Timing test</a></li><li><a href="#s6">6. Pole synchronisation</a></li><li><a href="#s7">7. Travel and motion</a></li><li><a href="#s8">8. Contact resistance</a></li><li><a href="#s9">9. Contact heating</a></li><li><a href="#s10">10. Dynamic resistance</a></li><li><a href="#s11">11. Trip and closing coils</a></li><li><a href="#s12">12. Mechanical operation</a></li><li><a href="#s13">13. Spring charging motor</a></li><li><a href="#s14">14. Test procedure</a></li><li><a href="#s15">15. Worked examples</a></li><li><a href="#s16">16. Result evaluation</a></li><li><a href="#s17">17. Requirements by breaker type</a></li><li><a href="#s18">18. Defects and troubleshooting</a></li><li><a href="#s19">19. Safety precautions</a></li><li><a href="#s20">20. Breaker test record</a></li><li><a href="#s21">21. Common mistakes</a></li><li><a href="#s22">22. FAQ</a></li><li><a href="#s23">23. Conclusion</a></li><li><a href="#s24">24. Related resources</a></li><li><a href="#s25">25. References</a></li></ol></div><div class="tl-panel"><h3>At a glance</h3><dl class="tl-dl"><dt>Article ID</dt><dd>TA-172</dd><dt>Division</dt><dd>Testing &amp; Commissioning</dd><dt>Subject</dt><dd>Circuit breaker testing</dd><dt>Level</dt><dd>Advanced / specialist</dd><dt>Reading time</dt><dd>About 32 min</dd><dt>Version</dt><dd>1.0</dd><dt>Page built</dt><dd>10 Dec 2026</dd><dt>Author</dt><dd>Elecmetric Editorial Team</dd><dt>Technical review</dt><dd>Completed 14 Dec 2026, Rahul Sharma</dd></dl></div><div class="tl-panel"><h3>Related reading</h3><div class="tl-cta"><a href="relay-secondary-injection-testing-method-and-result-evaluation.html"><span>Relay Secondary Injection Testing</span><span aria-hidden="true">&rarr;</span></a><a href="instrument-calibration-range-span-accuracy-and-traceability.html"><span>Instrument Calibration</span><span aria-hidden="true">&rarr;</span></a></div></div></aside></div></main><section class="w fb" aria-labelledby="fb-h"><h2 id="fb-h">Tell us how to improve this page</h2><textarea id="fb-t" rows="4" maxlength="1500" placeholder="Your message ..." aria-label="Tell us how to improve this page"></textarea><p><button type="button" class="btn" id="fb-b">Email your suggestion</button> <button type="button" class="btn" id="sh-b">Share this page</button> <span class="note" id="fb-n">This opens your email app. Nothing is sent until you press send.</span></p></section><script>(function(){var b=document.getElementById("fb-b");if(!b)return;b.onclick=function(){var t=document.getElementById("fb-t").value.trim(),n=document.getElementById("fb-n");if(!t){n.textContent="Please write a message first.";return}location.assign("mailto:"+"elecmetrics@gmail.com"+"?subject="+encodeURIComponent("Elecmetric feedback: "+document.title)+"&body="+encodeURIComponent(t+"\n\nPage: "+location.href))}})();</script><script>(function(){var s=document.getElementById("sh-b");if(!s)return;s.onclick=function(){var u=location.href,t=document.title,n=document.getElementById("fb-n");if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){n.textContent="Link copied."},function(){n.textContent="Copy this address: "+u})}else{n.textContent="Copy this address: "+u}}})();</script><!--em-ft:start--><footer class="em-ft" id="em-ft" aria-label="Site footer"><div class="em-ft-w"><div class="em-ft-top"><a class="em-ft-brand" href="../../" aria-label="Elecmetric home"><img src="../../logo.png" alt="Elecmetric" width="160" height="40" loading="lazy" decoding="async"></a><p class="em-ft-tag"><b>Calculate. Convert. Understand.</b><span>Electrical engineering calculators, converters and technical references for working engineers.</span></p><div class="em-ft-act"><button type="button" class="em-search em-search-ft" aria-label="Search calculators and pages"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="em-search-t">Search calculators</span><kbd class="em-kbd" aria-hidden="true">/</kbd></button><a class="em-cta" href="../../calculators/all-tools/">All tools</a></div></div><div class="em-ft-grid" role="navigation" aria-label="Site map"><div class="em-fc"><p class="em-fh">Calculators</p><ul><li><a href="../../calculators/electrical-fundamentals/">Electrical Fundamentals</a></li><li><a href="../../calculators/power-and-energy/">Power and Energy</a></li><li><a href="../../calculators/cable-engineering/">Cable Engineering</a></li><li><a href="../../calculators/motor-engineering/">Motor Engineering</a></li><li><a href="../../calculators/transformer-engineering/">Transformer Engineering</a></li><li><a href="../../calculators/electrical-protection/">Electrical Protection</a></li><li><a href="../../calculators/power-systems/">Power Systems</a></li><li><a href="../../calculators/earthing-and-grounding/">Earthing and Grounding</a></li><li><a href="../../calculators/renewable-energy/">Renewable Energy</a></li><li><a href="../../calculators/airport-agl-engineering/">Airport and AGL Engineering</a></li><li><a href="../../calculators/electronics-and-instrumentation/">Electronics and Instrumentation</a></li><li><a href="../../calculators/lighting-and-facilities/">Lighting and Facilities</a></li><li><a href="../../calculators/engineering-mathematics/">Engineering Mathematics</a></li><li class="em-more"><a href="../../calculators/all-tools/">All tools</a></li></ul></div><div class="em-fc"><p class="em-fh">Popular</p><ul><li><a href="../../calculators/cable-size/">Cable Size</a></li><li><a href="../../calculators/voltage-drop/">Voltage Drop</a></li><li><a href="../../calculators/breaker-size/">Breaker Size</a></li><li><a href="../../calculators/motor-current/">Motor Current</a></li><li><a href="../../calculators/transformer-sizing/">Transformer Sizing</a></li><li><a href="../../calculators/earth-resistance/">Earth Resistance</a></li><li><a href="../../calculators/pf-correction-kvar/">Power Factor Correction</a></li><li><a href="../../calculators/generator-sizing/">Generator Sizing</a></li><li><a href="../../calculators/battery-bank-sizing/">Battery Bank Sizing</a></li><li><a href="../../calculators/pv-energy/">Solar PV Energy</a></li></ul></div><div class="em-fc"><p class="em-fh">Convert</p><ul><li><a href="../../pages/kw-to-amps.html">kW to Amps</a></li><li><a href="../../pages/amps-to-kw.html">Amps to kW</a></li><li><a href="../../pages/kva-to-kw.html">kVA to kW</a></li><li><a href="../../pages/watts-to-amps.html">Watts to Amps</a></li><li><a href="../../pages/wire-gauge.html">AWG to mm²</a></li><li><a href="../../converters/length-converter.html">Length</a></li><li><a href="../../converters/power-converter.html">Power</a></li><li><a href="../../converters/energy-converter.html">Energy</a></li><li><a href="../../converters/temperature-converter.html">Temperature</a></li><li class="em-more"><a href="../../converters/index.html">Conversion Centre</a></li></ul></div><div class="em-fc"><p class="em-fh">Learn</p><ul><li><a href="../../learn/">ElecMetric Learn</a></li><li><a href="../../converters/ohms-law-formulas.html">Ohm’s Law formulas</a></li><li><a href="../../converters/kirchhoffs-laws.html">Kirchhoff’s laws</a></li><li><a href="../../converters/cable-sizing-formulas.html">Cable sizing formulas</a></li><li><a href="../../converters/circuit-breaker-formulas.html">Circuit breaker formulas</a></li><li><a href="../../converters/ac-circuit-formulas.html">AC circuit formulas</a></li><li><a href="../../converters/battery-formulas.html">Battery formulas</a></li><li><a href="../../technical-library/technical-articles/">Technical Articles</a></li><li><a href="../../technical-library/formula-library/">Formula Library</a></li><li><a href="../../technical-library/diagram-library/">Diagram Library</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/case-studies/">Case Studies</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/mcq-centre/">MCQ Centre</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/worked-examples/">Worked Examples</a> <small class="em-soon">Soon</small></li><li><a href="../../technical-library/glossary/">Glossary</a> <small class="em-soon">Soon</small></li></ul></div><div class="em-fc"><p class="em-fh">Method &amp; trust</p><ul><li><a href="../../how-to-use/">How to use</a></li><li><a href="../../#verification">How it is verified</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../calculation-engine/">Calculation engine</a></li><li><a href="../../technical-review-policy/">Review &amp; verification policy</a></li><li><a href="../../sources-references-policy/">Sources &amp; references</a></li><li><a href="../../editorial-policy/">Editorial policy</a></li><li><a href="../../corrections-policy/">Corrections policy</a></li><li><a href="../../report-error/">Report an error</a></li><li><a href="../../advertising-disclosure/">Advertising disclosure</a></li><li><a href="../../accessibility/">Accessibility</a></li><li><a href="../../changelog/">Changelog</a></li></ul></div><div class="em-fc"><p class="em-fh">Elecmetric</p><ul><li><a href="../../help/">Help Centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../about/">About</a></li><li><a href="../../why-choose-elecmetric/">Why choose Elecmetric</a></li><li><a href="mailto:elecmetrics@gmail.com">Contact us</a></li></ul></div></div><div class="em-ft-sub em-ft-social" role="navigation" aria-label="Elecmetric on social media"><p class="em-fh">Follow Elecmetric</p><div class="em-ft-chips"><a href="https://www.instagram.com/elec.metric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Instagram (@elec.metric), opens in a new tab">Instagram</a><a href="https://www.youtube.com/@ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on YouTube (@ElecMetric), opens in a new tab">YouTube</a><a href="https://x.com/ElecMetric" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on X (@ElecMetric), opens in a new tab">X</a><a href="https://www.pinterest.com/elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Pinterest (elecmetric), opens in a new tab">Pinterest</a><a href="https://www.reddit.com/user/Elecmetric/" target="_blank" rel="noopener noreferrer me" aria-label="Elecmetric on Reddit (u/Elecmetric), opens in a new tab">Reddit</a></div></div><div class="em-ft-sub" role="navigation" aria-label="Subject areas"><p class="em-fh">Subject areas</p><div class="em-ft-chips"><a href="../../categories/automotive-transportation/">Automotive &amp; Transportation</a><a class="em-planned" href="../../categories/biology-life-sciences/">Biology &amp; Life Sciences</a><a class="em-planned" href="../../categories/business-economics/">Business &amp; Economics</a><a class="em-planned" href="../../categories/chemistry/">Chemistry</a><a href="../../categories/computer-science-it/">Computer Science &amp; IT</a><a href="../../categories/construction-architecture/">Construction &amp; Architecture</a><a class="em-planned" href="../../categories/design-media-photography/">Design, Media &amp; Photography</a><a class="em-planned" href="../../categories/education-exams/">Education &amp; Exams</a><a href="../../categories/energy-environment/">Energy &amp; Environment</a><a href="../../categories/engineering-technology/">Engineering &amp; Technology</a><a href="../../categories/everyday-life-home/">Everyday Life &amp; Home</a><a href="../../categories/finance-money/">Finance &amp; Money</a><a class="em-planned" href="../../categories/food-agriculture/">Food &amp; Agriculture</a><a class="em-planned" href="../../categories/geography-astronomy/">Geography &amp; Astronomy</a><a href="../../categories/health-fitness/">Health &amp; Fitness</a><a href="../../categories/mathematics/">Mathematics</a><a class="em-planned" href="../../categories/physics-applied-science/">Physics &amp; Applied Science</a><a class="em-planned" href="../../categories/sports-recreation/">Sports &amp; Recreation</a><a href="../../categories/statistics-data-analysis/">Statistics &amp; Data Analysis</a><a href="../../categories/unit-conversion-measurement/">Unit Conversion &amp; Measurement</a></div></div><div class="em-ft-legal">Developed by Elecmetric.<br>&copy; 2026 Elecmetric &middot; <a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a></div></div><button type="button" class="em-top" id="em-top" aria-label="Back to top" tabindex="-1"><svg class="em-i" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></button></footer><!--em-ft:end--><script>try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js")}catch(e){}</script><script>(function(){
+var f=document.getElementById("quiz");
+if(f){
+var qs=[].slice.call(f.querySelectorAll("fieldset.q")),sc=document.getElementById("qscore");
+function clearQ(q){q.classList.remove("done");[].forEach.call(q.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong")});var x=q.querySelector(".qx");x.hidden=true}
+document.getElementById("qcheck").addEventListener("click",function(){
+var n=0,ans=0;
+qs.forEach(function(q){
+clearQ(q);
+var c=q.getAttribute("data-correct"),s=q.querySelector("input:checked");
+[].forEach.call(q.querySelectorAll(".opt"),function(o){var v=o.querySelector("input").value;if(v===c)o.classList.add("right");else if(s&&v===s.value)o.classList.add("wrong")});
+var x=q.querySelector(".qx"),b=x.querySelector("b");
+if(s){ans++;if(s.value===c){n++;b.textContent="Correct."}else b.textContent="Not quite."}else b.textContent="Unanswered. The answer is "+c+".";
+x.hidden=false;q.classList.add("done");
+});
+sc.textContent="Score: "+n+" / "+qs.length+(ans<qs.length?" ("+(qs.length-ans)+" unanswered)":"");
+});
+document.getElementById("qreset").addEventListener("click",function(){f.reset();qs.forEach(clearQ);sc.textContent=""});
+}
+var d=document.querySelector(".toc-m");
+})();
+</script></body></html>

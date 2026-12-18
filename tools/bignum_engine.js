@@ -2,7 +2,7 @@
    Seven operations on arbitrary-length integers in BigInt, so there is no floating-point loss anywhere: add, subtract, multiply, divide (quotient and remainder),
    modulo, power and square. The ordinary JavaScript Number is never used to hold a value or a result.
    Input: whole numbers of up to MAX_DIGITS digits, with an optional sign, grouping commas (1,234,567) and E-notation that is a whole number (23E18, 3.5e19, 1.2e3).
-   A number with a fractional part is refused with a pointer to the decimal mode (Mode 02), which is not built yet.
+   A number with a fractional part is refused with a pointer to the Big Decimal Calculator (Mode 02).
    Limits (documented on the page): inputs of MAX_DIGITS digits, results of MAX_RESULT digits, exponents up to MAX_EXP. A power whose result would be longer than MAX_RESULT is refused before it is computed.
    Division and MOD: three conventions for a negative operand, selected by the caller (default "euclid": the remainder is never negative).
      euclid: a = q*b + r with 0 <= r < |b|.  floor: the quotient is rounded toward minus infinity, r has the sign of b (Python %).  trunc: the quotient is cut toward zero, r has the sign of a (JavaScript, C).
@@ -49,7 +49,7 @@
       mag = digits + new Array(shift + 1).join('0');
     } else {
       var tz = digits.length - digits.replace(/0+$/, '').length;
-      if (tz < -shift) return fail(label + ': \u201c' + String(text).trim().slice(0, 30) + '\u201d has a fractional part. This mode works on whole numbers. Decimal numbers are for the Big Decimal mode (Mode 02, coming).');
+      if (tz < -shift) return fail(label + ': \u201c' + String(text).trim().slice(0, 30) + '\u201d has a fractional part. This mode works on whole numbers. Decimal numbers are for the Big Decimal Calculator (Mode 02).');
       mag = digits.slice(0, digits.length + shift);
       if (mag === '') mag = '0';
     }
@@ -246,7 +246,7 @@
     rows.push(['Number A', cut(a), analyse(a).digits + ' digits']);
     rows.push(['Operation', OPNAME[op] + (op === 'sq' ? '' : ' (' + OPSYM + ')'), op === 'div' || op === 'mod' ? CONVS[conv] : '']);
     if (needB) rows.push([op === 'pow' ? 'Exponent' : 'Number B', cut(b), analyse(b).digits + ' digits']);
-    if (op === 'div') { rows.push(['Quotient', cut(q), '']); rows.push(['Remainder', cut(rem), '']); rows.push(['Exact value as a fraction', cut(exactFrac), 'reduced; a decimal expansion is for the Big Decimal mode (Mode 02, coming)']); }
+    if (op === 'div') { rows.push(['Quotient', cut(q), '']); rows.push(['Remainder', cut(rem), '']); rows.push(['Exact value as a fraction', cut(exactFrac), 'reduced; a decimal expansion is in the Big Decimal Calculator (Mode 02, coming)']); }
     else if (op === 'mod') rows.push(['Remainder (A MOD B)', cut(r), CONVS[conv].split(' (')[0]]);
     else rows.push(['Result', cut(r), '']);
     rows.push(['Number of digits', String(an.digits), op === 'div' ? 'of the quotient' : op === 'mod' ? 'of the remainder' : '']);

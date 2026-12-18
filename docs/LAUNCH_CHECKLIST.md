@@ -62,7 +62,7 @@ Facts about what the site does:
 - A shared link carries input values in the web address.
 - The feedback box opens the visitor's own email app; there is no server. Emails reach the contact address.
 - The site is hosted by GitHub Pages, which may log IP addresses under its own policy.
-- Results are for estimating. No independent technical review has been carried out and the site says so; the internal team record in `tools/team_review_approval.json` is not shown publicly. Individual professional sign-off is not represented.
+- Results are for estimating. External independent review is optional and is not a launch prerequisite. The internal team record in `tools/team_review_approval.json` is not shown publicly. A named qualified reviewer other than the author is required only for the separate Verified classification; individual approvals must not be claimed unless recorded.
 - The site does not contain standards text or tables and is not affiliated with any standards body.
 
 Questions for the lawyer:

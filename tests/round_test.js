@@ -77,7 +77,7 @@ if (fs.existsSync(hp)) {
   eq((html.match(/<h1>/g) || []).length, 1, 'one h1'); ok(/id="ns-in"/.test(html) && /id="ns-places"/.test(html) && /id="ns-rule"/.test(html) && /id="ns-out"/.test(html) && /id="ns-steps"/.test(html) && /id="ns-verify"/.test(html), 'tool markup');
   ok(/<option value="even"/.test(html) && (html.match(/<option value=/g) || []).length === 9, 'nine rounding rules in the selector');
   ok(!/undefined|NaN|\[object/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'no undefined or NaN in the page text');
-  ok(/<nav class="fmodes"/.test(html) && /Rounding Calculator/.test(html) && /Mode 02 \u00b7 Significant Figures \(coming\)/.test(html), 'mode strip with later modes marked coming');
+  ok(/<nav class="fmodes"/.test(html) && /Rounding Calculator/.test(html) && /href="\.\.\/round-to-significant-figures\/"[^>]*>Mode 02 \u00b7 Significant Figures/.test(html) && /href="\.\.\/engineering-rounding-calculator\/"[^>]*>Mode 05 \u00b7 Engineering Precision Analysis/.test(html), 'mode strip with Mode 02 linked and later modes marked coming');
   ok(/href="\.\.\/rounding-sig-figs\/"/.test(html) && /href="\.\.\/engineering-measurement-analysis\/"/.test(html), 'related links');
   ok(/2\.68/.test(html) && /2\.67499999999999982236431605997495353221893310546875/.test(html) && /15\.50/.test(html), 'worked values on the page, computed by the engine');
   ok(/1,500/.test(html) && /12,300/.test(html), 'negative decimal places table');

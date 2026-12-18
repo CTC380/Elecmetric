@@ -31,7 +31,7 @@ const rel = [['surface-area-calculator', 'Surface Area Calculator (23 solids)'],
 rel.forEach((x) => { if (!fs.existsSync(path.join(root, 'calculators', x[0], 'index.html'))) throw new Error('related page missing: ' + x[0]); });
 const page = {
   dir: 'surface-coating-material-calculator', name: 'Surface Coating and Material Calculator',
-  title: 'Surface Coating & Material Calculator | Paint, Powder, Insulation',
+  title: 'Surface Coating Calculator | Paint, Powder, Insulation',
   desc: 'How much paint, powder coating, film, wrap, insulation or sheet material you need for a surface. Coats, coverage, efficiency, wastage, whole containers and rolls.',
   h1: 'Surface Coating and Material Calculator',
   lede: 'From the surface area to the shopping list. Choose paint, protective coating, powder coating, adhesive film, insulation, wrapping, sheet metal or packaging. Add the surfaces (pipes, tanks, enclosures, spheres or a known area), take off what is not treated, and enter the manufacturer\u2019s coverage. You get the quantity with coats, application efficiency and wastage, then whole containers, rolls or sheets.',

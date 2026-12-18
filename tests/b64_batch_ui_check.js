@@ -1,0 +1,32 @@
+/* UI check for Modes 08 and 09 (Playwright). Run: node tests/b64_batch_ui_check.js */
+const { ok, eq, open, done } = require('./ui_common.js');
+(async () => {
+  let p;
+  const setDir = (v) => p.evaluate((x) => { const e = document.getElementById('ns-dir'); e.value = x; e.dispatchEvent(new Event('change', { bubbles: true })); }, v);
+  let h = await open('base64-batch-converter'); p = h.p;
+  const t = async (s) => (await p.textContent(s)) || '';
+  ok(/Mode 09/.test(await t('.fmodes')) && /Mode 08/.test(await t('.fmodes')), '08 strip lists 08 and 09');
+  await p.fill('#ns-in', 'Dog\nDo\n\nहिन्दी\n😀'); await p.waitForTimeout(150);
+  eq(await p.locator('#ns-out tbody tr').count(), 5, 'five rows incl. blank line'); ok(/All 5 items were encoded/.test(await t('#ns-err')), 'all encoded msg');
+  ok(/RG9n/.test(await t('#ns-out')) && /RG8=/.test(await t('#ns-out')), 'Dog and Do outputs');
+  await p.selectOption('#ns-var', 'url'); await p.uncheck('#ns-pad'); await p.fill('#ns-in', '\u00fb\u00ff'.slice(0, 0) + 'ÿ'); await p.waitForTimeout(150); ok(/w78/.test(await t('#ns-out')), 'url no pad: ÿ -> w78 (C3 BF)'); 
+  await p.selectOption('#ns-var', 'std'); await p.check('#ns-pad'); await setDir('dec'); await p.fill('#ns-in', 'RG9n\nZh==\nRG8=\nSGVsbG8=\n!!'); await p.waitForTimeout(150);
+  ok(/2 of 5 items could not be decoded|3 of 5/.test(await t('#ns-err')) || /could not be decoded/.test(await t('#ns-err')), 'decode failures counted'); eq(await p.locator('#ns-out tbody tr.cu').count(), 2, 'two failed rows marked');
+  ok(/Dog/.test(await t('#ns-out')) && /Hello/.test(await t('#ns-out')), 'good rows decoded');
+  const dl = await Promise.all([p.waitForEvent('download'), p.click('[data-act="csv"]')]); eq(dl[0].suggestedFilename(), 'batch-results.csv', 'csv name');
+  const txt = require('fs').readFileSync(await dl[0].path(), 'utf8'); ok(/^n,input,output,status,error\r\n1,RG9n,Dog,ok,/.test(txt), 'csv content'); ok(/2,Zh==,,error,/.test(txt), 'csv error row');
+  const d2 = await Promise.all([p.waitForEvent('download'), p.click('[data-act="txt"]')]); eq(require('fs').readFileSync(await d2[0].path(), 'utf8'), 'Dog\n\nDog\nHello\n\n'.replace('Dog\n\nDog', 'Dog\n\nDo'), 'txt keeps line numbers (failed lines empty)');
+  await p.selectOption('#ns-sep', 'custom'); await p.fill('#ns-custom', ';'); await p.fill('#ns-in', 'RG9n;RG8='); await p.waitForTimeout(150); eq(await p.locator('#ns-out tbody tr').count(), 2, 'custom separator');
+  await p.selectOption('#ns-src', 'files'); await p.setInputFiles('#ns-files', [{ name: 'a:b.txt', mimeType: 'text/plain', buffer: Buffer.from('foobar') }, { name: 'pic.png', mimeType: 'image/png', buffer: Buffer.from('89504E470D0A1A0A', 'hex') }]); await p.waitForTimeout(500);
+  eq(await p.locator('#ns-out tbody tr').count(), 2, 'two files'); ok(/Zm9vYmFy/.test(await t('#ns-out')) && /iVBORw0KGgo=/.test(await t('#ns-out')), 'file base64'); ok(/PNG/.test(await t('#ns-out')), 'type from bytes'); ok(/name made safe/.test(await t('#ns-out')), 'unsafe name flagged');
+  const d3 = await Promise.all([p.waitForEvent('download'), p.click('[data-act="fjson"]')]); const man = JSON.parse(require('fs').readFileSync(await d3[0].path(), 'utf8')); eq(man.length, 2, 'manifest entries'); eq(man[0].name, 'a_b.txt', 'safe file name in manifest');
+  await h.b.close();
+  h = await open('base64-inspector'); p = h.p;
+  await p.fill('#ns-in', 'SGVsbG8sIOKCrCDwn5iA'); await p.waitForTimeout(200);
+  ok(/Hello, € 😀/.test(await t('#ns-views')), 'utf-8 view'); ok(/48 65 6C 6C 6F/.test(await t('#ns-dump')), 'hex dump'); ok(/U\+20AC/.test(await t('#ns-cps')) && /U\+1F600/.test(await t('#ns-cps')), 'code points'); ok(/SGVsbG8sIOKCrCDwn5iA/.test(await t('#ns-re')), 're-encoded');
+  await setDir('hex'); await p.fill('#ns-in', 'FB FF'); await p.waitForTimeout(200); ok(/\+\/8=/.test(await t('#ns-re')) && /-_8=/.test(await t('#ns-re')), 'FB FF forms'); ok(/✗ no/.test(await t('#ns-views')), 'FB FF is not valid UTF-8');
+  await p.fill('#ns-in', 'zz'); await p.waitForTimeout(150); ok(/not a hexadecimal digit/.test(await t('#ns-err')), 'bad hex message'); ok(!(await p.isVisible('#ns-res')), 'results hidden on error');
+  await setDir('b64'); await p.setInputFiles('#ns-file', { name: 'x.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(3000, 65) }); await p.waitForTimeout(400);
+  ok(/3,000/.test(await t('#ns-stats')), 'file length'); await p.click('[data-act="next"]'); await p.waitForTimeout(100); ok(/00000400/.test(await t('#ns-dump')), 'next page of dump'); ok(/Bytes 1,025 to 2,048 of 3,000/.test(await t('#ns-dump')), 'dump range');
+  await done(h);
+})();
