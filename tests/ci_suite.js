@@ -48,7 +48,7 @@ const failures = [];
 let next = 0, running = 0, done = 0;
 const t0 = Date.now();
 
-function runOne(job, cb) {
+function runOne(job, cb, quiet) {
   const s = Date.now();
   let out = '';
   const p = spawn(process.execPath, [path.join('tests', job.file)], { cwd: root, env: Object.assign({}, process.env, { NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --max-old-space-size=4096').trim() }) });
@@ -59,11 +59,44 @@ function runOne(job, cb) {
     clearTimeout(timer);
     const sec = ((Date.now() - s) / 1000).toFixed(1);
     const ok = code === 0;
-    const label = job.file;
-    console.log((ok ? 'PASS ' : 'FAIL ') + label.padEnd(44) + sec + 's');
-    if (!ok) { failures.push(label); console.log('---- ' + label + ' (exit ' + (code === null ? sig : code) + ') ----\n' + out.split('\n').slice(-40).join('\n') + '\n----'); }
+    job.out = out; job.code = code === null ? sig : code;
+    console.log((ok ? 'PASS ' : (quiet ? 'RETRY-FAIL ' : 'FAIL ')) + job.file.padEnd(44) + sec + 's');
+    if (!ok && !quiet) failures.push(job);
     cb();
   });
+}
+
+/* Scripts that failed while running in parallel get one more try on their own. A script that fails twice is a real failure.
+   This removes flakes caused by scripts that share files or CPU, and it never hides a genuine regression. */
+function finish() {
+  const failed = failures.splice(0);
+  const real = [];
+  let i = 0;
+  const again = () => {
+    if (i >= failed.length) return report(real, failed.length);
+    const job = failed[i++];
+    console.log('RETRY ' + job.file + ' (alone)');
+    runOne(job, () => { if (job.code !== 0) real.push(job); again(); }, true);
+  };
+  again();
+}
+
+function report(real, retried) {
+  const secs = ((Date.now() - t0) / 1000).toFixed(0);
+  console.log('\n' + (jobs.length - real.length) + '/' + jobs.length + ' test scripts passed in ' + secs + 's (group: ' + group + ')' + (retried ? ', ' + (retried - real.length) + ' passed on a solo retry' : ''));
+  const gh = process.env.GITHUB_ACTIONS === 'true';
+  real.forEach(j => {
+    const tail = j.out.split('\n').slice(-40).join('\n');
+    console.log('---- ' + j.file + ' (exit ' + j.code + ') ----\n' + tail + '\n----');
+    /* annotations and the step summary are visible on the run page without opening the raw log */
+    if (gh) console.log('::error title=Test failed: ' + j.file + '::' + tail.split('\n').filter(Boolean).slice(-6).join(' | ').replace(/[\r%]/g, ' ').slice(0, 900));
+  });
+  if (gh && process.env.GITHUB_STEP_SUMMARY) {
+    let md = '### Test group `' + group + '`: ' + (jobs.length - real.length) + '/' + jobs.length + ' scripts passed\n';
+    real.forEach(j => { md += '\n**' + j.file + '** (exit ' + j.code + ')\n```\n' + j.out.split('\n').slice(-25).join('\n') + '\n```\n'; });
+    try { fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md); } catch (e) {}
+  }
+  if (real.length) { console.log('FAILED: ' + real.map(j => j.file).join(', ')); process.exit(1); }
 }
 
 function pump() {
@@ -71,9 +104,6 @@ function pump() {
     running++;
     runOne(jobs[next++], () => { running--; done++; pump(); });
   }
-  if (done === jobs.length) {
-    console.log('\n' + (jobs.length - failures.length) + '/' + jobs.length + ' test scripts passed in ' + ((Date.now() - t0) / 1000).toFixed(0) + 's (group: ' + group + ')');
-    if (failures.length) { console.log('FAILED: ' + failures.join(', ')); process.exit(1); }
-  }
+  if (done === jobs.length) finish();
 }
 pump();

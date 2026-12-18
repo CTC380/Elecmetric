@@ -225,7 +225,17 @@ near(r.alpha + r.beta, 90, 1e-12, 'extreme angles add to 90');
   for (const t of E.listByHypotenuse(2000)) { const r = E.checkTriple(t.c, t.a, t.b); if (!(r.pythagorean && r.euclidOk && r.k === t.k)) { fail++; console.log('FAIL check/decompose', t); break; } else pass++; }
   // findBySide vs brute force
   for (let n = 1; n <= 150; n++) {
-    const expect = new Set(); brute(Math.max(2 * n * n, 400)).forEach(([a, b, c]) => { if (a === n || b === n) expect.add('leg:' + a + ',' + b + ',' + c); if (c === n) expect.add('hypotenuse:' + a + ',' + b + ',' + c); });
+    // Linear-time independent reference (the old brute(2n^2) scan was O(n^5) overall and took minutes on CI).
+    // Leg n: n^2 = (c-b)(c+b) = d*e with d < e, same parity, so c = (d+e)/2 and b = (e-d)/2.
+    // Hypotenuse n: try every shorter leg a and test whether n^2 - a^2 is a perfect square.
+    const expect = new Set();
+    for (let d = 1; d * d < n * n; d++) {
+      if ((n * n) % d) continue;
+      const e = (n * n) / d; if ((d + e) % 2) continue;
+      const c = (d + e) / 2, b = (e - d) / 2, lo = Math.min(n, b), hi = Math.max(n, b);
+      expect.add('leg:' + lo + ',' + hi + ',' + c);
+    }
+    for (let a = 1; a < n; a++) { const b2 = n * n - a * a, b = Math.round(Math.sqrt(b2)); if (b * b === b2 && a < b) expect.add('hypotenuse:' + a + ',' + b + ',' + n); }
     const res = E.findBySide(n), have = new Set(res.map(t => t.role + ':' + t.a + ',' + t.b + ',' + t.c));
     ok(res.length === have.size, 'no duplicates for ' + n);
     ok(res.length === expect.size && [...expect].every(k => have.has(k)), 'findBySide ' + n + ': ' + res.length + ' vs ' + expect.size);

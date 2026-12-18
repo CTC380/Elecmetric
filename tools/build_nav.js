@@ -23,7 +23,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const CFG = () => JSON.parse(fs.readFileSync(path.join(__dirname, 'nav_config.json'), 'utf8'));
+const CFG = () => JSON.parse(fs.readFileSync(process.env.EM_NAV_CONFIG || path.join(__dirname, 'nav_config.json'), 'utf8')); /* EM_NAV_CONFIG: tests point this at a temporary copy, never at the committed file */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = (s) => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');

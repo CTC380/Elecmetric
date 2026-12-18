@@ -54,9 +54,10 @@ const lib = NAV.menus.find((m) => m.id === 'library').cols[0].i;
 ok(sections.every((s) => lib.some((i) => i[0] === 'technical-library/' + s.slug + '/' && (s.status === 'live') === (i[3] !== 'soon'))), 'library menu mirrors library_sections.json, planned sections marked Soon');
 
 /* a broken config stops the build instead of publishing dead links */
-{ const cfgPath = path.join(root, 'tools', 'nav_config.json'), orig = fs.readFileSync(cfgPath, 'utf8');
-  try { fs.writeFileSync(cfgPath, orig.replace('calculators/cable-size/', 'calculators/no-such-page/')); nav.reset(); let threw = false; try { nav.data(); } catch (e) { threw = /no-such-page/.test(e.message); } ok(threw, 'a menu link to a missing page fails the build'); }
-  finally { fs.writeFileSync(cfgPath, orig); nav.reset(); } }
+{ /* Uses a temporary copy through EM_NAV_CONFIG: rewriting the committed tools/nav_config.json here raced with the other test scripts that CI runs in parallel. */
+  const cfgPath = path.join(root, 'tools', 'nav_config.json'), orig = fs.readFileSync(cfgPath, 'utf8'), tmpCfg = path.join(require('os').tmpdir(), 'em-nav-cfg-' + process.pid + '.json');
+  try { fs.writeFileSync(tmpCfg, orig.replace('calculators/cable-size/', 'calculators/no-such-page/')); process.env.EM_NAV_CONFIG = tmpCfg; nav.reset(); let threw = false; try { nav.data(); } catch (e) { threw = /no-such-page/.test(e.message); } ok(threw, 'a menu link to a missing page fails the build'); }
+  finally { delete process.env.EM_NAV_CONFIG; try { fs.unlinkSync(tmpCfg); } catch (e) {} nav.reset(); } }
 
 /* runtime files and the service worker */
 ['nav.css', 'nav.js', 'nav-data.js'].forEach((f) => ok(fs.existsSync(path.join(root, f)), f + ' exists'));

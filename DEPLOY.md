@@ -1,5 +1,13 @@
 # Deploying Elecmetric
 
+## Deploy in three steps
+
+1. Unzip the project over your repository and push to `main` (GitHub Desktop, or `git add -A && git commit -m "update" && git push`).
+2. Open the **Actions** tab. **Gate, build and audit site** and **Full test suite** run side by side (about 5 minutes); **Publish GitHub Pages** starts by itself when both are green.
+3. Something red? Open the failed run page. The **Annotations** box and the **Summary** page name the failing test and its last lines without opening the raw log.
+
+Urgent release while a test is red: **Actions > Elecmetric | Test and deploy to GitHub Pages > Run workflow**, tick **Deploy even if the full test suite fails**, run. The suite still runs and reports, but it no longer stops the publish. Pushes are always blocked by a failing suite; only this manual box lets one through. Fix the test afterwards.
+
 The committed files are deliberately **deploy-independent** (no canonical, JSON-LD or sitemap) so CI can prove the generated pages match the generator. The production build adds them.
 
 ## Google Tag Manager
@@ -17,7 +25,7 @@ Upload: `index.html 404.html privacy.html terms.html engine.js loan-engine.js se
 A subpath is fine (`https://elecmetric.com/elecmetric`); keep `BASE_URL` set when running `node tools/check_site.js _site sitemap.xml` so the guard strips that path (the workflow already does). Add `--fragments` to also check `#id` targets. Do not commit the output of a production build.
 
 ## GitHub Pages (automatic)
-`.github/workflows/pages.yml` has three jobs. **build** runs `node tests/ci_suite.js gate` (routing, site checker, ETAF integrity), builds the production site, runs the deploy guard, then checks the upload set and every sitemap URL and internal link. On pull requests it also runs the engine-only part of `run_tests.js`. **full-tests** runs `node tests/ci_suite.js full` on pushes to `main` and manual runs: the complete `run_tests.js`, committed-page drift and every per-calculator vector suite. **deploy** needs both **build** and **full-tests**. Pull requests do not run the full suite and do not publish, so a calculator failure outside the engine checks shows up after the merge, where it stops the deployment. Run `node tests/ci_suite.js all` before merging a calculator change. `.github/workflows/extended-audit.yml` runs the `scheduled` group nightly and never blocks a deployment. Every test script is classified in `tests/ci_manifest.json`; add each new `tests/*_test.js` there or the run stops. The workflows use Node.js 22.
+`.github/workflows/pages.yml` has three jobs. **build** runs `node tests/ci_suite.js gate` (routing, site checker, ETAF integrity), builds the production site, runs the deploy guard, then checks the upload set and every sitemap URL and internal link. On pull requests it also runs the engine-only part of `run_tests.js`. **full-tests** runs `node tests/ci_suite.js full` on pushes to `main` and manual runs: the complete `run_tests.js`, committed-page drift and every per-calculator vector suite. **deploy** needs both **build** and **full-tests**. **full-tests** first installs `python3-openpyxl` and `poppler-utils`, because `amort_report_test.js` checks the generated .xlsx and .pdf files with them. A script that fails in the parallel run is retried once on its own, and every real failure is shown as an annotation and in the run summary. Pull requests do not run the full suite and do not publish, so a calculator failure outside the engine checks shows up after the merge, where it stops the deployment. Run `node tests/ci_suite.js all` before merging a calculator change. `.github/workflows/extended-audit.yml` runs the `scheduled` group nightly and never blocks a deployment. Every test script is classified in `tests/ci_manifest.json`; add each new `tests/*_test.js` there or the run stops. The workflows use Node.js 22.
 
 One-time setup:
 1. Push the repository to GitHub with `main` as the default branch.

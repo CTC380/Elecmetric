@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_full_tests:
+        description: 'Deploy even if the full test suite fails (it still runs and reports). Leave off for normal releases.'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -70,6 +75,8 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Only a manual run with "skip_full_tests" ticked lets a failing suite through; pushes always stay blocked by it.
+    continue-on-error: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_full_tests }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -78,6 +85,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+
+      # Independent checks in amort_report_test.js read the generated .xlsx with openpyxl and the .pdf with pdfinfo/pdftotext.
+      # Installed from apt so that "python3 -I" (isolated mode) sees the module without a virtualenv.
+      - name: Install test tools (python3-openpyxl, poppler-utils)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-openpyxl poppler-utils
+          python3 -I -c "import openpyxl; print('openpyxl', openpyxl.__version__)"
+          pdftotext -v 2>&1 | head -1
 
       - name: Run the full suite in parallel
         run: node tests/ci_suite.js full

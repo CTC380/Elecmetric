@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* The deploy job must wait for the full test suite, so a failing calculator test can never be bypassed by a successful site build.
+   The one deliberate exception is a manual run with the skip_full_tests box ticked.
    Run: node tests/workflow_gate_test.js */
 const fs = require('fs'), path = require('path');
 const y = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'pages.yml'), 'utf8');
@@ -14,6 +15,9 @@ ok(/\bfull-tests\b/.test(needs), 'deploy needs the full-tests job (full suite mu
 ok(!/continue-on-error:\s*true/.test(job('full-tests')), 'full-tests job is not set to continue-on-error');
 ok(!/non-blocking/i.test(y), 'workflow does not describe the full suite as non-blocking');
 const full = job('full-tests'), build = job('build');
+ok(/continue-on-error:\s*\$\{\{\s*github\.event_name == 'workflow_dispatch' && inputs\.skip_full_tests\s*\}\}/.test(full), 'only a manual run with skip_full_tests ticked can let a failing suite through');
+ok(/skip_full_tests:[\s\S]*?default: false/.test(y), 'skip_full_tests defaults to off');
+ok(/python3-openpyxl/.test(full) && /poppler-utils/.test(full), 'full-tests installs openpyxl and poppler for the Python verifiers');
 ok(/^    if: github\.event_name != 'pull_request'$/m.test(full), 'full-tests skips pull requests only');
 ok(/run: node tests\/ci_suite\.js full/.test(full), 'full-tests runs the regression group');
 ok(/run: node tests\/ci_suite\.js gate/.test(build), 'build runs the blocking group');
